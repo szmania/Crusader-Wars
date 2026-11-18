@@ -21,6 +21,10 @@ namespace CrusaderWars.twbattle
         public static bool AutofixForceGenericMap { get; set; } = false;
         public static int AutofixMapVariantOffset { get; set; } = 0;
         public static Dictionary<(string originalKey, bool isPlayerAlliance), (string replacementKey, bool isSiege)> ManualUnitReplacements { get; set; } = new Dictionary<(string, bool), (string, bool)>();
+        /// <summary>Playthrough tag each replacement was made under, keyed like <see cref="ManualUnitReplacements"/>.
+        /// The dictionary key cannot carry the tag, so it lives in this parallel map; it is persisted as
+        /// ReplacementEntry.PlaythroughTag and used to sort persistent_settings.json by playthrough.</summary>
+        public static Dictionary<(string originalKey, bool isPlayerAlliance), string> ReplacementPlaythroughTags { get; } = new Dictionary<(string, bool), string>();
         /// <summary>True once the Total War game has crashed at least once during the current battle.
         /// Used to gate post-battle popups (e.g. "manual tool settings" report) behind an actual crash.</summary>
         public static bool BattleCrashedAtLeastOnce { get; set; } = false;
@@ -32,6 +36,9 @@ namespace CrusaderWars.twbattle
             public bool IsPlayerAlliance { get; set; }
             public string ReplacementKey { get; set; } = string.Empty;
             public bool IsSiege { get; set; }
+            /// <summary>Playthrough tag the replacement was made under. Empty for entries written by
+            /// older versions (they load fine and are treated as untagged).</summary>
+            public string PlaythroughTag { get; set; } = string.Empty;
         }
 
         public class PersistentSettings
@@ -184,13 +191,21 @@ namespace CrusaderWars.twbattle
         {
             try
             {
+                // Stamp each entry with the playthrough it was made under and sort by tag so
+                // persistent_settings.json groups replacements per playthrough (stable, readable).
+                string currentTag = CrusaderWars.unit_mapper.UnitMappers_BETA.ActivePlaythroughTag ?? string.Empty;
                 var serializableReplacements = ManualUnitReplacements.Select(kvp => new ReplacementEntry
                 {
                     OriginalKey = kvp.Key.originalKey,
                     IsPlayerAlliance = kvp.Key.isPlayerAlliance,
                     ReplacementKey = kvp.Value.replacementKey,
-                    IsSiege = kvp.Value.isSiege
-                }).ToList();
+                    IsSiege = kvp.Value.isSiege,
+                    PlaythroughTag = ReplacementPlaythroughTags.TryGetValue(kvp.Key, out var tag) ? tag : currentTag
+                })
+                .OrderBy(e => e.PlaythroughTag, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(e => e.OriginalKey, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(e => e.IsPlayerAlliance)
+                .ToList();
 
                 var settings = new PersistentSettings
                 {
@@ -224,6 +239,7 @@ namespace CrusaderWars.twbattle
                     if (settings != null)
                     {
                         ManualUnitReplacements.Clear();
+                        ReplacementPlaythroughTags.Clear();
                         if (settings.ManualUnitReplacements != null)
                         {
                             foreach (var entry in settings.ManualUnitReplacements)
@@ -231,6 +247,7 @@ namespace CrusaderWars.twbattle
                                 var key = (entry.OriginalKey, entry.IsPlayerAlliance);
                                 var value = (entry.ReplacementKey, entry.IsSiege);
                                 ManualUnitReplacements[key] = value;
+                                ReplacementPlaythroughTags[key] = entry.PlaythroughTag ?? string.Empty;
                             }
                         }
 
@@ -245,6 +262,7 @@ namespace CrusaderWars.twbattle
             {
                 Program.Logger.Debug($"Error loading persistent battle settings: {ex.Message}");
                 ManualUnitReplacements.Clear();
+                ReplacementPlaythroughTags.Clear();
                 DeploymentZoneOverrideAttacker = null;
                 DeploymentZoneOverrideDefender = null;
             }
@@ -253,6 +271,7 @@ namespace CrusaderWars.twbattle
         public static void ClearManualUnitReplacements()
         {
             ManualUnitReplacements.Clear();
+            ReplacementPlaythroughTags.Clear();
             SavePersistentBattleSettings();
             Program.Logger.Debug("Cleared manual unit replacements and saved settings.");
         }

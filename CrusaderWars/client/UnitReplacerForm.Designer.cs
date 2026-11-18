@@ -50,6 +50,8 @@ namespace CrusaderWars.client
             this.btnSearchCurrent = new System.Windows.Forms.Button();
             this.btnSearchAvailable = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
+            this.chkApplyAllFactions = new System.Windows.Forms.CheckBox();
+            this.btnViewReplacements = new System.Windows.Forms.Button();
             this.loadingOverlayPanel = new System.Windows.Forms.Panel();
             this.loadingOverlayLabel = new System.Windows.Forms.Label();
             this.loadingSpinnerTimer = new System.Windows.Forms.Timer(this.components);
@@ -194,6 +196,30 @@ namespace CrusaderWars.client
             this.btnReset.Text = "Reset All";
             this.btnReset.UseVisualStyleBackColor = true;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
+            // 
+            // chkApplyAllFactions
+            // 
+            this.chkApplyAllFactions.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.chkApplyAllFactions.AutoSize = true;
+            this.chkApplyAllFactions.Location = new System.Drawing.Point(470, 476);
+            this.chkApplyAllFactions.Name = "chkApplyAllFactions";
+            this.chkApplyAllFactions.Size = new System.Drawing.Size(150, 17);
+            this.chkApplyAllFactions.TabIndex = 23;
+            this.chkApplyAllFactions.Text = "Apply to all factions";
+            this.UnitReplacerToolTip.SetToolTip(this.chkApplyAllFactions, "When checked, the replacement is applied to this unit type in EVERY faction on the same side, not just the selected faction.");
+            this.chkApplyAllFactions.UseVisualStyleBackColor = true;
+            // 
+            // btnViewReplacements
+            // 
+            this.btnViewReplacements.Anchor = System.Windows.Forms.AnchorStyles.Top;
+            this.btnViewReplacements.Location = new System.Drawing.Point(495, 505);
+            this.btnViewReplacements.Name = "btnViewReplacements";
+            this.btnViewReplacements.Size = new System.Drawing.Size(100, 23);
+            this.btnViewReplacements.TabIndex = 24;
+            this.btnViewReplacements.Text = "View Saved";
+            this.UnitReplacerToolTip.SetToolTip(this.btnViewReplacements, "Shows the unit replacements currently saved in persistent_settings.json (grouped by playthrough).");
+            this.btnViewReplacements.UseVisualStyleBackColor = true;
+            this.btnViewReplacements.Click += new System.EventHandler(this.btnViewReplacements_Click);
             // 
             // 
             // loadingOverlayPanel
@@ -362,6 +388,8 @@ namespace CrusaderWars.client
             this.Controls.Add(this.btnReplaceAllBuggy);
             this.Controls.Add(this.btnUndo);
             this.Controls.Add(this.btnReset);
+            this.Controls.Add(this.chkApplyAllFactions);
+            this.Controls.Add(this.btnViewReplacements);
             this.Controls.Add(this.btnSearchCurrent);
             this.Controls.Add(this.btnSearchAvailable);
             this.Controls.Add(this.InstructionsBox);
@@ -414,6 +442,8 @@ namespace CrusaderWars.client
         private System.Windows.Forms.Button btnSearchCurrent;
         private System.Windows.Forms.Button btnSearchAvailable;
         private System.Windows.Forms.Button btnReset;
+        private System.Windows.Forms.CheckBox chkApplyAllFactions;
+        private System.Windows.Forms.Button btnViewReplacements;
         private System.Windows.Forms.Panel loadingOverlayPanel;
         private System.Windows.Forms.Label loadingOverlayLabel;
         private System.Windows.Forms.Timer loadingSpinnerTimer;

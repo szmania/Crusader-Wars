@@ -4264,6 +4264,12 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                         {
                             Program.Logger.Debug($"Applying {replacements.Count} manual unit replacements from UI.");
                             BattleState.ManualUnitReplacements = replacements;
+                            // Stamp each replacement with the active playthrough so persistent_settings.json
+                            // can group/sort entries by playthrough tag.
+                            string tagForReplacements = UnitMappers_BETA.ActivePlaythroughTag ?? string.Empty;
+                            BattleState.ReplacementPlaythroughTags.Clear();
+                            foreach (var key in replacements.Keys)
+                                BattleState.ReplacementPlaythroughTags[key] = tagForReplacements;
                             BattleState.SavePersistentBattleSettings();
                             Program.Logger.Debug($"Saved {replacements.Count} manual unit replacements to persistent settings.");
                             return true;
