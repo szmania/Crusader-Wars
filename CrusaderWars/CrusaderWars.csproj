@@ -13,6 +13,8 @@
     <PublisherName>Faray and Community</PublisherName>
     <StartupObject>CrusaderWars.Program</StartupObject>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <!-- Entire app is Windows-only (net9.0-windows + WinForms); CA1416 platform warnings are expected and pervasive. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
 
   <!-- Unit tests live in the separate CrusaderWars.Tests project; keep them out of the shipped app assembly. -->
