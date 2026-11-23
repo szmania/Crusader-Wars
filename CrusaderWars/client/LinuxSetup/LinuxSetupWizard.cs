@@ -1,16 +1,14 @@
+using System;
+using System.Runtime.Versioning;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Xml;
 using CrusaderWars.client.LinuxSetup.Services;
 using CrusaderWars.client.LinuxSetup.Steps;
-using System;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Xml;
-using System;
-using System.Threading.Tasks;
-using System.Windows.Forms;
-using System.Xml;
 
 namespace CrusaderWars.client.LinuxSetup
 {
+    [SupportedOSPlatform("windows")]
     public partial class LinuxSetupWizard : Form
     {
         private readonly ILinuxEnvironmentDetector _linuxEnvDetector;
