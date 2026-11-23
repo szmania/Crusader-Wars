@@ -2230,10 +2230,6 @@ return byTag.Values.ToList();
             if (owner == null || owner.GetPrimaryTitleKey() == string.Empty)
                 return (NOT_FOUND_KEY, false);
 
-             //LEVIES skip
-            if (unit.GetRegimentType() == RegimentType.Levy) return (NOT_FOUND_KEY, false);
-            //Garrison units also skip this, as their keys are set directly
-            if (unit.GetRegimentType() == RegimentType.Garrison) return (NOT_FOUND_KEY, false); // Changed from unit.GetName() == "Garrison"
 
             (string key, bool isSiege) unit_data = (NOT_FOUND_KEY, false);
             foreach (var xml_file in files_paths)
@@ -2458,8 +2454,28 @@ return byTag.Values.ToList();
                 foreach (XmlNode node in factionElement.ChildNodes)
                 {
                     if (node is XmlComment) continue;
-                    if (node.Name == "Levies") continue;
-                    if (node.Name == "Garrison") continue; // Skip Garrison nodes here
+
+                    //Levies
+                    if (node.Name == "Levies" && unit.GetRegimentType() == RegimentType.Levy)
+                    {
+                        if (node.Attributes?["key"]?.Value is string levyKey && !string.IsNullOrEmpty(levyKey))
+                        {
+                            if (levyKey == keyToExclude) continue;
+                            Program.Logger.Debug($"    - FindUnitKeyInFaction: Found Levy unit key '{levyKey}' in Titles XML.");
+                            return (levyKey, false);
+                        }
+                    }
+
+                    //Garrison
+                    if (node.Name == "Garrison" && unit.GetRegimentType() == RegimentType.Garrison)
+                    {
+                        if (node.Attributes?["key"]?.Value is string garrisonKey && !string.IsNullOrEmpty(garrisonKey))
+                        {
+                            if (garrisonKey == keyToExclude) continue;
+                            Program.Logger.Debug($"    - FindUnitKeyInFaction: Found Garrison unit key '{garrisonKey}' in Titles XML.");
+                            return (garrisonKey, false);
+                        }
+                    }
 
                     //MenAtArms
                     if (node.Name == "MenAtArm" && unit.GetRegimentType() == RegimentType.MenAtArms)
