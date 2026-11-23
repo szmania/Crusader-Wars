@@ -8,7 +8,6 @@ using System.IO.Compression;
 using System.Threading.Tasks;
 using System.Net;
 using System.Linq;
-using System.Net.Http; // Added this line
 using System.Security.Cryptography;
 using System.Collections.Generic; // Added for HashSet
 
@@ -96,13 +95,14 @@ namespace CWUpdater
             Logger.Log($"Arguments received: {string.Join(" ", args)}");
 
             // CWUpdater.exe <DownloadUrl> <NewVersion> <CurrentVersion> <isUnitMappers>
+            // args[0] is the executable/DLL path, so the 4 real arguments occupy args[1..4].
             // All arguments are now required for clarity.
             if (args.Length == 5)
             {
                 DownloadUrl = args[1];
                 UpdateVersion = args[2];
                 CurrentVersion = args[3];
-                IsUnitMappers = bool.Parse(args[4]);
+                IsUnitMappers = bool.TryParse(args[4], out bool parsedIsUnitMappers) && parsedIsUnitMappers;
                 Logger.Log($"Update detected. URL: {DownloadUrl}, New Version: {UpdateVersion}, Current Version: {CurrentVersion}, Is Unit Mappers: {IsUnitMappers}");
                 return true;
             }
