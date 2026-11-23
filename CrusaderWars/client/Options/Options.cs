@@ -1883,6 +1883,14 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                     btn.Enabled = false;
                     btn.ForeColor = System.Drawing.Color.Gray;
                 }
+                else
+                {
+                    // Re-enable designer buttons that were disabled in a previous pass
+                    // (e.g. before a game path was set) so they recover immediately on refresh.
+                    btn.Enabled = true;
+                    btn.ForeColor = System.Drawing.Color.White;
+                    tab.SetPlaythroughEnabled(true);
+                }
 
             }
             // Reorder FlowLayoutPanel controls to match the sorted button order
