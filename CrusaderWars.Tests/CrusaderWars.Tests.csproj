@@ -35,5 +35,6 @@
     <Compile Include="..\tests\CrusaderWars.Tests\TestHelpers\TestFileSystem.cs" />
     <Compile Include="..\tests\CrusaderWars.Tests\Localization\UnitsCardsNamesTests.cs" />
     <Compile Include="..\tests\CrusaderWars.Tests\Migration\UnitsCardsNamesMigrationTests.cs" />
+    <Compile Include="..\tests\CrusaderWars.Tests\Options\RefreshPlaythroughTabsTests.cs" />
   </ItemGroup>
 </Project>
