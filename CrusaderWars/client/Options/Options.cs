@@ -1134,6 +1134,7 @@ Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__
                 pathAttribute.Value = new_path;
                 xmlDoc.Save(file);
                 Program.Logger.Debug($"Path setting for {game} updated successfully.");
+                RefreshPlaythroughTabs();
             }
             catch (Exception ex)
             {
@@ -1745,6 +1746,17 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             return HasMapperFolderForTag("rome_2", tagToFind) && !HasMapperFolderForTag("attila", tagToFind);
         }
 
+
+        /// <summary>True when the playthrough has mapper folders in BOTH game subdirectories
+        /// (attila and rome_2), so it can run on either game but needs at least one path configured.</summary>
+        private static bool HasMappersForBothGames(string tag)
+        {
+            string tagToFind = tag.Equals("Custom", StringComparison.OrdinalIgnoreCase)
+                ? ModOptions.GetSelectedCustomMapper()
+                : tag;
+            if (string.IsNullOrEmpty(tagToFind)) return false;
+            return HasMapperFolderForTag("attila", tagToFind) && HasMapperFolderForTag("rome_2", tagToFind);
+        }
         private static bool HasMapperFolderForTag(string game, string tagToFind)
         {
             foreach (var dir in UnitMappers_BETA.GetMapperDirectories(game))
@@ -1818,7 +1830,8 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
 
                 bool disabled = !tag.Equals("Custom", StringComparison.OrdinalIgnoreCase)
                     && ((!attilaConfigured && IsAttilaOnlyPlaythrough(tag))
-                        || (!rome2Configured && IsRome2OnlyPlaythrough(tag)));
+                        || (!rome2Configured && IsRome2OnlyPlaythrough(tag))
+                        || ((!attilaConfigured && !rome2Configured) && HasMappersForBothGames(tag)));
                 if (disabled)
                 {
                     // Force the playthrough off and persist that so it is not restored on next load.
@@ -1832,10 +1845,15 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 if (disabled)
                 {
                     bool needsAttila = !attilaConfigured && IsAttilaOnlyPlaythrough(tag);
-                    tab.SetPlaythroughEnabled(false,
-                        needsAttila
-                            ? "This playthrough requires Total War: Attila. Set the Attila path in Mod Settings to enable it. (requires Total War: Attila)"
-                            : "This playthrough requires Total War: Rome 2. Set the Rome 2 path in Mod Settings to enable it. (requires Total War: Rome 2)");
+                    bool needsEitherGame = !attilaConfigured && !rome2Configured && HasMappersForBothGames(tag);
+                    string disabledReason;
+                    if (needsEitherGame)
+                        disabledReason = "This playthrough requires Total War: Attila or Total War: Rome 2. Set at least one game path in Mod Settings to enable it. (requires Total War: Attila or Rome 2)";
+                    else if (needsAttila)
+                        disabledReason = "This playthrough requires Total War: Attila. Set the Attila path in Mod Settings to enable it. (requires Total War: Attila)";
+                    else
+                        disabledReason = "This playthrough requires Total War: Rome 2. Set the Rome 2 path in Mod Settings to enable it. (requires Total War: Rome 2)";
+                    tab.SetPlaythroughEnabled(false, disabledReason);
                 }
                 _playthroughTabs.Add(tab);
 
@@ -2014,6 +2032,32 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             CheckPlaythroughSelection();
         }
 
+        /// <summary>
+        /// Re-reads all unit mapper options and rebuilds the playthrough tabs.
+        /// Ensures the UI reflects the latest game path configurations.
+        /// </summary>
+        public void RefreshPlaythroughTabs()
+        {
+            Program.Logger.Debug("Refreshing playthrough tabs...");
+
+            // This method might be called from different threads if invoked directly
+            // by event handlers that are not on the UI thread. Use Invoke if necessary.
+            if (InvokeRequired)
+            {
+                Invoke(new Action(RefreshPlaythroughTabs));
+                return;
+            }
+
+            // Clear existing tabs and buttons to rebuild them fresh
+            _playthroughTabs.Clear();
+            _playthroughTabButtons.Clear();
+            flowLayoutPanel2.Controls.Clear();
+
+            // Re-read unit mappers options, which includes rebuilding tabs and checking selection
+            ReadUnitMappersOptions();
+
+            Program.Logger.Debug("Playthrough tabs refreshed.");
+        }
         private void Options_FormClosing(object sender, FormClosingEventArgs e)
         {
             Program.Logger.Debug("Options form closing event triggered.");
