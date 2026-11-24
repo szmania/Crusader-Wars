@@ -257,7 +257,7 @@ namespace CWUpdater
                 if (!await VerifyUpdatePackage(downloadPath, downloadUrl))
                 {
                     Logger.Log("Update verification failed. The downloaded file may be corrupt. Aborting update.");
-                    MessageBox.Show("Update verification failed. The downloaded file may be corrupt or tampered with. Please try again.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show($"Update verification failed. The downloaded file may be corrupt or tampered with. Please try again.\n\nDownload URL: {downloadUrl}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     this.Close();
                     return;
                 }
