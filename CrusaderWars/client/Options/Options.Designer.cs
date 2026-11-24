@@ -629,7 +629,12 @@ this.TableLayoutGamePaths.ColumnCount = 3;
             this.TableLayoutGamePaths.RowCount = 3;
             this.TableLayoutGamePaths.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.TableLayoutGamePaths.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 75F));
-            this.TableLayoutGamePaths.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 15F));
+            // Fixed-height status row: the 31px checkmark/warning icons were clipped when this
+            // row was a 15% slice of a compressed SystemContentPanel (~37px). An absolute row
+            // guarantees room for the icons plus centering margin, and the bottom Padding keeps
+            // them clear of the panel edge.
+            this.TableLayoutGamePaths.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+            this.TableLayoutGamePaths.Padding = new System.Windows.Forms.Padding(0, 0, 0, 8);
             this.TableLayoutGamePaths.TabIndex = 36;
             //
             // TableLayoutSettings
@@ -679,7 +684,7 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             this.TableLayoutModManager.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.TableLayoutModManager.Controls.Add(this.panel1, 0, 1);
             this.TableLayoutModManager.Controls.Add(this.toggleModManagerButton, 0, 0);
-            this.TableLayoutModManager.Location = new System.Drawing.Point(0, 700);
+            this.TableLayoutModManager.Location = new System.Drawing.Point(0, 680); // Moved up 20px for better visual spacing above the Mod Manager label
             this.TableLayoutModManager.Name = "TableLayoutModManager";
             this.TableLayoutModManager.RowCount = 2;
             this.TableLayoutModManager.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
@@ -790,7 +795,11 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             this.AutoSize = false;
             this.BackgroundImage = global::CrusaderWars.Properties.Resources.options_bk;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1530, 1000);
+            // 1040 (was 1000): the bottom-anchored Mod Manager section needs its top below the
+            // AutoSize playthrough section above it. At 1000 the Mod Manager top was pinned at
+            // y=700 while the playthrough panel reached y~724, so the playthrough panel (higher
+            // z-order) painted over the "Mod Manager" label. 40px extra clears the overlap.
+            this.ClientSize = new System.Drawing.Size(1530, 1040);
             this.Controls.Add(this.TableLayoutModManager);
             this.Controls.Add(this.TableLayoutPlaythroughs);
             this.Controls.Add(this.TableLayoutSettings);
@@ -826,7 +835,7 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             this.PerformLayout();
 
             this.AutoScroll = true;
-            this.AutoScrollMinSize = new System.Drawing.Size(1530, 1000);
+this.AutoScrollMinSize = new System.Drawing.Size(1530, 1040);
 
         }
 
