@@ -133,13 +133,21 @@ namespace CrusaderWars.mod_manager
                 if (!hasAttilaPath && hasRome2Path)
                 {
                     attilaCell.ToolTipText = attilaTooltip + "\n\n(requires Total War: Attila)";
-                    rome2Cell.ToolTipText = rome2Tooltip + "\n\nAuto-selected (Attila not configured)";
+                    // Only claim auto-selection when this era actually has a Rome 2 mapper.
+                    // Rows without one stay greyed out and unselected: the era is unsupported
+                    // because Attila is unconfigured and Rome 2 does not cover it.
+                    rome2Cell.ToolTipText = rome2Tooltip + (row.Rome2Available
+                        ? "\n\nAuto-selected (Attila not configured)"
+                        : "\n\nThis era is not supported: Total War: Attila is not configured and Rome 2 has no mapper for this time period.");
                 }
                 // When Rome 2 is unavailable, explain why the Rome 2 column is disabled.
                 else if (!hasRome2Path && hasAttilaPath)
                 {
                     rome2Cell.ToolTipText = rome2Tooltip + "\n\n(requires Total War: Rome 2)";
-                    attilaCell.ToolTipText = attilaTooltip + "\n\nAuto-selected (Rome 2 not configured)";
+                    // Mirror of the branch above: only auto-select eras Attila actually covers.
+                    attilaCell.ToolTipText = attilaTooltip + (row.AttilaAvailable
+                        ? "\n\nAuto-selected (Rome 2 not configured)"
+                        : "\n\nThis era is not supported: Total War: Rome 2 is not configured and Attila has no mapper for this time period.");
                 }
                 else
                 {

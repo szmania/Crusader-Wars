@@ -587,6 +587,10 @@ namespace CrusaderWars.client
             if (replacementKey is null) { return; }
             bool isSiege = UnitMappers_BETA.IsUnitKeySiege(replacementKey);
 
+            // Unchecked (default): the replacement only applies to the selected faction.
+            // Checked: it applies to this unit type in every faction on the same side.
+            bool applyAllFactions = chkApplyAllFactions.Checked;
+
             foreach (var selectedNode in _selectedCurrentNodes)
             {
                 bool isPlayerAlliance = selectedNode.Parent.Parent.Text == "Player's Alliance";
@@ -599,27 +603,41 @@ namespace CrusaderWars.client
 
                 if (isSplitLevyNode)
                 {
+                    // Levy keys are shared across factions, so one entry already covers every
+                    // faction whose levy composition uses this key — nothing extra to do here.
                     string originalKey = typeIdentifier; // For split levies, the identifier is the key
                     Replacements[(originalKey, isPlayerAlliance)] = (replacementKey, isSiege);
                 }
                 else if (regimentType == RegimentType.Garrison)
+                {
                     // Single pass over the cached garrison definitions (was 20x GetFactionGarrison).
                     // The union over levels 1..20 equals the full distinct composition, so the set
                     // of registered keys is unchanged.
-                    foreach (var garrison in UnitMappers_BETA.GetFactionGarrisonComposition(faction))
-                    {
-                        Replacements[(garrison.unit_key, isPlayerAlliance)] = (replacementKey, isSiege);
-                    }
+                    var garrisonFactions = applyAllFactions
+                        ? _currentUnits.Where(u => u.IsPlayer() == isPlayerAlliance)
+                                       .Select(u => u.GetAttilaFaction())
+                                       .Where(f => !string.IsNullOrEmpty(f))
+                                       .Distinct(StringComparer.OrdinalIgnoreCase)
+                        : new[] { faction };
+
+                    foreach (var garrisonFaction in garrisonFactions)
+                        foreach (var garrison in UnitMappers_BETA.GetFactionGarrisonComposition(garrisonFaction))
+                        {
+                            Replacements[(garrison.unit_key, isPlayerAlliance)] = (replacementKey, isSiege);
+                        }
+                }
                 else
                 {
                     IEnumerable<Unit> unitsToReplace;
                     if (regimentType == RegimentType.MenAtArms)
                     {
-                        unitsToReplace = _currentUnits.Where(u => u.GetName() == typeIdentifier && u.IsPlayer() == isPlayerAlliance && u.GetAttilaFaction() == faction);
+                        unitsToReplace = _currentUnits.Where(u => u.GetName() == typeIdentifier && u.IsPlayer() == isPlayerAlliance
+                            && (applyAllFactions || u.GetAttilaFaction() == faction));
                     }
                     else
                     {
-                        unitsToReplace = _currentUnits.Where(u => u.GetRegimentType() == regimentType && u.IsPlayer() == isPlayerAlliance && u.GetAttilaFaction() == faction);
+                        unitsToReplace = _currentUnits.Where(u => u.GetRegimentType() == regimentType && u.IsPlayer() == isPlayerAlliance
+                            && (applyAllFactions || u.GetAttilaFaction() == faction));
                     }
 
                     foreach (var unit in unitsToReplace)
@@ -966,6 +984,45 @@ namespace CrusaderWars.client
             }
         }
 
+        /// <summary>
+        /// Shows the replacements currently persisted in persistent_settings.json, grouped by
+        /// playthrough tag (the file is sorted by tag on save). Read-only view.
+        /// </summary>
+        private void btnViewReplacements_Click(object? sender, EventArgs e)
+        {
+            var saved = BattleState.ManualUnitReplacements;
+            if (!saved.Any())
+            {
+                MessageBox.Show("No unit replacements are currently saved in persistent_settings.json.", "Saved Replacements", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            var sb = new System.Text.StringBuilder();
+            sb.AppendLine($"Saved unit replacements ({saved.Count}), grouped by playthrough:");
+            sb.AppendLine();
+
+            var grouped = saved
+                .OrderBy(kvp => BattleState.ReplacementPlaythroughTags.TryGetValue(kvp.Key, out var t) ? t : string.Empty, StringComparer.OrdinalIgnoreCase)
+                .ThenBy(kvp => kvp.Key.originalKey, StringComparer.OrdinalIgnoreCase)
+                .GroupBy(kvp => BattleState.ReplacementPlaythroughTags.TryGetValue(kvp.Key, out var t) ? t : string.Empty);
+
+            foreach (var group in grouped)
+            {
+                sb.AppendLine(string.IsNullOrEmpty(group.Key) ? "(no playthrough tag)" : $"Playthrough: {group.Key}");
+                foreach (var kvp in group)
+                {
+                    string originalName = _unitScreenNames.TryGetValue(kvp.Key.originalKey, out var sn) ? sn : kvp.Key.originalKey;
+                    string replacementName = _unitScreenNames.TryGetValue(kvp.Value.replacementKey, out var rsn) ? rsn : kvp.Value.replacementKey;
+                    string side = kvp.Key.isPlayerAlliance ? "Player" : "Enemy";
+                    string siege = kvp.Value.isSiege ? " [SIEGE]" : "";
+                    sb.AppendLine($"  [{side}] {originalName} [{kvp.Key.originalKey}] -> {replacementName} [{kvp.Value.replacementKey}]{siege}");
+                }
+                sb.AppendLine();
+            }
+
+            MessageBox.Show(sb.ToString(), "Saved Unit Replacements (persistent_settings.json)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
         private void UpdateCurrentUnitsTreeVisuals()
         {
             ClearAvailableReplacementHighlights();
@@ -1244,6 +1301,8 @@ namespace CrusaderWars.client
             btnUndo.Left = newButtonX;
             btnReset.Left = newButtonX;
             btnReplaceAllBuggy.Left = newButtonX;
+            btnViewReplacements.Left = newButtonX;
+            chkApplyAllFactions.Left = leftTreeViewRight + (gapWidth / 2) - (chkApplyAllFactions.Width / 2);
 
             // Keep the loading overlay centred over the tree area while the form resizes.
             PositionLoadingOverlay();
