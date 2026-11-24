@@ -1,3 +1,9 @@
+---
+permalink: crusader-wars/readme
+title: README
+type: note
+---
+
 ![Crusader Conflicts Banner](images/crusader_conflicts_logo.png)
 # What is Crusader Conflicts?
 Crusader Conflicts revolutionizes the Crusader Kings 3 warfare experience by seamlessly integrating the epic, real-time battles of Total War: Attila. Lead your armies on the grand strategy map of CK3, then command them directly on the battlefields of Attila in massive, 1:1 scale conflicts.

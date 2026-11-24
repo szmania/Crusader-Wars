@@ -591,7 +591,7 @@ namespace CrusaderWars
                     Process.Start(new ProcessStartInfo
                     {
                         FileName = updaterPath,
-                        Arguments = $"\"{latestRelease.downloadUrl}\" \"{currentVersion}\" \"{latestRelease.version}\"",
+                        Arguments = $"\"{latestRelease.downloadUrl}\" \"{currentVersion}\" \"{latestRelease.version}\" \"false\"",
                         UseShellExecute = true
                     });
                     Environment.Exit(0);
@@ -671,7 +671,7 @@ namespace CrusaderWars
                     Process.Start(new ProcessStartInfo
                     {
                         FileName = updaterPath,
-                        Arguments = $"\"{latestRelease.downloadUrl}\" \"{latestRelease.version}\" \"{currentVersion}\" unit_mapper",
+                        Arguments = $"\"{latestRelease.downloadUrl}\" \"{latestRelease.version}\" \"{currentVersion}\" true",
                         UseShellExecute = true
                     });
                     Environment.Exit(0);

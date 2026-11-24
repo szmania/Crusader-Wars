@@ -9,7 +9,8 @@
     <AssemblyName>CWUpdater</AssemblyName>
     <RootNamespace>CWUpdater</RootNamespace>
     <ProductName>Crusader Conflicts - Updater</ProductName>
-  <ApplicationIcon>logo.ico</ApplicationIcon>
+    <PublisherName>Faray and Community</PublisherName>
+    <ApplicationIcon>logo.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

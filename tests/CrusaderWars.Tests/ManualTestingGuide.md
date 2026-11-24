@@ -1,3 +1,9 @@
+---
+permalink: crusader-wars/tests/crusader-wars.tests/manual-testing-guide
+title: ManualTestingGuide
+type: note
+---
+
 # CC-282: Manual Testing Guide for Fedora/Proton Users
 
 ## Overview
