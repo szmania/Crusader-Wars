@@ -1422,17 +1422,28 @@ del ""%~f0""
                 string expectedHash = await httpClient.GetStringAsync(hashUrl).ConfigureAwait(false);
                 expectedHash = expectedHash.Trim();
 
-                using (var sha256 = SHA256.Create())
+                var matchingHashes = new List<string>();
+                string actualHash;
+                do
                 {
+                    using (var sha256 = SHA256.Create())
                     using (var stream = File.OpenRead(filePath))
                     {
                         var hash = await Task.Run(() => sha256.ComputeHash(stream));
-                        string actualHash = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
-
-                        Logger.Log($"Comparing Hashes. Expected: {expectedHash}, Actual: {actualHash}");
-                        return expectedHash == actualHash;
+                        actualHash = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
                     }
-                }
+
+                    if (matchingHashes.Count > 0 && matchingHashes[matchingHashes.Count - 1] != actualHash)
+                    {
+                        Logger.Log("Computed hashes differed. Restarting consistency verification.");
+                        matchingHashes.Clear();
+                    }
+
+                    matchingHashes.Add(actualHash);
+                } while (matchingHashes.Count < 3);
+
+                Logger.Log($"Comparing Hashes. Expected: {expectedHash}, Actual: {actualHash} (3 identical computations)");
+                return expectedHash == actualHash;
             }
             catch (Exception ex)
             {
