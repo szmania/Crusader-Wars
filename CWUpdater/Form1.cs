@@ -1422,27 +1422,25 @@ del ""%~f0""
                 string expectedHash = await httpClient.GetStringAsync(hashUrl).ConfigureAwait(false);
                 expectedHash = expectedHash.Trim();
 
-                var matchingHashes = new List<string>();
-                string actualHash;
-                do
+                // Check if the expected hash is in GitHub's new digest format: sha256:hexstring
+                if (expectedHash.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
                 {
-                    using (var sha256 = SHA256.Create())
+                    expectedHash = expectedHash.Substring(7); // Strip "sha256:" prefix
+                }
+
+                string actualHash;
+                using (var sha256 = SHA256.Create())
+                {
                     using (var stream = File.OpenRead(filePath))
                     {
                         var hash = await Task.Run(() => sha256.ComputeHash(stream));
                         actualHash = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
                     }
+                }
 
-                    if (matchingHashes.Count > 0 && matchingHashes[matchingHashes.Count - 1] != actualHash)
-                    {
-                        Logger.Log("Computed hashes differed. Restarting consistency verification.");
-                        matchingHashes.Clear();
-                    }
-
-                    matchingHashes.Add(actualHash);
-                } while (matchingHashes.Count < 3);
-
-                Logger.Log($"Comparing Hashes. Expected: {expectedHash}, Actual: {actualHash} (3 identical computations)");
+                // If expectedHash was provided in sha256:hex format, it's already extracted above
+                // Otherwise, fallback to the previous .sha256 file method would be handled by the caller
+                Logger.Log($"Comparing Hashes. Expected: {expectedHash}, Actual: {actualHash}");
                 return expectedHash == actualHash;
             }
             catch (Exception ex)
