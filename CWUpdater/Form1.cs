@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Net;
 using System.Linq;
 using System.Security.Cryptography;
+using System.Text.Json;
 using System.Collections.Generic; // Added for HashSet
 
 using CrusaderWars.unit_mapper;
@@ -1415,38 +1416,144 @@ del ""%~f0""
 
         private async Task<bool> VerifyUpdatePackage(string filePath, string downloadUrl)
         {
-            string hashUrl = downloadUrl + ".sha256";
+            // Compute the actual SHA-256 hash of the downloaded file
+            string actualHash;
+            using (var sha256 = SHA256.Create())
+            {
+                using (var stream = File.OpenRead(filePath))
+                {
+                    var hash = await Task.Run(() => sha256.ComputeHash(stream));
+                    actualHash = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+                }
+            }
+
+            // Primary: get expected hash from GitHub Releases API asset digest field
+            string? expectedHash = await GetDigestFromGitHubApiAsync(downloadUrl);
+
+            // Fallback: .sha256 sidecar file
+            if (string.IsNullOrEmpty(expectedHash))
+            {
+                expectedHash = await GetHashFromSidecarAsync(downloadUrl);
+            }
+
+            if (string.IsNullOrEmpty(expectedHash))
+            {
+                Logger.Log("Could not obtain expected hash from GitHub API or sidecar file.");
+                return false; // Fail safe
+            }
+
+            Logger.Log($"Comparing Hashes. Expected: {expectedHash}, Actual: {actualHash}");
+            return expectedHash.Equals(actualHash, StringComparison.OrdinalIgnoreCase);
+        }
+
+        /// <summary>
+        /// Queries the GitHub Releases API for the release containing the download URL,
+        /// finds the matching asset, and returns its sha256 digest (hex only).
+        /// Returns null if the URL is not a GitHub release download URL or the API call fails.
+        /// </summary>
+        private async Task<string?> GetDigestFromGitHubApiAsync(string downloadUrl)
+        {
             try
             {
-                Logger.Log($"Downloading expected hash from: {hashUrl}");
-                string expectedHash = await httpClient.GetStringAsync(hashUrl).ConfigureAwait(false);
-                expectedHash = expectedHash.Trim();
-
-                // Check if the expected hash is in GitHub's new digest format: sha256:hexstring
-                if (expectedHash.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+                // Parse: https://github.com/{owner}/{repo}/releases/download/{tag}/{assetName}
+                var uri = new Uri(downloadUrl);
+                string[] segments = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+                // Expected: owner, repo, releases, download, tag, assetName
+                if (segments.Length < 6 ||
+                    !segments[2].Equals("releases", StringComparison.OrdinalIgnoreCase) ||
+                    !segments[3].Equals("download", StringComparison.OrdinalIgnoreCase))
                 {
-                    expectedHash = expectedHash.Substring(7); // Strip "sha256:" prefix
+                    Logger.Log($"Download URL is not a GitHub release download URL: {downloadUrl}");
+                    return null;
                 }
 
-                string actualHash;
-                using (var sha256 = SHA256.Create())
+                string owner = segments[0];
+                string repo = segments[1];
+                string tag = Uri.UnescapeDataString(segments[4]);
+                string assetName = string.Join("/", segments.Skip(5).Select(Uri.UnescapeDataString));
+
+                string apiUrl = $"https://api.github.com/repos/{owner}/{repo}/releases/tags/{Uri.EscapeDataString(tag)}";
+                Logger.Log($"Querying GitHub API for asset digest: {apiUrl}");
+
+                using (var request = new HttpRequestMessage(HttpMethod.Get, apiUrl))
                 {
-                    using (var stream = File.OpenRead(filePath))
+                    request.Headers.Add("User-Agent", "CWUpdater");
+                    request.Headers.Accept.Add(new System.Net.Http.Headers.MediaTypeWithQualityHeaderValue("application/vnd.github+json"));
+
+                    using (var response = await httpClient.SendAsync(request).ConfigureAwait(false))
                     {
-                        var hash = await Task.Run(() => sha256.ComputeHash(stream));
-                        actualHash = BitConverter.ToString(hash).Replace("-", "").ToLowerInvariant();
+                        if (!response.IsSuccessStatusCode)
+                        {
+                            Logger.Log($"GitHub API returned {response.StatusCode} for {apiUrl}");
+                            return null;
+                        }
+
+                        string json = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                        using (JsonDocument doc = JsonDocument.Parse(json))
+                        {
+                            if (!doc.RootElement.TryGetProperty("assets", out JsonElement assets) ||
+                                assets.ValueKind != JsonValueKind.Array)
+                            {
+                                Logger.Log("GitHub API response has no 'assets' array.");
+                                return null;
+                            }
+
+                            foreach (var asset in assets.EnumerateArray())
+                            {
+                                if (!asset.TryGetProperty("name", out JsonElement nameEl)) continue;
+                                string? name = nameEl.GetString();
+                                if (name == null || !name.Equals(assetName, StringComparison.OrdinalIgnoreCase)) continue;
+
+                                if (asset.TryGetProperty("digest", out JsonElement digestEl))
+                                {
+                                    string? digest = digestEl.GetString();
+                                    if (!string.IsNullOrEmpty(digest) &&
+                                        digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+                                    {
+                                        string hex = digest.Substring(7).Trim().ToLowerInvariant();
+                                        Logger.Log($"Got digest from GitHub API for '{assetName}': sha256:{hex}");
+                                        return hex;
+                                    }
+                                }
+                                Logger.Log($"Asset '{assetName}' found but has no sha256 digest field.");
+                                return null;
+                            }
+
+                            Logger.Log($"Asset '{assetName}' not found in release assets.");
+                            return null;
+                        }
                     }
                 }
-
-                // If expectedHash was provided in sha256:hex format, it's already extracted above
-                // Otherwise, fallback to the previous .sha256 file method would be handled by the caller
-                Logger.Log($"Comparing Hashes. Expected: {expectedHash}, Actual: {actualHash}");
-                return expectedHash == actualHash;
             }
             catch (Exception ex)
             {
-                Logger.Log($"Error during update verification: {ex.Message}");
-                return false; // Fail safe
+                Logger.Log($"Error getting digest from GitHub API: {ex.Message}");
+                return null;
+            }
+        }
+
+        /// <summary>
+        /// Fallback: downloads the .sha256 sidecar file next to the asset and returns the hex hash.
+        /// </summary>
+        private async Task<string?> GetHashFromSidecarAsync(string downloadUrl)
+        {
+            try
+            {
+                string hashUrl = downloadUrl + ".sha256";
+                Logger.Log($"Falling back to sidecar hash file: {hashUrl}");
+                string expectedHash = await httpClient.GetStringAsync(hashUrl).ConfigureAwait(false);
+                expectedHash = expectedHash.Trim();
+
+                if (expectedHash.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
+                {
+                    expectedHash = expectedHash.Substring(7);
+                }
+                return expectedHash.ToLowerInvariant();
+            }
+            catch (Exception ex)
+            {
+                Logger.Log($"Error getting hash from sidecar file: {ex.Message}");
+                return null;
             }
         }
 
