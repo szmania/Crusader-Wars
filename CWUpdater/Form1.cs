@@ -1351,7 +1351,7 @@ del ""%~f0""
                 //Update unit mappers .txt file version
                 if (updateVersionFile)
                 {
-                    string gameType = "attila"; 
+                    string gameType = "attila";
                     string tempDirectory = Path.Combine(Path.GetTempPath(), "update");
                     string gameFilePath = Path.Combine(tempDirectory, "game.txt");
                     if (File.Exists(gameFilePath))
@@ -1362,7 +1362,7 @@ del ""%~f0""
                             gameType = "rome_2";
                         }
                     }
-                    string version_path = Path.Combine(Directory.GetCurrentDirectory(), $"um_version_{gameType}.txt");
+                    string version_path = Path.Combine(Directory.GetCurrentDirectory(), $"um_version.txt");
                     Logger.Log($"Updating unit mappers version file: {version_path} to version {UpdateVersion}");
                     if (UpdateVersion != null) // Added null check for UpdateVersion
                     {
