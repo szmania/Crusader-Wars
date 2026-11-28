@@ -149,8 +149,10 @@ namespace CrusaderWars
                 int commander_xp = commander.GetCommanderExperience();
                 int commander_soldiers = commander.GetUnitSoldiers();
 
-                Unit commander_unit = new Unit("General", commander_soldiers, commander.GetCultureObj(), RegimentType.Commander, false, army.Owner, commander.Rank);
+                Unit commander_unit = new Unit("General", commander_soldiers, commander.GetCultureObj(), RegimentType.Commander, false, army.Owner, 0);
                 commander_unit.SetCharacterID(commander.ID);
+                commander_unit.SetCharacterRank(commander.Rank);
+                Program.Logger.Debug($"  - Commander unit '{commander.Name}' (ID: {commander.ID}) assigned CharacterRank: {commander_unit.CharacterRank}");
                 commander_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(commander.GetCultureName(), commander.GetHeritageName()));
                 var (commanderKey, isSiege) = UnitMappers_BETA.GetUnitKey(commander_unit);
 
@@ -199,7 +201,11 @@ namespace CrusaderWars
                 else
                     knights_unit = new Unit("Knight", knightSystem.GetKnightsSoldiers(), army.Owner.GetCulture(), RegimentType.Knight, false, army.Owner, 0);
 
-                knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.GetCulture(), knights_unit.GetHeritage()));
+knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.GetCulture(), knights_unit.GetHeritage()));
+                // Rank of the highest-Prowess knight, consistent with the bestKnight display logic below
+                var bestRankKnight = knightSystem.GetKnightsList()?.OrderByDescending(k => k.GetProwess()).FirstOrDefault();
+                knights_unit.SetCharacterRank(bestRankKnight?.Rank ?? 0);
+                Program.Logger.Debug($"  - Knight unit assigned CharacterRank: {knights_unit.CharacterRank}");
                 var (knightKey, isSiegeKnight) = UnitMappers_BETA.GetUnitKey(knights_unit);
 
                 if (twbattle.BattleProcessor.AutofixReplacements.TryGetValue(knightKey, out var replacement))
