@@ -128,7 +128,7 @@ namespace CrusaderWars.client
             // 
             // buttonSwap
             // 
-            this.buttonSwap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonSwap.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.buttonSwap.Location = new System.Drawing.Point(376, 265);
             this.buttonSwap.Size = new System.Drawing.Size(92, 28);
             this.buttonSwap.Text = "↔ Swap";
