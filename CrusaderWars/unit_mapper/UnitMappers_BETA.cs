@@ -2993,6 +2993,13 @@ return byTag.Values.ToList();
         public static string GetAttilaFaction(string CultureName, string HeritageName)
         {
             Program.Logger.Debug($"Searching faction for Culture:{CultureName}, Heritage:{HeritageName}");
+
+            // User-selected override from the culture mapping popup wins over the mapper XML.
+            if (CultureMappingOverrideStore.TryGet(CultureName, HeritageName, out var overrideFaction))
+            {
+                Program.Logger.Debug($"Using culture mapping override for '{CultureName}/{HeritageName}' -> '{overrideFaction}'.");
+                return overrideFaction;
+            }
             if (string.IsNullOrEmpty(CultureName))
             {
                 Program.Logger.Debug("WARNING: CultureName is null/empty");
