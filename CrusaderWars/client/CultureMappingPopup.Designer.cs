@@ -137,7 +137,7 @@ namespace CrusaderWars.client
             //
             // CultureMappingPopup
             //
-            this.ClientSize = new System.Drawing.Size(880, 580);
+            this.ClientSize = new System.Drawing.Size(1040, 580);
             this.Controls.Add(this.labelHeader);
             this.Controls.Add(this.labelFailures);
             this.Controls.Add(this.listBoxFailures);
