@@ -64,6 +64,50 @@ namespace CrusaderWars.unit_mapper
         /// node's "id" attribute when present, otherwise the culture name (mapper XML keys
         /// cultures by name).
         /// </summary>
+        /// <summary>
+        /// Computes one failure per unique (cultureId, heritage) pair whose units have no Attila
+        /// faction assigned. The mapperPath overload uses ResolveCultureIdToName to recover the
+        /// culture name when the unit's Culture object lacks one, and attaches the mapper's
+        /// available cultures list so the UI can offer valid replacements.
+        /// </summary>
+        public static List<CultureMappingFailure> CollectFailures(List<CrusaderWars.data.save_file.Unit> units, string mapperPath)
+        {
+            var failures = new List<CultureMappingFailure>();
+            var seen = new HashSet<(string, string)>();
+            if (units == null || string.IsNullOrEmpty(mapperPath))
+                return failures;
+
+            List<(string Heritage, string CultureName, string CultureId)>? availableCultures = null;
+
+            foreach (var unit in units)
+            {
+                if (!string.IsNullOrEmpty(unit.GetAttilaFaction()))
+                    continue;
+
+                string cultureId = unit.GetObjCulture()?.ID ?? string.Empty;
+                string heritage = unit.GetHeritage();
+                if (!seen.Add((cultureId, heritage)))
+                    continue;
+
+                string cultureName = unit.GetCulture();
+                if (cultureName == "not_found" || string.IsNullOrEmpty(cultureName))
+                    cultureName = ResolveCultureIdToName(cultureId, mapperPath) ?? cultureId;
+
+                availableCultures ??= GetAvailableCultures(mapperPath);
+
+                failures.Add(new CultureMappingFailure(
+                    cultureId,
+                    cultureName,
+                    heritage,
+                    availableCultures,
+                    unit.GetName(),
+                    unit.GetRegimentType().ToString(),
+                    string.Empty));
+            }
+
+            return failures;
+        }
+
         public static List<(string Heritage, string CultureName, string CultureId)> GetAvailableCultures(string mapperPath)
         {
             var result = new List<(string Heritage, string CultureName, string CultureId)>();
