@@ -9,14 +9,12 @@ namespace CrusaderWars.client
 {
     /// <summary>
     /// Prompts the user to map unresolved CK3 cultures/heritages to a culture available in the
-    /// active unit mapper. A 60-second countdown auto-selects the best fuzzy match when the user
-    /// does not respond. Selections are written to <see cref="CultureMappingOverrideStore"/>.
+    /// active unit mapper. Selections are written to <see cref="CultureMappingOverrideStore"/>.
+    /// The dialog stays open until the user confirms or cancels (no auto-accept timer).
     /// </summary>
     [SupportedOSPlatform("windows")]
     public partial class CultureMappingPopup : Form
     {
-        private const int CountdownSeconds = 60;
-
         // Session-scoped "don't ask again" memory. The per-culture set is keyed by
         // culture|heritage; the global flag suppresses every future popup this session.
         private static readonly HashSet<string> _suppressedPairs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
@@ -24,9 +22,6 @@ namespace CrusaderWars.client
 
         private readonly List<CultureMappingFailure> _failures;
         private readonly string _mapperPath;
-        private readonly System.Windows.Forms.Timer _countdownTimer;
-        private int _secondsRemaining = CountdownSeconds;
-        private bool _autoAccepted;
 
         private CultureMappingPopup(List<CultureMappingFailure> failures, string mapperPath)
         {
@@ -35,16 +30,12 @@ namespace CrusaderWars.client
 
             InitializeComponent();
 
-            _countdownTimer = new System.Windows.Forms.Timer { Interval = 1000 };
-            _countdownTimer.Tick += CountdownTimer_Tick;
-
             LoadFailures();
-            UpdateCountdownLabel();
         }
 
         /// <summary>
         /// Shows the culture mapping dialog. Returns <see cref="DialogResult.OK"/> when the user
-        /// confirms (or the countdown auto-accepts), otherwise <see cref="DialogResult.Cancel"/>.
+        /// confirms, otherwise <see cref="DialogResult.Cancel"/>.
         /// Confirmed selections are stored in <see cref="CultureMappingOverrideStore"/>.
         /// </summary>
         public static DialogResult ShowDialog(List<CultureMappingFailure> failures, string mapperPath)
@@ -124,12 +115,10 @@ namespace CrusaderWars.client
         private void listBoxFailures_SelectedIndexChanged(object? sender, EventArgs e)
         {
             PopulateCultures();
-            ResetCountdown();
         }
 
         private void listBoxCultures_SelectedIndexChanged(object? sender, EventArgs e)
         {
-            ResetCountdown();
         }
 
         private void PopulateCultures()
@@ -166,7 +155,7 @@ namespace CrusaderWars.client
                 listBoxCultures.Items.Add(new CultureChoice(culture.CultureName, culture.CultureId, culture.Heritage, culture.Faction));
             }
 
-            // Pre-select the best fuzzy match so the countdown and OK have a sensible default.
+            // Pre-select the best fuzzy match so OK has a sensible default.
             var best = FindBestMatch(failure);
             if (best != null)
             {
@@ -194,7 +183,7 @@ namespace CrusaderWars.client
             string heritage = failure.Heritage ?? string.Empty;
 
             // When the heritage itself maps to a TW faction, prefer a culture of that same
-            // heritage whose faction matches it, so the pre-selected / auto-applied choice
+            // heritage whose faction matches it, so the pre-selected choice
             // resolves to the same faction the silent fallback used.
             string heritageFaction = failure.HeritageFaction ?? string.Empty;
             if (!string.IsNullOrEmpty(heritageFaction))
@@ -263,53 +252,6 @@ namespace CrusaderWars.client
         private void textBoxSearch_TextChanged(object? sender, EventArgs e)
         {
             PopulateCultures();
-            ResetCountdown();
-        }
-
-        private void CountdownTimer_Tick(object? sender, EventArgs e)
-        {
-            _secondsRemaining--;
-            UpdateCountdownLabel();
-            if (_secondsRemaining <= 0)
-            {
-                _countdownTimer.Stop();
-                AutoAcceptBestMatch();
-            }
-        }
-
-        // Any user interaction resets the countdown so the dialog never auto-accepts
-        // while the user is actively choosing.
-        private void ResetCountdown()
-        {
-            if (_autoAccepted) return;
-            _secondsRemaining = CountdownSeconds;
-            UpdateCountdownLabel();
-        }
-
-        private void UpdateCountdownLabel()
-        {
-            labelCountdown.Text = $"Auto-selecting best match in {_secondsRemaining}s";
-        }
-
-        private void AutoAcceptBestMatch()
-        {
-            _autoAccepted = true;
-            var failure = SelectedFailure;
-            if (failure != null)
-            {
-                var best = FindBestMatch(failure);
-                if (best != null)
-                {
-                    Program.Logger.Debug($"CultureMappingPopup: countdown expired, auto-selecting '{best.CultureName}' for '{failure.CultureName}'.");
-                    ApplySelection(failure, best);
-                }
-                else
-                {
-                    Program.Logger.Debug($"CultureMappingPopup: countdown expired with no available culture for '{failure.CultureName}'.");
-                }
-            }
-            DialogResult = DialogResult.OK;
-            Close();
         }
 
         private void buttonOK_Click(object? sender, EventArgs e)
@@ -351,18 +293,6 @@ namespace CrusaderWars.client
             Program.Logger.Debug("CultureMappingPopup: cancelled — no overrides written.");
             DialogResult = DialogResult.Cancel;
             Close();
-        }
-
-        protected override void OnShown(EventArgs e)
-        {
-            base.OnShown(e);
-            _countdownTimer.Start();
-        }
-
-        protected override void OnFormClosing(FormClosingEventArgs e)
-        {
-            _countdownTimer.Stop();
-            base.OnFormClosing(e);
         }
 
         private sealed class CultureChoice

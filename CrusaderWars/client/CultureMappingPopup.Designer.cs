@@ -13,7 +13,6 @@ namespace CrusaderWars.client
         private System.Windows.Forms.Label labelCultures;
         private System.Windows.Forms.CheckBox checkBoxDontAskThisCulture;
         private System.Windows.Forms.CheckBox checkBoxDontAskAny;
-        private System.Windows.Forms.Label labelCountdown;
         private System.Windows.Forms.Button buttonOK;
         private System.Windows.Forms.Button buttonCancel;
 
@@ -35,93 +34,97 @@ namespace CrusaderWars.client
             this.listBoxCultures = new System.Windows.Forms.ListBox();
             this.checkBoxDontAskThisCulture = new System.Windows.Forms.CheckBox();
             this.checkBoxDontAskAny = new System.Windows.Forms.CheckBox();
-            this.labelCountdown = new System.Windows.Forms.Label();
             this.buttonOK = new System.Windows.Forms.Button();
             this.buttonCancel = new System.Windows.Forms.Button();
             this.SuspendLayout();
             //
             // labelHeader
             //
+            this.labelHeader.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.labelHeader.AutoSize = false;
             this.labelHeader.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.labelHeader.Location = new System.Drawing.Point(12, 9);
-            this.labelHeader.Size = new System.Drawing.Size(560, 40);
+            this.labelHeader.Size = new System.Drawing.Size(856, 40);
             this.labelHeader.Text = "The following CK3 cultures were not found in the active unit mapper. Select a matching culture for each:";
             //
             // labelFailures
             //
+            this.labelFailures.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelFailures.AutoSize = true;
             this.labelFailures.Location = new System.Drawing.Point(12, 55);
             this.labelFailures.Text = "Unmapped cultures:";
             //
             // listBoxFailures
             //
+            this.listBoxFailures.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.listBoxFailures.Location = new System.Drawing.Point(12, 75);
-            this.listBoxFailures.Size = new System.Drawing.Size(260, 120);
+            this.listBoxFailures.Size = new System.Drawing.Size(400, 380);
             this.listBoxFailures.SelectedIndexChanged += new System.EventHandler(this.listBoxFailures_SelectedIndexChanged);
             //
             // labelSearch
             //
+            this.labelSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelSearch.AutoSize = true;
-            this.labelSearch.Location = new System.Drawing.Point(290, 55);
+            this.labelSearch.Location = new System.Drawing.Point(430, 55);
             this.labelSearch.Text = "Search cultures:";
             //
             // textBoxSearch
             //
-            this.textBoxSearch.Location = new System.Drawing.Point(290, 75);
-            this.textBoxSearch.Size = new System.Drawing.Size(282, 20);
+            this.textBoxSearch.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.textBoxSearch.Location = new System.Drawing.Point(430, 75);
+            this.textBoxSearch.Size = new System.Drawing.Size(438, 20);
             this.textBoxSearch.TextChanged += new System.EventHandler(this.textBoxSearch_TextChanged);
             //
             // labelCultures
             //
+            this.labelCultures.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelCultures.AutoSize = true;
-            this.labelCultures.Location = new System.Drawing.Point(290, 105);
+            this.labelCultures.Location = new System.Drawing.Point(430, 105);
             this.labelCultures.Text = "Available cultures (by heritage):";
             //
             // listBoxCultures
             //
-            this.listBoxCultures.Location = new System.Drawing.Point(290, 125);
-            this.listBoxCultures.Size = new System.Drawing.Size(282, 160);
+            this.listBoxCultures.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.listBoxCultures.Location = new System.Drawing.Point(430, 125);
+            this.listBoxCultures.Size = new System.Drawing.Size(438, 380);
             this.listBoxCultures.HorizontalScrollbar = true;
+            this.listBoxCultures.SelectedIndexChanged += new System.EventHandler(this.listBoxCultures_SelectedIndexChanged);
             //
             // checkBoxDontAskThisCulture
             //
+            this.checkBoxDontAskThisCulture.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.checkBoxDontAskThisCulture.AutoSize = true;
-            this.checkBoxDontAskThisCulture.Location = new System.Drawing.Point(12, 210);
+            this.checkBoxDontAskThisCulture.Location = new System.Drawing.Point(12, 470);
             this.checkBoxDontAskThisCulture.Size = new System.Drawing.Size(260, 20);
             this.checkBoxDontAskThisCulture.Text = "Don't ask again for this hybrid culture";
             //
             // checkBoxDontAskAny
             //
+            this.checkBoxDontAskAny.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.checkBoxDontAskAny.AutoSize = true;
-            this.checkBoxDontAskAny.Location = new System.Drawing.Point(12, 236);
+            this.checkBoxDontAskAny.Location = new System.Drawing.Point(12, 496);
             this.checkBoxDontAskAny.Size = new System.Drawing.Size(260, 20);
             this.checkBoxDontAskAny.Text = "Don't ask again for any hybrid culture";
             //
-            // labelCountdown
-            //
-            this.labelCountdown.AutoSize = true;
-            this.labelCountdown.ForeColor = System.Drawing.Color.Gray;
-            this.labelCountdown.Location = new System.Drawing.Point(12, 300);
-            this.labelCountdown.Text = "Auto-selecting best match in 30s";
-            //
             // buttonOK
             //
-            this.buttonOK.Location = new System.Drawing.Point(416, 296);
+            this.buttonOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonOK.Location = new System.Drawing.Point(710, 540);
             this.buttonOK.Size = new System.Drawing.Size(75, 28);
             this.buttonOK.Text = "OK";
             this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
             //
             // buttonCancel
             //
-            this.buttonCancel.Location = new System.Drawing.Point(497, 296);
+            this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonCancel.Location = new System.Drawing.Point(793, 540);
             this.buttonCancel.Size = new System.Drawing.Size(75, 28);
             this.buttonCancel.Text = "Cancel";
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             //
             // CultureMappingPopup
             //
-            this.ClientSize = new System.Drawing.Size(584, 341);
+            this.ClientSize = new System.Drawing.Size(880, 580);
             this.Controls.Add(this.labelHeader);
             this.Controls.Add(this.labelFailures);
             this.Controls.Add(this.listBoxFailures);
@@ -131,12 +134,12 @@ namespace CrusaderWars.client
             this.Controls.Add(this.listBoxCultures);
             this.Controls.Add(this.checkBoxDontAskThisCulture);
             this.Controls.Add(this.checkBoxDontAskAny);
-            this.Controls.Add(this.labelCountdown);
             this.Controls.Add(this.buttonOK);
             this.Controls.Add(this.buttonCancel);
-            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedDialog;
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
+            this.MinimumSize = new System.Drawing.Size(608, 380);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Hybrid Culture Mapping Required";
             this.AcceptButton = this.buttonOK;
