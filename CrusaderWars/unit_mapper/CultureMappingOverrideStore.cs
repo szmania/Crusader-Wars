@@ -11,6 +11,8 @@ namespace CrusaderWars.unit_mapper
         private static readonly object _lock = new object();
         private static readonly Dictionary<(string culture, string heritage), string> _overrides =
             new Dictionary<(string, string), string>();
+        private static readonly Dictionary<string, string> _heritageOverrides =
+            new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
         public static string? Get(string culture, string heritage)
         {
@@ -44,11 +46,36 @@ namespace CrusaderWars.unit_mapper
             }
         }
 
+        /// <summary>Stores a heritage-level override: the TW faction to use for any
+        /// culture under this heritage that has no culture-level mapping.</summary>
+        public static void SetHeritage(string heritage, string faction)
+        {
+            lock (_lock)
+            {
+                _heritageOverrides[heritage ?? string.Empty] = faction ?? string.Empty;
+            }
+        }
+
+        public static bool TryGetHeritage(string heritage, out string faction)
+        {
+            lock (_lock)
+            {
+                if (_heritageOverrides.TryGetValue(heritage ?? string.Empty, out var value) && !string.IsNullOrEmpty(value))
+                {
+                    faction = value;
+                    return true;
+                }
+                faction = string.Empty;
+                return false;
+            }
+        }
+
         public static void Clear()
         {
             lock (_lock)
             {
                 _overrides.Clear();
+                _heritageOverrides.Clear();
             }
         }
     }

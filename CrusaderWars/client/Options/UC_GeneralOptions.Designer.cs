@@ -502,7 +502,7 @@
             this.OptionSelection_HybridCulturePopup.Items.AddRange(new object[] {
             "Enabled",
             "Disabled"});
-            this.OptionSelection_HybridCulturePopup.SelectedIndex = 0;
+            this.OptionSelection_HybridCulturePopup.SelectedIndex = 1;
             this.OptionSelection_HybridCulturePopup.Location = new System.Drawing.Point(360, 355);
             this.OptionSelection_HybridCulturePopup.Name = "OptionSelection_HybridCulturePopup";
             this.OptionSelection_HybridCulturePopup.Size = new System.Drawing.Size(181, 26);

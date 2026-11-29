@@ -3000,6 +3000,13 @@ return byTag.Values.ToList();
                 Program.Logger.Debug($"Using culture mapping override for '{CultureName}/{HeritageName}' -> '{overrideFaction}'.");
                 return overrideFaction;
             }
+            // Heritage-level override: applies when the culture has no mapping but the user
+            // chose a faction for the whole heritage.
+            if (CultureMappingOverrideStore.TryGetHeritage(HeritageName, out var heritageOverrideFaction))
+            {
+                Program.Logger.Debug($"Using heritage mapping override for '{CultureName}/{HeritageName}' -> '{heritageOverrideFaction}'.");
+                return heritageOverrideFaction;
+            }
             if (string.IsNullOrEmpty(CultureName))
             {
                 Program.Logger.Debug("WARNING: CultureName is null/empty");

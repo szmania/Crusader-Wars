@@ -492,11 +492,10 @@ public static int GetKnightPrisonerChance()
         {
             if (optionsValuesCollection.TryGetValue("HybridCulturePopup", out var value))
             {
-                return value != "Disabled";
+                return string.Equals(value, "Enabled", StringComparison.OrdinalIgnoreCase);
             }
-            return true; // Enabled by default
+            return false; // Disabled by default
         }
-
         public static bool GetLinuxSetupCompleted()
         {
             return optionsValuesCollection.TryGetValue("LinuxSetupCompleted", out var value) && bool.TryParse(value, out bool result) && result;

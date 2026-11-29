@@ -31,14 +31,16 @@ namespace CrusaderWars.unit_mapper
                 if (_pendingFailures.Any(f => (f.CultureId, f.Heritage) == key))
                     return;
 
-                _pendingFailures.Add(new CultureMappingFailure(
+                var failure = new CultureMappingFailure(
                     cultureId ?? string.Empty,
                     cultureName ?? string.Empty,
                     heritage ?? string.Empty,
                     GetAvailableCultures(mapperPath),
                     unitName ?? string.Empty,
                     regimentType ?? string.Empty,
-                    armyId ?? string.Empty));
+                    armyId ?? string.Empty);
+                failure.HeritageFaction = GetHeritageFaction(heritage ?? string.Empty, mapperPath);
+                _pendingFailures.Add(failure);
             }
         }
 
@@ -77,7 +79,7 @@ namespace CrusaderWars.unit_mapper
             if (units == null || string.IsNullOrEmpty(mapperPath))
                 return failures;
 
-            List<(string Heritage, string CultureName, string CultureId)>? availableCultures = null;
+            List<(string Heritage, string CultureName, string CultureId, string Faction)>? availableCultures = null;
 
             foreach (var unit in units)
             {
@@ -95,22 +97,24 @@ namespace CrusaderWars.unit_mapper
 
                 availableCultures ??= GetAvailableCultures(mapperPath);
 
-                failures.Add(new CultureMappingFailure(
+                var failure = new CultureMappingFailure(
                     cultureId,
                     cultureName,
                     heritage,
                     availableCultures,
                     unit.GetName(),
                     unit.GetRegimentType().ToString(),
-                    string.Empty));
+                    string.Empty);
+                failure.HeritageFaction = GetHeritageFaction(heritage, mapperPath);
+                failures.Add(failure);
             }
 
             return failures;
         }
 
-        public static List<(string Heritage, string CultureName, string CultureId)> GetAvailableCultures(string mapperPath)
+        public static List<(string Heritage, string CultureName, string CultureId, string Faction)> GetAvailableCultures(string mapperPath)
         {
-            var result = new List<(string Heritage, string CultureName, string CultureId)>();
+            var result = new List<(string Heritage, string CultureName, string CultureId, string Faction)>();
             if (string.IsNullOrEmpty(mapperPath))
                 return result;
 
@@ -141,6 +145,7 @@ namespace CrusaderWars.unit_mapper
                         continue;
 
                     string heritageName = heritageNode.Attributes?["name"]?.Value ?? string.Empty;
+                    string heritageFaction = heritageNode.Attributes?["faction"]?.Value ?? string.Empty;
                     foreach (XmlNode cultureNode in heritageNode.ChildNodes)
                     {
                         if (cultureNode is XmlComment)
@@ -151,7 +156,9 @@ namespace CrusaderWars.unit_mapper
                             continue;
 
                         string cultureId = cultureNode.Attributes?["id"]?.Value ?? cultureName;
-                        result.Add((heritageName, cultureName, cultureId));
+                        string faction = cultureNode.Attributes?["faction"]?.Value;
+                        if (string.IsNullOrEmpty(faction)) faction = heritageFaction;
+                        result.Add((heritageName, cultureName, cultureId, faction ?? string.Empty));
                     }
                 }
             }
@@ -161,6 +168,42 @@ namespace CrusaderWars.unit_mapper
                 .OrderBy(x => x.Heritage, StringComparer.OrdinalIgnoreCase)
                 .ThenBy(x => x.CultureName, StringComparer.OrdinalIgnoreCase)
                 .ToList();
+        }
+
+        /// <summary>
+        /// Returns the heritage-level @faction for the given heritage name from the mapper's
+        /// Cultures XML, or an empty string when none is declared.
+        /// </summary>
+        public static string GetHeritageFaction(string heritage, string mapperPath)
+        {
+            if (string.IsNullOrEmpty(heritage) || string.IsNullOrEmpty(mapperPath))
+                return string.Empty;
+
+            string culturesDir = Path.Combine(mapperPath, "Cultures");
+            if (!Directory.Exists(culturesDir))
+                return string.Empty;
+
+            foreach (var file in Directory.GetFiles(culturesDir, "*.xml"))
+            {
+                try
+                {
+                    var doc = new XmlDocument();
+                    doc.Load(file);
+                    if (doc.DocumentElement == null) continue;
+                    foreach (XmlNode heritageNode in doc.DocumentElement.ChildNodes)
+                    {
+                        if (heritageNode is XmlComment) continue;
+                        string name = heritageNode.Attributes?["name"]?.Value ?? string.Empty;
+                        if (string.Equals(name, heritage, StringComparison.OrdinalIgnoreCase))
+                            return heritageNode.Attributes?["faction"]?.Value ?? string.Empty;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Program.Logger.Debug($"CultureMappingService: skipping unreadable cultures file '{file}' in GetHeritageFaction: {ex.Message}");
+                }
+            }
+            return string.Empty;
         }
 
         /// <summary>
