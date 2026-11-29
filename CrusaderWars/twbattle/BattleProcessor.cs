@@ -113,6 +113,10 @@ namespace CrusaderWars.twbattle
                 UnitMappers_BETA.ClearFactionCache();
                 BattleStateBridge.Clear();
                 // BattleState.ClearAutofixOverrides(); // Moved to end of successful battle processing
+                // New battle: drop any culture-mapping overrides/failures left over from the
+                // previous battle so they cannot leak into this one.
+                CultureMappingOverrideStore.Clear();
+                CultureMappingService.ClearFailures();
             }
             UnitsFile.ResetProcessedArmies(); // Reset tracker for each battle processing attempt.
             var left_side = ArmiesReader.GetSideArmies("left", attacker_armies, defender_armies);
@@ -126,6 +130,31 @@ namespace CrusaderWars.twbattle
             }
 
             BattleFile.SetArmiesSides(attacker_armies, defender_armies);
+
+            // Culture mapping: if any CK3 culture/heritage failed to resolve to a Total War
+            // faction, prompt the user to pick a mapper culture before battle files are written.
+            // The popup writes its choices into CultureMappingOverrideStore, which
+            // UnitMappers_BETA.GetAttilaFaction consults on the next lookup.
+            if (client.ModOptions.GetHybridCulturePopup())
+            {
+                var cultureFailures = CultureMappingService.GetPendingFailures();
+                if (cultureFailures.Any())
+                {
+                    Program.Logger.Debug($"BattleProcessor: {cultureFailures.Count} culture mapping failure(s) pending. Showing CultureMappingPopup.");
+                    string mapperPath = UnitMappers_BETA.GetLoadedUnitMapperPath() ?? string.Empty;
+                    if (form != null && !form.IsDisposed)
+                    {
+                        form.Invoke((MethodInvoker)delegate
+                        {
+                            CultureMappingPopup.ShowDialog(cultureFailures, mapperPath);
+                        });
+                    }
+                    else
+                    {
+                        CultureMappingPopup.ShowDialog(cultureFailures, mapperPath);
+                    }
+                }
+            }
 
             // Check the "Combine Knights" option. If it's disabled, process prominent knights to lead MAA units.
             // If it's enabled, skip this step so all knights are grouped into the combined bodyguard unit.

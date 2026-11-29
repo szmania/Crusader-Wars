@@ -487,6 +487,16 @@ public static int GetKnightPrisonerChance()
             return true; // Opted-in by default
         }
 
+        /// <summary>Whether the hybrid culture mapping popup is shown when a CK3 culture/heritage has no mapper mapping.</summary>
+        public static bool GetHybridCulturePopup()
+        {
+            if (optionsValuesCollection.TryGetValue("HybridCulturePopup", out var value))
+            {
+                return value != "Disabled";
+            }
+            return true; // Enabled by default
+        }
+
         public static bool GetLinuxSetupCompleted()
         {
             return optionsValuesCollection.TryGetValue("LinuxSetupCompleted", out var value) && bool.TryParse(value, out bool result) && result;
