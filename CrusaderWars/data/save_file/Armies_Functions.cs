@@ -473,11 +473,15 @@ namespace CrusaderWars.data.save_file
             //Get Unit Mapper Faction
             foreach (var unit in units)
             {
-                string faction = UnitMappers_BETA.GetAttilaFaction(unit.GetCulture(), unit.GetHeritage());
+                string faction = UnitMappers_BETA.GetAttilaFaction(unit.GetCulture(), unit.GetHeritage(), out var resolution);
                 unit.SetAttilaFaction(faction);
 
                 // Register unresolved cultures so the UI can prompt for a mapping override.
-                if (string.IsNullOrEmpty(faction) && UnitMappers_BETA.GetLoadedUnitMapperPath() is string mapperPath)
+                // Soft failures (heritage-only or Default fallback) are registered too so the
+                // popup can offer the exact culture; an Override resolution must not re-register.
+                bool isFailure = string.IsNullOrEmpty(faction)
+                    || resolution is UnitMappers_BETA.FactionResolution.HeritageMatch or UnitMappers_BETA.FactionResolution.DefaultFallback;
+                if (isFailure && UnitMappers_BETA.GetLoadedUnitMapperPath() is string mapperPath)
                 {
                     string cultureId = unit.GetObjCulture()?.ID ?? string.Empty;
                     string cultureName = unit.GetCulture();

@@ -2990,14 +2990,21 @@ return byTag.Values.ToList();
                 .ToList();
         }
 
-        public static string GetAttilaFaction(string CultureName, string HeritageName)
+        /// <summary>How a culture/heritage pair resolved to a Total War faction.</summary>
+        public enum FactionResolution { None, Override, CultureMatch, HeritageMatch, DefaultFallback }
+
+        public static string GetAttilaFaction(string CultureName, string HeritageName) => GetAttilaFaction(CultureName, HeritageName, out _);
+
+        public static string GetAttilaFaction(string CultureName, string HeritageName, out FactionResolution resolution)
         {
+            resolution = FactionResolution.None;
             Program.Logger.Debug($"Searching faction for Culture:{CultureName}, Heritage:{HeritageName}");
 
             // User-selected override from the culture mapping popup wins over the mapper XML.
             if (CultureMappingOverrideStore.TryGet(CultureName, HeritageName, out var overrideFaction))
             {
                 Program.Logger.Debug($"Using culture mapping override for '{CultureName}/{HeritageName}' -> '{overrideFaction}'.");
+                resolution = FactionResolution.Override;
                 return overrideFaction;
             }
             // Heritage-level override: applies when the culture has no mapping but the user
@@ -3005,6 +3012,7 @@ return byTag.Values.ToList();
             if (CultureMappingOverrideStore.TryGetHeritage(HeritageName, out var heritageOverrideFaction))
             {
                 Program.Logger.Debug($"Using heritage mapping override for '{CultureName}/{HeritageName}' -> '{heritageOverrideFaction}'.");
+                resolution = FactionResolution.Override;
                 return heritageOverrideFaction;
             }
             if (string.IsNullOrEmpty(CultureName))
@@ -3095,11 +3103,13 @@ return byTag.Values.ToList();
             if (!string.IsNullOrEmpty(culture_mapping.faction))
             {
                 faction = culture_mapping.faction;
+                resolution = FactionResolution.CultureMatch;
                 Program.Logger.Debug($"Resolved faction for '{CultureName}/{HeritageName}' to '{faction}' using specific culture mapping from '{culture_mapping.file}'.");
             }
             else if (!string.IsNullOrEmpty(heritage_mapping.faction))
             {
                 faction = heritage_mapping.faction;
+                resolution = FactionResolution.HeritageMatch;
                 Program.Logger.Debug($"Resolved faction for '{CultureName}/{HeritageName}' to '{faction}' using heritage mapping from '{heritage_mapping.file}' (no specific culture match).");
             }
 
@@ -3127,6 +3137,7 @@ return byTag.Values.ToList();
                                     if (culture_name == "Default" && heritage.Attributes?["faction"]?.Value is string factionValue)
                                     {
                                         faction = factionValue;
+                                        resolution = FactionResolution.DefaultFallback;
                                         if (!string.IsNullOrEmpty(faction))
                                         {
                                             Program.Logger.Debug($"Resolved faction for '{CultureName}/{HeritageName}' to '{faction}' using fallback 'Default/Default' mapping from '{Path.GetFileName(xml_file)}'.");

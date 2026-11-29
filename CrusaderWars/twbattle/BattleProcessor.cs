@@ -113,10 +113,9 @@ namespace CrusaderWars.twbattle
                 UnitMappers_BETA.ClearFactionCache();
                 BattleStateBridge.Clear();
                 // BattleState.ClearAutofixOverrides(); // Moved to end of successful battle processing
-                // New battle: drop any culture-mapping overrides/failures left over from the
-                // previous battle so they cannot leak into this one.
-                CultureMappingOverrideStore.Clear();
-                CultureMappingService.ClearFailures();
+                // Culture-mapping overrides/failures are reset by BattleState.ClearBattleState()
+                // at battle start/end — not here. Clearing here would wipe the current battle's
+                // failures (registered during ReadBattleArmies) before the popup check below.
             }
             UnitsFile.ResetProcessedArmies(); // Reset tracker for each battle processing attempt.
             var left_side = ArmiesReader.GetSideArmies("left", attacker_armies, defender_armies);
@@ -153,6 +152,24 @@ namespace CrusaderWars.twbattle
                     {
                         CultureMappingPopup.ShowDialog(cultureFailures, mapperPath);
                     }
+
+                    // The popup has closed: apply any chosen overrides to units that already
+                    // carry a faction from read time (levies/MAA), then clear the surfaced
+                    // failures so the post-crash Battle Tools path does not re-prompt.
+                    foreach (var army in attacker_armies.Concat(defender_armies))
+                    {
+                        if (army?.Units == null) continue;
+                        foreach (var unit in army.Units)
+                        {
+                            if (unit == null) continue;
+                            if (CultureMappingOverrideStore.TryGet(unit.GetCulture(), unit.GetHeritage(), out var overrideFaction)
+                                && !string.IsNullOrEmpty(overrideFaction))
+                            {
+                                unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(unit.GetCulture(), unit.GetHeritage()));
+                            }
+                        }
+                    }
+                    CultureMappingService.ClearFailures();
                 }
             }
 

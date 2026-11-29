@@ -192,6 +192,22 @@ namespace CrusaderWars.client
             // heritage maps to a TW faction, pre-select a culture of that same heritage that
             // carries a faction, so the user can keep the heritage match or pick another.
             string heritage = failure.Heritage ?? string.Empty;
+
+            // When the heritage itself maps to a TW faction, prefer a culture of that same
+            // heritage whose faction matches it, so the pre-selected / auto-applied choice
+            // resolves to the same faction the silent fallback used.
+            string heritageFaction = failure.HeritageFaction ?? string.Empty;
+            if (!string.IsNullOrEmpty(heritageFaction))
+            {
+                var sameFactionMatch = cultures
+                    .Where(c => string.Equals(c.Heritage, heritage, StringComparison.OrdinalIgnoreCase)
+                                && string.Equals(c.Faction, heritageFaction, StringComparison.OrdinalIgnoreCase))
+                    .Select(c => new CultureChoice(c.CultureName, c.CultureId, c.Heritage, c.Faction))
+                    .OrderBy(c => c.CultureName, StringComparer.OrdinalIgnoreCase)
+                    .FirstOrDefault();
+                if (sameFactionMatch != null)
+                    return sameFactionMatch;
+            }
             if (!string.IsNullOrEmpty(heritage) && !heritage.Equals("not_found", StringComparison.OrdinalIgnoreCase))
             {
                 var heritageMatch = cultures
