@@ -15,6 +15,7 @@ namespace CrusaderWars.client
         private System.Windows.Forms.CheckBox checkBoxDontAskAny;
         private System.Windows.Forms.Button buttonOK;
         private System.Windows.Forms.Button buttonCancel;
+        private System.Windows.Forms.Button buttonSwap;
 
         protected override void Dispose(bool disposing)
         {
@@ -36,6 +37,7 @@ namespace CrusaderWars.client
             this.checkBoxDontAskAny = new System.Windows.Forms.CheckBox();
             this.buttonOK = new System.Windows.Forms.Button();
             this.buttonCancel = new System.Windows.Forms.Button();
+            this.buttonSwap = new System.Windows.Forms.Button();
             this.SuspendLayout();
             //
             // labelHeader
@@ -58,7 +60,7 @@ namespace CrusaderWars.client
             //
             this.listBoxFailures.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
             this.listBoxFailures.Location = new System.Drawing.Point(12, 75);
-            this.listBoxFailures.Size = new System.Drawing.Size(400, 380);
+            this.listBoxFailures.Size = new System.Drawing.Size(360, 380);
             this.listBoxFailures.SelectedIndexChanged += new System.EventHandler(this.listBoxFailures_SelectedIndexChanged);
             this.listBoxFailures.MouseEnter += new System.EventHandler(this.listBoxFailures_MouseEnter);
             //
@@ -66,29 +68,28 @@ namespace CrusaderWars.client
             //
             this.labelSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelSearch.AutoSize = true;
-            this.labelSearch.Location = new System.Drawing.Point(430, 55);
+            this.labelSearch.Location = new System.Drawing.Point(480, 55);
             this.labelSearch.Text = "Search cultures:";
             //
             // textBoxSearch
             //
             this.textBoxSearch.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.textBoxSearch.Location = new System.Drawing.Point(430, 75);
-            this.textBoxSearch.Size = new System.Drawing.Size(438, 20);
+            this.textBoxSearch.Location = new System.Drawing.Point(480, 75);
+            this.textBoxSearch.Size = new System.Drawing.Size(388, 20);
             this.textBoxSearch.TextChanged += new System.EventHandler(this.textBoxSearch_TextChanged);
-            this.textBoxSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyDown);
             //
             // labelCultures
             //
             this.labelCultures.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelCultures.AutoSize = true;
-            this.labelCultures.Location = new System.Drawing.Point(430, 105);
+            this.labelCultures.Location = new System.Drawing.Point(480, 105);
             this.labelCultures.Text = "Available cultures (by heritage) — '->' shows the TW faction; Enter in search = next match:";
             //
             // listBoxCultures
             //
             this.listBoxCultures.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.listBoxCultures.Location = new System.Drawing.Point(430, 125);
-            this.listBoxCultures.Size = new System.Drawing.Size(438, 380);
+            this.listBoxCultures.Location = new System.Drawing.Point(480, 125);
+            this.listBoxCultures.Size = new System.Drawing.Size(388, 380);
             this.listBoxCultures.HorizontalScrollbar = true;
             this.listBoxCultures.SelectedIndexChanged += new System.EventHandler(this.listBoxCultures_SelectedIndexChanged);
             this.listBoxCultures.MouseEnter += new System.EventHandler(this.listBoxCultures_MouseEnter);
@@ -124,6 +125,15 @@ namespace CrusaderWars.client
             this.buttonCancel.Size = new System.Drawing.Size(75, 28);
             this.buttonCancel.Text = "Cancel";
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
+            // 
+            // buttonSwap
+            // 
+            this.buttonSwap.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
+            this.buttonSwap.Location = new System.Drawing.Point(376, 265);
+            this.buttonSwap.Size = new System.Drawing.Size(92, 28);
+            this.buttonSwap.Text = "↔ Swap";
+            this.buttonSwap.UseVisualStyleBackColor = true;
+            this.buttonSwap.Click += new System.EventHandler(this.buttonSwap_Click);
             //
             // CultureMappingPopup
             //
@@ -139,13 +149,13 @@ namespace CrusaderWars.client
             this.Controls.Add(this.checkBoxDontAskAny);
             this.Controls.Add(this.buttonOK);
             this.Controls.Add(this.buttonCancel);
+            this.Controls.Add(this.buttonSwap);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(608, 380);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Text = "Hybrid Culture Mapping Required";
-            this.AcceptButton = this.buttonOK;
             this.CancelButton = this.buttonCancel;
             this.ResumeLayout(false);
             this.PerformLayout();

@@ -316,15 +316,43 @@ namespace CrusaderWars.client
             PopulateCultures();
         }
 
-        private void textBoxSearch_KeyDown(object? sender, KeyEventArgs e)
+        /// <summary>
+        /// Enter in the search box cycles to the next match and is consumed here, so it
+        /// never reaches the form's default-button handling (which would close the dialog).
+        /// The form's AcceptButton is intentionally unset in the Designer.
+        /// </summary>
+        protected override bool ProcessDialogKey(Keys keyData)
         {
-            if (e.KeyCode != Keys.Enter) return;
+            if (keyData == Keys.Enter && ActiveControl == textBoxSearch)
+            {
+                SelectNextMatch();
+                return true;
+            }
+            return base.ProcessDialogKey(keyData);
+        }
 
-            // Enter cycles to the next match instead of triggering the form's
-            // AcceptButton (OK), which would close the dialog.
-            e.SuppressKeyPress = true;
-            e.Handled = true;
-            SelectNextMatch();
+        /// <summary>
+        /// Applies the culture selected on the right to the failure selected on the left,
+        /// then refreshes the left list so the row shows the new mapping. The dialog stays open.
+        /// </summary>
+        private void buttonSwap_Click(object? sender, EventArgs e)
+        {
+            var failure = SelectedFailure;
+            var choice = listBoxCultures.SelectedItem as CultureChoice;
+            if (failure == null || choice == null)
+            {
+                MessageBox.Show("Select a culture on the left and a replacement on the right first.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string cultureName = string.IsNullOrEmpty(failure.CultureName) ? failure.CultureId : failure.CultureName;
+            CultureMappingOverrideStore.Set(cultureName, failure.Heritage, choice.Faction);
+            Program.Logger.Debug($"CultureMappingPopup: override '{cultureName}/{failure.Heritage}' -> '{choice.CultureName}'.");
+
+            int selectedIndex = listBoxFailures.SelectedIndex;
+            LoadFailures();
+            if (selectedIndex >= 0 && selectedIndex < listBoxFailures.Items.Count)
+                listBoxFailures.SelectedIndex = selectedIndex;
         }
 
         // WinForms sends the mouse wheel to the focused control, so focus the list
