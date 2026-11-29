@@ -127,6 +127,11 @@ namespace CrusaderWars.client
             ResetCountdown();
         }
 
+        private void listBoxCultures_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            ResetCountdown();
+        }
+
         private void PopulateCultures()
         {
             listBoxCultures.BeginUpdate();
@@ -140,7 +145,7 @@ namespace CrusaderWars.client
             }
 
             string filter = textBoxSearch.Text?.Trim() ?? string.Empty;
-            var cultures = failure.AvailableCultures ?? new List<(string Heritage, string CultureName, string CultureId)>();
+            var cultures = failure.AvailableCultures ?? new List<(string Heritage, string CultureName, string CultureId, string Faction)>();
 
             var ordered = cultures
                 .Where(c => string.IsNullOrEmpty(filter)
@@ -158,7 +163,7 @@ namespace CrusaderWars.client
                     listBoxCultures.Items.Add($"=== {culture.Heritage} ===");
                     lastHeritage = culture.Heritage;
                 }
-                listBoxCultures.Items.Add(new CultureChoice(culture.CultureName, culture.CultureId, culture.Heritage));
+                listBoxCultures.Items.Add(new CultureChoice(culture.CultureName, culture.CultureId, culture.Heritage, culture.Faction));
             }
 
             // Pre-select the best fuzzy match so the countdown and OK have a sensible default.
@@ -183,9 +188,26 @@ namespace CrusaderWars.client
             if (cultures == null || cultures.Count == 0)
                 return null;
 
+            // Heritage-first fallback: when the failed culture has no mapper entry but its
+            // heritage maps to a TW faction, pre-select a culture of that same heritage that
+            // carries a faction, so the user can keep the heritage match or pick another.
+            string heritage = failure.Heritage ?? string.Empty;
+            if (!string.IsNullOrEmpty(heritage) && !heritage.Equals("not_found", StringComparison.OrdinalIgnoreCase))
+            {
+                var heritageMatch = cultures
+                    .Where(c => string.Equals(c.Heritage, heritage, StringComparison.OrdinalIgnoreCase)
+                                && !string.IsNullOrEmpty(c.Faction))
+                    .Select(c => new CultureChoice(c.CultureName, c.CultureId, c.Heritage, c.Faction))
+                    .OrderBy(c => c.Faction, StringComparer.OrdinalIgnoreCase)
+                    .ThenBy(c => c.CultureName, StringComparer.OrdinalIgnoreCase)
+                    .FirstOrDefault();
+                if (heritageMatch != null)
+                    return heritageMatch;
+            }
+
             string target = failure.CultureName ?? string.Empty;
             return cultures
-                .Select(c => new CultureChoice(c.CultureName, c.CultureId, c.Heritage))
+                .Select(c => new CultureChoice(c.CultureName, c.CultureId, c.Heritage, c.Faction))
                 .OrderBy(c => ScoreMatch(target, c.CultureName))
                 .ThenBy(c => c.CultureName, StringComparer.OrdinalIgnoreCase)
                 .FirstOrDefault();
@@ -288,7 +310,7 @@ namespace CrusaderWars.client
         private void ApplySelection(CultureMappingFailure failure, CultureChoice choice)
         {
             string cultureName = string.IsNullOrEmpty(failure.CultureName) ? failure.CultureId : failure.CultureName;
-            CultureMappingOverrideStore.Set(cultureName, failure.Heritage, choice.CultureName);
+            CultureMappingOverrideStore.Set(cultureName, failure.Heritage, choice.Faction);
             Program.Logger.Debug($"CultureMappingPopup: override '{cultureName}/{failure.Heritage}' -> '{choice.CultureName}'.");
 
             // "Don't ask again for this hybrid culture": remember for the rest of the session.
@@ -303,7 +325,7 @@ namespace CrusaderWars.client
                 foreach (var other in _failures)
                 {
                     string otherName = string.IsNullOrEmpty(other.CultureName) ? other.CultureId : other.CultureName;
-                    CultureMappingOverrideStore.Set(otherName, other.Heritage, choice.CultureName);
+                    CultureMappingOverrideStore.Set(otherName, other.Heritage, choice.Faction);
                 }
             }
         }
