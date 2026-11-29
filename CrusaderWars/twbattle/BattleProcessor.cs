@@ -113,6 +113,10 @@ namespace CrusaderWars.twbattle
                 UnitMappers_BETA.ClearFactionCache();
                 BattleStateBridge.Clear();
                 // BattleState.ClearAutofixOverrides(); // Moved to end of successful battle processing
+                // New battle: drop any culture-mapping overrides/failures left over from the
+                // previous battle so they cannot leak into this one.
+                CultureMappingOverrideStore.Clear();
+                CultureMappingService.ClearFailures();
             }
             UnitsFile.ResetProcessedArmies(); // Reset tracker for each battle processing attempt.
             var left_side = ArmiesReader.GetSideArmies("left", attacker_armies, defender_armies);

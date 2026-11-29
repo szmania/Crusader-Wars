@@ -160,6 +160,10 @@ namespace CrusaderWars.twbattle
                 Program.Logger.Debug($"Deleting battle log snippet file: '{LogSnippetFile}'");
                 System.IO.File.Delete(LogSnippetFile);
             }
+            // Culture-mapping overrides are battle-scoped: drop them so a later battle
+            // re-prompts for the same unmapped culture instead of silently reusing them.
+            CrusaderWars.unit_mapper.CultureMappingOverrideStore.Clear();
+            CrusaderWars.unit_mapper.CultureMappingService.ClearFailures();
             Program.Logger.Debug("Battle state cleared.");
         }
 

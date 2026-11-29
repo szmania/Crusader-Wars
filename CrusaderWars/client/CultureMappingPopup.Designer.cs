@@ -138,7 +138,7 @@ namespace CrusaderWars.client
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Culture Mapping Required";
+            this.Text = "Hybrid Culture Mapping Required";
             this.AcceptButton = this.buttonOK;
             this.CancelButton = this.buttonCancel;
             this.ResumeLayout(false);
