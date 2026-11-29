@@ -60,6 +60,7 @@ namespace CrusaderWars.client
             this.listBoxFailures.Location = new System.Drawing.Point(12, 75);
             this.listBoxFailures.Size = new System.Drawing.Size(400, 380);
             this.listBoxFailures.SelectedIndexChanged += new System.EventHandler(this.listBoxFailures_SelectedIndexChanged);
+            this.listBoxFailures.MouseEnter += new System.EventHandler(this.listBoxFailures_MouseEnter);
             //
             // labelSearch
             //
@@ -74,13 +75,14 @@ namespace CrusaderWars.client
             this.textBoxSearch.Location = new System.Drawing.Point(430, 75);
             this.textBoxSearch.Size = new System.Drawing.Size(438, 20);
             this.textBoxSearch.TextChanged += new System.EventHandler(this.textBoxSearch_TextChanged);
+            this.textBoxSearch.KeyDown += new System.Windows.Forms.KeyEventHandler(this.textBoxSearch_KeyDown);
             //
             // labelCultures
             //
             this.labelCultures.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelCultures.AutoSize = true;
             this.labelCultures.Location = new System.Drawing.Point(430, 105);
-            this.labelCultures.Text = "Available cultures (by heritage):";
+            this.labelCultures.Text = "Available cultures (by heritage) — '->' shows the TW faction; Enter in search = next match:";
             //
             // listBoxCultures
             //
@@ -89,6 +91,7 @@ namespace CrusaderWars.client
             this.listBoxCultures.Size = new System.Drawing.Size(438, 380);
             this.listBoxCultures.HorizontalScrollbar = true;
             this.listBoxCultures.SelectedIndexChanged += new System.EventHandler(this.listBoxCultures_SelectedIndexChanged);
+            this.listBoxCultures.MouseEnter += new System.EventHandler(this.listBoxCultures_MouseEnter);
             //
             // checkBoxDontAskThisCulture
             //

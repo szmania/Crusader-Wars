@@ -124,51 +124,113 @@ namespace CrusaderWars.client
         private void PopulateCultures()
         {
             listBoxCultures.BeginUpdate();
-            listBoxCultures.Items.Clear();
-
-            var failure = SelectedFailure;
-            if (failure == null)
+            try
             {
-                listBoxCultures.EndUpdate();
-                return;
-            }
+                listBoxCultures.Items.Clear();
 
-            string filter = textBoxSearch.Text?.Trim() ?? string.Empty;
-            var cultures = failure.AvailableCultures ?? new List<(string Heritage, string CultureName, string CultureId, string Faction)>();
-
-            var ordered = cultures
-                .Where(c => string.IsNullOrEmpty(filter)
-                    || c.CultureName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0
-                    || c.Heritage.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
-                .OrderBy(c => c.Heritage, StringComparer.OrdinalIgnoreCase)
-                .ThenBy(c => c.CultureName, StringComparer.OrdinalIgnoreCase)
-                .ToList();
-
-            string? lastHeritage = null;
-            foreach (var culture in ordered)
-            {
-                if (!string.Equals(culture.Heritage, lastHeritage, StringComparison.OrdinalIgnoreCase))
+                var failure = SelectedFailure;
+                if (failure == null)
                 {
-                    listBoxCultures.Items.Add($"=== {culture.Heritage} ===");
-                    lastHeritage = culture.Heritage;
+                    return;
                 }
-                listBoxCultures.Items.Add(new CultureChoice(culture.CultureName, culture.CultureId, culture.Heritage, culture.Faction));
-            }
 
-            // Pre-select the best fuzzy match so OK has a sensible default.
-            var best = FindBestMatch(failure);
-            if (best != null)
-            {
-                for (int i = 0; i < listBoxCultures.Items.Count; i++)
+                string filter = textBoxSearch.Text?.Trim() ?? string.Empty;
+                var cultures = failure.AvailableCultures ?? new List<(string Heritage, string CultureName, string CultureId, string Faction)>();
+
+                var ordered = cultures
+                    .Where(c => string.IsNullOrEmpty(filter)
+                        || c.CultureName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0
+                        || c.Heritage.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0
+                        || c.Faction.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
+                    .OrderBy(c => c.Heritage, StringComparer.OrdinalIgnoreCase)
+                    .ThenBy(c => c.CultureName, StringComparer.OrdinalIgnoreCase)
+                    .ToList();
+
+                string? lastHeritage = null;
+                foreach (var culture in ordered)
                 {
-                    if (listBoxCultures.Items[i] is CultureChoice choice
-                        && string.Equals(choice.CultureId, best.CultureId, StringComparison.OrdinalIgnoreCase))
+                    if (!string.Equals(culture.Heritage, lastHeritage, StringComparison.OrdinalIgnoreCase))
                     {
-                        listBoxCultures.SelectedIndex = i;
-                        break;
+                        // The current culture is the first of its heritage group; its faction
+                        // carries the heritage-level faction via the GetAvailableCultures fallback.
+                        listBoxCultures.Items.Add(BuildHeritageHeader(culture.Heritage, culture.Faction));
+                        lastHeritage = culture.Heritage;
+                    }
+                    listBoxCultures.Items.Add(new CultureChoice(culture.CultureName, culture.CultureId, culture.Heritage, culture.Faction));
+                }
+
+                if (!string.IsNullOrEmpty(filter))
+                {
+                    // With a filter, highlight the first matching culture so the selection
+                    // follows what was typed (Enter cycles to the next match).
+                    var matches = GetMatchIndexes();
+                    if (matches.Count > 0)
+                        listBoxCultures.SelectedIndex = matches[0];
+                }
+                else
+                {
+                    // Pre-select the best fuzzy match so OK has a sensible default.
+                    var best = FindBestMatch(failure);
+                    if (best != null)
+                    {
+                        for (int i = 0; i < listBoxCultures.Items.Count; i++)
+                        {
+                            if (listBoxCultures.Items[i] is CultureChoice choice
+                                && string.Equals(choice.CultureId, best.CultureId, StringComparison.OrdinalIgnoreCase))
+                            {
+                                listBoxCultures.SelectedIndex = i;
+                                break;
+                            }
+                        }
                     }
                 }
             }
+            finally
+            {
+                // An exception mid-populate must never leave the ListBox in update
+                // mode (unpaintable/unscrollable).
+                listBoxCultures.EndUpdate();
+            }
+        }
+
+        private static string BuildHeritageHeader(string heritage, string? faction) =>
+            string.IsNullOrEmpty(faction)
+                ? $"=== {heritage} ==="
+                : $"=== {heritage} -> {faction} ===";
+
+        /// <summary>True when a culture choice matches the current search filter
+        /// (culture name, heritage, or TW faction).</summary>
+        private static bool MatchesFilter(CultureChoice choice, string filter) =>
+            string.IsNullOrEmpty(filter)
+            || choice.CultureName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0
+            || choice.Heritage.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0
+            || choice.Faction.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0;
+
+        /// <summary>Indexes of the CultureChoice items in listBoxCultures that match the
+        /// current search filter ('=== Heritage ===' header strings are skipped).</summary>
+        private List<int> GetMatchIndexes()
+        {
+            string filter = textBoxSearch.Text?.Trim() ?? string.Empty;
+            var matches = new List<int>();
+            for (int i = 0; i < listBoxCultures.Items.Count; i++)
+            {
+                if (listBoxCultures.Items[i] is CultureChoice choice && MatchesFilter(choice, filter))
+                    matches.Add(i);
+            }
+            return matches;
+        }
+
+        /// <summary>
+        /// Cycles the cultures-list selection to the next match of the current search
+        /// filter (wrap-around). Selects the first match when nothing is selected yet.
+        /// </summary>
+        private void SelectNextMatch()
+        {
+            var matches = GetMatchIndexes();
+            if (matches.Count == 0) return;
+
+            int pos = matches.IndexOf(listBoxCultures.SelectedIndex);
+            listBoxCultures.SelectedIndex = pos >= 0 ? matches[(pos + 1) % matches.Count] : matches[0];
         }
 
         private CultureChoice? FindBestMatch(CultureMappingFailure failure)
@@ -253,6 +315,23 @@ namespace CrusaderWars.client
         {
             PopulateCultures();
         }
+
+        private void textBoxSearch_KeyDown(object? sender, KeyEventArgs e)
+        {
+            if (e.KeyCode != Keys.Enter) return;
+
+            // Enter cycles to the next match instead of triggering the form's
+            // AcceptButton (OK), which would close the dialog.
+            e.SuppressKeyPress = true;
+            e.Handled = true;
+            SelectNextMatch();
+        }
+
+        // WinForms sends the mouse wheel to the focused control, so focus the list
+        // under the cursor to make the wheel scroll it without clicking.
+        private void listBoxCultures_MouseEnter(object? sender, EventArgs e) => listBoxCultures.Focus();
+
+        private void listBoxFailures_MouseEnter(object? sender, EventArgs e) => listBoxFailures.Focus();
 
         private void buttonOK_Click(object? sender, EventArgs e)
         {
