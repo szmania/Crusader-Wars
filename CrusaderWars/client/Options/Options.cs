@@ -397,6 +397,7 @@ namespace CrusaderWars
                 var LinuxSetupCompleted_Value = GetOptionValue(xmlDoc, "LinuxSetupCompleted", "False");
                 var LevyMinSize_Value = GetOptionValue(xmlDoc, "LevyMinSize", "10");
                 var SendAnonymousTelemetry_Value = GetOptionValue(xmlDoc, "SendAnonymousTelemetry", "Enabled");
+                var HybridCulturePopup_Value = GetOptionValue(xmlDoc, "HybridCulturePopup", "Enabled");
 
 
                 xmlDoc.Save(file);
@@ -443,6 +444,7 @@ namespace CrusaderWars
                 ModOptions.optionsValuesCollection.Add("LinuxSetupCompleted", LinuxSetupCompleted_Value);
                 ModOptions.optionsValuesCollection.Add("LevyMinSize", LevyMinSize_Value);
                 ModOptions.optionsValuesCollection.Add("SendAnonymousTelemetry", SendAnonymousTelemetry_Value);
+                ModOptions.optionsValuesCollection.Add("HybridCulturePopup", HybridCulturePopup_Value);
                 ModOptions.SelectedCustomMapper = SelectedCustomMapper_Value;
                 Program.Logger.Debug("Options collection populated.");
 
@@ -519,6 +521,7 @@ namespace CrusaderWars
                 AddDefaultOption(xmlDoc, root, "LinuxSetupCompleted", "False");
                 AddDefaultOption(xmlDoc, root, "LevyMinSize", "10");
                 AddDefaultOption(xmlDoc, root, "SendAnonymousTelemetry", "Enabled");
+                AddDefaultOption(xmlDoc, root, "HybridCulturePopup", "Enabled");
 
                 xmlDoc.Save(file);
                 Program.Logger.Debug("Default Options.xml file created successfully.");
@@ -590,6 +593,7 @@ namespace CrusaderWars
                     General_Tab.SetShowPostBattleReport(ModOptions.optionsValuesCollection["ShowPostBattleReport"]);
                     General_Tab.SetSendAnonymousTelemetry(ModOptions.optionsValuesCollection["SendAnonymousTelemetry"]);
                     General_Tab.SetOptInPreReleases(ModOptions.optionsValuesCollection["OptInPreReleases"]);
+                    General_Tab.SetHybridCulturePopup(ModOptions.optionsValuesCollection["HybridCulturePopup"]);
                 }
 
 
@@ -821,6 +825,9 @@ namespace CrusaderWars
                         xmlDoc.DocumentElement?.AppendChild(newOption);
                     }
                     ModOptions.optionsValuesCollection["OptInPreReleases"] = optInPreReleasesValue;
+
+                    var HybridCulturePopup_Node = xmlDoc.SelectSingleNode("//Option [@name='HybridCulturePopup']");
+                    if (HybridCulturePopup_Node != null) HybridCulturePopup_Node.InnerText = General_Tab.GetHybridCulturePopup();
                 }
 
 

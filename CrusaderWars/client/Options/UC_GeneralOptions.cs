@@ -45,6 +45,7 @@ namespace CrusaderWars.client
         public string GetShowPostBattleReport() => OptionSelection_ShowPostBattleReport.SelectedItem?.ToString() ?? "Enabled";
         [SupportedOSPlatform("windows")]
         public string GetSendAnonymousTelemetry() => OptionSelection_SendTelemetry.SelectedItem?.ToString() ?? "Enabled";
+        public string GetHybridCulturePopup() => OptionSelection_HybridCulturePopup.SelectedItem?.ToString() ?? "Enabled";
 
         [SupportedOSPlatform("windows")]
         public string GetOptInPreReleases() => OptionSelection_OptInPreReleases.SelectedItem?.ToString() ?? "Enabled";
@@ -77,5 +78,6 @@ namespace CrusaderWars.client
 
         [SupportedOSPlatform("windows")]
         public void SetOptInPreReleases(string value) { OptionSelection_OptInPreReleases.SelectedItem = value; if (OptionSelection_OptInPreReleases.SelectedItem == null) OptionSelection_OptInPreReleases.SelectedIndex = 0; }
+        public void SetHybridCulturePopup(string value) { OptionSelection_HybridCulturePopup.SelectedItem = value; if (OptionSelection_HybridCulturePopup.SelectedItem == null) OptionSelection_HybridCulturePopup.SelectedIndex = 0; }
     }
 }

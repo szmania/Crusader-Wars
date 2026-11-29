@@ -52,6 +52,8 @@
             this.label_ShowPostBattleReport = new System.Windows.Forms.Label();
             this.label_SendTelemetry = new System.Windows.Forms.Label();
             this.OptionSelection_SendTelemetry = new System.Windows.Forms.ComboBox();
+            this.label_HybridCulturePopup = new System.Windows.Forms.Label();
+            this.OptionSelection_HybridCulturePopup = new System.Windows.Forms.ComboBox();
             this.OptionSelection_ShowPostBattleReport = new System.Windows.Forms.ComboBox();
             this.label_OptInPreReleases = new System.Windows.Forms.Label();
             this.OptionSelection_OptInPreReleases = new System.Windows.Forms.ComboBox();
@@ -93,7 +95,9 @@
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 12;
+            this.tableLayoutPanel1.RowCount = 13;
+            this.tableLayoutPanel1.Controls.Add(this.label_HybridCulturePopup, 0, 11);
+            this.tableLayoutPanel1.Controls.Add(this.OptionSelection_HybridCulturePopup, 1, 11);
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
@@ -105,7 +109,8 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(544, 352);
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(544, 384);
             this.tableLayoutPanel1.TabIndex = 28;
             //
             // label_CloseCK3
@@ -443,9 +448,9 @@
             this.General_ToopTip.SetToolTip(this.OptionSelection_SendTelemetry, "Enabled: sends the list of Attila unit keys used in each battle (crashes and succ" +
         "essful battles) to the Crusader Conflicts team, along with your playthrough tag." +
         " No personal data is sent.\r\nDisabled: no battle data is sent.");
-            // 
+            //
             // label_OptInPreReleases
-            // 
+            //
             this.label_OptInPreReleases.AutoSize = true;
             this.label_OptInPreReleases.Font = new System.Drawing.Font("Paradox King Script", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label_OptInPreReleases.ForeColor = System.Drawing.Color.White;
@@ -454,9 +459,9 @@
             this.label_OptInPreReleases.Size = new System.Drawing.Size(186, 19);
             this.label_OptInPreReleases.TabIndex = 22;
             this.label_OptInPreReleases.Text = "Opt-in for Early Access:";
-            // 
+            //
             // OptionSelection_OptInPreReleases
-            // 
+            //
             this.OptionSelection_OptInPreReleases.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
             | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
@@ -474,6 +479,36 @@
             this.OptionSelection_OptInPreReleases.TabIndex = 23;
             this.General_ToopTip.SetToolTip(this.OptionSelection_OptInPreReleases, "Enabled: the app checks for and offers pre-release (early access) updates.\r\nDisabled: only stable releases are offered.");
             //
+            // label_HybridCulturePopup
+            //
+            this.label_HybridCulturePopup.AutoSize = true;
+            this.label_HybridCulturePopup.Font = new System.Drawing.Font("Paradox King Script", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label_HybridCulturePopup.ForeColor = System.Drawing.Color.White;
+            this.label_HybridCulturePopup.Location = new System.Drawing.Point(3, 352);
+            this.label_HybridCulturePopup.Name = "label_HybridCulturePopup";
+            this.label_HybridCulturePopup.Size = new System.Drawing.Size(250, 19);
+            this.label_HybridCulturePopup.TabIndex = 22;
+            this.label_HybridCulturePopup.Text = "Show Hybrid Culture match popup:";
+            //
+            // OptionSelection_HybridCulturePopup
+            //
+            this.OptionSelection_HybridCulturePopup.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.OptionSelection_HybridCulturePopup.BackColor = System.Drawing.Color.White;
+            this.OptionSelection_HybridCulturePopup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.OptionSelection_HybridCulturePopup.Font = new System.Drawing.Font("Paradox King Script", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.OptionSelection_HybridCulturePopup.FormattingEnabled = true;
+            this.OptionSelection_HybridCulturePopup.Items.AddRange(new object[] {
+            "Enabled",
+            "Disabled"});
+            this.OptionSelection_HybridCulturePopup.SelectedIndex = 0;
+            this.OptionSelection_HybridCulturePopup.Location = new System.Drawing.Point(360, 355);
+            this.OptionSelection_HybridCulturePopup.Name = "OptionSelection_HybridCulturePopup";
+            this.OptionSelection_HybridCulturePopup.Size = new System.Drawing.Size(181, 26);
+            this.OptionSelection_HybridCulturePopup.TabIndex = 23;
+            this.General_ToopTip.SetToolTip(this.OptionSelection_HybridCulturePopup, "Enabled: shows a popup when a CK3 culture/heritage has no mapping in the active unit mapper, so you can pick a matching culture.\r\nDisabled: unmapped cultures silently fall back to the Default faction.");
+            //
             // General_ToopTip
             //
             this.General_ToopTip.AutoPopDelay = 1000000;
@@ -489,7 +524,7 @@
             this.Controls.Add(this.tableLayoutPanel1);
             this.DoubleBuffered = true;
             this.Name = "UC_GeneralOptions";
-            this.Size = new System.Drawing.Size(544, 412);
+            this.Size = new System.Drawing.Size(544, 444);
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);
@@ -525,5 +560,7 @@
         private System.Windows.Forms.ComboBox OptionSelection_SendTelemetry;
         private System.Windows.Forms.Label label_OptInPreReleases;
         private System.Windows.Forms.ComboBox OptionSelection_OptInPreReleases;
+        private System.Windows.Forms.Label label_HybridCulturePopup;
+        private System.Windows.Forms.ComboBox OptionSelection_HybridCulturePopup;
     }
 }
