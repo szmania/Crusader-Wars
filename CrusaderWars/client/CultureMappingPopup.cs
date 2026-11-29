@@ -9,13 +9,13 @@ namespace CrusaderWars.client
 {
     /// <summary>
     /// Prompts the user to map unresolved CK3 cultures/heritages to a culture available in the
-    /// active unit mapper. A 30-second countdown auto-selects the best fuzzy match when the user
+    /// active unit mapper. A 60-second countdown auto-selects the best fuzzy match when the user
     /// does not respond. Selections are written to <see cref="CultureMappingOverrideStore"/>.
     /// </summary>
     [SupportedOSPlatform("windows")]
     public partial class CultureMappingPopup : Form
     {
-        private const int CountdownSeconds = 30;
+        private const int CountdownSeconds = 60;
 
         // Session-scoped "don't ask again" memory. The per-culture set is keyed by
         // culture|heritage; the global flag suppresses every future popup this session.
@@ -84,7 +84,32 @@ namespace CrusaderWars.client
             foreach (var failure in _failures)
             {
                 string culture = string.IsNullOrEmpty(failure.CultureName) ? failure.CultureId : failure.CultureName;
-                listBoxFailures.Items.Add($"{culture}  (heritage: {failure.Heritage})");
+                string heritage = failure.Heritage;
+                string twFaction = string.Empty;
+                if (!string.IsNullOrEmpty(heritage) && !string.IsNullOrEmpty(_mapperPath))
+                {
+                    try
+                    {
+                        twFaction = UnitMappers_BETA.GetAttilaFaction(culture, heritage);
+                        if (string.IsNullOrEmpty(twFaction))
+                        {
+                            twFaction = "(none)";
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        Program.Logger.Debug($"Error getting TW faction for '{culture}/{heritage}': {ex.Message}");
+                        twFaction = "(error)";
+                    }
+                }
+                else
+                {
+                    twFaction = "(none)";
+                }
+                string display = twFaction != "(none)" && twFaction != "(error)"
+                    ? $"{culture}  (heritage: {heritage}) -> {twFaction}"
+                    : $"{culture}  (heritage: {heritage}) [{twFaction}]";
+                listBoxFailures.Items.Add(display);
             }
 
             if (listBoxFailures.Items.Count > 0)
@@ -130,13 +155,11 @@ namespace CrusaderWars.client
             {
                 if (!string.Equals(culture.Heritage, lastHeritage, StringComparison.OrdinalIgnoreCase))
                 {
-                    listBoxCultures.Items.Add($"[{culture.Heritage}]");
+                    listBoxCultures.Items.Add($"=== {culture.Heritage} ===");
                     lastHeritage = culture.Heritage;
                 }
                 listBoxCultures.Items.Add(new CultureChoice(culture.CultureName, culture.CultureId, culture.Heritage));
             }
-
-            listBoxCultures.EndUpdate();
 
             // Pre-select the best fuzzy match so the countdown and OK have a sensible default.
             var best = FindBestMatch(failure);
@@ -309,15 +332,19 @@ namespace CrusaderWars.client
             public string CultureName { get; }
             public string CultureId { get; }
             public string Heritage { get; }
+            public string Faction { get; }
 
-            public CultureChoice(string cultureName, string cultureId, string heritage)
+            public CultureChoice(string cultureName, string cultureId, string heritage, string faction = "")
             {
                 CultureName = cultureName;
                 CultureId = cultureId;
                 Heritage = heritage;
+                Faction = faction;
             }
 
-            public override string ToString() => $"    {CultureName}";
+            public override string ToString() => string.IsNullOrEmpty(Faction) 
+                ? $"    {CultureName}" 
+                : $"    {CultureName} -> {Faction}";
         }
     }
 }
