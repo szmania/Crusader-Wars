@@ -96,8 +96,8 @@
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
             this.tableLayoutPanel1.RowCount = 13;
-            this.tableLayoutPanel1.Controls.Add(this.label_HybridCulturePopup, 0, 11);
-            this.tableLayoutPanel1.Controls.Add(this.OptionSelection_HybridCulturePopup, 1, 11);
+            this.tableLayoutPanel1.Controls.Add(this.label_HybridCulturePopup, 0, 12);
+            this.tableLayoutPanel1.Controls.Add(this.OptionSelection_HybridCulturePopup, 1, 12);
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));

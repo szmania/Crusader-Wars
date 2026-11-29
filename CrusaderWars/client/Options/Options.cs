@@ -397,7 +397,7 @@ namespace CrusaderWars
                 var LinuxSetupCompleted_Value = GetOptionValue(xmlDoc, "LinuxSetupCompleted", "False");
                 var LevyMinSize_Value = GetOptionValue(xmlDoc, "LevyMinSize", "10");
                 var SendAnonymousTelemetry_Value = GetOptionValue(xmlDoc, "SendAnonymousTelemetry", "Enabled");
-                var HybridCulturePopup_Value = GetOptionValue(xmlDoc, "HybridCulturePopup", "Enabled");
+                var HybridCulturePopup_Value = GetOptionValue(xmlDoc, "HybridCulturePopup", "Disabled");
 
 
                 xmlDoc.Save(file);
@@ -521,7 +521,7 @@ namespace CrusaderWars
                 AddDefaultOption(xmlDoc, root, "LinuxSetupCompleted", "False");
                 AddDefaultOption(xmlDoc, root, "LevyMinSize", "10");
                 AddDefaultOption(xmlDoc, root, "SendAnonymousTelemetry", "Enabled");
-                AddDefaultOption(xmlDoc, root, "HybridCulturePopup", "Enabled");
+                AddDefaultOption(xmlDoc, root, "HybridCulturePopup", "Disabled");
 
                 xmlDoc.Save(file);
                 Program.Logger.Debug("Default Options.xml file created successfully.");
