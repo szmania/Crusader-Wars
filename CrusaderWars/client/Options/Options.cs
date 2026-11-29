@@ -391,7 +391,7 @@ namespace CrusaderWars
                 var KnightPrisonerChance_Value = GetOptionValue(xmlDoc, "KnightPrisonerChance", "60");
 
                 // Add new OptInPreReleases option
-                var OptInPreReleases_Value = GetOptionValue(xmlDoc, "OptInPreReleases", "True");
+                var OptInPreReleases_Value = GetOptionValue(xmlDoc, "OptInPreReleases", "Enabled");
                 var SelectedCustomMapper_Value = GetOptionValue(xmlDoc, "SelectedCustomMapper", "");
                 var CombineKnights_Value = GetOptionValue(xmlDoc, "CombineKnights", "Disabled");
                 var LinuxSetupCompleted_Value = GetOptionValue(xmlDoc, "LinuxSetupCompleted", "False");
@@ -513,7 +513,7 @@ namespace CrusaderWars
                 AddDefaultOption(xmlDoc, root, "KnightDisfiguredChance", "2");
                 AddDefaultOption(xmlDoc, root, "KnightSlainChance", "8");
                 AddDefaultOption(xmlDoc, root, "KnightPrisonerChance", "60");
-                AddDefaultOption(xmlDoc, root, "OptInPreReleases", "True");
+                AddDefaultOption(xmlDoc, root, "OptInPreReleases", "Enabled");
                 AddDefaultOption(xmlDoc, root, "SelectedCustomMapper", string.Empty);
                 AddDefaultOption(xmlDoc, root, "CombineKnights", "Disabled");
                 AddDefaultOption(xmlDoc, root, "LinuxSetupCompleted", "False");
@@ -589,7 +589,7 @@ namespace CrusaderWars
                     General_Tab.SetSiegeEnginesInFieldBattles(ModOptions.optionsValuesCollection["SiegeEnginesInFieldBattles"]);
                     General_Tab.SetShowPostBattleReport(ModOptions.optionsValuesCollection["ShowPostBattleReport"]);
                     General_Tab.SetSendAnonymousTelemetry(ModOptions.optionsValuesCollection["SendAnonymousTelemetry"]);
-                    General_Tab.SetOptInPreReleases(ModOptions.optionsValuesCollection.TryGetValue("OptInPreReleases", out var optIn) && optIn == "True" ? "Enabled" : "Disabled");
+                    General_Tab.SetOptInPreReleases(ModOptions.optionsValuesCollection["OptInPreReleases"]);
                 }
 
 
@@ -810,7 +810,7 @@ namespace CrusaderWars
 
                     // OptInPreReleases is persisted as True/False; the UI dropdown uses Enabled/Disabled.
                     var OptInPreReleases_Node = xmlDoc.SelectSingleNode("//Option [@name='OptInPreReleases']");
-                    string optInPreReleasesValue = General_Tab.GetOptInPreReleases() == "Enabled" ? "True" : "False";
+                    string optInPreReleasesValue = General_Tab.GetOptInPreReleases();
                     if (OptInPreReleases_Node != null)
                         OptInPreReleases_Node.InnerText = optInPreReleasesValue;
                     else
