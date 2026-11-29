@@ -45,7 +45,6 @@
             this.LaunchAutoFixerButton = new System.Windows.Forms.Button();
             this.BottomPanelLayout = new System.Windows.Forms.TableLayoutPanel();
             this.BottomLeftFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
-            this.linkOptInPreReleases = new System.Windows.Forms.Label();
             this.VersionInfoFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
             this.labelSeparatorLeft = new System.Windows.Forms.Label();
             this.BottomRightFlowPanel = new System.Windows.Forms.FlowLayoutPanel();
@@ -263,25 +262,11 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.BottomLeftFlowPanel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.BottomLeftFlowPanel.AutoSize = true;
             this.BottomLeftFlowPanel.BackColor = System.Drawing.Color.Transparent;
-            this.BottomLeftFlowPanel.Controls.Add(this.linkOptInPreReleases);
             this.BottomLeftFlowPanel.Controls.Add(this.VersionInfoFlowPanel);
             this.BottomLeftFlowPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             resources.ApplyResources(this.BottomLeftFlowPanel, "BottomLeftFlowPanel");
             this.BottomLeftFlowPanel.Name = "BottomLeftFlowPanel";
             this.BottomLeftFlowPanel.WrapContents = false;
-            // 
-            // linkOptInPreReleases
-            // 
-            this.linkOptInPreReleases.AutoSize = true;
-            this.linkOptInPreReleases.BackColor = System.Drawing.Color.Transparent;
-            this.linkOptInPreReleases.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.linkOptInPreReleases.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Underline);
-            this.linkOptInPreReleases.ForeColor = System.Drawing.Color.WhiteSmoke;
-            this.linkOptInPreReleases.Margin = new System.Windows.Forms.Padding(0, 3, 4, 5);
-            this.linkOptInPreReleases.Name = "linkOptInPreReleases";
-            this.linkOptInPreReleases.Padding = new System.Windows.Forms.Padding(0, 3, 3, 3);
-            resources.ApplyResources(this.linkOptInPreReleases, "linkOptInPreReleases");
-            this.linkOptInPreReleases.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // VersionInfoFlowPanel
             // 
@@ -459,6 +444,7 @@ this.AutoScroll = false;
         private System.Windows.Forms.TableLayoutPanel BottomPanelLayout;
         private System.Windows.Forms.FlowLayoutPanel BottomLeftFlowPanel;
         private System.Windows.Forms.FlowLayoutPanel BottomRightFlowPanel;
+        public System.Windows.Forms.Button LaunchAutoFixerButton;
         private System.Windows.Forms.Label EA_Label;
         private System.Windows.Forms.Button WebsiteBTN;
         private System.Windows.Forms.Button SteamBTN;
@@ -467,7 +453,5 @@ this.AutoScroll = false;
         private System.Windows.Forms.Label labelSeparatorLeft;
         private System.Windows.Forms.Label labelSeparatorRight;
         private System.Windows.Forms.FlowLayoutPanel VersionInfoFlowPanel;
-        private System.Windows.Forms.Label linkOptInPreReleases;
-        public System.Windows.Forms.Button LaunchAutoFixerButton;
     }
 }

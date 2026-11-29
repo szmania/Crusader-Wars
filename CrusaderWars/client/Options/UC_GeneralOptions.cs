@@ -46,6 +46,9 @@ namespace CrusaderWars.client
         [SupportedOSPlatform("windows")]
         public string GetSendAnonymousTelemetry() => OptionSelection_SendTelemetry.SelectedItem?.ToString() ?? "Enabled";
 
+        [SupportedOSPlatform("windows")]
+        public string GetOptInPreReleases() => OptionSelection_OptInPreReleases.SelectedItem?.ToString() ?? "Enabled";
+
         // Methods to set values of controls
         [SupportedOSPlatform("windows")]
         public void SetCloseCK3(string value) { OptionSelection_CloseCK3.SelectedItem = value; }
@@ -71,5 +74,8 @@ namespace CrusaderWars.client
         public void SetShowPostBattleReport(string value) { OptionSelection_ShowPostBattleReport.SelectedItem = value; }
         [SupportedOSPlatform("windows")]
         public void SetSendAnonymousTelemetry(string value) { OptionSelection_SendTelemetry.SelectedItem = value; if (OptionSelection_SendTelemetry.SelectedItem == null) OptionSelection_SendTelemetry.SelectedIndex = 0; }
+
+        [SupportedOSPlatform("windows")]
+        public void SetOptInPreReleases(string value) { OptionSelection_OptInPreReleases.SelectedItem = value; if (OptionSelection_OptInPreReleases.SelectedItem == null) OptionSelection_OptInPreReleases.SelectedIndex = 0; }
     }
 }

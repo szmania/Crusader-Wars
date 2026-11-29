@@ -56,11 +56,6 @@ namespace CrusaderWars
         private Label playthroughGameMappingTitleLabel = null!;
         private Label playthroughGameMappingListLabel = null!;
 
-        // Pre-release opt-in animation fields
-        private System.Windows.Forms.Timer? _preReleasePulseTimer;
-        private int _preReleasePulseStep = 0;
-
-
         private int _myVariable = 0;
         private bool _lastUnitMappersEnabled = true;
         public string _gameType = "attila"; // Default to Attila; resolved from active playthrough
@@ -121,7 +116,6 @@ namespace CrusaderWars
             EA_Label.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Bold); // Programmatically set EA_Label font
             labelSeparatorLeft.Font = new Font("Microsoft Sans Serif", 16f, FontStyle.Bold);
             labelSeparatorRight.Font = new Font("Microsoft Sans Serif", 16f, FontStyle.Bold);
-            linkOptInPreReleases.Font = new Font("Microsoft Sans Serif", 9f, FontStyle.Underline); // Set font for new label
 
             // Set FlatStyle programmatically
             ExecuteButton.FlatStyle = FlatStyle.Flat;
@@ -135,7 +129,6 @@ namespace CrusaderWars
             discordLink.FlatStyle = FlatStyle.Flat;
             labelVersion.FlatStyle = FlatStyle.Flat;
             labelMappersVersion.FlatStyle = FlatStyle.Flat;
-            // linkOptInPreReleases is a Label, no FlatStyle needed
 
             // Add hover effects for links
             viewLogsLink.MouseEnter += (sender, e) => viewLogsLink.ForeColor = System.Drawing.Color.FromArgb(200, 200, 150);
@@ -147,24 +140,6 @@ namespace CrusaderWars
             labelVersion.MouseLeave += (sender, e) => { labelVersion.ForeColor = System.Drawing.Color.WhiteSmoke; };
             labelMappersVersion.MouseEnter += (sender, e) => { labelMappersVersion.ForeColor = System.Drawing.Color.FromArgb(200, 200, 150); };
             labelMappersVersion.MouseLeave += (sender, e) => { labelMappersVersion.ForeColor = System.Drawing.Color.WhiteSmoke; };
-            // NEW HOVER EFFECTS FOR linkOptInPreReleases
-            linkOptInPreReleases.MouseEnter += (sender, e) =>
-            {
-                _preReleasePulseTimer?.Stop();
-                linkOptInPreReleases.ForeColor = System.Drawing.Color.FromArgb(200, 200, 150);
-            };
-            linkOptInPreReleases.MouseLeave += (sender, e) =>
-            {
-                if (ModOptions.GetOptInPreReleases())
-                {
-                    linkOptInPreReleases.ForeColor = Color.Gold;
-                }
-                else
-                {
-                    _preReleasePulseTimer?.Start();
-                }
-            };
-            linkOptInPreReleases.Click += new EventHandler(linkOptInPreReleases_Click); // Add click event handler
 
             Thread.Sleep(1000);
 
@@ -234,9 +209,6 @@ namespace CrusaderWars
             _pulseTimer.Interval = 100;
             _pulseTimer.Tick += PulseTimer_Tick;
 
-            _preReleasePulseTimer = new System.Windows.Forms.Timer();
-            _preReleasePulseTimer.Interval = 75; // Sets the pulse speed
-            _preReleasePulseTimer.Tick += PreReleasePulseTimer_Tick;
 
             // LaunchAutoFixerButton is now initialized in the designer, its click event is also there.
         }
@@ -249,31 +221,6 @@ namespace CrusaderWars
             SettingsBtn.FlatAppearance.BorderSize = 2;
         }
 
-        private void PreReleasePulseTimer_Tick(object? sender, EventArgs e)
-        {
-            if (ModOptions.GetOptInPreReleases()) return; // Safety check
-
-            _preReleasePulseStep = (_preReleasePulseStep + 1) % 40; // 40 steps for a smoother cycle
-
-            // Define two vibrant colors to pulse between
-            Color color1 = Color.Gold;
-            Color color2 = Color.FromArgb(100, 200, 255); // A shimmering light blue
-
-            // Calculate interpolation factor 't' (from 0.0 to 1.0 and back)
-            float t = (_preReleasePulseStep < 20)
-                ? _preReleasePulseStep / 19.0f
-                : (39 - _preReleasePulseStep) / 19.0f;
-
-            // Clamp t to be safe
-            t = Math.Max(0.0f, Math.Min(1.0f, t));
-
-            // Interpolate RGB components
-            int r = (int)(color1.R * (1 - t) + color2.R * t);
-            int g = (int)(color1.G * (1 - t) + color2.G * t);
-            int b = (int)(color1.B * (1 - t) + color2.B * t);
-
-            linkOptInPreReleases.ForeColor = Color.FromArgb(r, g, b);
-        }
 
         private PrivateFontCollection fonts = new PrivateFontCollection();
         private Font customFont = null!;
@@ -729,7 +676,6 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             viewLogsLink.Anchor = AnchorStyles.None;
             labelVersion.Anchor = AnchorStyles.None;
             labelMappersVersion.Anchor = AnchorStyles.None;
-            linkOptInPreReleases.Anchor = AnchorStyles.None; // Anchor for new label
             pictureBox1.Anchor = AnchorStyles.None;
             EA_Label.Anchor = AnchorStyles.None;
             discordLink.Anchor = AnchorStyles.None;
@@ -762,7 +708,6 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             infoLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             labelVersion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             labelMappersVersion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            linkOptInPreReleases.TextAlign = ContentAlignment.MiddleLeft; // TextAlign for new label
             EA_Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
             viewLogsLink.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             labelSeparatorLeft.TextAlign = ContentAlignment.MiddleCenter;
@@ -779,8 +724,6 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             viewLogsLink.Padding = new Padding(3, 3, 3, 3);
             labelVersion.Margin = new Padding(0, 3, 4, 0);
             labelMappersVersion.Margin = new Padding(4, 3, 4, 0);
-            linkOptInPreReleases.Margin = new Padding(0, 3, 4, 5); // Margin for new label
-            linkOptInPreReleases.Padding = new Padding(0, 3, 3, 3); // Padding for new label
             pictureBox1.Margin = new Padding(4, 4, 4, 4);
             MainPanelLayout.Margin = new Padding(4, 4, 4, 4);
             EA_Label.Margin = new Padding(4, 0, 4, 0);
@@ -835,8 +778,6 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             AttilaPreferences.ChangeUnitSizes();
             AttilaPreferences.ValidateOnStartup();
 
-            // Set initial state for Opt-in to pre-releases button
-            UpdatePreReleaseLinkState();
 
             UpdateUIForBattleState();
             UpdatePlaythroughDisplay(); // Initial update
@@ -852,8 +793,6 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
 
             InformationToolTip.SetToolTip(labelVersion, "Crusader Conflicts application version.");
             InformationToolTip.SetToolTip(labelMappersVersion, "Version of the installed Unit Mappers.");
-            // NEW TOOLTIPS
-            InformationToolTip.SetToolTip(linkOptInPreReleases, "Click to get early access to new features via pre-release updates."); // Updated tooltip
 
             infoLabel.ForeColor = Color.WhiteSmoke;
             infoLabel.MaximumSize = new Size(1000, 0);
@@ -1141,21 +1080,6 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             File.WriteAllText(versionFilePath, _umVersion ?? "0.0.0");
         }
 
-        private void UpdatePreReleaseLinkState()
-        {
-            bool isOptedIn = ModOptions.GetOptInPreReleases();
-            if (isOptedIn)
-            {
-                _preReleasePulseTimer?.Stop();
-                linkOptInPreReleases.Text = "Early Access Enabled (click to disable)";
-                linkOptInPreReleases.ForeColor = Color.Gold;
-            }
-            else
-            {
-                linkOptInPreReleases.Text = "Opt-in for Early Access to New Features";
-                _preReleasePulseTimer?.Start();
-            }
-        }
 
         private void InitializePlaythroughDisplay()
         {
@@ -3534,7 +3458,6 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         private void HomePage_FormClosing(object sender, EventArgs e)
         {
             Program.Logger.Debug("HomePage form closing.");
-            _preReleasePulseTimer?.Stop(); // Add this line
             _battleMonitoringCts?.Cancel(); // Cancel any active monitoring
             _battleMonitoringCts?.Dispose(); // Dispose the CTS
             ProcessCommands.ResumeProcess();
@@ -3700,50 +3623,11 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         }
 
         [SupportedOSPlatform("windows")]
-        private async void linkOptInPreReleases_Click(object? sender, EventArgs e)
-        {
-            PlaySound(@".\data\sounds\metal-dagger-hit-185444.wav");
-
-            // Toggle the setting
-            bool currentState = ModOptions.GetOptInPreReleases();
-            Options.SetOptInPreReleases(!currentState);
-
-            // Update the button's appearance immediately
-            UpdatePreReleaseLinkState();
-
-            // If the user just opted IN, check for updates
-            if (ModOptions.GetOptInPreReleases())
-            {
-                try
-                {
-                    linkOptInPreReleases.Enabled = false;
-                    infoLabel.Text = "Checking for pre-release updates...";
-                    Program.Logger.Debug("Triggering immediate update check due to pre-release opt-in.");
-                    await _updater.CheckAppVersion();
-                    await _updater.CheckUnitMappersVersion();
-                    infoLabel.Text = "Update check complete.";
-                }
-                catch (Exception ex)
-                {
-                    Program.Logger.Debug($"Error during immediate update check: {ex.Message}");
-                    infoLabel.Text = "Error during update check.";
-                }
-                finally
-                {
-                    linkOptInPreReleases.Enabled = true;
-                    await Task.Delay(2000);
-                    infoLabel.Text = "Ready to Start!";
-                    infoLabel.ForeColor = Color.WhiteSmoke;
-                    infoLabel.BackColor = _originalInfoLabelBackColor;
-                }
-            }
-        }
-
-        [SupportedOSPlatform("windows")]
         private void LaunchAutoFixerButton_MouseEnter(object sender, EventArgs e)
         {
             LaunchAutoFixerButton.BackgroundImage = Properties.Resources.start_new_hover;
         }
+
 
         [SupportedOSPlatform("windows")]
         private void LaunchAutoFixerButton_MouseLeave(object sender, EventArgs e)

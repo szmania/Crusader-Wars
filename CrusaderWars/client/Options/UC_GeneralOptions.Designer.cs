@@ -53,6 +53,8 @@
             this.label_SendTelemetry = new System.Windows.Forms.Label();
             this.OptionSelection_SendTelemetry = new System.Windows.Forms.ComboBox();
             this.OptionSelection_ShowPostBattleReport = new System.Windows.Forms.ComboBox();
+            this.label_OptInPreReleases = new System.Windows.Forms.Label();
+            this.OptionSelection_OptInPreReleases = new System.Windows.Forms.ComboBox();
             this.General_ToopTip = new System.Windows.Forms.ToolTip(this.components);
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
@@ -86,10 +88,12 @@
             this.tableLayoutPanel1.Controls.Add(this.OptionSelection_ShowPostBattleReport, 1, 9);
             this.tableLayoutPanel1.Controls.Add(this.label_SendTelemetry, 0, 10);
             this.tableLayoutPanel1.Controls.Add(this.OptionSelection_SendTelemetry, 1, 10);
+            this.tableLayoutPanel1.Controls.Add(this.label_OptInPreReleases, 0, 11);
+            this.tableLayoutPanel1.Controls.Add(this.OptionSelection_OptInPreReleases, 1, 11);
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 11;
+            this.tableLayoutPanel1.RowCount = 12;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
@@ -439,6 +443,36 @@
             this.General_ToopTip.SetToolTip(this.OptionSelection_SendTelemetry, "Enabled: sends the list of Attila unit keys used in each battle (crashes and succ" +
         "essful battles) to the Crusader Conflicts team, along with your playthrough tag." +
         " No personal data is sent.\r\nDisabled: no battle data is sent.");
+            // 
+            // label_OptInPreReleases
+            // 
+            this.label_OptInPreReleases.AutoSize = true;
+            this.label_OptInPreReleases.Font = new System.Drawing.Font("Paradox King Script", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label_OptInPreReleases.ForeColor = System.Drawing.Color.White;
+            this.label_OptInPreReleases.Location = new System.Drawing.Point(3, 352);
+            this.label_OptInPreReleases.Name = "label_OptInPreReleases";
+            this.label_OptInPreReleases.Size = new System.Drawing.Size(186, 19);
+            this.label_OptInPreReleases.TabIndex = 22;
+            this.label_OptInPreReleases.Text = "Opt-in for Early Access:";
+            // 
+            // OptionSelection_OptInPreReleases
+            // 
+            this.OptionSelection_OptInPreReleases.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.OptionSelection_OptInPreReleases.BackColor = System.Drawing.Color.White;
+            this.OptionSelection_OptInPreReleases.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.OptionSelection_OptInPreReleases.Font = new System.Drawing.Font("Paradox King Script", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.OptionSelection_OptInPreReleases.FormattingEnabled = true;
+            this.OptionSelection_OptInPreReleases.Items.AddRange(new object[] {
+            "Enabled",
+            "Disabled"});
+            this.OptionSelection_OptInPreReleases.SelectedIndex = 0;
+            this.OptionSelection_OptInPreReleases.Location = new System.Drawing.Point(360, 355);
+            this.OptionSelection_OptInPreReleases.Name = "OptionSelection_OptInPreReleases";
+            this.OptionSelection_OptInPreReleases.Size = new System.Drawing.Size(181, 26);
+            this.OptionSelection_OptInPreReleases.TabIndex = 23;
+            this.General_ToopTip.SetToolTip(this.OptionSelection_OptInPreReleases, "Enabled: the app checks for and offers pre-release (early access) updates.\r\nDisabled: only stable releases are offered.");
             //
             // General_ToopTip
             //
@@ -489,5 +523,7 @@
         private System.Windows.Forms.ComboBox OptionSelection_ShowPostBattleReport;
         private System.Windows.Forms.Label label_SendTelemetry;
         private System.Windows.Forms.ComboBox OptionSelection_SendTelemetry;
+        private System.Windows.Forms.Label label_OptInPreReleases;
+        private System.Windows.Forms.ComboBox OptionSelection_OptInPreReleases;
     }
 }

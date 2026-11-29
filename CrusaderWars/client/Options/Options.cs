@@ -391,7 +391,7 @@ namespace CrusaderWars
                 var KnightPrisonerChance_Value = GetOptionValue(xmlDoc, "KnightPrisonerChance", "60");
 
                 // Add new OptInPreReleases option
-                var OptInPreReleases_Value = GetOptionValue(xmlDoc, "OptInPreReleases", "False");
+                var OptInPreReleases_Value = GetOptionValue(xmlDoc, "OptInPreReleases", "True");
                 var SelectedCustomMapper_Value = GetOptionValue(xmlDoc, "SelectedCustomMapper", "");
                 var CombineKnights_Value = GetOptionValue(xmlDoc, "CombineKnights", "Disabled");
                 var LinuxSetupCompleted_Value = GetOptionValue(xmlDoc, "LinuxSetupCompleted", "False");
@@ -513,7 +513,7 @@ namespace CrusaderWars
                 AddDefaultOption(xmlDoc, root, "KnightDisfiguredChance", "2");
                 AddDefaultOption(xmlDoc, root, "KnightSlainChance", "8");
                 AddDefaultOption(xmlDoc, root, "KnightPrisonerChance", "60");
-                AddDefaultOption(xmlDoc, root, "OptInPreReleases", "False");
+                AddDefaultOption(xmlDoc, root, "OptInPreReleases", "True");
                 AddDefaultOption(xmlDoc, root, "SelectedCustomMapper", string.Empty);
                 AddDefaultOption(xmlDoc, root, "CombineKnights", "Disabled");
                 AddDefaultOption(xmlDoc, root, "LinuxSetupCompleted", "False");
@@ -589,6 +589,7 @@ namespace CrusaderWars
                     General_Tab.SetSiegeEnginesInFieldBattles(ModOptions.optionsValuesCollection["SiegeEnginesInFieldBattles"]);
                     General_Tab.SetShowPostBattleReport(ModOptions.optionsValuesCollection["ShowPostBattleReport"]);
                     General_Tab.SetSendAnonymousTelemetry(ModOptions.optionsValuesCollection["SendAnonymousTelemetry"]);
+                    General_Tab.SetOptInPreReleases(ModOptions.optionsValuesCollection.TryGetValue("OptInPreReleases", out var optIn) && optIn == "True" ? "Enabled" : "Disabled");
                 }
 
 
@@ -806,6 +807,20 @@ namespace CrusaderWars
 
                     var SendAnonymousTelemetry_Node = xmlDoc.SelectSingleNode("//Option [@name='SendAnonymousTelemetry']");
                     if (SendAnonymousTelemetry_Node != null) SendAnonymousTelemetry_Node.InnerText = General_Tab.GetSendAnonymousTelemetry();
+
+                    // OptInPreReleases is persisted as True/False; the UI dropdown uses Enabled/Disabled.
+                    var OptInPreReleases_Node = xmlDoc.SelectSingleNode("//Option [@name='OptInPreReleases']");
+                    string optInPreReleasesValue = General_Tab.GetOptInPreReleases() == "Enabled" ? "True" : "False";
+                    if (OptInPreReleases_Node != null)
+                        OptInPreReleases_Node.InnerText = optInPreReleasesValue;
+                    else
+                    {
+                        XmlElement newOption = xmlDoc.CreateElement("Option");
+                        newOption.SetAttribute("name", "OptInPreReleases");
+                        newOption.InnerText = optInPreReleasesValue;
+                        xmlDoc.DocumentElement?.AppendChild(newOption);
+                    }
+                    ModOptions.optionsValuesCollection["OptInPreReleases"] = optInPreReleasesValue;
                 }
 
 
@@ -1327,47 +1342,6 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             }
         }
 
-        public static void SetOptInPreReleases(bool enabled)
-        {
-            Program.Logger.Debug($"Setting 'OptInPreReleases' to {enabled}.");
-            string valueString = enabled ? "True" : "False";
-
-            try
-            {
-                string file = @".\settings\Options.xml";
-                XmlDocument xmlDoc = new XmlDocument();
-                xmlDoc.Load(file);
-
-                // Corrected the XPath query string to ensure it matches the attribute name used for creation
-                var optInPreReleasesNode = xmlDoc.SelectSingleNode("//Option [@name='OptInPreReleases']");
-                if (optInPreReleasesNode != null)
-                {
-                    optInPreReleasesNode.InnerText = valueString;
-                    xmlDoc.Save(file);
-                    Program.Logger.Debug("'OptInPreReleases' option updated in Options.xml.");
-
-                    ModOptions.optionsValuesCollection["OptInPreReleases"] = valueString;
-                    Program.Logger.Debug("In-memory options collections updated.");
-                }
-                else
-                {
-                    // If the node doesn't exist, create it (should be handled by ReadOptionsFile, but as a fallback)
-                    XmlElement newOption = xmlDoc.CreateElement("Option");
-                    newOption.SetAttribute("name", "OptInPreReleases");
-                    newOption.InnerText = valueString;
-                    xmlDoc.DocumentElement?.AppendChild(newOption);
-                    xmlDoc.Save(file);
-                    Program.Logger.Debug("Created and set 'OptInPreReleases' option in Options.xml.");
-
-                    ModOptions.optionsValuesCollection["OptInPreReleases"] = valueString;
-                    Program.Logger.Debug("In-memory options collections updated after creation.");
-                }
-            }
-            catch (Exception ex)
-            {
-                Program.Logger.Debug($"Error in SetOptInPreReleases: {ex.Message}");
-            }
-        }
 
         /*##############################################
          *####         OPTIONS FORM MOVEMENT        ####
