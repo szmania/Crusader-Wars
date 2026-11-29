@@ -473,8 +473,27 @@ namespace CrusaderWars.data.save_file
             //Get Unit Mapper Faction
             foreach (var unit in units)
             {
-                unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(unit.GetCulture(), unit.GetHeritage()));
+                string faction = UnitMappers_BETA.GetAttilaFaction(unit.GetCulture(), unit.GetHeritage());
+                unit.SetAttilaFaction(faction);
+
+                // Register unresolved cultures so the UI can prompt for a mapping override.
+                if (string.IsNullOrEmpty(faction) && UnitMappers_BETA.GetLoadedUnitMapperPath() is string mapperPath)
+                {
+                    string cultureId = unit.GetObjCulture()?.ID ?? string.Empty;
+                    string cultureName = unit.GetCulture();
+                    if (cultureName == "not_found")
+                        cultureName = CultureMappingService.ResolveCultureIdToName(cultureId, mapperPath) ?? cultureId;
+
+                    CultureMappingService.RegisterFailure(
+                        cultureId,
+                        cultureName,
+                        unit.GetHeritage(),
+                        unit.GetName(),
+                        unit.GetRegimentType().ToString(),
+                        string.Empty,
+                        mapperPath);
             }
+                }
             Program.Logger.Debug("Finished getting Attila factions.");
             return units;
         }
