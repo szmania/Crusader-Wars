@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Runtime.Versioning;
 using System.Windows.Forms;
@@ -17,6 +16,11 @@ namespace CrusaderWars.client
     public partial class CultureMappingPopup : Form
     {
         private const int CountdownSeconds = 30;
+
+        // Session-scoped "don't ask again" memory. The per-culture set is keyed by
+        // culture|heritage; the global flag suppresses every future popup this session.
+        private static readonly HashSet<string> _suppressedPairs = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        private static bool _suppressAll;
 
         private readonly List<CultureMappingFailure> _failures;
         private readonly string _mapperPath;
@@ -48,11 +52,31 @@ namespace CrusaderWars.client
             if (failures == null || failures.Count == 0)
                 return DialogResult.OK;
 
-            using (var popup = new CultureMappingPopup(failures, mapperPath))
+            // Respect the session-scoped "don't ask again" choices.
+            if (_suppressAll)
+            {
+                Program.Logger.Debug("CultureMappingPopup: suppressed for all hybrid cultures (session).");
+                return DialogResult.Cancel;
+            }
+
+            var pending = failures
+                .Where(f => !_suppressedPairs.Contains(PairKey(f)))
+                .ToList();
+            if (pending.Count == 0)
+            {
+                Program.Logger.Debug("CultureMappingPopup: all failures suppressed for this session.");
+                return DialogResult.Cancel;
+            }
+
+            Program.Logger.Debug($"CultureMappingPopup: showing for {pending.Count} unmapped culture(s).");
+            using (var popup = new CultureMappingPopup(pending, mapperPath))
             {
                 return popup.ShowDialog();
             }
         }
+
+        private static string PairKey(CultureMappingFailure f) =>
+            (string.IsNullOrEmpty(f.CultureName) ? f.CultureId : f.CultureName) + "|" + f.Heritage;
 
         private void LoadFailures()
         {
@@ -75,6 +99,7 @@ namespace CrusaderWars.client
         private void listBoxFailures_SelectedIndexChanged(object? sender, EventArgs e)
         {
             PopulateCultures();
+            ResetCountdown();
         }
 
         private void PopulateCultures()
@@ -136,12 +161,11 @@ namespace CrusaderWars.client
                 return null;
 
             string target = failure.CultureName ?? string.Empty;
-            var best = cultures
+            return cultures
                 .Select(c => new CultureChoice(c.CultureName, c.CultureId, c.Heritage))
                 .OrderBy(c => ScoreMatch(target, c.CultureName))
                 .ThenBy(c => c.CultureName, StringComparer.OrdinalIgnoreCase)
                 .FirstOrDefault();
-            return best;
         }
 
         private static int ScoreMatch(string target, string candidate)
@@ -178,6 +202,7 @@ namespace CrusaderWars.client
         private void textBoxSearch_TextChanged(object? sender, EventArgs e)
         {
             PopulateCultures();
+            ResetCountdown();
         }
 
         private void CountdownTimer_Tick(object? sender, EventArgs e)
@@ -189,6 +214,15 @@ namespace CrusaderWars.client
                 _countdownTimer.Stop();
                 AutoAcceptBestMatch();
             }
+        }
+
+        // Any user interaction resets the countdown so the dialog never auto-accepts
+        // while the user is actively choosing.
+        private void ResetCountdown()
+        {
+            if (_autoAccepted) return;
+            _secondsRemaining = CountdownSeconds;
+            UpdateCountdownLabel();
         }
 
         private void UpdateCountdownLabel()
@@ -204,7 +238,14 @@ namespace CrusaderWars.client
             {
                 var best = FindBestMatch(failure);
                 if (best != null)
+                {
+                    Program.Logger.Debug($"CultureMappingPopup: countdown expired, auto-selecting '{best.CultureName}' for '{failure.CultureName}'.");
                     ApplySelection(failure, best);
+                }
+                else
+                {
+                    Program.Logger.Debug($"CultureMappingPopup: countdown expired with no available culture for '{failure.CultureName}'.");
+                }
             }
             DialogResult = DialogResult.OK;
             Close();
@@ -225,12 +266,17 @@ namespace CrusaderWars.client
         {
             string cultureName = string.IsNullOrEmpty(failure.CultureName) ? failure.CultureId : failure.CultureName;
             CultureMappingOverrideStore.Set(cultureName, failure.Heritage, choice.CultureName);
+            Program.Logger.Debug($"CultureMappingPopup: override '{cultureName}/{failure.Heritage}' -> '{choice.CultureName}'.");
 
+            // "Don't ask again for this hybrid culture": remember for the rest of the session.
             if (checkBoxDontAskThisCulture.Checked)
-                CultureMappingOverrideStore.Set(cultureName, failure.Heritage, choice.CultureName);
+                _suppressedPairs.Add(PairKey(failure));
 
+            // "Don't ask again for any hybrid culture": apply this choice to every failure
+            // and suppress all future prompts this session.
             if (checkBoxDontAskAny.Checked)
             {
+                _suppressAll = true;
                 foreach (var other in _failures)
                 {
                     string otherName = string.IsNullOrEmpty(other.CultureName) ? other.CultureId : other.CultureName;
@@ -241,6 +287,7 @@ namespace CrusaderWars.client
 
         private void buttonCancel_Click(object? sender, EventArgs e)
         {
+            Program.Logger.Debug("CultureMappingPopup: cancelled — no overrides written.");
             DialogResult = DialogResult.Cancel;
             Close();
         }

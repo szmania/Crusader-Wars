@@ -4207,6 +4207,17 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 }
                 Program.Logger.Debug($"LaunchAutoFixer: Read {attackerArmies.Count} attacker and {defenderArmies.Count} defender armies.");
 
+                // Post-crash path: prompt for culture mapping overrides before the tool opens.
+                if (ModOptions.GetHybridCulturePopup())
+                {
+                    var cultureFailures = unit_mapper.CultureMappingService.GetPendingFailures();
+                    if (cultureFailures.Any())
+                    {
+                        Program.Logger.Debug($"LaunchAutoFixer: {cultureFailures.Count} culture mapping failure(s) pending. Showing CultureMappingPopup.");
+                        CultureMappingPopup.ShowDialog(cultureFailures, unit_mapper.UnitMappers_BETA.GetLoadedUnitMapperPath() ?? string.Empty);
+                    }
+                }
+
 
                 // 2. Set army sides and collect data
                 BattleFile.SetArmiesSides(attackerArmies, defenderArmies);
@@ -4344,6 +4355,17 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                     return false;
                 }
                 Program.Logger.Debug($"LaunchDeploymentZoneEditor: Loaded unit mapper '{UnitMappers_BETA.GetLoadedUnitMapperName()}' for playthrough '{selectedPlaythrough}'.");
+
+                // Post-crash path: prompt for culture mapping overrides before the tool opens.
+                if (ModOptions.GetHybridCulturePopup())
+                {
+                    var cultureFailures = unit_mapper.CultureMappingService.GetPendingFailures();
+                    if (cultureFailures.Any())
+                    {
+                        Program.Logger.Debug($"LaunchDeploymentZoneEditor: {cultureFailures.Count} culture mapping failure(s) pending. Showing CultureMappingPopup.");
+                        CultureMappingPopup.ShowDialog(cultureFailures, unit_mapper.UnitMappers_BETA.GetLoadedUnitMapperPath() ?? string.Empty);
+                    }
+                }
 
 
                 // Read armies to get total soldier count for map size calculation

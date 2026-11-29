@@ -82,8 +82,7 @@ namespace CrusaderWars.client
             //
             this.listBoxCultures.Location = new System.Drawing.Point(290, 125);
             this.listBoxCultures.Size = new System.Drawing.Size(282, 160);
-            this.listBoxCultures.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
-            this.listBoxCultures.ItemHeight = 18;
+            this.listBoxCultures.HorizontalScrollbar = true;
             //
             // checkBoxDontAskThisCulture
             //

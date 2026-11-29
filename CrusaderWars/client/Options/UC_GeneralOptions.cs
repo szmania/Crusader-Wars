@@ -45,6 +45,7 @@ namespace CrusaderWars.client
         public string GetShowPostBattleReport() => OptionSelection_ShowPostBattleReport.SelectedItem?.ToString() ?? "Enabled";
         [SupportedOSPlatform("windows")]
         public string GetSendAnonymousTelemetry() => OptionSelection_SendTelemetry.SelectedItem?.ToString() ?? "Enabled";
+        public string GetHybridCulturePopup() => OptionSelection_HybridCulturePopup.SelectedItem?.ToString() ?? "Enabled";
 
         // Methods to set values of controls
         [SupportedOSPlatform("windows")]
@@ -71,5 +72,6 @@ namespace CrusaderWars.client
         public void SetShowPostBattleReport(string value) { OptionSelection_ShowPostBattleReport.SelectedItem = value; }
         [SupportedOSPlatform("windows")]
         public void SetSendAnonymousTelemetry(string value) { OptionSelection_SendTelemetry.SelectedItem = value; if (OptionSelection_SendTelemetry.SelectedItem == null) OptionSelection_SendTelemetry.SelectedIndex = 0; }
+        public void SetHybridCulturePopup(string value) { OptionSelection_HybridCulturePopup.SelectedItem = value; if (OptionSelection_HybridCulturePopup.SelectedItem == null) OptionSelection_HybridCulturePopup.SelectedIndex = 0; }
     }
 }
