@@ -169,6 +169,32 @@ namespace CrusaderWars.twbattle
                             }
                         }
                     }
+                    // Re-run unit key resolution for MAA units (levies are resolved at write time
+                    // in UnitsFile, so they already use the updated faction).
+                    var maaUnits = attacker_armies.Concat(defender_armies)
+                        .SelectMany(a => a.Units)
+                        .Where(u => u.GetRegimentType() == RegimentType.MenAtArms)
+                        .ToList();
+                    Armies_Functions.GetAllUnits_UnitKeys(maaUnits);
+                    // Re-generate garrison units with the updated faction. After
+                    // ExpandGarrisonArmies the army holds N distributed units all named
+                    // "Garrison", so sum them all and replace the whole set.
+                    foreach (var army in attacker_armies.Concat(defender_armies).Where(a => a.IsGarrisonArmy))
+                    {
+                        var garrisonUnits = army.Units.Where(u => u.GetName() == "Garrison").ToList();
+                        if (garrisonUnits.Any())
+                        {
+                            int totalSoldiers = garrisonUnits.Sum(u => u.GetSoldiers());
+                            Culture? culture = garrisonUnits.First().GetObjCulture();
+                            string heritage = garrisonUnits.First().GetHeritage();
+                            if (culture != null)
+                            {
+                                var newUnits = sieges.GarrisonGenerator.GenerateDistributedGarrisonUnits(totalSoldiers, culture, heritage);
+                                army.Units.RemoveAll(u => u.GetName() == "Garrison");
+                                army.Units.AddRange(newUnits);
+                            }
+                        }
+                    }
                     CultureMappingService.ClearFailures();
                 }
             }
