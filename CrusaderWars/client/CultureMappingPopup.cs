@@ -22,6 +22,10 @@ namespace CrusaderWars.client
 
         private readonly List<CultureMappingFailure> _failures;
         private readonly string _mapperPath;
+        // Tracks failures the user has explicitly swapped via the Swap button, keyed by
+        // PairKey (culture|heritage). OK skips these so the best-match selection cannot
+        // overwrite the user's chosen override.
+        private readonly HashSet<string> _swappedKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         private CultureMappingPopup(List<CultureMappingFailure> failures, string mapperPath)
         {
@@ -349,10 +353,16 @@ namespace CrusaderWars.client
             CultureMappingOverrideStore.Set(cultureName, failure.Heritage, choice.Faction);
             Program.Logger.Debug($"CultureMappingPopup: override '{cultureName}/{failure.Heritage}' -> '{choice.CultureName}'.");
 
+            _swappedKeys.Add(PairKey(failure));
+
             int selectedIndex = listBoxFailures.SelectedIndex;
             LoadFailures();
-            if (selectedIndex >= 0 && selectedIndex < listBoxFailures.Items.Count)
-                listBoxFailures.SelectedIndex = selectedIndex;
+            listBoxFailures.Invalidate();
+
+            // Advance to the next failure (wrap to the first) so the user can swap through
+            // the list without re-selecting each row manually.
+            if (listBoxFailures.Items.Count > 0)
+                listBoxFailures.SelectedIndex = (selectedIndex + 1) % listBoxFailures.Items.Count;
         }
 
         // WinForms sends the mouse wheel to the focused control, so focus the list
@@ -365,7 +375,7 @@ namespace CrusaderWars.client
         {
             var failure = SelectedFailure;
             var choice = listBoxCultures.SelectedItem as CultureChoice;
-            if (failure != null && choice != null)
+            if (failure != null && choice != null && !_swappedKeys.Contains(PairKey(failure)))
                 ApplySelection(failure, choice);
 
             DialogResult = DialogResult.OK;
@@ -393,6 +403,29 @@ namespace CrusaderWars.client
                     CultureMappingOverrideStore.Set(otherName, other.Heritage, choice.Faction);
                 }
             }
+        }
+
+        private void listBoxFailures_DrawItem(object? sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= _failures.Count) return;
+
+            var failure = _failures[e.Index];
+            bool isSwapped = _swappedKeys.Contains(PairKey(failure));
+            bool isSelected = (e.State & DrawItemState.Selected) != 0;
+
+            e.DrawBackground();
+
+            Color textColor = isSwapped
+                ? (isSelected ? Color.LightGreen : Color.MediumSeaGreen)
+                : (isSelected ? SystemColors.HighlightText : listBoxFailures.ForeColor);
+
+            string text = listBoxFailures.Items[e.Index]?.ToString() ?? string.Empty;
+            using (var brush = new SolidBrush(textColor))
+            {
+                e.Graphics.DrawString(text, e.Font, brush, e.Bounds);
+            }
+
+            e.DrawFocusRectangle();
         }
 
         private void buttonCancel_Click(object? sender, EventArgs e)
