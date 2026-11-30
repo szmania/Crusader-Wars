@@ -59,10 +59,13 @@ namespace CrusaderWars.client
             // listBoxFailures
             //
             this.listBoxFailures.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left)));
+            this.listBoxFailures.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.listBoxFailures.ItemHeight = 15;
             this.listBoxFailures.Location = new System.Drawing.Point(12, 75);
             this.listBoxFailures.Size = new System.Drawing.Size(360, 380);
             this.listBoxFailures.SelectedIndexChanged += new System.EventHandler(this.listBoxFailures_SelectedIndexChanged);
             this.listBoxFailures.MouseEnter += new System.EventHandler(this.listBoxFailures_MouseEnter);
+            this.listBoxFailures.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.listBoxFailures_DrawItem);
             //
             // labelSearch
             //
