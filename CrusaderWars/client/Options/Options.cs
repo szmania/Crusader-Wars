@@ -190,11 +190,23 @@ namespace CrusaderWars
                 AttilaModManager.SetControlReference(ModManager);
                 AttilaModManager.ReadInstalledModsAndPopulateModManager();
             }
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.VAR_rome2_path))
+            {
+                Program.Logger.Debug("Rome 2 path found. Initializing Rome 2 mod manager...");
+                AttilaModManager.SetControlReference(ModManagerRome2, "rome_2");
+                AttilaModManager.ReadInstalledModsAndPopulateModManager("rome_2");
+            }
+            // Hide the tab for any game whose path is not configured.
+            if (string.IsNullOrEmpty(Properties.Settings.Default.VAR_attila_path) && ModManagerTabControl.TabPages.Contains(tabPageAttila))
+                ModManagerTabControl.TabPages.Remove(tabPageAttila);
+            if (string.IsNullOrEmpty(Properties.Settings.Default.VAR_rome2_path) && ModManagerTabControl.TabPages.Contains(tabPageRome2))
+                ModManagerTabControl.TabPages.Remove(tabPageRome2);
+
             Program.Logger.Debug("Options form loaded.");
 
             // Set initial state for Mod Manager (expanded by default)
             _isModManagerExpanded = true; // Explicitly set to true for default expanded state
-            panel1.Visible = _isModManagerExpanded;
+            ModManagerTabControl.Visible = _isModManagerExpanded;
             toggleModManagerButton.Text = "Mod Manager [?]";
             ToolTip_Options.SetToolTip(toggleModManagerButton, "Click to collapse the Mod Manager. This section shows optional mods.");
 
@@ -988,6 +1000,12 @@ private void Rome2Btn_Click(object sender, EventArgs e)
                 Properties.Settings.Default.Save();
             }
 
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.VAR_rome2_path))
+            {
+                AttilaModManager.SetControlReference(ModManagerRome2, "rome_2");
+                AttilaModManager.ReadInstalledModsAndPopulateModManager("rome_2");
+            }
+
             Status_Refresh();
         }
 
@@ -1093,6 +1111,12 @@ Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__
             {
                 AttilaModManager.SetControlReference(ModManager);
                 AttilaModManager.ReadInstalledModsAndPopulateModManager();
+            }
+
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.VAR_rome2_path))
+            {
+                AttilaModManager.SetControlReference(ModManagerRome2, "rome_2");
+                AttilaModManager.ReadInstalledModsAndPopulateModManager("rome_2");
             }
 
             Status_Refresh();
@@ -1396,29 +1420,37 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
          *##############################################
          */
 
+        // Both grids (ModManager and ModManagerRome2) share these handlers; the sender
+        // tells us which game's mod list to update.
+        private static string GameTypeForGrid(DataGridView? grid) =>
+            grid != null && grid.Name == "ModManagerRome2" ? "rome_2" : "attila";
+
         private void ModManager_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.ColumnIndex == ModManager.Columns[0].Index && e.RowIndex != -1)
+            var grid = sender as DataGridView;
+            if (grid == null) return;
+            if (e.ColumnIndex == grid.Columns[0].Index && e.RowIndex != -1)
             {
-                int rowIndex = e.RowIndex;
-                AttilaModManager.ChangeEnabledState(ModManager.Rows[rowIndex]);
+                AttilaModManager.ChangeEnabledState(grid.Rows[e.RowIndex], GameTypeForGrid(grid));
             }
         }
         private void ModManager_CellMouseUp(object sender, DataGridViewCellMouseEventArgs e)
         {
             // End of edition on each click on column of checkbox
-            if (e.ColumnIndex == ModManager.Columns[0].Index && e.RowIndex != -1)
+            var grid = sender as DataGridView;
+            if (grid != null && e.ColumnIndex == grid.Columns[0].Index && e.RowIndex != -1)
             {
-                ModManager.EndEdit();
+                grid.EndEdit();
             }
         }
 
         private void ModManager_CellMouseDoubleClick(object sender, DataGridViewCellMouseEventArgs e)
         {
             // End of edition on each click on column of checkbox
-            if (e.ColumnIndex == ModManager.Columns[0].Index && e.RowIndex != -1)
+            var grid = sender as DataGridView;
+            if (grid != null && e.ColumnIndex == grid.Columns[0].Index && e.RowIndex != -1)
             {
-                ModManager.EndEdit();
+                grid.EndEdit();
             }
         }
 
@@ -1428,9 +1460,11 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             var originalAnchor = this.TableLayoutModManager.Anchor;
             this.TableLayoutModManager.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 
-            int panelHeight = panel1.Height;
+            // Measure the TabControl (the control actually shown/hidden), not panel1:
+            // panel1 is nested inside tabPageAttila, so its height collapses when hidden.
+            int panelHeight = ModManagerTabControl.Height;
             _isModManagerExpanded = !_isModManagerExpanded;
-            panel1.Visible = _isModManagerExpanded;
+            ModManagerTabControl.Visible = _isModManagerExpanded;
 
             if (_isModManagerExpanded)
             {
@@ -2101,6 +2135,12 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             {
                 Program.Logger.Debug("Saving active mods...");
                 AttilaModManager.SaveActiveMods();
+            }
+
+            if (!string.IsNullOrEmpty(Properties.Settings.Default.VAR_rome2_path))
+            {
+                Program.Logger.Debug("Saving active Rome 2 mods...");
+                AttilaModManager.SaveActiveMods("rome_2");
             }
 
             this.Dispose(); // Dispose resources

@@ -68,12 +68,46 @@ namespace CrusaderWars.mod_manager
     [SupportedOSPlatform("windows")]
     public static class AttilaModManager
     {
-        static DataGridView? ModManagerControl { get; set; }
-        static List<Mod> ModsPaths { get; set; } = new List<Mod>();
+        // Per-game state. The Options window shows one grid per Total War game, so the
+        // installed-mod list, the grid reference and the saved "active mods" file are all
+        // keyed by game type instead of being one shared static.
+        static readonly Dictionary<string, List<Mod>> ModsPathsByGame = new Dictionary<string, List<Mod>>(StringComparer.OrdinalIgnoreCase);
+        static readonly Dictionary<string, DataGridView?> ModManagerControls = new Dictionary<string, DataGridView?>(StringComparer.OrdinalIgnoreCase);
 
-        public static void SetControlReference(DataGridView dataGrid)
+        // The game whose state the parameterless internal helpers operate on. Every public
+        // entry point sets this first, so the existing ModsPaths / ModManagerControl usages
+        // below keep working without threading gameType through every private method.
+        static string _currentGameType = "attila";
+
+        static List<Mod> ModsPaths
         {
-            ModManagerControl = dataGrid;
+            get => GetModsPaths(_currentGameType);
+            set => ModsPathsByGame[_currentGameType] = value;
+        }
+
+        static DataGridView? ModManagerControl =>
+            ModManagerControls.TryGetValue(_currentGameType, out var grid) ? grid : null;
+
+        static List<Mod> GetModsPaths(string gameType)
+        {
+            if (!ModsPathsByGame.TryGetValue(gameType, out var list))
+            {
+                list = new List<Mod>();
+                ModsPathsByGame[gameType] = list;
+            }
+            return list;
+        }
+
+        // Attila keeps the historical filename so existing users keep their saved selection;
+        // Rome 2 gets its own file so the two games never overwrite each other.
+        static string GetActiveModsFilePath(string gameType) =>
+            gameType == "rome_2"
+                ? @".\data\mod_manager\active_mods_rome_2.txt"
+                : @".\data\mod_manager\active_mods.txt";
+
+        public static void SetControlReference(DataGridView dataGrid, string gameType = "attila")
+        {
+            ModManagerControls[gameType] = dataGrid;
         }
 
         [SupportedOSPlatform("windows")]
@@ -127,8 +161,9 @@ namespace CrusaderWars.mod_manager
         }
 
         [SupportedOSPlatform("windows")]
-        public static void SetLoadingRequiredMods(List<string> requiredMods)
+public static void SetLoadingRequiredMods(List<string> requiredMods, string gameType = "attila")
         {
+            _currentGameType = gameType; // flag the freshly populated list for this game
             // Reset all mods' loading required status before setting new ones
             foreach (var mod in ModsPaths)
             {
@@ -173,8 +208,9 @@ namespace CrusaderWars.mod_manager
         }
 
         [SupportedOSPlatform("windows")]
-        public static void CreateUserModsFile(string gameType = "attila")
+public static void CreateUserModsFile(string gameType = "attila")
         {
+            _currentGameType = gameType; // write this game's used_mods file from its own mod list
             var gameService = games.GameServiceFactory.GetGameService(gameType);
             Program.Logger.Debug($"Creating user mods file for {gameType}...");
             // CREATE ESSENTIAL FILE TO OPEN THE GAME AUTOMATICALLY
@@ -261,8 +297,9 @@ namespace CrusaderWars.mod_manager
             }
         }
         [SupportedOSPlatform("windows")]
-        public static void ReadInstalledMods(string gameType = "attila")
+public static void ReadInstalledMods(string gameType = "attila")
         {
+            _currentGameType = gameType; // route the ModsPaths / ModManagerControl helpers at this game
             var gameService = games.GameServiceFactory.GetGameService(gameType);
             Program.Logger.Debug($"Reading installed {gameType} mods...");
             string data_folder_path = gameService.GetModDataPath();
@@ -340,6 +377,7 @@ namespace CrusaderWars.mod_manager
             Bitmap? dataImg = LoadBitmapWithReducedSize(@".\data\mod_manager\folder.png");
             if (ModManagerControl != null)
             {
+                ModManagerControl.Rows.Clear(); // repopulating (e.g. after a path change) must not duplicate rows
                 foreach (var mod in ModsPaths)
                 {
                     // Line 82 - Add null check
@@ -401,10 +439,12 @@ namespace CrusaderWars.mod_manager
                 mod.DisposeThumbnail();
             }
         }
+
         [SupportedOSPlatform("windows")]
-        public static void SaveActiveMods()
+        public static void SaveActiveMods(string gameType = "attila")
         {
-            string activeModsPath = @".\data\mod_manager\active_mods.txt";
+            _currentGameType = gameType; // persist this game's enabled mods to its own file
+            string activeModsPath = GetActiveModsFilePath(gameType);
             Directory.CreateDirectory(Path.GetDirectoryName(activeModsPath)!); // Ensure the folder exists before writing
             var activeMods = ModsPaths.Where(mod => mod.IsEnabled()).Select(x => x.GetName()).ToArray();
             File.WriteAllLines(activeModsPath, activeMods);
@@ -412,7 +452,7 @@ namespace CrusaderWars.mod_manager
         }
 
         [SupportedOSPlatform("windows")]
-        public static void ChangeEnabledState(DataGridViewRow row)
+        public static void ChangeEnabledState(DataGridViewRow row, string gameType = "attila")
         {
             string? stringValue = row.Cells[0].Value?.ToString();
             bool value = string.Equals(stringValue, "True", StringComparison.OrdinalIgnoreCase) || string.Equals(stringValue, "Active", StringComparison.OrdinalIgnoreCase);
@@ -421,14 +461,14 @@ namespace CrusaderWars.mod_manager
 
             if (name != null)
             {
-                ModsPaths.FirstOrDefault(x => x.GetName() == name)?.ChangeEnabledState(value);
+                GetModsPaths(gameType).FirstOrDefault(x => x.GetName() == name)?.ChangeEnabledState(value);
             }
         }
 
         [SupportedOSPlatform("windows")]
         static void SetActiveMods()
         {
-            string activeModsPath = @".\data\mod_manager\active_mods.txt";
+            string activeModsPath = GetActiveModsFilePath(_currentGameType);
             if (!File.Exists(activeModsPath))
             {
                 // First run or fresh install: no saved active mods yet, so leave all mods disabled.
