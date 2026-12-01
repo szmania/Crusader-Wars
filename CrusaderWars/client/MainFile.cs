@@ -2419,7 +2419,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                 var requiredMods = SetPlaythrough(); // resolves _gameType and returns required mods (applied after ReadInstalledMods — see §17.4)
                                 Program.Logger.Debug($"Reading installed mods for game type: {_gameType}...");
                                 AttilaModManager.ReadInstalledMods(_gameType);
-                                AttilaModManager.SetLoadingRequiredMods(requiredMods); // must run AFTER ReadInstalledMods so it flags the freshly populated ModsPaths (chicken-and-egg fix, §17)
+                                AttilaModManager.SetLoadingRequiredMods(requiredMods, _gameType); // must run AFTER ReadInstalledMods so it flags the freshly populated ModsPaths (chicken-and-egg fix, §17)
                                 UpdateLoadingScreenUnitMapperMessage(UnitMappers_BETA.GetLoadedUnitMapperString(_gameType));
                                 Program.Logger.Debug($"Creating user mods file for game type: {_gameType}...");
                                 AttilaModManager.CreateUserModsFile(_gameType);
@@ -2793,7 +2793,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 // ReadInstalledMods so it flags the freshly populated ModsPaths (§17).
                 var requiredMods = SetPlaythrough(); // resolves _gameType and returns required mods
                 AttilaModManager.ReadInstalledMods(_gameType);
-                AttilaModManager.SetLoadingRequiredMods(requiredMods); // must run AFTER ReadInstalledMods so it flags the freshly populated ModsPaths (chicken-and-egg fix, §17)
+                AttilaModManager.SetLoadingRequiredMods(requiredMods, _gameType); // must run AFTER ReadInstalledMods so it flags the freshly populated ModsPaths (chicken-and-egg fix, §17)
                 AttilaModManager.CreateUserModsFile(_gameType);
                 Program.Logger.Debug($"Continued battle using game type: {_gameType}");
 
