@@ -457,11 +457,15 @@
             //
             // panel1
             //
-            this.panel1.BackColor = System.Drawing.Color.Transparent;
+this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.panel1.Controls.Add(this.ModManager);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(3, 24);
             this.panel1.Name = "panel1";
-            this.panel1.Padding = new System.Windows.Forms.Padding(20, 0, 20, 5);
+            // Zero padding + Dock=Fill so the Attila grid sits flush inside its tab page
+            // exactly like ModManagerRome2 (docked directly in its tab page). The old
+            // 20px side padding made the Attila grid visibly narrower than Rome 2's.
+            this.panel1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.panel1.Size = new System.Drawing.Size(715, 261);
             this.panel1.TabIndex = 31;
             //
@@ -499,6 +503,7 @@
             this.ModManagerRome2.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.ModManagerRome2.Size = new System.Drawing.Size(831, 256);
             this.ModManagerRome2.TabIndex = 31;
+            this.ModManagerRome2.BackgroundColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.ModManagerRome2.CellMouseDoubleClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.ModManager_CellMouseDoubleClick);
             this.ModManagerRome2.CellMouseUp += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.ModManager_CellMouseUp);
             this.ModManagerRome2.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.ModManager_CellValueChanged);
@@ -508,22 +513,26 @@
             this.tabPageAttila.Controls.Add(this.panel1);
             this.tabPageAttila.Location = new System.Drawing.Point(4, 22);
             this.tabPageAttila.Name = "tabPageAttila";
-            this.tabPageAttila.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPageAttila.Size = new System.Drawing.Size(831, 256);
+            this.tabPageAttila.Padding = new System.Windows.Forms.Padding(6);
+            this.tabPageAttila.Size = new System.Drawing.Size(850, 270);
             this.tabPageAttila.TabIndex = 0;
-            this.tabPageAttila.Text = "Attila Mod Manager";
-            this.tabPageAttila.UseVisualStyleBackColor = true;
+this.tabPageAttila.Text = "Attila Mod Manager";
+            // UseVisualStyleBackColor must be false, otherwise WinForms paints the light
+            // visual-style page background and ignores BackColor.
+            this.tabPageAttila.UseVisualStyleBackColor = false;
+            this.tabPageAttila.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             //
             // tabPageRome2
             //
             this.tabPageRome2.Controls.Add(this.ModManagerRome2);
             this.tabPageRome2.Location = new System.Drawing.Point(4, 22);
             this.tabPageRome2.Name = "tabPageRome2";
-            this.tabPageRome2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPageRome2.Size = new System.Drawing.Size(831, 256);
+            this.tabPageRome2.Padding = new System.Windows.Forms.Padding(6);
+            this.tabPageRome2.Size = new System.Drawing.Size(850, 270);
             this.tabPageRome2.TabIndex = 1;
-            this.tabPageRome2.Text = "Rome 2 Mod Manager";
-            this.tabPageRome2.UseVisualStyleBackColor = true;
+this.tabPageRome2.Text = "Rome 2 Mod Manager";
+            this.tabPageRome2.UseVisualStyleBackColor = false;
+            this.tabPageRome2.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             //
             // ModManagerTabControl
             //
@@ -535,6 +544,15 @@
             this.ModManagerTabControl.SelectedIndex = 0;
             this.ModManagerTabControl.Size = new System.Drawing.Size(715, 261);
             this.ModManagerTabControl.TabIndex = 32;
+            this.ModManagerTabControl.DrawMode = System.Windows.Forms.TabDrawMode.OwnerDrawFixed;
+            this.ModManagerTabControl.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.ModManagerTabControl_DrawItem);
+// Fixed, larger tab headers: OwnerDrawFixed without an explicit ItemSize falls
+            // back to a small default that clips the "Attila/Rome 2 Mod Manager" labels.
+            this.ModManagerTabControl.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            this.ModManagerTabControl.ItemSize = new System.Drawing.Size(230, 36);
+            // Repaint the grids when switching tabs: without this, fragments of the
+            // previously shown page (including its mod images) can stay visible.
+            this.ModManagerTabControl.SelectedIndexChanged += new System.EventHandler(this.ModManagerTabControl_SelectedIndexChanged);
 
             // Rome 2 column definitions (mirror the Attila columns above)
             //
@@ -584,8 +602,10 @@
             this.UMpanel.Location = new System.Drawing.Point(3, 64);
             this.UMpanel.Name = "UMpanel";
             this.UMpanel.Size = new System.Drawing.Size(890, 225);
-this.UMpanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.UMpanel.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.UMpanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+// 4px padding gives the UC_UnitMapper yellow pulse border breathing room so its
+            // 3px stroke is not flush against (and clipped by) the panel edge.
+            this.UMpanel.Padding = new System.Windows.Forms.Padding(4);
             this.UMpanel.TabIndex = 32;
             //
             // flowLayoutPanel2
@@ -599,7 +619,7 @@ this.UMpanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flowLayoutPanel2.Controls.Add(this.Btn_CustomTab);
             this.flowLayoutPanel2.Location = new System.Drawing.Point(3, 24);
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
-this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flowLayoutPanel2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.flowLayoutPanel2.Size = new System.Drawing.Size(890, 34);
             this.flowLayoutPanel2.TabIndex = 33;
@@ -800,13 +820,17 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             this.TableLayoutModManager.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.TableLayoutModManager.Controls.Add(this.ModManagerTabControl, 0, 1);
             this.TableLayoutModManager.Controls.Add(this.toggleModManagerButton, 0, 0);
-            this.TableLayoutModManager.Location = new System.Drawing.Point(0, 680); // Moved up 20px for better visual spacing above the Mod Manager label
+this.TableLayoutModManager.Location = new System.Drawing.Point(20, 680); // Aligned with Playthroughs panel at x=20
             this.TableLayoutModManager.Name = "TableLayoutModManager";
             this.TableLayoutModManager.RowCount = 2;
             this.TableLayoutModManager.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
             this.TableLayoutModManager.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.TableLayoutModManager.Size = new System.Drawing.Size(715, 279);
-            this.TableLayoutModManager.TabIndex = 0;
+this.TableLayoutModManager.TabIndex = 0;
+            this.TableLayoutModManager.Paint += new System.Windows.Forms.PaintEventHandler(this.TableLayoutModManager_Paint);
+            // 4px padding keeps the red pulse border stroke visible: the Dock=Fill
+            // ModManagerTabControl in row 1 would otherwise paint over the border.
+            this.TableLayoutModManager.Padding = new System.Windows.Forms.Padding(4);
             //
             // TableLayoutSystem
             //
@@ -915,7 +939,11 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             // AutoSize playthrough section above it. At 1000 the Mod Manager top was pinned at
             // y=700 while the playthrough panel reached y~724, so the playthrough panel (higher
             // z-order) painted over the "Mod Manager" label. 40px extra clears the overlap.
-            this.ClientSize = new System.Drawing.Size(1530, 1040);
+// 1080 (was 1040): extra 40px of vertical budget between the AutoSize Playthroughs
+            // section and the bottom-anchored Mod Manager. Dynamic playthrough tabs added to
+            // flowLayoutPanel2 grow the Playthroughs section downward; without headroom its
+            // higher z-order panel paints over the "Mod Manager" toggle button.
+            this.ClientSize = new System.Drawing.Size(1530, 1080);
             this.Controls.Add(this.TableLayoutModManager);
             this.Controls.Add(this.TableLayoutPlaythroughs);
             this.Controls.Add(this.TableLayoutSettings);
@@ -955,7 +983,7 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             this.PerformLayout();
 
             this.AutoScroll = true;
-this.AutoScrollMinSize = new System.Drawing.Size(1530, 1040);
+this.AutoScrollMinSize = new System.Drawing.Size(1530, 1080);
 
         }
 

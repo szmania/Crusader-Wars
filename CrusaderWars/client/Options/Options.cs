@@ -93,6 +93,7 @@ namespace CrusaderWars
             else
             {
                 TableLayoutPlaythroughs.Invalidate();
+                TableLayoutModManager.Invalidate();
             }
         }
 
@@ -1454,6 +1455,40 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             }
         }
 
+        /// <summary>
+        /// Owner-draws the Mod Manager tab headers to match the dark theme: dark
+        /// background, white Paradox King Script text, active brown highlight.
+        /// </summary>
+
+        private void ModManagerTabControl_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= ModManagerTabControl.TabPages.Count) return;
+
+            bool selected = (e.State & DrawItemState.Selected) == DrawItemState.Selected;
+            Color backColor = selected ? System.Drawing.Color.FromArgb(128, 53, 0) : System.Drawing.Color.FromArgb(37, 37, 37);
+            Color foreColor = selected ? System.Drawing.Color.White : System.Drawing.Color.FromArgb(200, 200, 200);
+
+            using (var brush = new SolidBrush(backColor))
+            {
+                e.Graphics.FillRectangle(brush, e.Bounds);
+            }
+            TextRenderer.DrawText(e.Graphics, ModManagerTabControl.TabPages[e.Index].Text,
+                new Font("Paradox King Script", 9.75F), e.Bounds, foreColor,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+
+/// <summary>
+        /// Forces a full repaint of both mod grids when the user switches tabs. Without
+        /// this, fragments of the previously shown page (including its mod images) can
+        /// remain visible on the newly selected page — a classic stale-paint artifact of
+        /// the WinForms TabControl with owner-drawn headers.
+        /// </summary>
+        private void ModManagerTabControl_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            ModManager?.Invalidate();
+            ModManagerRome2?.Invalidate();
+        }
+
         private void toggleModManagerButton_Click(object sender, EventArgs e)
         {
             this.SuspendLayout();
@@ -2011,6 +2046,21 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 using (Pen pen = new Pen(pulseColor, 3))
                 {
                     e.Graphics.DrawRectangle(pen, 0, 0, control.ClientSize.Width - 1, control.ClientSize.Height - 1);
+                }
+            }
+        }
+
+
+        private void TableLayoutModManager_Paint(object sender, PaintEventArgs e)
+        {
+            if (_isPulsing)
+            {
+                Control control = (Control)sender;
+                Color pulseColor = _pulseState ? Color.FromArgb(255, 80, 80) : Color.FromArgb(180, 30, 30);
+                using (Pen pen = new Pen(pulseColor, 3))
+                {
+                    // Inset by half pen width (1.5px) to prevent clipping
+                    e.Graphics.DrawRectangle(pen, 1, 1, control.ClientSize.Width - 3, control.ClientSize.Height - 3);
                 }
             }
         }
