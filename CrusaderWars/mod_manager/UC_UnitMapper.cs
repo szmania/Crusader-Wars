@@ -302,7 +302,8 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                 Color pulseColor = _pulseState ? Color.FromArgb(100, 255, 255, 0) : Color.FromArgb(200, 255, 215, 0); // Yellowish pulse
                 using (Pen pen = new Pen(pulseColor, 3))
                 {
-                    e.Graphics.DrawRectangle(pen, 0, 0, this.ClientSize.Width - 1, this.ClientSize.Height - 1);
+                    // Inset by half pen width (1.5px) to prevent clipping
+                    e.Graphics.DrawRectangle(pen, 1, 1, this.ClientSize.Width - 3, this.ClientSize.Height - 3);
                 }
             }
         }
