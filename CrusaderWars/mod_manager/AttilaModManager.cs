@@ -134,7 +134,7 @@ namespace CrusaderWars.mod_manager
                                     // Also mark submod packs as "required" so they are hidden from the optional list
                                     if (modNode.Name == "Mod")
                                     {
-                                        ModsPaths.FirstOrDefault(x => x.GetName() == modNode.InnerText)?.IsRequiredMod(true);
+                                        ModsPaths.FirstOrDefault(x => string.Equals(x.GetName(), modNode.InnerText, StringComparison.OrdinalIgnoreCase))?.IsRequiredMod(true);
                                     }
                                     else if (modNode.Name == "Submod")
                                     {
@@ -142,7 +142,7 @@ namespace CrusaderWars.mod_manager
                                         {
                                             if (submod_modNode.Name == "Mod")
                                             {
-                                                ModsPaths.FirstOrDefault(x => x.GetName() == submod_modNode.InnerText)?.IsRequiredMod(true);
+                                                ModsPaths.FirstOrDefault(x => string.Equals(x.GetName(), submod_modNode.InnerText, StringComparison.OrdinalIgnoreCase))?.IsRequiredMod(true);
                                             }
                                         }
                                     }
@@ -320,7 +320,10 @@ public static void ReadInstalledMods(string gameType = "attila")
                     }
                     else
                     {
-                        ModsPaths.Add(new Mod(false, LoadBitmapWithReducedSize(@".\data\mod_manager\noimage.png"), fileName, ModLocalization.Data, file));
+                        // Prefer a .png matching the .pack base name in the data folder; fall back to the placeholder.
+                        string pngCandidate = Path.ChangeExtension(file, ".png");
+                        string dataThumb = File.Exists(pngCandidate) ? pngCandidate : @".\data\mod_manager\noimage.png";
+                        ModsPaths.Add(new Mod(false, LoadBitmapWithReducedSize(dataThumb), fileName, ModLocalization.Data, file));
                     }
                 }
             }
@@ -380,6 +383,9 @@ public static void ReadInstalledMods(string gameType = "attila")
                 ModManagerControl.Rows.Clear(); // repopulating (e.g. after a path change) must not duplicate rows
                 foreach (var mod in ModsPaths)
                 {
+                    // Required mods (declared in Mods.xml) are always loaded by the playthrough;
+                    // hide them from the optional grid so users cannot toggle them.
+                    if (mod.IsRequiredMod()) continue;
                     // Line 82 - Add null check
                     {
                         object[] rowData = new object[] { // Changed from object?[] to object[]
