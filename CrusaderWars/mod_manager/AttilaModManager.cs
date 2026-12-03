@@ -505,7 +505,9 @@ public static void ReadInstalledMods(string gameType = "attila")
             "models2.pack", "models3.pack", "movies.pack", "music.pack",
             "music_en_shared_rome2.pack", "slavs.pack", "sound.pack", "terrain.pack",
             "terrain2.pack", "tiles.pack", "tiles2.pack", "tiles3.pack",
-            "tiles4.pack", "blood.pack"
+            "tiles4.pack", "blood.pack",
+            // Always loaded by the app (written first in used_mods_cc.txt), so hide it from the optional grid.
+            "CrusaderConflicts.pack"
         };
 
         // Rome 2 base packs share the Warscape naming conventions (data_rome2.pack, etc.).
@@ -519,7 +521,9 @@ public static void ReadInstalledMods(string gameType = "attila")
             "movies.pack", "movies_rome2.pack", "music.pack", "music_en_shared_rome2.pack", "music_rome2.pack",
             "punic.pack", "sound.pack", "sound_rome2.pack", "terrain.pack", "terrain_rome2.pack", "terrain2.pack",
             "terrain2_rome2.pack", "terrain3_rome2.pack", "tiles.pack", "tiles_rome2.pack", "tiles2.pack",
-            "tiles2_rome2.pack", "tiles3.pack", "tiles3_rome2.pack", "tiles4.pack", "tiles4_rome2.pack"
+            "tiles2_rome2.pack", "tiles3.pack", "tiles3_rome2.pack", "tiles4.pack", "tiles4_rome2.pack",
+            // Always loaded by the app (written first in used_mods_cc.txt), so hide it from the optional grid.
+            "CrusaderConflicts.pack"
         };
 
         private static bool IsBaseGamePack(string fileName, string gameType)
