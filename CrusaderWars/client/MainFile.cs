@@ -811,7 +811,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
 
             Program.Logger.Debug("Form1_Load complete.");
 
-            ShowOneTimeNotifications();
+            await ShowOneTimeNotifications();
         }
 
         /// <summary>
@@ -1420,7 +1420,30 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             }
         }
 
-        private void ShowOneTimeNotifications()
+        /// <summary>
+        /// Strips common markdown syntax (headers, bold, bullets) so raw markdown
+        /// from GitHub release bodies reads cleanly in a plain WinForms Label.
+        /// </summary>
+        private static string CleanupMarkdown(string? text)
+        {
+            if (string.IsNullOrWhiteSpace(text)) return string.Empty;
+
+            var sb = new StringBuilder();
+            foreach (string rawLine in text.Replace("\r\n", "\n").Split('\n'))
+            {
+                string line = rawLine;
+                // Strip leading header markers (##, ###, etc.)
+                line = System.Text.RegularExpressions.Regex.Replace(line, @"^\s*#{1,6}\s*", "");
+                // Strip leading bullet markers (*, -, +) but keep the text
+                line = System.Text.RegularExpressions.Regex.Replace(line, @"^\s*[*\-+]\s+", "• ");
+                // Strip bold/italic markers
+                line = line.Replace("**", "").Replace("__", "");
+                sb.AppendLine(line.TrimEnd());
+            }
+            return sb.ToString().Trim();
+        }
+
+        private async Task ShowOneTimeNotifications()
         {
             // Get current versions
             Version currentAppVersion = ParseVersionString(_appVersion, "Current App");
@@ -1433,109 +1456,139 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             bool newAppVersionDetected = currentAppVersion > lastNotifiedAppVersion;
             bool newUMVersionDetected = currentUMVersion > lastNotifiedUMVersion;
 
-            // Compare versions
-            if (newAppVersionDetected || newUMVersionDetected)
-            {
-                if (newAppVersionDetected) Program.Logger.Debug($"New application version detected ({currentAppVersion} > {lastNotifiedAppVersion}).");
-                if (newUMVersionDetected) Program.Logger.Debug($"New unit mapper version detected ({currentUMVersion} > {lastNotifiedUMVersion}).");
-                Program.Logger.Debug("Displaying update notification.");
-
-                // Create a custom form for the notification
-                using (Form notificationForm = new Form())
-                {
-                    notificationForm.Text = "Crusader Conflicts: Latest Updates";
-                    notificationForm.ClientSize = new Size(550, 500);
-                    notificationForm.FormBorderStyle = FormBorderStyle.FixedDialog;
-                    notificationForm.StartPosition = FormStartPosition.CenterParent;
-                    notificationForm.MaximizeBox = false;
-                    notificationForm.MinimizeBox = false;
-                    notificationForm.ShowInTaskbar = false;
-                    notificationForm.Icon = this.Icon;
-
-                    // Panel for the button at the bottom
-                    Panel bottomPanel = new Panel
-                    {
-                        Dock = DockStyle.Bottom,
-                        Height = 50,
-                    };
-                    notificationForm.Controls.Add(bottomPanel);
-
-                    // Panel for the scrollable content, fills the rest of the space
-                    Panel scrollPanel = new Panel
-                    {
-                        Dock = DockStyle.Fill,
-                        AutoScroll = true,
-                        Padding = new Padding(10)
-                    };
-                    notificationForm.Controls.Add(scrollPanel);
-
-                    Label messageLabel = new Label
-                    {
-                        Text = "Custom Mapper Playthroughs!\n\n" +
-                               "• New Custom Mapper playthroughs supported, including Mapper file validation, Custom mapper submod support and the ability to maintain mulitple custom mappers at one time. Custom mappers will not be overwritten during mapper updates.\n" +
-                               "----------------------------------------------------------\n\n" +
-                               "Manual Unit Replacer Tool!\n\n" +
-                               "• New Manual Unit Replacer tool in the autofixer, giving players full control of army composition, after a crash.\n" +
-                               "----------------------------------------------------------\n\n" +
-                               "River, Strait, and Coastal Battles!\n\n" +
-                               "• Armies crossing rivers, straits, or fighting in coastal provinces will now battle on unique, immersive maps that reflect the terrain.\n" +
-                               "----------------------------------------------------------\n\n" +
-                               "Prisoners of War & Slain in Battle!\n\n" +
-                               "• Characters can now be slain or taken prisoner on the battlefield, with outcomes influenced by their prowess, traits, and the battle's result.\n",
-                        Font = new Font("Microsoft Sans Serif", 10f),
-                        AutoSize = true,
-                        MaximumSize = new Size(notificationForm.ClientSize.Width - 40, 0),
-                        Location = new Point(0, 0)
-                    };
-                    scrollPanel.Controls.Add(messageLabel);
-
-                    LinkLabel appLink = new LinkLabel
-                    {
-                        Text = "View App Release Notes",
-                        Font = new Font("Microsoft Sans Serif", 10f),
-                        AutoSize = true,
-                        Location = new Point(0, messageLabel.Bottom + 20)
-                    };
-                    appLink.LinkClicked += (s, e) => Process.Start(new ProcessStartInfo("https://github.com/szmania/Crusader-Wars/releases/latest") { UseShellExecute = true });
-                    scrollPanel.Controls.Add(appLink);
-
-                    LinkLabel mappersLink = new LinkLabel
-                    {
-                        Text = "View Mappers Release Notes",
-                        Font = new Font("Microsoft Sans Serif", 10f),
-                        AutoSize = true,
-                        Location = new Point(0, appLink.Bottom + 10)
-                    };
-                    mappersLink.LinkClicked += (s, e) => Process.Start(new ProcessStartInfo("https://github.com/szmania/CC-Mappers/releases/latest") { UseShellExecute = true });
-                    scrollPanel.Controls.Add(mappersLink);
-
-                    Button okButton = new Button
-                    {
-                        Text = "OK",
-                        DialogResult = DialogResult.OK,
-                        Size = new Size(100, 30),
-                        Location = new Point((bottomPanel.ClientSize.Width - 100) / 2, 10), // Centered in bottom panel
-                        Anchor = AnchorStyles.None // Let the panel handle positioning
-                    };
-                    bottomPanel.Controls.Add(okButton);
-                    notificationForm.AcceptButton = okButton;
-
-                    notificationForm.ShowDialog(this);
-                }
-
-                // Update both settings to the current versions
-                Properties.Settings.Default.LastNotifiedVersion = _appVersion.TrimStart('v');
-                Properties.Settings.Default.LastNotifiedUMVersion = _umVersion?.TrimStart('v') ?? "0.0.0"; // Added null-coalescing
-                Properties.Settings.Default.Save();
-                Program.Logger.Debug($"LastNotifiedVersion updated to: {Properties.Settings.Default.LastNotifiedVersion}");
-                Program.Logger.Debug($"LastNotifiedUMVersion updated to: {Properties.Settings.Default.LastNotifiedUMVersion}");
-            }
-            else
+            if (!newAppVersionDetected && !newUMVersionDetected)
             {
                 Program.Logger.Debug($"Application version ({currentAppVersion}) is not newer than last notified version ({lastNotifiedAppVersion}).");
                 Program.Logger.Debug($"Unit mapper version ({currentUMVersion}) is not newer than last notified version ({lastNotifiedUMVersion}).");
                 Program.Logger.Debug("Skipping update notification.");
+                return;
             }
+
+            if (newAppVersionDetected) Program.Logger.Debug($"New application version detected ({currentAppVersion} > {lastNotifiedAppVersion}).");
+            if (newUMVersionDetected) Program.Logger.Debug($"New unit mapper version detected ({currentUMVersion} > {lastNotifiedUMVersion}).");
+            Program.Logger.Debug("Displaying update notification.");
+
+            // Fetch release notes from GitHub for each newly-installed version.
+            string appReleaseUrl = "https://github.com/szmania/Crusader-Wars/releases/latest";
+            string mappersReleaseUrl = "https://github.com/szmania/CC-Mappers/releases/latest";
+            var messageParts = new List<string>();
+
+            if (newAppVersionDetected)
+            {
+                var (body, htmlUrl, releaseName) = await _updater.GetReleaseNotesForVersion(_appVersion, isUnitMapper: false);
+                if (!string.IsNullOrEmpty(htmlUrl)) appReleaseUrl = htmlUrl;
+
+                string header = !string.IsNullOrEmpty(releaseName) ? releaseName : $"Crusader Conflicts v{_appVersion.TrimStart('v')}";
+                string cleanedBody = CleanupMarkdown(body);
+                if (!string.IsNullOrEmpty(cleanedBody))
+                {
+                    messageParts.Add($"{header}\n\n{cleanedBody}");
+                }
+                else
+                {
+                    messageParts.Add($"{header}\n\nA new version of Crusader Conflicts has been installed. See the release notes online for details.");
+                }
+            }
+
+            if (newUMVersionDetected)
+            {
+                string umVer = _umVersion ?? "0.0.0";
+                var (body, htmlUrl, releaseName) = await _updater.GetReleaseNotesForVersion(umVer, isUnitMapper: true);
+                if (!string.IsNullOrEmpty(htmlUrl)) mappersReleaseUrl = htmlUrl;
+
+                string header = !string.IsNullOrEmpty(releaseName) ? releaseName : $"Unit Mappers v{umVer.TrimStart('v')}";
+                string cleanedBody = CleanupMarkdown(body);
+                if (!string.IsNullOrEmpty(cleanedBody))
+                {
+                    messageParts.Add($"{header}\n\n{cleanedBody}");
+                }
+                else
+                {
+                    messageParts.Add($"{header}\n\nA new version of the Unit Mappers has been installed. See the release notes online for details.");
+                }
+            }
+
+            string messageText = string.Join("\n\n----------------------------------------------------------\n\n", messageParts);
+
+            // Create a custom form for the notification
+            using (Form notificationForm = new Form())
+            {
+                notificationForm.Text = "Crusader Conflicts: Latest Updates";
+                notificationForm.ClientSize = new Size(550, 500);
+                notificationForm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                notificationForm.StartPosition = FormStartPosition.CenterParent;
+                notificationForm.MaximizeBox = false;
+                notificationForm.MinimizeBox = false;
+                notificationForm.ShowInTaskbar = false;
+                notificationForm.Icon = this.Icon;
+
+                // Panel for the button at the bottom
+                Panel bottomPanel = new Panel
+                {
+                    Dock = DockStyle.Bottom,
+                    Height = 50,
+                };
+                notificationForm.Controls.Add(bottomPanel);
+
+                // Panel for the scrollable content, fills the rest of the space
+                Panel scrollPanel = new Panel
+                {
+                    Dock = DockStyle.Fill,
+                    AutoScroll = true,
+                    Padding = new Padding(10)
+                };
+                notificationForm.Controls.Add(scrollPanel);
+
+                Label messageLabel = new Label
+                {
+                    Text = messageText,
+                    Font = new Font("Microsoft Sans Serif", 10f),
+                    AutoSize = true,
+                    MaximumSize = new Size(notificationForm.ClientSize.Width - 40, 0),
+                    Location = new Point(0, 0)
+                };
+                scrollPanel.Controls.Add(messageLabel);
+
+                LinkLabel appLink = new LinkLabel
+                {
+                    Text = "View App Release Notes",
+                    Font = new Font("Microsoft Sans Serif", 10f),
+                    AutoSize = true,
+                    Location = new Point(0, messageLabel.Bottom + 20)
+                };
+                appLink.LinkClicked += (s, e) => Process.Start(new ProcessStartInfo(appReleaseUrl) { UseShellExecute = true });
+                scrollPanel.Controls.Add(appLink);
+
+                LinkLabel mappersLink = new LinkLabel
+                {
+                    Text = "View Mappers Release Notes",
+                    Font = new Font("Microsoft Sans Serif", 10f),
+                    AutoSize = true,
+                    Location = new Point(0, appLink.Bottom + 10)
+                };
+                mappersLink.LinkClicked += (s, e) => Process.Start(new ProcessStartInfo(mappersReleaseUrl) { UseShellExecute = true });
+                scrollPanel.Controls.Add(mappersLink);
+
+                Button okButton = new Button
+                {
+                    Text = "OK",
+                    DialogResult = DialogResult.OK,
+                    Size = new Size(100, 30),
+                    Location = new Point((bottomPanel.ClientSize.Width - 100) / 2, 10), // Centered in bottom panel
+                    Anchor = AnchorStyles.None // Let the panel handle positioning
+                };
+                bottomPanel.Controls.Add(okButton);
+                notificationForm.AcceptButton = okButton;
+
+                notificationForm.ShowDialog(this);
+            }
+
+            // Update both settings to the current versions
+            Properties.Settings.Default.LastNotifiedVersion = _appVersion.TrimStart('v');
+            Properties.Settings.Default.LastNotifiedUMVersion = _umVersion?.TrimStart('v') ?? "0.0.0"; // Added null-coalescing
+            Properties.Settings.Default.Save();
+            Program.Logger.Debug($"LastNotifiedVersion updated to: {Properties.Settings.Default.LastNotifiedVersion}");
+            Program.Logger.Debug($"LastNotifiedUMVersion updated to: {Properties.Settings.Default.LastNotifiedUMVersion}");
         }
 
         private void UpdateUIForBattleState()
