@@ -64,7 +64,7 @@ cc_op_control1_desc: "[commander|E] określa, które bitwy mogą być bezpośred
 	player_prowess: "[GetPlayer.MakeScope.Var('left_side_prowess').Char.GetProwess]"
 	enemy_prowess: "[GetPlayer.MakeScope.Var('right_side_prowess').Char.GetProwess]"
 	region_type: "[CombatWindow.GetCombat.GetProvince.Custom('GetProvinceRegion')]"
-	building: "[GetPlayer.MakeScope.Var('unique_map').GetProvince.GetHolding.GetSpecialBuildingType.GetKey]"
+	building: "[GetPlayer.MakeScope.Var('unique_map').GetProvince.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.GetKey]"
 	province_id: "[GetPlayer.MakeScope.Var('combat_var').Combat.GetProvince.GetID]"
 	player_knight_effectiveness: "[GetPlayer.MakeScope.Var('left_side_warleader').Char.GetKnightEffectivenessBreakdown]"
     global_date_year: "[GetCurrentDate.GetYear]"
