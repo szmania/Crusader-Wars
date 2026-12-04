@@ -66,6 +66,10 @@
             this.ImageColumn = new System.Windows.Forms.DataGridViewImageColumn();
             this.ModName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.StatusColumn = new System.Windows.Forms.DataGridViewImageColumn();
+            this.ModManagerRome2 = new System.Windows.Forms.DataGridView();
+            this.ModManagerTabControl = new System.Windows.Forms.TabControl();
+            this.tabPageAttila = new System.Windows.Forms.TabPage();
+            this.tabPageRome2 = new System.Windows.Forms.TabPage();
             this.panel1 = new System.Windows.Forms.Panel();
             this.UMpanel = new System.Windows.Forms.Panel();
             this.flowLayoutPanel2 = new System.Windows.Forms.FlowLayoutPanel();
@@ -453,23 +457,155 @@
             //
             // panel1
             //
-            this.panel1.BackColor = System.Drawing.Color.Transparent;
+this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.panel1.Controls.Add(this.ModManager);
+            this.panel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel1.Location = new System.Drawing.Point(3, 24);
             this.panel1.Name = "panel1";
-            this.panel1.Padding = new System.Windows.Forms.Padding(20, 0, 20, 5);
+            // Zero padding + Dock=Fill so the Attila grid sits flush inside its tab page
+            // exactly like ModManagerRome2 (docked directly in its tab page). The old
+            // 20px side padding made the Attila grid visibly narrower than Rome 2's.
+            this.panel1.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.panel1.Size = new System.Drawing.Size(715, 261);
             this.panel1.TabIndex = 31;
             //
-            // UMpanel
+            // Rome 2 needs its own column instances: a DataGridViewColumn can only be
+            // parented to one grid, so sharing ActiveBoxes/ImageColumn/ModName/StatusColumn
+            // with ModManager would throw at runtime.
+            this.ActiveBoxesRome2 = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.ImageColumnRome2 = new System.Windows.Forms.DataGridViewImageColumn();
+            this.ModNameRome2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.StatusColumnRome2 = new System.Windows.Forms.DataGridViewImageColumn();
+
+            // ModManagerRome2
+            //
+            this.ModManagerRome2.AllowUserToAddRows = false;
+            this.ModManagerRome2.AllowUserToDeleteRows = false;
+            this.ModManagerRome2.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
+            this.ModManagerRome2.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
+            this.ModManagerRome2.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
+            this.ModManagerRome2.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            this.ModManagerRome2.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.ModManagerRome2.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.ActiveBoxesRome2,
+            this.ImageColumnRome2,
+            this.ModNameRome2,
+            this.StatusColumnRome2});
+            this.ModManagerRome2.DefaultCellStyle = dataGridViewCellStyle5;
+            this.ModManagerRome2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ModManagerRome2.Location = new System.Drawing.Point(0, 0);
+            this.ModManagerRome2.MultiSelect = false;
+            this.ModManagerRome2.Name = "ModManagerRome2";
+            this.ModManagerRome2.RowHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            this.ModManagerRome2.RowHeadersVisible = false;
+            this.ModManagerRome2.RowTemplate.Height = 50;
+            this.ModManagerRome2.RowTemplate.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.ModManagerRome2.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
+            this.ModManagerRome2.Size = new System.Drawing.Size(831, 256);
+            this.ModManagerRome2.TabIndex = 31;
+            this.ModManagerRome2.BackgroundColor = System.Drawing.Color.FromArgb(37, 37, 37);
+            this.ModManagerRome2.CellMouseDoubleClick += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.ModManager_CellMouseDoubleClick);
+            this.ModManagerRome2.CellMouseUp += new System.Windows.Forms.DataGridViewCellMouseEventHandler(this.ModManager_CellMouseUp);
+            this.ModManagerRome2.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.ModManager_CellValueChanged);
+            //
+            // tabPageAttila
+            //
+            this.tabPageAttila.Controls.Add(this.panel1);
+            this.tabPageAttila.Location = new System.Drawing.Point(4, 22);
+            this.tabPageAttila.Name = "tabPageAttila";
+            this.tabPageAttila.Padding = new System.Windows.Forms.Padding(6);
+            this.tabPageAttila.Size = new System.Drawing.Size(850, 270);
+            this.tabPageAttila.TabIndex = 0;
+this.tabPageAttila.Text = "Attila Mod Manager";
+            // UseVisualStyleBackColor must be false, otherwise WinForms paints the light
+            // visual-style page background and ignores BackColor.
+            this.tabPageAttila.UseVisualStyleBackColor = false;
+            this.tabPageAttila.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
+            //
+            // tabPageRome2
+            //
+            this.tabPageRome2.Controls.Add(this.ModManagerRome2);
+            this.tabPageRome2.Location = new System.Drawing.Point(4, 22);
+            this.tabPageRome2.Name = "tabPageRome2";
+            this.tabPageRome2.Padding = new System.Windows.Forms.Padding(6);
+            this.tabPageRome2.Size = new System.Drawing.Size(850, 270);
+            this.tabPageRome2.TabIndex = 1;
+this.tabPageRome2.Text = "Rome 2 Mod Manager";
+            this.tabPageRome2.UseVisualStyleBackColor = false;
+            this.tabPageRome2.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
+            //
+            // ModManagerTabControl
+            //
+            this.ModManagerTabControl.Controls.Add(this.tabPageAttila);
+            this.ModManagerTabControl.Controls.Add(this.tabPageRome2);
+            this.ModManagerTabControl.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ModManagerTabControl.Location = new System.Drawing.Point(3, 24);
+            this.ModManagerTabControl.Name = "ModManagerTabControl";
+            this.ModManagerTabControl.SelectedIndex = 0;
+            this.ModManagerTabControl.Size = new System.Drawing.Size(715, 261);
+            this.ModManagerTabControl.TabIndex = 32;
+            this.ModManagerTabControl.DrawMode = System.Windows.Forms.TabDrawMode.OwnerDrawFixed;
+            this.ModManagerTabControl.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.ModManagerTabControl_DrawItem);
+// Fixed, larger tab headers: OwnerDrawFixed without an explicit ItemSize falls
+            // back to a small default that clips the "Attila/Rome 2 Mod Manager" labels.
+            this.ModManagerTabControl.SizeMode = System.Windows.Forms.TabSizeMode.Fixed;
+            this.ModManagerTabControl.ItemSize = new System.Drawing.Size(230, 36);
+            // Repaint the grids when switching tabs: without this, fragments of the
+            // previously shown page (including its mod images) can stay visible.
+            this.ModManagerTabControl.SelectedIndexChanged += new System.EventHandler(this.ModManagerTabControl_SelectedIndexChanged);
+
+            // Rome 2 column definitions (mirror the Attila columns above)
+            //
+            // ActiveBoxesRome2
+            //
+            this.ActiveBoxesRome2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.ActiveBoxesRome2.DefaultCellStyle = dataGridViewCellStyle2;
+            this.ActiveBoxesRome2.FalseValue = "Disabled";
+            this.ActiveBoxesRome2.HeaderText = "Active";
+            this.ActiveBoxesRome2.IndeterminateValue = "Disabled";
+            this.ActiveBoxesRome2.Name = "ActiveBoxesRome2";
+            this.ActiveBoxesRome2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.ActiveBoxesRome2.TrueValue = "Active";
+            this.ActiveBoxesRome2.Width = 75;
+            //
+            // ImageColumnRome2
+            //
+            this.ImageColumnRome2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.ImageColumnRome2.DefaultCellStyle = dataGridViewCellStyle3;
+            this.ImageColumnRome2.HeaderText = "Image";
+            this.ImageColumnRome2.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Stretch;
+            this.ImageColumnRome2.Name = "ImageColumnRome2";
+            this.ImageColumnRome2.ReadOnly = true;
+            this.ImageColumnRome2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.ImageColumnRome2.Width = 70;
+            //
+            // ModNameRome2
+            //
+            this.ModNameRome2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
+            this.ModNameRome2.DefaultCellStyle = dataGridViewCellStyle4;
+            this.ModNameRome2.HeaderText = "Mod Name";
+            this.ModNameRome2.Name = "ModNameRome2";
+            this.ModNameRome2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            //
+            // StatusColumnRome2
+            //
+            this.StatusColumnRome2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.StatusColumnRome2.HeaderText = "Status";
+            this.StatusColumnRome2.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Stretch;
+            this.StatusColumnRome2.Name = "StatusColumnRome2";
+            this.StatusColumnRome2.ReadOnly = true;
+            this.StatusColumnRome2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
+            this.StatusColumnRome2.Width = 50;
             //
             this.UMpanel.BackColor = System.Drawing.Color.Transparent;
             this.UMpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.UMpanel.Location = new System.Drawing.Point(3, 64);
             this.UMpanel.Name = "UMpanel";
             this.UMpanel.Size = new System.Drawing.Size(890, 225);
-this.UMpanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
-            this.UMpanel.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
+            this.UMpanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+// 4px padding gives the UC_UnitMapper yellow pulse border breathing room so its
+            // 3px stroke is not flush against (and clipped by) the panel edge.
+            this.UMpanel.Padding = new System.Windows.Forms.Padding(4);
             this.UMpanel.TabIndex = 32;
             //
             // flowLayoutPanel2
@@ -483,7 +619,7 @@ this.UMpanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flowLayoutPanel2.Controls.Add(this.Btn_CustomTab);
             this.flowLayoutPanel2.Location = new System.Drawing.Point(3, 24);
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
-this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
+            this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flowLayoutPanel2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.flowLayoutPanel2.Size = new System.Drawing.Size(890, 34);
             this.flowLayoutPanel2.TabIndex = 33;
@@ -682,15 +818,19 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             this.TableLayoutModManager.BackColor = System.Drawing.Color.Transparent;
             this.TableLayoutModManager.ColumnCount = 1;
             this.TableLayoutModManager.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.TableLayoutModManager.Controls.Add(this.panel1, 0, 1);
+            this.TableLayoutModManager.Controls.Add(this.ModManagerTabControl, 0, 1);
             this.TableLayoutModManager.Controls.Add(this.toggleModManagerButton, 0, 0);
-            this.TableLayoutModManager.Location = new System.Drawing.Point(0, 680); // Moved up 20px for better visual spacing above the Mod Manager label
+this.TableLayoutModManager.Location = new System.Drawing.Point(20, 680); // Aligned with Playthroughs panel at x=20
             this.TableLayoutModManager.Name = "TableLayoutModManager";
             this.TableLayoutModManager.RowCount = 2;
             this.TableLayoutModManager.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
             this.TableLayoutModManager.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.TableLayoutModManager.Size = new System.Drawing.Size(715, 279);
-            this.TableLayoutModManager.TabIndex = 0;
+this.TableLayoutModManager.TabIndex = 0;
+            this.TableLayoutModManager.Paint += new System.Windows.Forms.PaintEventHandler(this.TableLayoutModManager_Paint);
+            // 4px padding keeps the red pulse border stroke visible: the Dock=Fill
+            // ModManagerTabControl in row 1 would otherwise paint over the border.
+            this.TableLayoutModManager.Padding = new System.Windows.Forms.Padding(4);
             //
             // TableLayoutSystem
             //
@@ -799,7 +939,11 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             // AutoSize playthrough section above it. At 1000 the Mod Manager top was pinned at
             // y=700 while the playthrough panel reached y~724, so the playthrough panel (higher
             // z-order) painted over the "Mod Manager" label. 40px extra clears the overlap.
-            this.ClientSize = new System.Drawing.Size(1530, 1040);
+// 1080 (was 1040): extra 40px of vertical budget between the AutoSize Playthroughs
+            // section and the bottom-anchored Mod Manager. Dynamic playthrough tabs added to
+            // flowLayoutPanel2 grow the Playthroughs section downward; without headroom its
+            // higher z-order panel paints over the "Mod Manager" toggle button.
+            this.ClientSize = new System.Drawing.Size(1530, 1080);
             this.Controls.Add(this.TableLayoutModManager);
             this.Controls.Add(this.TableLayoutPlaythroughs);
             this.Controls.Add(this.TableLayoutSettings);
@@ -822,7 +966,11 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             this.flowLayoutPanel1.ResumeLayout(false);
             this.flowLayoutPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.ModManager)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.ModManagerRome2)).EndInit();
             this.panel1.ResumeLayout(false);
+            this.tabPageAttila.ResumeLayout(false);
+            this.tabPageRome2.ResumeLayout(false);
+            this.ModManagerTabControl.ResumeLayout(false);
             this.flowLayoutPanel2.ResumeLayout(false);
             this.flowLayoutPanel2.PerformLayout();
             this.TableLayoutSystem.ResumeLayout(false);
@@ -835,7 +983,7 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             this.PerformLayout();
 
             this.AutoScroll = true;
-this.AutoScrollMinSize = new System.Drawing.Size(1530, 1040);
+this.AutoScrollMinSize = new System.Drawing.Size(1530, 1080);
 
         }
 
@@ -885,5 +1033,13 @@ private System.Windows.Forms.Button AttilaBtn;
         private System.Windows.Forms.Button toggleModManagerButton;
         internal System.Windows.Forms.DataGridView ModManager;
         public System.Windows.Forms.Panel panel1;
+        internal System.Windows.Forms.DataGridView ModManagerRome2;
+        private System.Windows.Forms.TabControl ModManagerTabControl;
+        private System.Windows.Forms.TabPage tabPageAttila;
+        private System.Windows.Forms.TabPage tabPageRome2;
+        internal System.Windows.Forms.DataGridViewCheckBoxColumn ActiveBoxesRome2;
+        internal System.Windows.Forms.DataGridViewImageColumn ImageColumnRome2;
+        internal System.Windows.Forms.DataGridViewTextBoxColumn ModNameRome2;
+        internal System.Windows.Forms.DataGridViewImageColumn StatusColumnRome2;
     }
     }

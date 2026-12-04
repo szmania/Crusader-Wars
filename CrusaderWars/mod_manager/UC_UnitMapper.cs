@@ -302,7 +302,8 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                 Color pulseColor = _pulseState ? Color.FromArgb(100, 255, 255, 0) : Color.FromArgb(200, 255, 215, 0); // Yellowish pulse
                 using (Pen pen = new Pen(pulseColor, 3))
                 {
-                    e.Graphics.DrawRectangle(pen, 0, 0, this.ClientSize.Width - 1, this.ClientSize.Height - 1);
+                    // Inset by half pen width (1.5px) to prevent clipping
+                    e.Graphics.DrawRectangle(pen, 1, 1, this.ClientSize.Width - 3, this.ClientSize.Height - 3);
                 }
             }
         }
@@ -627,8 +628,8 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                 if (verificationResult.MismatchedFiles.Any())
                 {
                     var sb = new StringBuilder();
-                    sb.Append("One or more required Total War: Attila mod files for this playthrough have different versions than expected.\n");
-                    sb.Append("This could mean the mod is outdated, or it has been updated by the mod author and may still be compatible.\n");
+                    sb.Append("One or more required mod files for this playthrough have different versions than expected.\n");
+                    sb.Append("\nThis is informational only: the Crusader Conflicts mappers have not yet been updated to the latest version of these playthrough mod files. The playthrough may still work fine, so you can safely ignore this and continue.\n");
                     sb.Append("\nMismatched files:\n");
                     foreach (var (fileName, _, screenName, url) in verificationResult.MismatchedFiles)
                     {
@@ -639,11 +640,11 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                         }
                         sb.Append(line + "\n");
                     }
-                    sb.Append("\nPlease ensure you have the latest versions of these mods from the Steam Workshop.\n");
-                    sb.Append("If your mods are up-to-date and you still see this warning, please report it to the Crusader Conflicts Development Team at https://discord.gg/eFZTprHh3j so we can update our compatibility check.\n");
+                    sb.Append("\nIf you run into problems, make sure you have the latest versions of these mods from the Steam Workshop.\n");
+                    sb.Append("If your mods are up-to-date and you still see this message, please report it to the Crusader Conflicts Development Team at https://discord.gg/eFZTprHh3j so we can update our compatibility check.\n");
                     sb.Append("\nDo you want to activate this playthrough anyway?\n");
 
-                    var dialogResult = ShowClickableWarningDialog(sb.ToString(), "Crusader Conflicts: Mod Version Warning", MessageBoxButtons.YesNo);
+                    var dialogResult = ShowClickableWarningDialog(sb.ToString(), "Crusader Conflicts: Mod Version Info", MessageBoxButtons.YesNo, SystemIcons.Information);
 
                     if (dialogResult == DialogResult.No)
                     {
@@ -759,7 +760,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
         }
 
         [SupportedOSPlatform("windows")]
-        private DialogResult ShowClickableWarningDialog(string text, string title, MessageBoxButtons buttons)
+        private DialogResult ShowClickableWarningDialog(string text, string title, MessageBoxButtons buttons, Icon? icon = null)
         {
             using (Form form = new Form())
             {
@@ -769,6 +770,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                 form.ClientSize = new Size(500, 350);
                 form.MaximizeBox = false;
                 form.MinimizeBox = false;
+                if (icon != null) form.Icon = icon; // Informational dialogs show the info icon in the title bar
 
                 RichTextBox richTextBox = new RichTextBox
                 {
@@ -1090,7 +1092,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                         {
                             var sb = new StringBuilder();
                             sb.Append("One or more required sub-mod files have different versions than expected.\n");
-                            sb.Append("This could mean the mod is outdated or has been updated by its author.\n");
+                            sb.Append("\nThis is informational only: the Crusader Conflicts mappers have not yet been updated to the latest version of these sub-mod files. They may still work fine, so you can safely ignore this and continue.\n");
                             sb.Append("\nMismatched files:\n");
                             foreach (var (fileName, _, screenName, url) in verificationResult.MismatchedFiles)
                             {
@@ -1103,7 +1105,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                             }
                             sb.Append("\nDo you want to activate these sub-mods anyway?\n");
 
-                            var dialogResult = ShowClickableWarningDialog(sb.ToString(), "Crusader Conflicts: Sub-Mod Version Warning", MessageBoxButtons.YesNo);
+                            var dialogResult = ShowClickableWarningDialog(sb.ToString(), "Crusader Conflicts: Sub-Mod Version Info", MessageBoxButtons.YesNo, SystemIcons.Information);
 
                             if (dialogResult == DialogResult.No)
                             {

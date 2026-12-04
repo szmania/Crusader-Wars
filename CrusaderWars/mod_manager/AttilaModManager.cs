@@ -68,12 +68,46 @@ namespace CrusaderWars.mod_manager
     [SupportedOSPlatform("windows")]
     public static class AttilaModManager
     {
-        static DataGridView? ModManagerControl { get; set; }
-        static List<Mod> ModsPaths { get; set; } = new List<Mod>();
+        // Per-game state. The Options window shows one grid per Total War game, so the
+        // installed-mod list, the grid reference and the saved "active mods" file are all
+        // keyed by game type instead of being one shared static.
+        static readonly Dictionary<string, List<Mod>> ModsPathsByGame = new Dictionary<string, List<Mod>>(StringComparer.OrdinalIgnoreCase);
+        static readonly Dictionary<string, DataGridView?> ModManagerControls = new Dictionary<string, DataGridView?>(StringComparer.OrdinalIgnoreCase);
 
-        public static void SetControlReference(DataGridView dataGrid)
+        // The game whose state the parameterless internal helpers operate on. Every public
+        // entry point sets this first, so the existing ModsPaths / ModManagerControl usages
+        // below keep working without threading gameType through every private method.
+        static string _currentGameType = "attila";
+
+        static List<Mod> ModsPaths
         {
-            ModManagerControl = dataGrid;
+            get => GetModsPaths(_currentGameType);
+            set => ModsPathsByGame[_currentGameType] = value;
+        }
+
+        static DataGridView? ModManagerControl =>
+            ModManagerControls.TryGetValue(_currentGameType, out var grid) ? grid : null;
+
+        static List<Mod> GetModsPaths(string gameType)
+        {
+            if (!ModsPathsByGame.TryGetValue(gameType, out var list))
+            {
+                list = new List<Mod>();
+                ModsPathsByGame[gameType] = list;
+            }
+            return list;
+        }
+
+        // Attila keeps the historical filename so existing users keep their saved selection;
+        // Rome 2 gets its own file so the two games never overwrite each other.
+        static string GetActiveModsFilePath(string gameType) =>
+            gameType == "rome_2"
+                ? @".\data\mod_manager\active_mods_rome_2.txt"
+                : @".\data\mod_manager\active_mods.txt";
+
+        public static void SetControlReference(DataGridView dataGrid, string gameType = "attila")
+        {
+            ModManagerControls[gameType] = dataGrid;
         }
 
         [SupportedOSPlatform("windows")]
@@ -100,7 +134,7 @@ namespace CrusaderWars.mod_manager
                                     // Also mark submod packs as "required" so they are hidden from the optional list
                                     if (modNode.Name == "Mod")
                                     {
-                                        ModsPaths.FirstOrDefault(x => x.GetName() == modNode.InnerText)?.IsRequiredMod(true);
+                                        ModsPaths.FirstOrDefault(x => string.Equals(x.GetName(), modNode.InnerText, StringComparison.OrdinalIgnoreCase))?.IsRequiredMod(true);
                                     }
                                     else if (modNode.Name == "Submod")
                                     {
@@ -108,7 +142,7 @@ namespace CrusaderWars.mod_manager
                                         {
                                             if (submod_modNode.Name == "Mod")
                                             {
-                                                ModsPaths.FirstOrDefault(x => x.GetName() == submod_modNode.InnerText)?.IsRequiredMod(true);
+                                                ModsPaths.FirstOrDefault(x => string.Equals(x.GetName(), submod_modNode.InnerText, StringComparison.OrdinalIgnoreCase))?.IsRequiredMod(true);
                                             }
                                         }
                                     }
@@ -127,8 +161,9 @@ namespace CrusaderWars.mod_manager
         }
 
         [SupportedOSPlatform("windows")]
-        public static void SetLoadingRequiredMods(List<string> requiredMods)
+public static void SetLoadingRequiredMods(List<string> requiredMods, string gameType = "attila")
         {
+            _currentGameType = gameType; // flag the freshly populated list for this game
             // Reset all mods' loading required status before setting new ones
             foreach (var mod in ModsPaths)
             {
@@ -173,8 +208,9 @@ namespace CrusaderWars.mod_manager
         }
 
         [SupportedOSPlatform("windows")]
-        public static void CreateUserModsFile(string gameType = "attila")
+public static void CreateUserModsFile(string gameType = "attila")
         {
+            _currentGameType = gameType; // write this game's used_mods file from its own mod list
             var gameService = games.GameServiceFactory.GetGameService(gameType);
             Program.Logger.Debug($"Creating user mods file for {gameType}...");
             // CREATE ESSENTIAL FILE TO OPEN THE GAME AUTOMATICALLY
@@ -261,8 +297,9 @@ namespace CrusaderWars.mod_manager
             }
         }
         [SupportedOSPlatform("windows")]
-        public static void ReadInstalledMods(string gameType = "attila")
+public static void ReadInstalledMods(string gameType = "attila")
         {
+            _currentGameType = gameType; // route the ModsPaths / ModManagerControl helpers at this game
             var gameService = games.GameServiceFactory.GetGameService(gameType);
             Program.Logger.Debug($"Reading installed {gameType} mods...");
             string data_folder_path = gameService.GetModDataPath();
@@ -283,7 +320,10 @@ namespace CrusaderWars.mod_manager
                     }
                     else
                     {
-                        ModsPaths.Add(new Mod(false, LoadBitmapWithReducedSize(@".\data\mod_manager\noimage.png"), fileName, ModLocalization.Data, file));
+                        // Prefer a .png matching the .pack base name in the data folder; fall back to the placeholder.
+                        string pngCandidate = Path.ChangeExtension(file, ".png");
+                        string dataThumb = File.Exists(pngCandidate) ? pngCandidate : @".\data\mod_manager\noimage.png";
+                        ModsPaths.Add(new Mod(false, LoadBitmapWithReducedSize(dataThumb), fileName, ModLocalization.Data, file));
                     }
                 }
             }
@@ -340,8 +380,12 @@ namespace CrusaderWars.mod_manager
             Bitmap? dataImg = LoadBitmapWithReducedSize(@".\data\mod_manager\folder.png");
             if (ModManagerControl != null)
             {
+                ModManagerControl.Rows.Clear(); // repopulating (e.g. after a path change) must not duplicate rows
                 foreach (var mod in ModsPaths)
                 {
+                    // Required mods (declared in Mods.xml) are always loaded by the playthrough;
+                    // hide them from the optional grid so users cannot toggle them.
+                    if (mod.IsRequiredMod()) continue;
                     // Line 82 - Add null check
                     {
                         object[] rowData = new object[] { // Changed from object?[] to object[]
@@ -401,10 +445,12 @@ namespace CrusaderWars.mod_manager
                 mod.DisposeThumbnail();
             }
         }
+
         [SupportedOSPlatform("windows")]
-        public static void SaveActiveMods()
+        public static void SaveActiveMods(string gameType = "attila")
         {
-            string activeModsPath = @".\data\mod_manager\active_mods.txt";
+            _currentGameType = gameType; // persist this game's enabled mods to its own file
+            string activeModsPath = GetActiveModsFilePath(gameType);
             Directory.CreateDirectory(Path.GetDirectoryName(activeModsPath)!); // Ensure the folder exists before writing
             var activeMods = ModsPaths.Where(mod => mod.IsEnabled()).Select(x => x.GetName()).ToArray();
             File.WriteAllLines(activeModsPath, activeMods);
@@ -412,7 +458,7 @@ namespace CrusaderWars.mod_manager
         }
 
         [SupportedOSPlatform("windows")]
-        public static void ChangeEnabledState(DataGridViewRow row)
+        public static void ChangeEnabledState(DataGridViewRow row, string gameType = "attila")
         {
             string? stringValue = row.Cells[0].Value?.ToString();
             bool value = string.Equals(stringValue, "True", StringComparison.OrdinalIgnoreCase) || string.Equals(stringValue, "Active", StringComparison.OrdinalIgnoreCase);
@@ -421,14 +467,14 @@ namespace CrusaderWars.mod_manager
 
             if (name != null)
             {
-                ModsPaths.FirstOrDefault(x => x.GetName() == name)?.ChangeEnabledState(value);
+                GetModsPaths(gameType).FirstOrDefault(x => x.GetName() == name)?.ChangeEnabledState(value);
             }
         }
 
         [SupportedOSPlatform("windows")]
         static void SetActiveMods()
         {
-            string activeModsPath = @".\data\mod_manager\active_mods.txt";
+            string activeModsPath = GetActiveModsFilePath(_currentGameType);
             if (!File.Exists(activeModsPath))
             {
                 // First run or fresh install: no saved active mods yet, so leave all mods disabled.
@@ -459,7 +505,9 @@ namespace CrusaderWars.mod_manager
             "models2.pack", "models3.pack", "movies.pack", "music.pack",
             "music_en_shared_rome2.pack", "slavs.pack", "sound.pack", "terrain.pack",
             "terrain2.pack", "tiles.pack", "tiles2.pack", "tiles3.pack",
-            "tiles4.pack", "blood.pack"
+            "tiles4.pack", "blood.pack",
+            // Always loaded by the app (written first in used_mods_cc.txt), so hide it from the optional grid.
+            "CrusaderConflicts.pack"
         };
 
         // Rome 2 base packs share the Warscape naming conventions (data_rome2.pack, etc.).
@@ -473,7 +521,9 @@ namespace CrusaderWars.mod_manager
             "movies.pack", "movies_rome2.pack", "music.pack", "music_en_shared_rome2.pack", "music_rome2.pack",
             "punic.pack", "sound.pack", "sound_rome2.pack", "terrain.pack", "terrain_rome2.pack", "terrain2.pack",
             "terrain2_rome2.pack", "terrain3_rome2.pack", "tiles.pack", "tiles_rome2.pack", "tiles2.pack",
-            "tiles2_rome2.pack", "tiles3.pack", "tiles3_rome2.pack", "tiles4.pack", "tiles4_rome2.pack"
+            "tiles2_rome2.pack", "tiles3.pack", "tiles3_rome2.pack", "tiles4.pack", "tiles4_rome2.pack",
+            // Always loaded by the app (written first in used_mods_cc.txt), so hide it from the optional grid.
+            "CrusaderConflicts.pack"
         };
 
         private static bool IsBaseGamePack(string fileName, string gameType)

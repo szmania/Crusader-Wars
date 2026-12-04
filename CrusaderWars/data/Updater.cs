@@ -757,6 +757,64 @@ namespace CrusaderWars
             Program.Logger.Debug($"Version tag not found in any user repo. Falling back to main releases page: {fallbackUrl}");
             return fallbackUrl;
         }
+
+        /// <summary>
+        /// Fetches the release notes (body), html_url and release name for a given version tag
+        /// from the GitHub Releases API. Tries the "v"-prefixed tag first, then the bare tag.
+        /// Returns (null, null, null) when the release is not found or the API call fails.
+        /// </summary>
+        public async Task<(string? body, string? htmlUrl, string? releaseName)> GetReleaseNotesForVersion(string version, bool isUnitMapper)
+        {
+            string repoName = isUnitMapper ? "CC-Mappers" : "Crusader-Wars";
+            Program.Logger.Debug($"Fetching release notes for version '{version}' from repo '{repoName}' (isUnitMapper: {isUnitMapper})");
+
+            client.DefaultRequestHeaders.Clear();
+            client.DefaultRequestHeaders.Add("User-Agent", "CC App Release Notes");
+
+            string[] tagsToTry = version.StartsWith("v", StringComparison.OrdinalIgnoreCase)
+                ? new[] { version }
+                : new[] { $"v{version}", version };
+
+            foreach (string tag in tagsToTry)
+            {
+                string apiUrl = $"https://api.github.com/repos/szmania/{repoName}/releases/tags/{Uri.EscapeDataString(tag)}";
+                try
+                {
+                    using var response = await client.GetAsync(apiUrl);
+                    if (!response.IsSuccessStatusCode)
+                    {
+                        Program.Logger.Debug($"Release notes: tag '{tag}' returned {response.StatusCode} for {repoName}.");
+                        continue; // try the next tag form
+                    }
+
+                    string json = await response.Content.ReadAsStringAsync();
+                    using JsonDocument doc = JsonDocument.Parse(json);
+                    JsonElement root = doc.RootElement;
+
+                    string? body = root.TryGetProperty("body", out JsonElement bodyEl) && bodyEl.ValueKind == JsonValueKind.String
+                        ? bodyEl.GetString()
+                        : null;
+                    string? htmlUrl = root.TryGetProperty("html_url", out JsonElement htmlEl) && htmlEl.ValueKind == JsonValueKind.String
+                        ? htmlEl.GetString()
+                        : null;
+                    string? releaseName = root.TryGetProperty("name", out JsonElement nameEl) && nameEl.ValueKind == JsonValueKind.String
+                        ? nameEl.GetString()
+                        : null;
+
+                    Program.Logger.Debug($"Release notes fetched for tag '{tag}': name='{releaseName}', body length={body?.Length ?? 0}, url={htmlUrl}");
+                    return (body, htmlUrl, releaseName);
+                }
+                catch (Exception ex)
+                {
+                    // Network failure — no point trying the other tag form.
+                    Program.Logger.Debug($"Error fetching release notes for tag '{tag}' from {repoName}: {ex.Message}");
+                    return (null, null, null);
+                }
+            }
+
+            Program.Logger.Debug($"No release found for version '{version}' in repo '{repoName}'.");
+            return (null, null, null);
+        }
     }
 
 

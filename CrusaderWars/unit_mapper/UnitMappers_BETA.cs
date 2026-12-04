@@ -1412,8 +1412,9 @@ return byTag.Values.ToList();
 
         /// <summary>
         /// Resolves which game's mapper folders cover a playthrough tag in a given year
-        /// (design 5.15.4 / 5.15.5). Scans both game subdirectories, keeps folders whose
-        /// TimePeriod.xml range covers the year, then applies:
+        /// (design 5.15.4 / 5.15.5). Scans both game subdirectories, keeps only folders whose
+        /// tag.txt matches the playthrough tag and whose TimePeriod.xml range covers the
+        /// year, then applies:
         ///  1. A user selection from MapperSelections.xml wins only when it is itself still
         ///     valid (its folder covers the year AND that game's exe is configured) — stale
         ///     selections self-heal back to D1 instead of producing a broken battle.
@@ -1426,6 +1427,18 @@ return byTag.Values.ToList();
         {
             var attilaDirs = ScanMapperFolders("attila");
             var rome2Dirs = ScanMapperFolders("rome_2");
+
+            // Scope the scan to folders belonging to this playthrough's tag. Without this,
+            // a tag that only exists under one game (e.g. a Rome 2-only playthrough with no
+            // Attila counterpart) would inherit year coverage from OTHER playthroughs' folders
+            // in the other game and wrongly resolve there. Custom resolves to the selected
+            // custom mapper's tag because Custom_* folders carry that tag, not "Custom".
+            string tagToMatch = tag == "Custom" ? ModOptions.GetSelectedCustomMapper() : tag;
+            if (!string.IsNullOrEmpty(tagToMatch))
+            {
+                attilaDirs = attilaDirs.Where(d => FolderTagMatches(d, tagToMatch)).ToList();
+                rome2Dirs = rome2Dirs.Where(d => FolderTagMatches(d, tagToMatch)).ToList();
+            }
 
             // Year coverage first, then per-game availability (design 5.15.5 step C).
             var attilaYearCovering = FilterCoveringFolders(attilaDirs, year);
@@ -1491,6 +1504,24 @@ return byTag.Values.ToList();
             return Directory.Exists(subDirPath)
                 ? Directory.GetDirectories(subDirPath).ToList()
                 : new List<string>();
+        }
+
+        /// <summary>True when the mapper folder's tag.txt matches the given tag
+        /// (case-insensitive). Folders without a readable tag.txt never match, mirroring
+        /// playthrough discovery which skips tag-less folders.</summary>
+        private static bool FolderTagMatches(string mapperFolder, string tagToMatch)
+        {
+            string tagFile = Path.Combine(mapperFolder, "tag.txt");
+            if (!File.Exists(tagFile)) return false;
+            try
+            {
+                return File.ReadAllText(tagFile).Trim().Equals(tagToMatch, StringComparison.OrdinalIgnoreCase);
+            }
+            catch (Exception ex)
+            {
+                Program.Logger.Debug($"Error reading tag.txt in '{mapperFolder}': {ex.Message}");
+                return false;
+            }
         }
 
         /// <summary>Filters mapper folders to those whose TimePeriod.xml range covers the year.
