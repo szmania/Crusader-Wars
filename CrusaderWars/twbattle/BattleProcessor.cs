@@ -280,7 +280,7 @@ namespace CrusaderWars.twbattle
                         header.AppendLine($"Belligerents: {leftRealm} (Attackers in log) vs. {rightRealm} (Defenders in log)");
                         header.AppendLine($"Initial Strength: {left_side_total} vs. {right_side_total}");
                         header.AppendLine("-------------------------------------------------------------------------");
-                        header.AppendLine("--- PRE-BATTLE ARMY COMPOSITION (Scaled for Attila) ---");
+                        header.AppendLine($"--- PRE-BATTLE ARMY COMPOSITION (Scaled for {CurrentGameDisplayName}) ---");
                         header.AppendLine("-------------------------------------------------------------------------");
                         File.AppendAllText(@".\data\battle.log", header.ToString());
                     }
@@ -363,7 +363,7 @@ namespace CrusaderWars.twbattle
                     //Close Script
                     BattleScript.CloseScript();
 
-                    Program.Logger.Debug("--- FINAL ATTACKER ARMY COMPOSITION FOR ATTILA ---");
+                    Program.Logger.Debug($"--- FINAL ATTACKER ARMY COMPOSITION FOR {CurrentGameDisplayName} ---");
                     foreach (var army in attacker_armies)
                     {
                         Program.Logger.Debug($"Army ID: {army.ID}, Total Soldiers: {army.GetTotalSoldiers()}");
@@ -374,7 +374,9 @@ namespace CrusaderWars.twbattle
 
                             foreach (var unit in army.Units)
                             {
-                                string unitDetails = $", Culture: {unit.GetCulture()}, Heritage: {unit.GetHeritage()}, Faction: {unit.GetAttilaFaction()}";
+                                string ownerTitle = unit.GetOwner()?.GetPrimaryTitleKey() ?? string.Empty;
+                                string titleInfo = (unit.GetRegimentType() == RegimentType.MenAtArms || unit.GetRegimentType() == RegimentType.Commander || unit.GetRegimentType() == RegimentType.Knight) && !string.IsNullOrEmpty(ownerTitle) ? $", Title: {ownerTitle}" : string.Empty;
+                                string unitDetails = $", Culture: {unit.GetCulture()}, Heritage: {unit.GetHeritage()}, Faction: {unit.GetAttilaFaction()}{titleInfo}";
 
                                 if (unit.GetRegimentType() == RegimentType.Knight)
                                 {
@@ -394,7 +396,7 @@ namespace CrusaderWars.twbattle
                                             {
                                                 foreach (var knight in bodyguardKnights.OrderByDescending(k => k.GetProwess()))
                                                 {
-                                                    string knightUnitDetails = $", Culture: {knight.GetCultureName()}, Heritage: {knight.GetHeritageName()}, Faction: {faction}";
+                                                    string knightUnitDetails = $", Culture: {knight.GetCultureName()}, Heritage: {knight.GetHeritageName()}, Faction: {faction}" + (!string.IsNullOrEmpty(unit.GetOwner()?.GetPrimaryTitleKey()) ? $", Title: {unit.GetOwner()!.GetPrimaryTitleKey()}" : string.Empty);
                                                     Program.Logger.Debug($"    - Knight: {knight.GetName()}, Attila Unit: {attilaKey}, Soldiers: {knight.GetSoldiers()}{knightUnitDetails}, Prowess: {knight.GetProwess()}");
                                                 }
                                             }
@@ -466,7 +468,7 @@ namespace CrusaderWars.twbattle
                     Program.Logger.Debug($"TOTAL ATTACKER SOLDIERS: {attacker_armies.Sum(a => a.GetTotalSoldiers())}");
                     Program.Logger.Debug("--------------------------------------------------");
 
-                    Program.Logger.Debug("--- FINAL DEFENDER ARMY COMPOSITION FOR ATTILA ---");
+                    Program.Logger.Debug($"--- FINAL DEFENDER ARMY COMPOSITION FOR {CurrentGameDisplayName} ---");
                     foreach (var army in defender_armies)
                     {
                         Program.Logger.Debug($"Army ID: {army.ID}, Total Soldiers: {army.GetTotalSoldiers()}");
@@ -477,7 +479,9 @@ namespace CrusaderWars.twbattle
 
                             foreach (var unit in army.Units)
                             {
-                                string unitDetails = $", Culture: {unit.GetCulture()}, Heritage: {unit.GetHeritage()}, Faction: {unit.GetAttilaFaction()}";
+                                string ownerTitle = unit.GetOwner()?.GetPrimaryTitleKey() ?? string.Empty;
+                                string titleInfo = (unit.GetRegimentType() == RegimentType.MenAtArms || unit.GetRegimentType() == RegimentType.Commander || unit.GetRegimentType() == RegimentType.Knight) && !string.IsNullOrEmpty(ownerTitle) ? $", Title: {ownerTitle}" : string.Empty;
+                                string unitDetails = $", Culture: {unit.GetCulture()}, Heritage: {unit.GetHeritage()}, Faction: {unit.GetAttilaFaction()}{titleInfo}";
 
                                 if (unit.GetRegimentType() == RegimentType.Knight)
                                 {
@@ -497,7 +501,7 @@ namespace CrusaderWars.twbattle
                                             {
                                                 foreach (var knight in bodyguardKnights.OrderByDescending(k => k.GetProwess()))
                                                 {
-                                                    string knightUnitDetails = $", Culture: {knight.GetCultureName()}, Heritage: {knight.GetHeritageName()}, Faction: {faction}";
+                                                    string knightUnitDetails = $", Culture: {knight.GetCultureName()}, Heritage: {knight.GetHeritageName()}, Faction: {faction}" + (!string.IsNullOrEmpty(unit.GetOwner()?.GetPrimaryTitleKey()) ? $", Title: {unit.GetOwner()!.GetPrimaryTitleKey()}" : string.Empty);
                                                     Program.Logger.Debug($"    - Knight: {knight.GetName()}, Attila Unit: {attilaKey}, Soldiers: {knight.GetSoldiers()}{knightUnitDetails}, Prowess: {knight.GetProwess()}");
                                                 }
                                             }
