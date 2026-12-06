@@ -814,7 +814,7 @@ this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
             //
             // TableLayoutModManager
             //
-            this.TableLayoutModManager.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+this.TableLayoutModManager.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.TableLayoutModManager.BackColor = System.Drawing.Color.Transparent;
             this.TableLayoutModManager.ColumnCount = 1;
             this.TableLayoutModManager.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -983,7 +983,7 @@ this.TableLayoutModManager.TabIndex = 0;
             this.PerformLayout();
 
             this.AutoScroll = true;
-this.AutoScrollMinSize = new System.Drawing.Size(1530, 1080);
+// Removed hardcoded AutoScrollMinSize to allow dynamic scrolling based on content bounds.
 
         }
 
