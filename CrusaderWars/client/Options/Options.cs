@@ -161,8 +161,27 @@ namespace CrusaderWars
             }
         }
 
+        /// <summary>
+        /// Shrinks the window to the monitor's working area when DPI scaling makes it
+        /// larger than the screen. The process is system-DPI-aware (app.manifest), so
+        /// Form.Size and Screen.WorkingArea are in the same device-pixel space. Without
+        /// this cap the OS clips the oversized window and AutoScroll never engages,
+        /// because the client area still contains all content in form coordinates.
+        /// </summary>
+        private void CapFormSizeToWorkingArea()
+        {
+            Rectangle workingArea = Screen.FromControl(this).WorkingArea;
+            if (Width > workingArea.Width || Height > workingArea.Height)
+            {
+                Size = new Size(Math.Min(Width, workingArea.Width),
+                                Math.Min(Height, workingArea.Height));
+                CenterToParent(); // resizing keeps the old top-left; re-center so no edge sits off-screen
+            }
+        }
+
         private void Options_Load(object sender, EventArgs e)
         {
+            CapFormSizeToWorkingArea();
             if (new LinuxEnvironmentDetector().IsRunningOnLinux())
             {
                 btnLinuxSetup.Visible = true;
