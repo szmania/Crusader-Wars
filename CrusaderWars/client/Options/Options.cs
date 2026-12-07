@@ -190,9 +190,28 @@ namespace CrusaderWars
         /// so the two can never overlap and their combined bounds define the form's
         /// vertical scroll range when the window is smaller than the content.
         /// </summary>
-        private void PositionModManagerBelowPlaythroughs()
+private void PositionModManagerBelowPlaythroughs()
         {
             TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom + 16);
+            UpdateAutoScrollRange();
+        }
+
+        private void UpdateAutoScrollRange()
+        {
+            // Compute the union of all direct children bounds to set AutoScrollMinSize.
+            // This ensures scrollbars appear when content exceeds the client area.
+            int maxRight = 0;
+            int maxBottom = 0;
+            foreach (Control c in this.Controls)
+            {
+                if (c.Visible)
+                {
+                    maxRight = Math.Max(maxRight, c.Right);
+                    maxBottom = Math.Max(maxBottom, c.Bottom);
+                }
+            }
+            // Add a small margin so the last control isn't flush against the scrollbar.
+            this.AutoScrollMinSize = new Size(maxRight + 20, maxBottom + 20);
         }
 
         private void Options_Load(object sender, EventArgs e)
@@ -1561,6 +1580,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             // Expanding the Mod Manager grows this.Height and could push the window past the
             // screen again; the cap clamps it and AutoScroll provides the scrollbar instead.
             CapFormSizeToWorkingArea();
+            UpdateAutoScrollRange();
         }
 
 
