@@ -32,6 +32,8 @@ namespace CrusaderWars.client
         // reports as known-good are preferred when picking bulk replacements.
         private HashSet<string> _goodUnitKeys = new HashSet<string>(StringComparer.Ordinal);
         private const string BuggyMarker = " [BUGGY UNIT?]";
+        // Root node text of the title-specific units group in the available tree.
+        private const string TitleUnitsRootText = "Title Units";
         // Owner-drawn spinner state (no image assets): rotating arc angle in degrees.
         private int _spinnerAngle = 0;
         // Safety timeout for telemetry fetches (user request): an unreachable backend must
@@ -142,11 +144,9 @@ namespace CrusaderWars.client
             // UI thread = minutes of dead UI when many replacements persist across battles).
             // First key wins (TryAdd) to match the old traversal's first-match semantics.
             _availableNodeIndex.Clear();
-            foreach (TreeNode factionNode in tvAvailableUnits.Nodes)
-                foreach (TreeNode typeNode in factionNode.Nodes)
-                    foreach (TreeNode unitNode in typeNode.Nodes)
-                        if (unitNode.Tag is string key && !string.IsNullOrEmpty(key))
-                            _availableNodeIndex.TryAdd(key, (factionNode.Text, unitNode.Text, unitNode));
+            foreach (var (groupLabel, unitNode) in GetAvailableUnitLeafNodes())
+                if (unitNode.Tag is string key && !string.IsNullOrEmpty(key))
+                    _availableNodeIndex.TryAdd(key, (groupLabel, unitNode.Text, unitNode));
             attachStopwatch.Stop();
             Program.Logger.Debug($"UnitReplacerForm: tree attach + node index ({_availableNodeIndex.Count} keys) took {attachStopwatch.ElapsedMilliseconds} ms.");
 
@@ -325,6 +325,16 @@ namespace CrusaderWars.client
                             }
                         }
 
+                        // Title override annotation: when the unit's natural mapping came from a
+                        // Titles XML entry (SearchInTitlesFile is priority 1 in GetUnitKey), show
+                        // the owning CK3 title. Cached in UnitMappers_BETA; one lookup per group.
+                        string nodeTitleKey = "";
+                        if (regimentType == RegimentType.MenAtArms || regimentType == RegimentType.Commander || regimentType == RegimentType.Knight)
+                        {
+                            nodeTitleKey = UnitMappers_BETA.GetTitleOverrideForUnit(unitGroup.First()) ?? "";
+                        }
+                        string titleInfo = string.IsNullOrEmpty(nodeTitleKey) ? "" : $" [Title: {nodeTitleKey}]";
+
                         string displayName;
                         if (regimentType == RegimentType.MenAtArms)
                         {
@@ -333,16 +343,16 @@ namespace CrusaderWars.client
                                 maxCategory = UnitMappers_BETA.GetMenAtArmMaxCategory(nameToShow) ?? "Unit";
                                 maaMaxCategoryCache[nameToShow] = maxCategory;
                             }
-                            displayName = $"MAA-{nameToShow}: {attilaKeyDisplay} [{maxCategory}] ({unitCount} units, {totalSoldiers} men)";
+                            displayName = $"MAA-{nameToShow}: {attilaKeyDisplay} [{maxCategory}]{titleInfo} ({unitCount} units, {totalSoldiers} men)";
                         }
                         else
                         {
-                            displayName = $"{nameToShow}:{attilaKeyDisplay} ({unitCount} units, {totalSoldiers} men)";
+                            displayName = $"{nameToShow}:{attilaKeyDisplay}{titleInfo} ({unitCount} units, {totalSoldiers} men)";
                         }
 
                         var groupNode = new TreeNode(displayName)
                         {
-                            Tag = new { TypeIdentifier = nameToShow, RegimentType = regimentType, IsSplitLevyNode = false, AttilaKey = nodeAttilaKey }
+                            Tag = new { TypeIdentifier = nameToShow, RegimentType = regimentType, IsSplitLevyNode = false, AttilaKey = nodeAttilaKey, TitleKey = nodeTitleKey }
                         };
                         factionNode.Nodes.Add(groupNode);
                     }
@@ -519,54 +529,94 @@ namespace CrusaderWars.client
                     var typeNode = new TreeNode(typeDisplayName);
                     factionNode.Nodes.Add(typeNode);
 
-                    IOrderedEnumerable<AvailableUnit> sortedUnits;
-                    switch (typeGroup.Key)
+                    foreach (var unit in SortAvailableUnits(typeGroup, typeGroup.Key))
                     {
-                        case "Garrison":
-                            sortedUnits = typeGroup.OrderBy(u => u.Level);
-                            break;
-                        case "General":
-                        case "Knights":
-                            sortedUnits = typeGroup.OrderBy(u => u.Rank);
-                            break;
-                        default:
-                            sortedUnits = typeGroup.OrderBy(u => u.DisplayName);
-                            break;
-                    }
-
-                    foreach (var unit in sortedUnits)
-                    {
-                        string screenName = _unitScreenNames.TryGetValue(unit.AttilaUnitKey, out var sn) ? sn : unit.AttilaUnitKey;
-                        string displayText;
-
-                        if (unit.UnitType == "MenAtArm")
-                        {
-                            displayText = $"{unit.DisplayName} [{screenName}] [{unit.AttilaUnitKey}]";
-                            if (!string.IsNullOrEmpty(unit.MaxCategory)) displayText += $" [{unit.MaxCategory}]";
-                            if (unit.IsSiege) displayText += " [SIEGE]";
-                        }
-                        else // General, Knights, Levy, Garrison
-                        {
-                            displayText = $"{screenName} [{unit.AttilaUnitKey}]";
-                            if (unit.IsSiege) displayText += " [SIEGE]";
-                            if (unit.Rank.HasValue) displayText += $" [Rank: {unit.Rank.Value}]";
-                            else if (unit.Level.HasValue) displayText += $" [Level: {unit.Level.Value}]";
-                        }
-
-                        var unitNode = new TreeNode(displayText)
-                        {
-                            Tag = unit.AttilaUnitKey // Store the key
-                        };
-                        if (_badUnitKeys.Contains(unit.AttilaUnitKey))
-                        {
-                            unitNode.Text += BuggyMarker;
-                            unitNode.ForeColor = Color.Red;
-                        }
-                        typeNode.Nodes.Add(unitNode);
+                        typeNode.Nodes.Add(CreateAvailableUnitLeafNode(unit));
                     }
                 }
                 roots.Add(factionNode);
             }
+
+            // --- Title-specific units (mapper Titles XML) ---
+            // Separate root: a title can span multiple factions, so nesting under one faction
+            // would be ambiguous. Hidden entirely when the mapper has no Titles data.
+            var titleUnits = UnitMappers_BETA.GetTitleAvailableUnits();
+            if (titleUnits.Any())
+            {
+                var titleRootNode = new TreeNode(TitleUnitsRootText);
+                foreach (var titleGroup in titleUnits.GroupBy(u => u.TitleKey!).OrderBy(g => g.Key, StringComparer.Ordinal))
+                {
+                    var titleNode = new TreeNode(titleGroup.Key);
+                    foreach (var typeGroup in titleGroup.GroupBy(u => u.UnitType).OrderBy(g => g.Key))
+                    {
+                        // Correct "Levies" to "Levy" for display (same as faction groups)
+                        string typeDisplayName = typeGroup.Key == "Levies" ? "Levy" : typeGroup.Key;
+                        var typeNode = new TreeNode(typeDisplayName);
+                        titleNode.Nodes.Add(typeNode);
+
+                        foreach (var unit in SortAvailableUnits(typeGroup, typeGroup.Key))
+                        {
+                            typeNode.Nodes.Add(CreateAvailableUnitLeafNode(unit));
+                        }
+                    }
+                    titleRootNode.Nodes.Add(titleNode);
+                }
+                roots.Add(titleRootNode);
+            }
+        }
+
+        /// <summary>
+        /// Orders available units within a type group (shared by faction and title sections):
+        /// garrisons by level, generals/knights by rank, everything else by display name.
+        /// </summary>
+        private static IOrderedEnumerable<AvailableUnit> SortAvailableUnits(IEnumerable<AvailableUnit> units, string unitType)
+        {
+            switch (unitType)
+            {
+                case "Garrison":
+                    return units.OrderBy(u => u.Level);
+                case "General":
+                case "Knights":
+                    return units.OrderBy(u => u.Rank);
+                default:
+                    return units.OrderBy(u => u.DisplayName);
+            }
+        }
+
+        /// <summary>
+        /// Builds one available-unit leaf node (shared by faction and title sections):
+        /// screen-name display, [SIEGE]/[Rank]/[Level]/[MaxCategory] suffixes, unit key in
+        /// Tag, red buggy marker when the key is known-bad.
+        /// </summary>
+        private TreeNode CreateAvailableUnitLeafNode(AvailableUnit unit)
+        {
+            string screenName = _unitScreenNames.TryGetValue(unit.AttilaUnitKey, out var sn) ? sn : unit.AttilaUnitKey;
+            string displayText;
+
+            if (unit.UnitType == "MenAtArm")
+            {
+                displayText = $"{unit.DisplayName} [{screenName}] [{unit.AttilaUnitKey}]";
+                if (!string.IsNullOrEmpty(unit.MaxCategory)) displayText += $" [{unit.MaxCategory}]";
+                if (unit.IsSiege) displayText += " [SIEGE]";
+            }
+            else // General, Knights, Levy, Garrison
+            {
+                displayText = $"{screenName} [{unit.AttilaUnitKey}]";
+                if (unit.IsSiege) displayText += " [SIEGE]";
+                if (unit.Rank.HasValue) displayText += $" [Rank: {unit.Rank.Value}]";
+                else if (unit.Level.HasValue) displayText += $" [Level: {unit.Level.Value}]";
+            }
+
+            var unitNode = new TreeNode(displayText)
+            {
+                Tag = unit.AttilaUnitKey // Store the key
+            };
+            if (_badUnitKeys.Contains(unit.AttilaUnitKey))
+            {
+                unitNode.Text += BuggyMarker;
+                unitNode.ForeColor = Color.Red;
+            }
+            return unitNode;
         }
 
         private void btnReplace_Click(object sender, EventArgs e)
@@ -1114,18 +1164,12 @@ namespace CrusaderWars.client
         private void ApplyBadUnitMarkersToAvailableTree()
         {
             if (!_badUnitKeys.Any()) return;
-            foreach (TreeNode factionNode in tvAvailableUnits.Nodes)
+            foreach (var (_, unitNode) in GetAvailableUnitLeafNodes())
             {
-                foreach (TreeNode typeNode in factionNode.Nodes)
+                if (unitNode.Tag is string key && _badUnitKeys.Contains(key))
                 {
-                    foreach (TreeNode unitNode in typeNode.Nodes)
-                    {
-                        if (unitNode.Tag is string key && _badUnitKeys.Contains(key))
-                        {
-                            if (!unitNode.Text.EndsWith(BuggyMarker, StringComparison.Ordinal)) unitNode.Text += BuggyMarker;
-                            unitNode.ForeColor = Color.Red;
-                        }
-                    }
+                    if (!unitNode.Text.EndsWith(BuggyMarker, StringComparison.Ordinal)) unitNode.Text += BuggyMarker;
+                    unitNode.ForeColor = Color.Red;
                 }
             }
         }
@@ -1198,18 +1242,37 @@ namespace CrusaderWars.client
             }
         }
 
+        /// <summary>
+        /// Enumerates every unit leaf node in the available tree together with its group
+        /// label, covering both faction roots (Faction → Type → Unit) and the Title Units
+        /// root (Title → Type → Unit, one extra level).
+        /// </summary>
+        private IEnumerable<(string groupLabel, TreeNode node)> GetAvailableUnitLeafNodes()
+        {
+            foreach (TreeNode rootNode in tvAvailableUnits.Nodes)
+            {
+                if (rootNode.Text == TitleUnitsRootText)
+                {
+                    foreach (TreeNode titleNode in rootNode.Nodes)
+                        foreach (TreeNode typeNode in titleNode.Nodes)
+                            foreach (TreeNode unitNode in typeNode.Nodes)
+                                yield return (titleNode.Text, unitNode);
+                }
+                else
+                {
+                    foreach (TreeNode typeNode in rootNode.Nodes)
+                        foreach (TreeNode unitNode in typeNode.Nodes)
+                            yield return (rootNode.Text, unitNode);
+                }
+            }
+        }
+
         private void ClearAvailableReplacementHighlights()
         {
-            foreach (TreeNode factionNode in tvAvailableUnits.Nodes)
+            foreach (var (_, unitNode) in GetAvailableUnitLeafNodes())
             {
-                foreach (TreeNode typeNode in factionNode.Nodes)
-                {
-                    foreach (TreeNode unitNode in typeNode.Nodes)
-                    {
-                        unitNode.BackColor = tvAvailableUnits.BackColor;
-                        unitNode.ForeColor = tvAvailableUnits.ForeColor;
-                    }
-                }
+                unitNode.BackColor = tvAvailableUnits.BackColor;
+                unitNode.ForeColor = tvAvailableUnits.ForeColor;
             }
         }
 

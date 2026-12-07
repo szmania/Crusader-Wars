@@ -135,6 +135,9 @@ namespace CrusaderWars.unit_mapper
         public int? Level { get; set; }
         public string? MaxCategory { get; set; }
         public bool IsSiege { get; set; }
+        /// <summary>CK3 title key this unit is mapped under (mapper Titles XML), or null
+        /// for faction units. Mirrors the title_key attribute SearchInTitlesFile matches on.</summary>
+        public string? TitleKey { get; set; }
     }
 
     /// <summary>
@@ -190,6 +193,12 @@ private static Dictionary<string, (string X, string Y, List<string>? orientation
         // Memoizes GetSortedFilePaths results. Keyed by (directory, priority pattern, active-submod
         // fingerprint) because the ordering depends only on those. Cleared by ClearFactionCache().
         private static Dictionary<(string directoryPath, string priorityFilePattern, string submodFingerprint), List<string>>? _sortedFilePathsCache;
+        // Title-specific available units parsed from the mapper's Titles folder (null until
+        // first use). Invalidated by ClearFactionCache() alongside the other mapper caches.
+        private static List<AvailableUnit>? _titleAvailableUnitsCache;
+        // Memoizes GetTitleOverrideForUnit per (title key, unit name, regiment type, rank).
+        // Invalidated by ClearFactionCache().
+        private static Dictionary<(string titleKey, string unitName, RegimentType regimentType, int characterRank), string?>? _titleOverrideCache;
 
         public static void ClearFactionCache()
         {
@@ -197,6 +206,8 @@ private static Dictionary<string, (string X, string Y, List<string>? orientation
             _levyCache = null;
             _garrisonCache = null;
             _sortedFilePathsCache = null;
+            _titleAvailableUnitsCache = null;
+            _titleOverrideCache = null;
         }
 
         private static void EnsureFactionCacheLoaded()
@@ -3714,6 +3725,172 @@ return byTag.Values.ToList();
             }
 
             return allUnits.OrderBy(u => u.FactionName).ThenBy(u => u.UnitType).ThenBy(u => u.DisplayName).ToList();
+        }
+
+        /// <summary>
+        /// Parses the mapper's Titles folder into AvailableUnit entries so the Unit Replacer
+        /// can offer title-specific units as replacements. Titles XML elements share the
+        /// Faction element structure (General/Knights/MenAtArm/Levies/Garrison with
+        /// key/rank/type/max/siege attributes) — SearchInTitlesFile reuses FindUnitKeyInFaction
+        /// on them. Each entry carries TitleKey (and FactionName = the title key, so existing
+        /// grouping code works unchanged). Cached; invalidated by ClearFactionCache().
+        /// Returns an empty list when the mapper has no Titles folder.
+        /// </summary>
+        public static List<AvailableUnit> GetTitleAvailableUnits()
+        {
+            if (_titleAvailableUnitsCache != null) return _titleAvailableUnitsCache;
+
+            var titleUnits = new List<AvailableUnit>();
+            var uniqueUnitTracker = new HashSet<(string, string)>(); // title key + unit key
+
+            if (LoadedUnitMapper_FolderPath != null)
+            {
+                string titles_folder_path = LoadedUnitMapper_FolderPath + @"\Titles";
+                if (Directory.Exists(titles_folder_path))
+                {
+                    string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
+                    var files_paths = GetSortedFilePaths(titles_folder_path, priorityFilePattern);
+
+                    foreach (var xml_file in files_paths)
+                    {
+                        try
+                        {
+                            XmlDocument TitlesFile = new XmlDocument();
+                            TitlesFile.Load(xml_file);
+                            if (TitlesFile.DocumentElement == null) continue;
+
+                            foreach (XmlNode titleNode in TitlesFile.DocumentElement.ChildNodes)
+                            {
+                                if (titleNode is XmlComment) continue;
+                                string? titleKey = titleNode.Attributes?["title_key"]?.Value;
+                                if (string.IsNullOrEmpty(titleKey)) continue;
+
+                                foreach (XmlNode unitNode in titleNode.ChildNodes)
+                                {
+                                    if (unitNode is XmlComment) continue;
+
+                                    string? key = unitNode.Attributes?["key"]?.Value;
+                                    if (string.IsNullOrEmpty(key)) continue;
+                                    if (uniqueUnitTracker.Contains((titleKey, key))) continue;
+
+                                    var availableUnit = new AvailableUnit
+                                    {
+                                        FactionName = titleKey,
+                                        TitleKey = titleKey,
+                                        AttilaUnitKey = key,
+                                        UnitType = unitNode.Name,
+                                        DisplayName = key, // Default display name is the key
+                                        IsSiege = false
+                                    };
+
+                                    if (unitNode.Name == "MenAtArm")
+                                    {
+                                        availableUnit.DisplayName = unitNode.Attributes?["type"]?.Value ?? key;
+                                        availableUnit.MaxCategory = unitNode.Attributes?["max"]?.Value;
+                                        availableUnit.IsSiege = unitNode.Attributes?["siege"]?.Value == "true";
+                                    }
+                                    else if (unitNode.Name == "General" || unitNode.Name == "Knights")
+                                    {
+                                        if (unitNode.Attributes?["rank"]?.Value is string rankStr && int.TryParse(rankStr, out int rank))
+                                        {
+                                            availableUnit.Rank = rank;
+                                        }
+                                    }
+                                    else if (unitNode.Name == "Garrison")
+                                    {
+                                        if (unitNode.Attributes?["level"]?.Value is string levelStr && int.TryParse(levelStr, out int level))
+                                        {
+                                            availableUnit.Level = level;
+                                        }
+                                    }
+
+                                    titleUnits.Add(availableUnit);
+                                    uniqueUnitTracker.Add((titleKey, key));
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Program.Logger.Debug($"Error reading or parsing titles file '{Path.GetFileName(xml_file)}' in GetTitleAvailableUnits: {ex.Message}");
+                        }
+                    }
+                }
+            }
+
+            _titleAvailableUnitsCache = titleUnits
+                .OrderBy(u => u.TitleKey, StringComparer.Ordinal)
+                .ThenBy(u => u.UnitType)
+                .ThenBy(u => u.DisplayName)
+                .ToList();
+            return _titleAvailableUnitsCache;
+        }
+
+        /// <summary>
+        /// Returns the CK3 title key when the unit's natural mapping (OriginalAttilaKey, set in
+        /// ProcessUnitKeyResult) came from a Titles XML override — i.e. the owner's primary
+        /// title key resolves to the same unit key. Mirrors SearchInTitlesFile's scan but
+        /// compares the found key against the unit's natural key instead of returning it, so
+        /// faction-mapped units (and units whose title entry does not match their type) return
+        /// null. Cached per (title key, unit name, regiment type, rank); invalidated by
+        /// ClearFactionCache(). Returns null when the owner has no title, the mapper has no
+        /// Titles folder, or the unit is not title-mapped.
+        /// </summary>
+        public static string? GetTitleOverrideForUnit(Unit unit)
+        {
+            if (unit == null) return null;
+
+            string titleKey = unit.GetOwner()?.GetPrimaryTitleKey() ?? string.Empty;
+            if (string.IsNullOrEmpty(titleKey)) return null;
+
+            string naturalKey = unit.OriginalAttilaKey;
+            if (string.IsNullOrEmpty(naturalKey) || naturalKey == NOT_FOUND_KEY) return null;
+
+            var cacheKey = (titleKey, unit.GetName(), unit.GetRegimentType(), unit.CharacterRank);
+            _titleOverrideCache ??= new Dictionary<(string, string, RegimentType, int), string?>();
+            if (_titleOverrideCache.TryGetValue(cacheKey, out var cached)) return cached;
+
+            string? result = null;
+            if (LoadedUnitMapper_FolderPath != null)
+            {
+                string titles_folder_path = LoadedUnitMapper_FolderPath + @"\Titles";
+                if (Directory.Exists(titles_folder_path))
+                {
+                    string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
+                    var files_paths = GetSortedFilePaths(titles_folder_path, priorityFilePattern);
+
+                    foreach (var xml_file in files_paths)
+                    {
+                        if (Path.GetExtension(xml_file) != ".xml") continue;
+                        try
+                        {
+                            XmlDocument TitlesFile = new XmlDocument();
+                            TitlesFile.Load(xml_file);
+                            if (TitlesFile.DocumentElement == null) continue;
+
+                            foreach (XmlNode element in TitlesFile.DocumentElement.ChildNodes)
+                            {
+                                if (element as XmlNode is XmlComment) continue;
+                                if (element.Attributes?["title_key"]?.Value != titleKey) continue;
+
+                                var (foundKey, _) = FindUnitKeyInFaction(element, unit, null);
+                                if (foundKey != NOT_FOUND_KEY && foundKey == naturalKey)
+                                {
+                                    result = titleKey;
+                                    break;
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Program.Logger.Debug($"Error reading titles file '{Path.GetFileName(xml_file)}' in GetTitleOverrideForUnit: {ex.Message}");
+                        }
+                        if (result != null) break;
+                    }
+                }
+            }
+
+            _titleOverrideCache[cacheKey] = result;
+            return result;
         }
 
         public static bool IsUnitKeySiege(string unitKey)
