@@ -775,7 +775,9 @@ this.TableLayoutGamePaths.ColumnCount = 3;
             //
             // TableLayoutSettings
             //
-            this.TableLayoutSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            // Top|Left (not Top|Right) so the right column's bounds extend the horizontal
+            // AutoScroll range instead of being re-pinned into the visible client on narrow windows.
+            this.TableLayoutSettings.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.TableLayoutSettings.AutoSize = true;
             this.TableLayoutSettings.BackColor = System.Drawing.Color.Transparent;
             this.TableLayoutSettings.ColumnCount = 1;
@@ -982,6 +984,10 @@ this.TableLayoutModManager.TabIndex = 0;
             this.TableLayoutGamePaths.ResumeLayout(false);
             this.PerformLayout();
 
+            // Scroll design: all scrollable content is Top|Left-anchored so its bounds define
+            // the scroll range, and the window is capped to the monitor working area in
+            // Options_Load (CapFormSizeToWorkingArea) so AutoScroll engages when content
+            // exceeds the client area at high DPI / small screens.
             this.AutoScroll = true;
 // Removed hardcoded AutoScrollMinSize to allow dynamic scrolling based on content bounds.
 

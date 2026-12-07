@@ -39,6 +39,12 @@ namespace CrusaderWars
             _pulseTimer = new Timer();
             _pulseTimer.Interval = 500;
             _pulseTimer.Tick += PulseTimer_Tick;
+
+            // The Playthroughs panel is AutoSize: its height changes with DPI scaling and
+            // with the dynamic playthrough tabs built in ReadUnitMappersOptions(). Keep the
+            // Mod Manager pinned below it so the two never overlap and their combined
+            // bounds define the form's scroll range (AutoScroll).
+            TableLayoutPlaythroughs.SizeChanged += (s, e) => PositionModManagerBelowPlaythroughs();
         }
 
         private void PulseTimer_Tick(object? sender, EventArgs e)
@@ -179,6 +185,16 @@ namespace CrusaderWars
             }
         }
 
+        /// <summary>
+        /// Pins the Mod Manager section directly below the AutoSize Playthroughs section
+        /// so the two can never overlap and their combined bounds define the form's
+        /// vertical scroll range when the window is smaller than the content.
+        /// </summary>
+        private void PositionModManagerBelowPlaythroughs()
+        {
+            TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom + 16);
+        }
+
         private void Options_Load(object sender, EventArgs e)
         {
             CapFormSizeToWorkingArea();
@@ -200,6 +216,9 @@ namespace CrusaderWars
 
             SubmodManager.LoadActiveSubmods();
             ReadUnitMappersOptions();
+            // Explicit call covers the case where the playthrough panel's size did not change
+            // from the designer value, so SizeChanged never fired.
+            PositionModManagerBelowPlaythroughs();
             ReadOptionsFile();
             SetOptionsUIData();
             Status_Refresh();
@@ -1539,6 +1558,9 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
 
             this.TableLayoutModManager.Anchor = originalAnchor;
             this.ResumeLayout(true);
+            // Expanding the Mod Manager grows this.Height and could push the window past the
+            // screen again; the cap clamps it and AutoScroll provides the scrollbar instead.
+            CapFormSizeToWorkingArea();
         }
 
 
