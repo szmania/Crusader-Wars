@@ -209,7 +209,7 @@ namespace CrusaderWars
             _isModManagerExpanded = true; // Explicitly set to true for default expanded state
             ModManagerTabControl.Visible = _isModManagerExpanded;
             toggleModManagerButton.Text = "Mod Manager [?]";
-            ToolTip_Options.SetToolTip(toggleModManagerButton, "Click to collapse the Mod Manager. This section shows optional mods.");
+            ToolTip_Options.SetToolTip(toggleModManagerButton, client.LocalizationService.GetString("TooltipCollapseModManager"));
 
             // Set default system tab
             if (TableLayoutGamePaths != null)
@@ -341,7 +341,7 @@ namespace CrusaderWars
                     {
                         if (_isRetryingOptionsLoad)
                         {
-                            MessageBox.Show("The default Options.xml file is also invalid. The application will now exit.", "Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(LocalizationService.GetString("DefaultOptionsFileInvalid"), LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                             Application.Exit();
                             return;
                         }
@@ -466,7 +466,7 @@ namespace CrusaderWars
             catch (Exception ex)
             {
                 Program.Logger.Log(ex);
-                MessageBox.Show("Error reading game options. Restart the mod and try again", "Crusader Conflicts: Data Error",
+                MessageBox.Show(LocalizationService.GetString("ErrorReadingGameOptions"), LocalizationService.GetString("DataErrorTitle"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                 Application.Exit();
             }
@@ -542,8 +542,8 @@ namespace CrusaderWars
             catch (Exception ex)
             {
                 Program.Logger.Log(ex);
-                MessageBox.Show("Error creating default options file. The application may not function correctly.",
-                    "Crusader Conflicts: File Error", MessageBoxButtons.OK,
+                MessageBox.Show(LocalizationService.GetString("ErrorCreatingDefaultOptions"),
+                    LocalizationService.GetString("FileErrorTitle"), MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
         }
@@ -568,8 +568,8 @@ namespace CrusaderWars
             catch (Exception ex)
             {
                 Program.Logger.Log(ex);
-                MessageBox.Show("Error creating default paths file. The application may not function correctly.",
-                    "Crusader Conflicts: File Error", MessageBoxButtons.OK,
+                MessageBox.Show(LocalizationService.GetString("ErrorCreatingDefaultPaths"),
+                    LocalizationService.GetString("FileErrorTitle"), MessageBoxButtons.OK,
                     MessageBoxIcon.Error);
             }
         }
@@ -772,7 +772,7 @@ namespace CrusaderWars
             catch (Exception ex)
             {
                 Program.Logger.Log(ex);
-                MessageBox.Show("Error setting options UI. Some options may not display correctly.", "Crusader Conflicts: UI Error",
+                MessageBox.Show(client.LocalizationService.GetString("ErrorSettingOptionsUI"), client.LocalizationService.GetString("UIErrorTitle"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
             }
         }
@@ -962,15 +962,15 @@ namespace CrusaderWars
                     Program.Logger.Debug("Post-save validation failed for Options.xml:");
                     foreach (var error in validationErrors)
                         Program.Logger.Debug($"  {error}");
-                    MessageBox.Show("Warning: The options file failed validation after saving. It may be corrupted.",
-                        "Crusader Conflicts: Save Warning", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(LocalizationService.GetString("OptionsValidationWarning"),
+                        LocalizationService.GetString("SaveWarningTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
 
             }
             catch (Exception ex)
             {
                 Program.Logger.Log(ex);
-                MessageBox.Show("Error saving game options. Changes may not be saved.", "Crusader Conflicts: Save Error",
+                MessageBox.Show(LocalizationService.GetString("ErrorSavingOptions"), LocalizationService.GetString("SaveErrorTitle"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
             }
         }
@@ -1012,13 +1012,13 @@ private void Rome2Btn_Click(object sender, EventArgs e)
 
         private void Rome2Btn_MouseHover(object sender, EventArgs e)
         {
-            ToolTip_Attila.ToolTipTitle = "Rome 2 Path";
+            ToolTip_Attila.ToolTipTitle = client.LocalizationService.GetString("Rome2Path");
             ToolTip_Attila.SetToolTip(Rome2Btn, Properties.Settings.Default.VAR_rome2_path);
         }
 
         private void AttilaBtn_MouseHover(object sender, EventArgs e)
         {
-            ToolTip_Attila.ToolTipTitle = "Attila Path";
+            ToolTip_Attila.ToolTipTitle = client.LocalizationService.GetString("AttilaPath");
             ToolTip_Attila.SetToolTip(AttilaBtn, Properties.Settings.Default.VAR_attila_path);
         }
 
@@ -1027,7 +1027,7 @@ private void Rome2Btn_Click(object sender, EventArgs e)
             var tooltip = ToolTip_Attila;
             if (tooltip != null)
             {
-                tooltip.ToolTipTitle = "Crusader Kings 3 Path";
+                tooltip.ToolTipTitle = client.LocalizationService.GetString("CK3Path");
                 tooltip.SetToolTip(ck3Btn, Properties.Settings.Default.VAR_ck3_path);
             }
         }
@@ -1238,7 +1238,7 @@ Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__
                     {
                         if (_isRetryingPathsLoad)
                         {
-                            MessageBox.Show("The default Paths.xml file is also invalid. The application will now exit.", "Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(client.LocalizationService.GetString("DefaultPathsFileInvalid"), client.LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                             Application.Exit();
                             return;
                         }
@@ -1507,7 +1507,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 this.Height += panelHeight;
                 this.TableLayoutModManager.Height += panelHeight;
                 toggleModManagerButton.Text = "Mod Manager [?]";
-                ToolTip_Options.SetToolTip(toggleModManagerButton, "Click to collapse the Mod Manager. This section shows optional mods.");
+                ToolTip_Options.SetToolTip(toggleModManagerButton, client.LocalizationService.GetString("TooltipCollapseModManager"));
             }
             else
             {
@@ -1515,7 +1515,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 this.Height -= panelHeight;
                 this.TableLayoutModManager.Height -= panelHeight;
                 toggleModManagerButton.Text = "Mod Manager [?]";
-                ToolTip_Options.SetToolTip(toggleModManagerButton, "Click to expand the Mod Manager. This section shows optional mods.");
+                ToolTip_Options.SetToolTip(toggleModManagerButton, client.LocalizationService.GetString("TooltipExpandModManager"));
             }
 
             this.TableLayoutModManager.Anchor = originalAnchor;
@@ -1995,7 +1995,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             catch (Exception ex)
             {
                 Program.Logger.Log(ex);
-                MessageBox.Show("Error creating default unit mappers file (UnitMappers.xml).", "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(client.LocalizationService.GetString("ErrorCreatingUnitMappersFile"), client.LocalizationService.GetString("FileErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

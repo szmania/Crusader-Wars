@@ -756,6 +756,9 @@ Error: {1}</value>
   <data name="SettingsSavedTitle" xml:space="preserve">
     <value>Settings Saved</value>
   </data>
+  <data name="TotalWarRunningTitle" xml:space="preserve">
+    <value>{0} is Running</value>
+  </data>
   <data name="NoPlaythroughSelectedTitle" xml:space="preserve">
     <value>No Playthrough Selected</value>
   </data>
@@ -842,5 +845,57 @@ Error: {1}</value>
   </data>
   <data name="AppTitlePreparingBattle" xml:space="preserve">
     <value>Crusader Conflicts (Preparing {0} battle...)</value>
+  </data>
+  <!-- Options.cs (CC-328) -->
+  <data name="DefaultOptionsFileInvalid" xml:space="preserve">
+    <value>The default Options.xml file is also invalid. The application will now exit.</value>
+  </data>
+  <data name="ErrorReadingGameOptions" xml:space="preserve">
+    <value>Error reading game options. Restart the mod and try again</value>
+  </data>
+  <data name="ErrorCreatingDefaultOptions" xml:space="preserve">
+    <value>Error creating default options file. The application may not function correctly.</value>
+  </data>
+  <data name="ErrorCreatingDefaultPaths" xml:space="preserve">
+    <value>Error creating default paths file. The application may not function correctly.</value>
+  </data>
+  <data name="ErrorSettingOptionsUI" xml:space="preserve">
+    <value>Error setting options UI. Some options may not display correctly.</value>
+  </data>
+  <data name="OptionsValidationWarning" xml:space="preserve">
+    <value>Warning: The options file failed validation after saving. It may be corrupted.</value>
+  </data>
+  <data name="ErrorSavingOptions" xml:space="preserve">
+    <value>Error saving game options. Changes may not be saved.</value>
+  </data>
+  <data name="Rome2Path" xml:space="preserve">
+    <value>Rome 2 Path</value>
+  </data>
+  <data name="AttilaPath" xml:space="preserve">
+    <value>Attila Path</value>
+  </data>
+  <data name="CK3Path" xml:space="preserve">
+    <value>Crusader Kings 3 Path</value>
+  </data>
+  <data name="TooltipCollapseModManager" xml:space="preserve">
+    <value>Click to collapse the Mod Manager. This section shows optional mods.</value>
+  </data>
+  <data name="TooltipExpandModManager" xml:space="preserve">
+    <value>Click to expand the Mod Manager. This section shows optional mods.</value>
+  </data>
+  <data name="TooltipLinuxSetup" xml:space="preserve">
+    <value>Run the setup wizard to configure the game for Linux/Proton.</value>
+  </data>
+  <data name="FatalErrorTitle" xml:space="preserve">
+    <value>Fatal Error</value>
+  </data>
+  <data name="SaveWarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Save Warning</value>
+  </data>
+  <data name="DefaultPathsFileInvalid" xml:space="preserve">
+    <value>The default Paths.xml file is also invalid. The application will now exit.</value>
+  </data>
+  <data name="ErrorCreatingUnitMappersFile" xml:space="preserve">
+    <value>Error creating default unit mappers file (UnitMappers.xml).</value>
   </data>
 </root>

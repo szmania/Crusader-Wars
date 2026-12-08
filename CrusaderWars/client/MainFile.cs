@@ -3049,12 +3049,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             Process[] attilaProcesses = Process.GetProcessesByName(twProcessName);
             if (attilaProcesses.Length > 0)
             {
-                string message = $"{twRunningName} is already running.\n\n" +
-                                 "Do you want to restart it to ensure the latest battle data is loaded?\n\n" +
-                                 $"• Yes: Restart {twRunningName}. (Recommended to retry the battle)\n" +
-                                 "• No: Continue with the current session. (If the CC launcher closed unexpectedly)\n" +
-                                 "• Cancel: Do nothing.";
-                string title = $"{twRunningName} is Running";
+                string message = LocalizationService.GetString("TotalWarRunning", twRunningName);
+                string title = LocalizationService.GetString("TotalWarRunningTitle", twRunningName);
                 DialogResult result = MessageBox.Show(message, title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
                 if (result == DialogResult.Yes)
