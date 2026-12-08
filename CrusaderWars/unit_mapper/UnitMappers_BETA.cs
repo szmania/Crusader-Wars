@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -138,6 +138,9 @@ namespace CrusaderWars.unit_mapper
         /// <summary>CK3 title key this unit is mapped under (mapper Titles XML), or null
         /// for faction units. Mirrors the title_key attribute SearchInTitlesFile matches on.</summary>
         public string? TitleKey { get; set; }
+        /// <summary>CK3 dynasty ID this unit is mapped under (mapper Dynasties XML), or null
+        /// for faction/title units. Mirrors the dynasty_key attribute SearchInDynastiesFile matches on.</summary>
+        public string? DynastyKey { get; set; }
     }
 
     /// <summary>
@@ -199,6 +202,9 @@ private static Dictionary<string, (string X, string Y, List<string>? orientation
         // Memoizes GetTitleOverrideForUnit per (title key, unit name, regiment type, rank).
         // Invalidated by ClearFactionCache().
         private static Dictionary<(string titleKey, string unitName, RegimentType regimentType, int characterRank), string?>? _titleOverrideCache;
+        // CC-325: Title-specific available units parsed from the mapper's Dynasties folder
+        // (null until first use). Invalidated by ClearFactionCache().
+        private static List<AvailableUnit>? _dynastyAvailableUnitsCache;
 
         public static void ClearFactionCache()
         {
@@ -208,6 +214,7 @@ private static Dictionary<string, (string X, string Y, List<string>? orientation
             _sortedFilePathsCache = null;
             _titleAvailableUnitsCache = null;
             _titleOverrideCache = null;
+            _dynastyAvailableUnitsCache = null;
         }
 
         private static void EnsureFactionCacheLoaded()
@@ -2254,6 +2261,62 @@ return byTag.Values.ToList();
             return NOT_FOUND_KEY;
         }
 
+        /// <summary>
+        /// CC-325: Searches the mapper's Dynasties folder for a unit mapping keyed by the
+        /// owner's CK3 dynasty ID. Mirrors SearchInTitlesFile but matches on the dynasty_key
+        /// attribute instead of title_key. Dynasties override Titles (which override Factions).
+        /// Optional-folder semantics: an absent Dynasties folder silently falls through to
+        /// Titles/Factions so existing mappers keep working unchanged.
+        /// </summary>
+        static (string, bool) SearchInDynastiesFile(Unit unit)
+        {
+            if (LoadedUnitMapper_FolderPath == null)
+            {
+                Program.Logger.Debug("Error: LoadedUnitMapper_FolderPath is not set. Cannot search in dynasties file.");
+                return (NOT_FOUND_KEY, false);
+            }
+
+            string dynasties_folder_path = LoadedUnitMapper_FolderPath + @"\Dynasties";
+            if (!Directory.Exists(dynasties_folder_path)) return (NOT_FOUND_KEY, false);
+
+            string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
+            var files_paths = GetSortedFilePaths(dynasties_folder_path, priorityFilePattern);
+
+            var owner = unit.GetOwner();
+            if (owner == null || string.IsNullOrEmpty(owner.GetDynastyId()))
+                return (NOT_FOUND_KEY, false);
+
+            (string key, bool isSiege) unit_data = (NOT_FOUND_KEY, false);
+            foreach (var xml_file in files_paths)
+            {
+                if (Path.GetExtension(xml_file) == ".xml")
+                {
+                    XmlDocument DynastiesFile = new XmlDocument();
+                    DynastiesFile.Load(xml_file);
+                    if (DynastiesFile.DocumentElement == null) continue;
+
+                    //MAA|COMMANDER|KNIGHT
+                    foreach (XmlNode element in DynastiesFile.DocumentElement.ChildNodes)
+                    {
+                        if (element as XmlNode is XmlComment) continue;
+                        string? dynastyKey = element.Attributes?["dynasty_key"]?.Value;
+
+                        //Then stores dynasty specific unit key
+                        if (dynastyKey != null && dynastyKey == owner.GetDynastyId())
+                        {
+                            var found_data = FindUnitKeyInFaction(element, unit, null);
+                            if (found_data.Item1 != NOT_FOUND_KEY)
+                            {
+                                unit_data = found_data;
+                            }
+                        }
+                    }
+                }
+            }
+
+            return unit_data;
+        }
+
         static (string, bool) SearchInTitlesFile(Unit unit)
         {
             if (LoadedUnitMapper_FolderPath == null)
@@ -2627,7 +2690,11 @@ return byTag.Values.ToList();
 
 
             // 1. Initial search in specific files
-            result = SearchInTitlesFile(unit);
+            result = SearchInDynastiesFile(unit); // CC-325: Dynasties > Titles > Factions
+            if (result.unit_key == NOT_FOUND_KEY)
+            {
+                result = SearchInTitlesFile(unit);
+            }
             if (result.unit_key == NOT_FOUND_KEY)
             {
                 result = SearchInFactionFiles(unit);
@@ -3823,6 +3890,102 @@ return byTag.Values.ToList();
                 .ThenBy(u => u.DisplayName)
                 .ToList();
             return _titleAvailableUnitsCache;
+        }
+
+        /// <summary>
+        /// CC-325: Parses the mapper's Dynasties folder into AvailableUnit entries so the Unit
+        /// Replacer can offer dynasty-specific units as replacements. Mirrors GetTitleAvailableUnits
+        /// but matches on dynasty_key. Each entry carries DynastyKey (and FactionName = the dynasty
+        /// ID, so existing grouping code works unchanged). Cached; invalidated by ClearFactionCache().
+        /// Returns an empty list when the mapper has no Dynasties folder.
+        /// </summary>
+        public static List<AvailableUnit> GetDynastyAvailableUnits()
+        {
+            if (_dynastyAvailableUnitsCache != null) return _dynastyAvailableUnitsCache;
+
+            var dynastyUnits = new List<AvailableUnit>();
+            var uniqueUnitTracker = new HashSet<(string, string)>(); // dynasty key + unit key
+
+            if (LoadedUnitMapper_FolderPath != null)
+            {
+                string dynasties_folder_path = LoadedUnitMapper_FolderPath + @"\Dynasties";
+                if (Directory.Exists(dynasties_folder_path))
+                {
+                    string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
+                    var files_paths = GetSortedFilePaths(dynasties_folder_path, priorityFilePattern);
+
+                    foreach (var xml_file in files_paths)
+                    {
+                        try
+                        {
+                            XmlDocument DynastiesFile = new XmlDocument();
+                            DynastiesFile.Load(xml_file);
+                            if (DynastiesFile.DocumentElement == null) continue;
+
+                            foreach (XmlNode dynastyNode in DynastiesFile.DocumentElement.ChildNodes)
+                            {
+                                if (dynastyNode is XmlComment) continue;
+                                string? dynastyKey = dynastyNode.Attributes?["dynasty_key"]?.Value;
+                                if (string.IsNullOrEmpty(dynastyKey)) continue;
+
+                                foreach (XmlNode unitNode in dynastyNode.ChildNodes)
+                                {
+                                    if (unitNode is XmlComment) continue;
+
+                                    string? key = unitNode.Attributes?["key"]?.Value;
+                                    if (string.IsNullOrEmpty(key)) continue;
+                                    if (uniqueUnitTracker.Contains((dynastyKey, key))) continue;
+
+                                    var availableUnit = new AvailableUnit
+                                    {
+                                        FactionName = dynastyKey,
+                                        DynastyKey = dynastyKey,
+                                        AttilaUnitKey = key,
+                                        UnitType = unitNode.Name,
+                                        DisplayName = key,
+                                        IsSiege = false
+                                    };
+
+                                    if (unitNode.Name == "MenAtArm")
+                                    {
+                                        availableUnit.DisplayName = unitNode.Attributes?["type"]?.Value ?? key;
+                                        availableUnit.MaxCategory = unitNode.Attributes?["max"]?.Value;
+                                        availableUnit.IsSiege = unitNode.Attributes?["siege"]?.Value == "true";
+                                    }
+                                    else if (unitNode.Name == "General" || unitNode.Name == "Knights")
+                                    {
+                                        if (unitNode.Attributes?["rank"]?.Value is string rankStr && int.TryParse(rankStr, out int rank))
+                                        {
+                                            availableUnit.Rank = rank;
+                                        }
+                                    }
+                                    else if (unitNode.Name == "Garrison")
+                                    {
+                                        if (unitNode.Attributes?["level"]?.Value is string levelStr && int.TryParse(levelStr, out int level))
+                                        {
+                                            availableUnit.Level = level;
+                                        }
+                                    }
+
+                                    dynastyUnits.Add(availableUnit);
+                                    uniqueUnitTracker.Add((dynastyKey, key));
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Program.Logger.Debug($"Error reading or parsing dynasties file '{Path.GetFileName(xml_file)}' in GetDynastyAvailableUnits: {ex.Message}");
+                        }
+                    }
+                }
+            }
+
+            _dynastyAvailableUnitsCache = dynastyUnits
+                .OrderBy(u => u.DynastyKey, StringComparer.Ordinal)
+                .ThenBy(u => u.UnitType)
+                .ThenBy(u => u.DisplayName)
+                .ToList();
+            return _dynastyAvailableUnitsCache;
         }
 
         /// <summary>

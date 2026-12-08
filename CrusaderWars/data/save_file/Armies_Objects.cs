@@ -370,11 +370,13 @@ namespace CrusaderWars.data.save_file
         string ID { get; set; }
         Culture Culture { get; set; }
         string PrimaryTitleKey { get; set; }
+        string DynastyId { get; set; }
         public Owner(string iD)
         {
             ID = iD;
             Culture = new Culture(string.Empty); // Initialize with a default Culture
             PrimaryTitleKey = string.Empty; // Initialize
+            DynastyId = string.Empty; // CC-325: no dynasty until parsed from the save file
         }
 
         public Owner(string iD, Culture culture)
@@ -382,13 +384,16 @@ namespace CrusaderWars.data.save_file
             ID = iD;
             Culture = culture;
             PrimaryTitleKey = string.Empty; // Initialize
+            DynastyId = string.Empty; // CC-325: no dynasty until parsed from the save file
         }
 
         public void SetCulture(Culture culture) { Culture = culture; }
         public void SetPrimaryTitle(string t) { PrimaryTitleKey = t; }
+        public void SetDynasty(string dynastyId) { DynastyId = dynastyId; }
 
         public string GetID() { return ID; }
         public Culture GetCulture() { return Culture; }
         public string GetPrimaryTitleKey() { return PrimaryTitleKey; }
+        public string GetDynastyId() { return DynastyId; }
     }
 }

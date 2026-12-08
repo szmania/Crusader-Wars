@@ -761,6 +761,18 @@ if (BattleResult.Player_Combat is not null)
 
 
                     }
+                    else if (searchStarted && line.Contains("\tdynasty=")) //# DYNASTY
+                    {
+                        // CC-325: capture the character's dynasty ID so Dynasties mapper
+                        // files can override Titles/Factions unit mappings. The dynasty
+                        // line in a character block is "\tdynasty=<id>"; "dynasty_house="
+                        // does not match this Contains check.
+                        string dynasty_id = Regex.Match(line, @"\d+").Value;
+                        if (isOwner && searchingArmy != null && searchingArmy.Owner != null)
+                        {
+                            searchingArmy.Owner.SetDynasty(dynasty_id);
+                        }
+                    }
                     else if (searchStarted && line.Contains("\t\tdomain={")) //# TITLES
                     {
                         string firstTitleID = Regex.Match(line, @"\d+").Value;
