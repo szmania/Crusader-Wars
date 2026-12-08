@@ -35,6 +35,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Options));
+            this.ScrollHost = new System.Windows.Forms.Panel();
             this.TableLayoutPlaythroughs = new System.Windows.Forms.TableLayoutPanel();
             this.TableLayoutModManager = new System.Windows.Forms.TableLayoutPanel();
             this.TableLayoutSystem = new System.Windows.Forms.TableLayoutPanel();
@@ -84,6 +85,7 @@
             this.Btn_GamePaths = new System.Windows.Forms.Button();
             this.Btn_OS = new System.Windows.Forms.Button();
             this.btnLinuxSetup = new System.Windows.Forms.Button();
+            this.ScrollHost.SuspendLayout();
             this.TableLayoutPlaythroughs.SuspendLayout();
             this.TableLayoutModManager.SuspendLayout();
             this.TableLayoutSystem.SuspendLayout();
@@ -930,6 +932,21 @@ this.TableLayoutModManager.TabIndex = 0;
             this.ToolTip_Options.SetToolTip(this.btnLinuxSetup, "Run the setup wizard to configure the game for Linux/Proton.");
             this.btnLinuxSetup.Click += new System.EventHandler(this.btnLinuxSetup_Click);
             //
+            // 
+            // ScrollHost
+            // 
+            // Owns all scrolling for the Options window. The form itself never scrolls:
+            // per WinForms docs, any child anchored Right/Bottom makes the container behave
+            // as if AutoScroll were false — CloseBtn (Top|Right) sits on the form, so
+            // form-level AutoScroll can never engage. A plain Panel holding only Top|Left
+            // anchored children is the documented workaround.
+            this.ScrollHost.AutoScroll = true;
+            this.ScrollHost.BackColor = System.Drawing.Color.Transparent;
+            this.ScrollHost.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.ScrollHost.Location = new System.Drawing.Point(0, 0);
+            this.ScrollHost.Name = "ScrollHost";
+            this.ScrollHost.Size = new System.Drawing.Size(1530, 1080);
+            this.ScrollHost.TabIndex = 41;
             // Options
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -946,11 +963,14 @@ this.TableLayoutModManager.TabIndex = 0;
             // flowLayoutPanel2 grow the Playthroughs section downward; without headroom its
             // higher z-order panel paints over the "Mod Manager" toggle button.
             this.ClientSize = new System.Drawing.Size(1530, 1080);
-            this.Controls.Add(this.TableLayoutModManager);
-            this.Controls.Add(this.TableLayoutPlaythroughs);
-            this.Controls.Add(this.TableLayoutSettings);
-            this.Controls.Add(this.TableLayoutSystem);
+            // CloseBtn is added BEFORE ScrollHost so it sits above it in the z-order
+            // (index 0 = topmost) — ScrollHost is Dock=Fill and would otherwise cover it.
             this.Controls.Add(this.CloseBtn);
+            this.ScrollHost.Controls.Add(this.TableLayoutModManager);
+            this.ScrollHost.Controls.Add(this.TableLayoutPlaythroughs);
+            this.ScrollHost.Controls.Add(this.TableLayoutSettings);
+            this.ScrollHost.Controls.Add(this.TableLayoutSystem);
+            this.Controls.Add(this.ScrollHost);
             this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.Sizable;
             this.MaximizeBox = true;
@@ -982,13 +1002,13 @@ this.TableLayoutModManager.TabIndex = 0;
             this.OSPanel.ResumeLayout(false);
             this.OSPanel.PerformLayout();
             this.TableLayoutGamePaths.ResumeLayout(false);
+            this.ScrollHost.ResumeLayout(false);
             this.PerformLayout();
 
-            // Scroll design: all scrollable content is Top|Left-anchored so its bounds define
-            // the scroll range, and the window is capped to the monitor working area in
-            // Options_Load (CapFormSizeToWorkingArea) so AutoScroll engages when content
-            // exceeds the client area at high DPI / small screens.
-            this.AutoScroll = true;
+            // Scrolling is owned by ScrollHost (Dock=Fill, AutoScroll=true). The form itself
+            // must NOT scroll — form-level AutoScroll is inert because CloseBtn is anchored
+            // Top|Right on the form (documented WinForms behavior, see .cecli.plans.md §4).
+            this.AutoScroll = false;
 // Removed hardcoded AutoScrollMinSize to allow dynamic scrolling based on content bounds.
 
         }
@@ -1043,6 +1063,7 @@ private System.Windows.Forms.Button AttilaBtn;
         private System.Windows.Forms.TabControl ModManagerTabControl;
         private System.Windows.Forms.TabPage tabPageAttila;
         private System.Windows.Forms.TabPage tabPageRome2;
+        private System.Windows.Forms.Panel ScrollHost;
         internal System.Windows.Forms.DataGridViewCheckBoxColumn ActiveBoxesRome2;
         internal System.Windows.Forms.DataGridViewImageColumn ImageColumnRome2;
         internal System.Windows.Forms.DataGridViewTextBoxColumn ModNameRome2;
