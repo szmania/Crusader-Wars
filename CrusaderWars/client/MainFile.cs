@@ -90,7 +90,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             catch (Exception ex)
             {
                 Program.Logger.Debug($"Error creating directories: {ex.Message}");
-                MessageBox.Show($"Could not create required application directories. Please check permissions.\n\nError: {ex.Message}", "Crusader Conflicts: Directory Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(LocalizationService.GetString("DirectoryCreationError", ex.Message), LocalizationService.GetString("DirectoryErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 Environment.Exit(1);
             }
         }
@@ -547,7 +547,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                         sb.AppendLine();
                     }
 
-                    MessageBox.Show(sb.ToString(), "Unit Mapper Validation Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(sb.ToString(), LocalizationService.GetString("UnitMapperValidationFailedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
             }
@@ -923,13 +923,13 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             catch (IOException ex)
             {
                 Program.Logger.Debug($"Error accessing last_um_version.txt: {ex.Message}. Cannot check for unit mapper updates.");
-                MessageBox.Show($"Error accessing unit mapper version file. Please ensure the application has write permissions to the settings folder.\n\nError: {ex.Message}", "File Access Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(LocalizationService.GetString("UnitMapperVersionFileError", ex.Message), LocalizationService.GetString("FileAccessErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
             }
             catch (Exception ex)
             {
                 Program.Logger.Debug($"An unexpected error occurred while checking for unit mapper updates: {ex.Message}");
-                MessageBox.Show($"An unexpected error occurred while checking for unit mapper updates: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(LocalizationService.GetString("UnexpectedErrorCheckingUpdates", ex.Message), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             return;
             }
 
@@ -951,9 +951,8 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                 {
                     umVersionDisplay = "v" + umVersionDisplay;
                 }
-                MessageBox.Show(this, $"The Unit Mappers have been updated to {umVersionDisplay}.\n\n" +
-                                      $"The application will now re-validate your currently selected playthrough ('{GetFriendlyPlaythroughName(activePlaythroughTag)}') to ensure compatibility.",
-                                      "Unit Mappers Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(this, LocalizationService.GetString("UnitMappersUpdated", umVersionDisplay, GetFriendlyPlaythroughName(activePlaythroughTag)),
+                                      LocalizationService.GetString("UnitMappersUpdatedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 var allErrors = new List<string>();
                 string playthroughFolderPath = "";
@@ -1049,7 +1048,7 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
                     sb.AppendLine();
                     sb.AppendLine(string.Join("\n", allErrors));
 
-                    MessageBox.Show(this, sb.ToString(), "Playthrough Validation Failed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(this, sb.ToString(), LocalizationService.GetString("PlaythroughValidationFailedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
 
                     // Deactivate playthrough
                     string um_file = @".\settings\UnitMappers.xml";
@@ -1075,8 +1074,8 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
                 }
                 else
                 {
-                    MessageBox.Show(this, $"Your active playthrough '{GetFriendlyPlaythroughName(activePlaythroughTag)}' was successfully re-validated against the new Unit Mapper files.",
-                                    "Re-Validation Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(this, LocalizationService.GetString("RevalidationSuccessful", GetFriendlyPlaythroughName(activePlaythroughTag)),
+                                    LocalizationService.GetString("RevalidationSuccessfulTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
 
@@ -2059,8 +2058,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                 if (!enabledMods.Contains(requiredPatch) && !enabledMods.Contains("ugc_3612526842.mod"))
                                 {
                                     Program.Logger.Debug($"Required AGOT compatibility patch (local or steam) not found in dlc_load.json.");
-                                    var result = MessageBox.Show($"You have the '{playthroughName}' playthrough selected, but the required compatibility patch is not enabled in your Paradox Launcher playset.\n\nRequired patch: {requiredPatch} (or its Steam Workshop version)\n\nDo you still want to continue?",
-                                                                 "Compatibility Patch Not Enabled",
+                                    var result = MessageBox.Show(LocalizationService.GetString("AGOTPatchNotEnabled", playthroughName, requiredPatch),
+                                                                 LocalizationService.GetString("CompatibilityPatchNotEnabledTitle"),
                                                                  MessageBoxButtons.YesNo,
                                                                  MessageBoxIcon.Warning);
                                     if (result == DialogResult.No)
@@ -2081,8 +2080,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                 if (!enabledMods.Contains(requiredPatch) && !enabledMods.Contains("ugc_3612526762.mod"))
                                 {
                                     Program.Logger.Debug($"Required Realms in Exile compatibility patch (local or steam) not found in dlc_load.json.");
-                                    var result = MessageBox.Show($"You have the '{playthroughName}' playthrough selected, but the required compatibility patch is not enabled in your Paradox Launcher playset.\n\nRequired patch: {requiredPatch} (or its Steam Workshop version)\n\nDo you still want to continue?",
-                                                                 "Compatibility Patch Not Enabled",
+                                    var result = MessageBox.Show(LocalizationService.GetString("AGOTPatchNotEnabled", playthroughName, requiredPatch),
+                                                                 LocalizationService.GetString("CompatibilityPatchNotEnabledTitle"),
                                                                  MessageBoxButtons.YesNo,
                                                                  MessageBoxIcon.Warning);
                                     if (result == DialogResult.No)
@@ -2103,8 +2102,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                 if (!enabledMods.Contains(requiredPatch) && !enabledMods.Contains("ugc_3774783030.mod"))
                                 {
                                     Program.Logger.Debug($"Required The Fallen Eagle compatibility patch (local or steam) not found in dlc_load.json.");
-                                    var result = MessageBox.Show($"You have the '{playthroughName}' playthrough selected, but the required compatibility patch is not enabled in your Paradox Launcher playset.\n\nRequired patch: {requiredPatch} (or its Steam Workshop version)\n\nDo you still want to continue?",
-                                                                 "Compatibility Patch Not Enabled",
+                                    var result = MessageBox.Show(LocalizationService.GetString("AGOTPatchNotEnabled", playthroughName, requiredPatch),
+                                                                 LocalizationService.GetString("CompatibilityPatchNotEnabledTitle"),
                                                                  MessageBoxButtons.YesNo,
                                                                  MessageBoxIcon.Warning);
                                     if (result == DialogResult.No)
@@ -2165,8 +2164,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                 if (enabledMods.Contains(agotPatch))
                                 {
                                     Program.Logger.Debug($"'{activePlaythrough}' playthrough is active, but AGOT patch is also enabled.");
-                                    MessageBox.Show($"You have the '{GetFriendlyPlaythroughName(activePlaythrough)}' playthrough selected, but the compatibility patch for 'A Game of Thrones' is enabled in your Paradox Launcher playset.\n\nThis can cause issues. Please disable the 'A Game of Thrones' patch before continuing.",
-                                                    "Incorrect Compatibility Patch Enabled",
+                                    MessageBox.Show(LocalizationService.GetString("IncorrectCompatPatchSpecific", GetFriendlyPlaythroughName(activePlaythrough), "A Game of Thrones"),
+                                                    LocalizationService.GetString("IncorrectCompatPatchTitle"),
                                                     MessageBoxButtons.OK,
                                                     MessageBoxIcon.Warning);
                                     return;
@@ -2174,8 +2173,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                 if (enabledMods.Contains(lotrPatch))
                                 {
                                     Program.Logger.Debug($"'{activePlaythrough}' playthrough is active, but Realms in Exile patch is also enabled.");
-                                    MessageBox.Show($"You have the '{GetFriendlyPlaythroughName(activePlaythrough)}' playthrough selected, but the compatibility patch for 'Realms in Exile (LOTR)' is enabled in your Paradox Launcher playset.\n\nThis can cause issues. Please disable the 'Realms in Exile' patch before continuing.",
-                                                    "Incorrect Compatibility Patch Enabled",
+                                    MessageBox.Show(LocalizationService.GetString("IncorrectCompatPatchSpecific", GetFriendlyPlaythroughName(activePlaythrough), "Realms in Exile (LOTR)"),
+                                                    LocalizationService.GetString("IncorrectCompatPatchTitle"),
                                                     MessageBoxButtons.OK,
                                                     MessageBoxIcon.Warning);
                                     return;
@@ -2183,8 +2182,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                 if (enabledMods.Contains(tfePatch) || enabledMods.Contains(tfePatchSteam))
                                 {
                                     Program.Logger.Debug($"'{activePlaythrough}' playthrough is active, but The Fallen Eagle patch is also enabled.");
-                                    MessageBox.Show($"You have the '{GetFriendlyPlaythroughName(activePlaythrough)}' playthrough selected, but the compatibility patch for 'The Fallen Eagle' is enabled in your Paradox Launcher playset.\n\nThis can cause issues. Please disable the 'The Fallen Eagle' patch before continuing.",
-                                                    "Incorrect Compatibility Patch Enabled",
+                                    MessageBox.Show(LocalizationService.GetString("IncorrectCompatPatchSpecific", GetFriendlyPlaythroughName(activePlaythrough), "The Fallen Eagle"),
+                                                    LocalizationService.GetString("IncorrectCompatPatchTitle"),
                                                     MessageBoxButtons.OK,
                                                     MessageBoxIcon.Warning);
                                     return;
@@ -2293,8 +2292,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                     {
                                         Program.Logger.Debug("Incorrect mod load order detected.");
                                         var result = MessageBox.Show(
-                                            $"{expectedOrderMessage}\n\nYour current load order might cause issues.\n\nDo you still want to continue?",
-                                            "Mod Load Order Warning",
+                                            LocalizationService.GetString("LoadOrderWarning", expectedOrderMessage),
+                                            LocalizationService.GetString("ModLoadOrderWarningTitle"),
                                             MessageBoxButtons.YesNo,
                                             MessageBoxIcon.Warning);
                                         if (result == DialogResult.No)
@@ -2444,7 +2443,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                         if (i == maxRetries - 1)
                         {
                             Program.Logger.Debug("Final attempt to clear log files failed.");
-                            MessageBox.Show($"Could not clear temporary battle files. Another process may be locking them. Please restart the application.\n\nError: {ex.Message}", "Crusader Conflicts: File Lock Error",
+                            MessageBox.Show(LocalizationService.GetString("FileAccessError", ex.Message), LocalizationService.GetString("FileLockErrorTitle"),
                                 MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                         }
                         else
@@ -2648,7 +2647,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             Program.Logger.Debug($"Error reading battle data from log: {ex.Message}");
                             this.Show();
                             if (loadingScreen != null) CloseLoadingScreen();
-                            MessageBox.Show($"Error reading TW:Attila battle data: {ex.Message}", "Crusader Conflicts: Data Error",
+                            MessageBox.Show(LocalizationService.GetString("ErrorReadingBattleData", ex.Message), LocalizationService.GetString("DataErrorTitle"),
                             MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                             infoLabel.Text = LocalizationService.GetString("WaitingForCK3Battle");
                             this.Text = LocalizationService.GetString("AppTitleWaitingBattle");
@@ -2725,7 +2724,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                           "2. Use local saves instead of Steam Cloud.\n" +
                                           "3. Ensure the game has fully saved before a battle starts.\n" +
                                           "4. Verify game files in Steam.";
-                    MessageBox.Show($"{errorMessage}\n\nTechnical Details: {ex.Message}", "Crusader Conflicts: Invalid Save File",
+                    MessageBox.Show($"{LocalizationService.GetString("InvalidSaveFile")}\n\nTechnical Details: {ex.Message}", LocalizationService.GetString("InvalidSaveFileTitle"),
                         MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
 
                     if (ModOptions.CloseCK3DuringBattle())
@@ -2748,7 +2747,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                     Program.Logger.Debug($"Error reading save file: {ex.Message}");
                     this.Show();
                     if (loadingScreen != null) CloseLoadingScreen();
-                    MessageBox.Show($"Error reading the save file: {ex.Message}", "Crusader Conflicts: Save File Error",
+                    MessageBox.Show(LocalizationService.GetString("ErrorReadingSaveFile", ex.Message), LocalizationService.GetString("SaveFileErrorTitle"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                     if (ModOptions.CloseCK3DuringBattle())
                     {
@@ -2821,7 +2820,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             "5. Try a different save file\n" +
                             "6. Place Crusader Conflicts at the bottom of your playset";
 
-                    MessageBox.Show($"{errorMessage}\n\nTechnical Details: {ex.Message}", "Crusader Conflicts: Army Data Error",
+                    MessageBox.Show($"{LocalizationService.GetString("ArmyDataError")}\n\nTechnical Details: {ex.Message}", LocalizationService.GetString("ArmyDataErrorTitle"),
                         MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                     if (ModOptions.CloseCK3DuringBattle())
                     {
@@ -3030,7 +3029,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             catch (Exception ex)
             {
                 Program.Logger.Debug($"Failed to re-load army data: {ex.Message}");
-                MessageBox.Show($"Could not continue the battle. Failed to load army data.\n\nError: {ex.Message}", "Crusader Conflicts: Continue Battle Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(LocalizationService.GetString("ContinueBattleError", LocalizationService.GetString("ArmyDataLoadFailed", ex.Message)), LocalizationService.GetString("ContinueBattleErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 // Reset UI state
                 _myVariable = 0;
                 ExecuteButton.Enabled = true;
@@ -3419,7 +3418,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             errorMessage += "\nPlease restart the process. The application should create it automatically.";
                         }
                         Program.Logger.Debug(errorMessage);
-                        MessageBox.Show(errorMessage, "Crusader Conflicts: Shortcut Missing", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(errorMessage, LocalizationService.GetString("ShortcutMissingTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return; // Stop execution
                     }
                 }
@@ -3653,9 +3652,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 {
                     Program.Logger.Debug("Playthrough changed during active battle. Resetting battle state.");
                     MessageBox.Show(
-                        "The active playthrough was changed while a battle was in progress. " +
-                        "The previous battle has been discarded to prevent conflicts.",
-                        "Battle Discarded",
+                        LocalizationService.GetString("PlaythroughChangedDuringBattle") + "\n\n" + LocalizationService.GetString("BattleDiscardedDetail"),
+                        LocalizationService.GetString("BattleDiscardedTitle"),
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning
                     );
@@ -4054,7 +4052,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             if (!needsUpdate)
             {
                 sb.AppendLine("No local mod updates will be performed.");
-                MessageBox.Show(sb.ToString(), "CK3 Mod Updates Skipped", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(sb.ToString(), LocalizationService.GetString("CK3ModUpdatesSkippedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Program.Logger.Debug("All CK3 mod updates skipped due to Steam Workshop versions being present.");
                 return true;
             }
@@ -4064,7 +4062,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 sb.AppendLine();
                 sb.AppendLine("Do you want to update these mods now?");
 
-                var result = MessageBox.Show(sb.ToString(), "CK3 Mod Updates Available", MessageBoxButtons.YesNo, MessageBoxIcon.Information);
+                var result = MessageBox.Show(sb.ToString(), LocalizationService.GetString("CK3ModUpdatesAvailableTitle"), MessageBoxButtons.YesNo, MessageBoxIcon.Information);
 
                 if (result == DialogResult.Yes)
                 {
@@ -4196,7 +4194,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             string? logSnippet = BattleState.LoadLogSnippet();
             if (logSnippet == null)
             {
-                MessageBox.Show(this, "Could not find saved battle information (log snippet). The tools cannot be used until a battle has been started and saved.", "Battle Not Found", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(this, LocalizationService.GetString("BattleContextMissing"), LocalizationService.GetString("BattleNotFound"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 infoLabel.Text = originalInfoText;
                 return;
             }
@@ -4338,19 +4336,19 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 if (unitScreenNames is null)
                 {
                     Program.Logger.Debug("ERROR: unitScreenNames is null, cannot launch UnitReplacerForm.");
-                    MessageBox.Show(this, "Could not load unit names required for the manual replacer. The process cannot continue.", "Crusader Conflicts: Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, LocalizationService.GetString("UnitNamesLoadError"), LocalizationService.GetString("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 if (unitScreenNames is null || !unitScreenNames.Any())
                 {
                     Program.Logger.Debug("ERROR: unitScreenNames is null or empty, cannot launch UnitReplacerForm.");
-                    MessageBox.Show(this, "Could not load unit names required for the manual replacer. The process cannot continue.", "Crusader Conflicts: Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, LocalizationService.GetString("UnitNamesLoadError"), LocalizationService.GetString("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 if (allAvailableUnits is null || !allAvailableUnits.Any())
                 {
                     Program.Logger.Debug("ERROR: allAvailableUnits is null or empty, cannot launch UnitReplacerForm.");
-                    MessageBox.Show(this, "Could not load the list of available units. The process cannot continue.", "Crusader Conflicts: Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(this, LocalizationService.GetString("AvailableUnitsLoadError"), LocalizationService.GetString("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
@@ -4398,7 +4396,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             catch (Exception ex)
             {
                 Program.Logger.Debug($"Error in LaunchUnitReplacerTool: {ex.Message}\n{ex.StackTrace}");
-                MessageBox.Show($"An unexpected error occurred while launching the Unit Replacer: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(LocalizationService.GetString("UnitReplacerLaunchError", ex.Message), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             return false;
         }

@@ -759,6 +759,56 @@ Error: {1}</value>
   <data name="TotalWarRunningTitle" xml:space="preserve">
     <value>{0} is Running</value>
   </data>
+  <data name="DirectoryCreationError" xml:space="preserve">
+    <value>Could not create required application directories. Please check permissions.
+
+Error: {0}</value>
+  </data>
+  <data name="DirectoryErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Directory Error</value>
+  </data>
+  <data name="UnitMapperVersionFileError" xml:space="preserve">
+    <value>Error accessing unit mapper version file. Please ensure the application has write permissions to the settings folder.
+
+Error: {0}</value>
+  </data>
+  <data name="FileAccessErrorTitle" xml:space="preserve">
+    <value>File Access Error</value>
+  </data>
+  <data name="UnexpectedErrorCheckingUpdates" xml:space="preserve">
+    <value>An unexpected error occurred while checking for unit mapper updates: {0}</value>
+  </data>
+  <data name="RevalidationSuccessfulTitle" xml:space="preserve">
+    <value>Re-Validation Successful</value>
+  </data>
+  <data name="IncorrectCompatPatchSpecific" xml:space="preserve">
+    <value>You have the '{0}' playthrough selected, but the compatibility patch for '{1}' is enabled in your Paradox Launcher playset.
+
+This can cause issues. Please disable the '{1}' patch before continuing.</value>
+  </data>
+  <data name="ErrorReadingBattleData" xml:space="preserve">
+    <value>Error reading TW:Attila battle data: {0}</value>
+  </data>
+  <data name="ErrorReadingSaveFile" xml:space="preserve">
+    <value>Error reading the save file: {0}</value>
+  </data>
+  <data name="SaveFileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Save File Error</value>
+  </data>
+  <data name="ArmyDataLoadFailed" xml:space="preserve">
+    <value>Failed to load army data.
+
+Error: {0}</value>
+  </data>
+  <data name="UnitReplacerLaunchError" xml:space="preserve">
+    <value>An unexpected error occurred while launching the Unit Replacer: {0}</value>
+  </data>
+  <data name="BattleDiscardedDetail" xml:space="preserve">
+    <value>The previous battle has been discarded to prevent conflicts.</value>
+  </data>
+  <data name="BattleDiscardedTitle" xml:space="preserve">
+    <value>Battle Discarded</value>
+  </data>
   <data name="NoPlaythroughSelectedTitle" xml:space="preserve">
     <value>No Playthrough Selected</value>
   </data>
