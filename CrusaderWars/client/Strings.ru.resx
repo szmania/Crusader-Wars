@@ -1,0 +1,691 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- Russian translations - placeholder values (English) pending translation -->
+  <data name="ReadyToStart" xml:space="preserve">
+    <value>Ready to Start!</value>
+  </data>
+  <data name="GamesPathsMissing" xml:space="preserve">
+    <value>Games Paths Missing! Select your game paths on the Mod Settings screen.</value>
+  </data>
+  <data name="NoUnitMappersEnabled" xml:space="preserve">
+    <value>No Unit Mappers Enabled! Select a Playthrough on the Mod Settings screen.</value>
+  </data>
+  <data name="ActivePlaythrough" xml:space="preserve">
+    <value>Active Playthrough:</value>
+  </data>
+  <data name="OptionalSubMods" xml:space="preserve">
+    <value>Optional Sub-Mods:</value>
+  </data>
+  <data name="TotalWarGameByEra" xml:space="preserve">
+    <value>Total War Game by Era:</value>
+  </data>
+  <data name="NoneSelected" xml:space="preserve">
+    <value>None Selected - Go to Mod Settings</value>
+  </data>
+  <data name="WaitingForCK3Battle" xml:space="preserve">
+    <value>Waiting for CK3 battle...</value>
+  </data>
+  <data name="ReadingCK3BattleData" xml:space="preserve">
+    <value>Reading CK3 battle data...</value>
+  </data>
+  <data name="BattleCompleteLoadResults" xml:space="preserve">
+    <value>Battle complete! Loading 'battle_results.ck3' into CK3...</value>
+  </data>
+  <data name="BattleCompleteContinue" xml:space="preserve">
+    <value>Battle complete! In CK3, use 'Continue' or load 'battle_results.ck3' save.</value>
+  </data>
+  <data name="BattleInProgress" xml:space="preserve">
+    <value>A battle is in progress!</value>
+  </data>
+  <data name="StartCK3" xml:space="preserve">
+    <value>Start CK3</value>
+  </data>
+  <data name="ContinueBattle" xml:space="preserve">
+    <value>Continue Battle</value>
+  </data>
+  <data name="BattleTools" xml:space="preserve">
+    <value>Battle Tools</value>
+  </data>
+  <data name="ViewLogs" xml:space="preserve">
+    <value>View Logs</value>
+  </data>
+  <data name="Discord" xml:space="preserve">
+    <value>Discord</value>
+  </data>
+  <data name="Website" xml:space="preserve">
+    <value>Website</value>
+  </data>
+  <data name="Steam" xml:space="preserve">
+    <value>Steam</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Playthrough" xml:space="preserve">
+    <value>Playthrough</value>
+  </data>
+  <data name="ModManager" xml:space="preserve">
+    <value>Mod Manager</value>
+  </data>
+  <data name="GamePaths" xml:space="preserve">
+    <value>Game Paths</value>
+  </data>
+  <data name="OperatingSystem" xml:space="preserve">
+    <value>Operating System</value>
+  </data>
+  <data name="LinuxSetup" xml:space="preserve">
+    <value>Linux Setup</value>
+  </data>
+  <data name="ModOptions" xml:space="preserve">
+    <value>Mod Options</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="UnitScaleMax" xml:space="preserve">
+    <value>Unit Scale/Max</value>
+  </data>
+  <data name="CmdrKnights" xml:space="preserve">
+    <value>Cmdr/Knights</value>
+  </data>
+  <data name="AttilaModManager" xml:space="preserve">
+    <value>Attila Mod Manager</value>
+  </data>
+  <data name="Rome2ModManager" xml:space="preserve">
+    <value>Rome 2 Mod Manager</value>
+  </data>
+  <data name="SelectCK3Exe" xml:space="preserve">
+    <value>Select 'ck3.exe' from the installation folder</value>
+  </data>
+  <data name="SelectAttilaExe" xml:space="preserve">
+    <value>Select 'Attila.exe' from the installation folder</value>
+  </data>
+  <data name="SelectRome2Exe" xml:space="preserve">
+    <value>Select 'Rome2.exe' from the installation folder</value>
+  </data>
+  <data name="IncompatibleModVersion" xml:space="preserve">
+    <value>It appears you have the Paradox Plaza version of the 'Crusader Conflicts' mod enabled in your Paradox Launcher playset.
+
+This version is incompatible with the Crusader Conflicts application.
+
+Please unsubscribe from the Paradox Plaza version and enable the local 'crusader_conflicts.mod' provided with this application instead.</value>
+  </data>
+  <data name="ModNotEnabled" xml:space="preserve">
+    <value>It appears the Crusader Conflicts CK3 mod is not enabled in your Paradox Launcher playset. Be sure to enable the mod and run the playset at least once in CK3 before starting Crusader Conflicts. Do you still want to continue?</value>
+  </data>
+  <data name="AGOTPatchNotEnabled" xml:space="preserve">
+    <value>You have the '{0}' playthrough selected, but the required compatibility patch is not enabled in your Paradox Launcher playset.
+
+Required patch: {1} (or its Steam Workshop version)
+
+Do you still want to continue?</value>
+  </data>
+  <data name="IncorrectCompatPatch" xml:space="preserve">
+    <value>You have the '{0}' playthrough selected, but a compatibility patch for another major mod is also enabled.
+
+This can cause issues. Please disable the other compatibility patches before continuing.</value>
+  </data>
+  <data name="LoadOrderWarning" xml:space="preserve">
+    <value>{0}
+
+Your current load order might cause issues.
+
+Do you still want to continue?</value>
+  </data>
+  <data name="CK3ModsNotEnabled" xml:space="preserve">
+    <value>The following CK3 mods required by the active playthrough are not enabled in your Paradox Launcher playset:
+
+{0}
+
+Do you still want to continue?</value>
+  </data>
+  <data name="ConfirmStartCK3" xml:space="preserve">
+    <value>Starting a new battle will discard your progress from the current one in TW:Attila. Are you sure you want to continue?</value>
+  </data>
+  <data name="TotalWarRunning" xml:space="preserve">
+    <value>{0} is already running.
+
+Do you want to restart it to ensure the latest battle data is loaded?
+
+• Yes: Restart {0}. (Recommended to retry the battle)
+• No: Continue with the current session. (If the CC launcher closed unexpectedly)
+• Cancel: Do nothing.</value>
+  </data>
+  <data name="TWProcessName" xml:space="preserve">
+    <value>Total War: {0}</value>
+  </data>
+  <data name="TWAttila" xml:space="preserve">
+    <value>Attila</value>
+  </data>
+  <data name="TWRome2" xml:space="preserve">
+    <value>Rome 2</value>
+  </data>
+  <data name="UnitMapperValidationFailed" xml:space="preserve">
+    <value>The selected unit mapper has validation errors and cannot be used.
+Please fix the following issues or select a different playthrough:</value>
+  </data>
+  <data name="PlaythroughValidationFailed" xml:space="preserve">
+    <value>Your active playthrough '{0}' is no longer valid after the Unit Mapper update and has been disabled.
+Please resolve the following issues and then re-enable it in the Mod Settings:</value>
+  </data>
+  <data name="RevalidationSuccessful" xml:space="preserve">
+    <value>Your active playthrough '{0}' was successfully re-validated against the new Unit Mapper files.</value>
+  </data>
+  <data name="UnitMappersUpdated" xml:space="preserve">
+    <value>The Unit Mappers have been updated to {0}.
+
+The application will now re-validate your currently selected playthrough ('{1}') to ensure compatibility.</value>
+  </data>
+  <data name="FileAccessError" xml:space="preserve">
+    <value>Could not clear temporary battle files. Another process may be locking them. Please restart the application.
+
+Error: {0}</value>
+  </data>
+  <data name="PathError" xml:space="preserve">
+    <value>Couldn't find '{0}'. Change the {1} path.</value>
+  </data>
+  <data name="ShortcutMissing" xml:space="preserve">
+    <value>The required launcher shortcut was not found at '{0}'.
+{1}</value>
+  </data>
+  <data name="ShortcutMissingLinux" xml:space="preserve">
+    <value>Please run the Linux Setup wizard from the Mod Settings screen to generate it.</value>
+  </data>
+  <data name="ShortcutMissingWindows" xml:space="preserve">
+    <value>Please restart the process. The application should create it automatically.</value>
+  </data>
+  <data name="SaveFileNotFound" xml:space="preserve">
+    <value>No CK3 save file found in the save games directory.</value>
+  </data>
+  <data name="SaveFileTimeout" xml:space="preserve">
+    <value>Timed out waiting for CK3 to finish writing the save file. The file may be locked or corrupted.</value>
+  </data>
+  <data name="InvalidSaveFile" xml:space="preserve">
+    <value>Error reading the save file: The file is not a valid save or is corrupted.
+
+This often happens with Ironman or Cloud saves, which are not supported.
+
+Troubleshooting:
+1. Disable Ironman mode.
+2. Use local saves instead of Steam Cloud.
+3. Ensure the game has fully saved before a battle starts.
+4. Verify game files in Steam.</value>
+  </data>
+  <data name="ArmyDataError" xml:space="preserve">
+    <value>Error reading the battle armies.
+
+Possible causes:
+❌ Playing in Ironman mode
+❌ Using Steam Cloud saves
+❌ Playing in debug mode
+❌ Save file using old format
+❌ Unsupported CK3 mods
+❌ Crusader Conflicts CK3 mod is not at the bottom of your playset
+
+Troubleshooting:
+1. Disable Ironman mode
+2. Use local saves instead of Steam Cloud
+3. Start a new non-debug game
+4. Verify game files in Steam
+5. Try a different save file
+6. Place Crusader Conflicts at the bottom of your playset</value>
+  </data>
+  <data name="ContinueBattleError" xml:space="preserve">
+    <value>Could not continue the battle. {0}</value>
+  </data>
+  <data name="BattleContextMissing" xml:space="preserve">
+    <value>Could not find saved battle information (log snippet). The tools cannot be used until a battle has been started and saved.</value>
+  </data>
+  <data name="BattleNotFound" xml:space="preserve">
+    <value>Battle Not Found</value>
+  </data>
+  <data name="SelectTool" xml:space="preserve">
+    <value>Select a tool to fix the battle...</value>
+  </data>
+  <data name="SettingsSaved" xml:space="preserve">
+    <value>Battle settings saved. Click 'Continue Battle' to apply them.</value>
+  </data>
+  <data name="DefaultZonesRestored" xml:space="preserve">
+    <value>Default deployment zones have been restored and saved.</value>
+  </data>
+  <data name="DeploymentZonesSaved" xml:space="preserve">
+    <value>Deployment zones have been saved. They will be applied when you click 'Continue Battle'.</value>
+  </data>
+  <data name="AutoFixerError" xml:space="preserve">
+    <value>An unexpected error occurred: {0}</value>
+  </data>
+  <data name="ArmyDataReadError" xml:space="preserve">
+    <value>Could not read army data. Ensure a battle is properly saved and ready to continue.</value>
+  </data>
+  <data name="UnitNamesLoadError" xml:space="preserve">
+    <value>Could not load unit names required for the manual replacer. The process cannot continue.</value>
+  </data>
+  <data name="AvailableUnitsLoadError" xml:space="preserve">
+    <value>Could not load the list of available units. The process cannot continue.</value>
+  </data>
+  <data name="MapperLoadError" xml:space="preserve">
+    <value>Could not load the unit mapper for the selected playthrough '{0}'. It might not be compatible with the current game year.</value>
+  </data>
+  <data name="NoPlaythroughSelected" xml:space="preserve">
+    <value>No playthrough is selected. The tool cannot run without knowing which unit mapper to use.</value>
+  </data>
+  <data name="CK3MustBeClosed" xml:space="preserve">
+    <value>Crusader Kings III must be closed to perform this update.</value>
+  </data>
+  <data name="CloseCK3Prompt" xml:space="preserve">
+    <value>Crusader Kings III is currently running. It must be closed to update the mods.
+
+Do you want to close it now?</value>
+  </data>
+  <data name="ModUpdateCancelled" xml:space="preserve">
+    <value>Mod update cancelled because Crusader Kings III was not closed.</value>
+  </data>
+  <data name="ModUpdateFailed" xml:space="preserve">
+    <value>Failed to update the mod '{0}'.
+
+Please ensure you have the correct permissions for the CK3 mod directory and that no other programs (like antivirus) are blocking access.
+
+Error: {1}</value>
+  </data>
+  <data name="ModsUpdated" xml:space="preserve">
+    <value>The selected CK3 mods have been successfully updated.</value>
+  </data>
+  <data name="UpdateComplete" xml:space="preserve">
+    <value>Update Complete</value>
+  </data>
+  <data name="CK3ModUpdatesSkipped" xml:space="preserve">
+    <value>All available mod updates have been skipped because you have the Steam Workshop versions installed:
+
+{0}
+
+No local mod updates will be performed.</value>
+  </data>
+  <data name="CK3ModUpdatesAvailable" xml:space="preserve">
+    <value>Updates are available for your Crusader Kings III mods managed by this app.
+
+The following mods will be updated:
+{0}
+
+Mods will be updated in the following directory:
+{1}
+
+{2}
+
+Crusader Kings III must be closed to perform this update.
+
+Do you want to update these mods now?</value>
+  </data>
+  <data name="CK3ModUpdatesSkippedSimple" xml:space="preserve">
+    <value>The following mods will NOT be updated because you have the Steam Workshop version installed:
+{0}</value>
+  </data>
+  <data name="AppUpdateAvailable" xml:space="preserve">
+    <value>A new version of Crusader Conflicts has been installed. See the release notes online for details.</value>
+  </data>
+  <data name="MappersUpdateAvailable" xml:space="preserve">
+    <value>A new version of the Unit Mappers has been installed. See the release notes online for details.</value>
+  </data>
+  <data name="LatestUpdates" xml:space="preserve">
+    <value>Crusader Conflicts: Latest Updates</value>
+  </data>
+  <data name="ViewAppReleaseNotes" xml:space="preserve">
+    <value>View App Release Notes</value>
+  </data>
+  <data name="ViewMappersReleaseNotes" xml:space="preserve">
+    <value>View Mappers Release Notes</value>
+  </data>
+  <data name="PlaythroughChangedDuringBattle" xml:space="preserve">
+    <value>The active playthrough was changed while a battle was in progress. The previous battle has been discarded to prevent conflicts.</value>
+  </data>
+  <data name="BattleDiscarded" xml:space="preserve">
+    <value>Battle Discarded</value>
+  </data>
+  <data name="WoundChanceValidation" xml:space="preserve">
+    <value>Wound chance percentages must total 100% for both Commanders and Knights.
+
+Commander Total: {0}%
+Knight Total: {1}%
+
+Please adjust the values in the 'Cmdr/Knights' tab.</value>
+  </data>
+  <data name="ConfigurationError" xml:space="preserve">
+    <value>Crusader Conflicts: Configuration Error</value>
+  </data>
+  <data name="DataError" xml:space="preserve">
+    <value>Crusader Conflicts: Data Error</value>
+  </data>
+  <data name="FileError" xml:space="preserve">
+    <value>Crusader Conflicts: File Error</value>
+  </data>
+  <data name="SaveError" xml:space="preserve">
+    <value>Crusader Conflicts: Save Error</value>
+  </data>
+  <data name="CriticalError" xml:space="preserve">
+    <value>Crusader Conflicts: Critical Error</value>
+  </data>
+  <data name="UIError" xml:space="preserve">
+    <value>Crusader Conflicts: UI Error</value>
+  </data>
+  <data name="InvalidSaveFileTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Invalid Save File</value>
+  </data>
+  <data name="ArmyDataErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Army Data Error</value>
+  </data>
+  <data name="ContinueBattleErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Continue Battle Error</value>
+  </data>
+  <data name="ModUpdateFailedTitle" xml:space="preserve">
+    <value>Mod Update Failed</value>
+  </data>
+  <data name="IncompatibleModVersionTitle" xml:space="preserve">
+    <value>Incompatible Mod Version Detected</value>
+  </data>
+  <data name="ModNotEnabledTitle" xml:space="preserve">
+    <value>Crusader Conflicts Mod Not Enabled</value>
+  </data>
+  <data name="CompatibilityPatchNotEnabledTitle" xml:space="preserve">
+    <value>Compatibility Patch Not Enabled</value>
+  </data>
+  <data name="IncorrectCompatPatchTitle" xml:space="preserve">
+    <value>Incorrect Compatibility Patch Enabled</value>
+  </data>
+  <data name="ModLoadOrderWarningTitle" xml:space="preserve">
+    <value>Mod Load Order Warning</value>
+  </data>
+  <data name="CK3ModsNotEnabledTitle" xml:space="preserve">
+    <value>CK3 Mods Not Enabled</value>
+  </data>
+  <data name="PathErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Path Error</value>
+  </data>
+  <data name="ShortcutMissingTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Shortcut Missing</value>
+  </data>
+  <data name="UnitMapperValidationFailedTitle" xml:space="preserve">
+    <value>Unit Mapper Validation Failed</value>
+  </data>
+  <data name="PlaythroughValidationFailedTitle" xml:space="preserve">
+    <value>Playthrough Validation Failed</value>
+  </data>
+  <data name="UnitMappersUpdatedTitle" xml:space="preserve">
+    <value>Unit Mappers Updated</value>
+  </data>
+  <data name="FileLockErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: File Lock Error</value>
+  </data>
+  <data name="UpdateCancelledTitle" xml:space="preserve">
+    <value>Update Cancelled</value>
+  </data>
+  <data name="CK3ModUpdatesSkippedTitle" xml:space="preserve">
+    <value>CK3 Mod Updates Skipped</value>
+  </data>
+  <data name="CK3ModUpdatesAvailableTitle" xml:space="preserve">
+    <value>CK3 Mod Updates Available</value>
+  </data>
+  <data name="ContinueBattle" xml:space="preserve">
+    <value>Continue Battle</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Warning</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="Information" xml:space="preserve">
+    <value>Information</value>
+  </data>
+  <data name="Question" xml:space="preserve">
+    <value>Question</value>
+  </data>
+  <data name="AnyYear" xml:space="preserve">
+    <value>Any Year</value>
+  </data>
+  <data name="SiegeBattle" xml:space="preserve">
+    <value>Siege Battle</value>
+  </data>
+  <data name="RiverStraitBattle" xml:space="preserve">
+    <value>River/Strait Battle</value>
+  </data>
+  <data name="CoastalBattle" xml:space="preserve">
+    <value>Coastal Battle</value>
+  </data>
+  <data name="FieldBattle" xml:space="preserve">
+    <value>Field Battle</value>
+  </data>
+  <data name="UnknownProvince" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Enabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="Disabled" xml:space="preserve">
+    <value>Disabled</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="CK3" xml:space="preserve">
+    <value>CK3</value>
+  </data>
+  <data name="TheFallenEagle" xml:space="preserve">
+    <value>The Fallen Eagle</value>
+  </data>
+  <data name="RealmsInExile" xml:space="preserve">
+    <value>Realms in Exile (LOTR)</value>
+  </data>
+  <data name="AGOT" xml:space="preserve">
+    <value>A Game of Thrones (AGOT)</value>
+  </data>
+  <data name="BookmarksPlus" xml:space="preserve">
+    <value>Bookmarks+ (pre-768)</value>
+  </data>
+  <data name="Medieval" xml:space="preserve">
+    <value>Medieval</value>
+  </data>
+  <data name="LateAntiquity" xml:space="preserve">
+    <value>Late Antiquity</value>
+  </data>
+  <data name="Lotr" xml:space="preserve">
+    <value>LOTR</value>
+  </data>
+  <data name="Attila" xml:space="preserve">
+    <value>Attila</value>
+  </data>
+  <data name="Rome2" xml:space="preserve">
+    <value>Rome 2</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="ModName" xml:space="preserve">
+    <value>Mod Name</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="CloseCK3" xml:space="preserve">
+    <value>Close CK3</value>
+  </data>
+  <data name="CloseAttila" xml:space="preserve">
+    <value>Close Attila</value>
+  </data>
+  <data name="CloseTotalWarGame" xml:space="preserve">
+    <value>Close Total War Game After Battle</value>
+  </data>
+  <data name="FullArmies" xml:space="preserve">
+    <value>Full Armies</value>
+  </data>
+  <data name="TimeLimit" xml:space="preserve">
+    <value>Time Limit</value>
+  </data>
+  <data name="BattleMapsSize" xml:space="preserve">
+    <value>Battle Maps Size</value>
+  </data>
+  <data name="DefensiveDeployables" xml:space="preserve">
+    <value>Defensive Deployables</value>
+  </data>
+  <data name="UnitCards" xml:space="preserve">
+    <value>Unit Cards</value>
+  </data>
+  <data name="SeparateArmies" xml:space="preserve">
+    <value>Separate Armies</value>
+  </data>
+  <data name="SiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>Siege Engines in Field Battles</value>
+  </data>
+  <data name="ShowPostBattleReport" xml:space="preserve">
+    <value>Show Post Battle Report</value>
+  </data>
+  <data name="SendAnonymousTelemetry" xml:space="preserve">
+    <value>Send Anonymous Telemetry</value>
+  </data>
+  <data name="OptInPreReleases" xml:space="preserve">
+    <value>Opt In Pre-Releases</value>
+  </data>
+  <data name="HybridCulturePopup" xml:space="preserve">
+    <value>Hybrid Culture Popup</value>
+  </data>
+  <data name="LeviesMax" xml:space="preserve">
+    <value>Levies Max</value>
+  </data>
+  <data name="RangedMax" xml:space="preserve">
+    <value>Ranged Max</value>
+  </data>
+  <data name="InfantryMax" xml:space="preserve">
+    <value>Infantry Max</value>
+  </data>
+  <data name="CavalryMax" xml:space="preserve">
+    <value>Cavalry Max</value>
+  </data>
+  <data name="BattleScale" xml:space="preserve">
+    <value>Battle Scale</value>
+  </data>
+  <data name="AutoScaleUnits" xml:space="preserve">
+    <value>Auto Scale Units</value>
+  </data>
+  <data name="LevyMinSize" xml:space="preserve">
+    <value>Levy Min Size</value>
+  </data>
+  <data name="CombineKnights" xml:space="preserve">
+    <value>Combine Knights</value>
+  </data>
+  <data name="CommanderWoundedChance" xml:space="preserve">
+    <value>Commander Wounded Chance</value>
+  </data>
+  <data name="CommanderSeverelyInjuredChance" xml:space="preserve">
+    <value>Commander Severely Injured Chance</value>
+  </data>
+  <data name="CommanderBrutallyMauledChance" xml:space="preserve">
+    <value>Commander Brutally Mauled Chance</value>
+  </data>
+  <data name="CommanderMaimedChance" xml:space="preserve">
+    <value>Commander Maimed Chance</value>
+  </data>
+  <data name="CommanderOneLeggedChance" xml:space="preserve">
+    <value>Commander One Legged Chance</value>
+  </data>
+  <data name="CommanderOneEyedChance" xml:space="preserve">
+    <value>Commander One Eyed Chance</value>
+  </data>
+  <data name="CommanderDisfiguredChance" xml:space="preserve">
+    <value>Commander Disfigured Chance</value>
+  </data>
+  <data name="CommanderSlainChance" xml:space="preserve">
+    <value>Commander Slain Chance</value>
+  </data>
+  <data name="CommanderPrisonerChance" xml:space="preserve">
+    <value>Commander Prisoner Chance</value>
+  </data>
+  <data name="KnightWoundedChance" xml:space="preserve">
+    <value>Knight Wounded Chance</value>
+  </data>
+  <data name="KnightSeverelyInjuredChance" xml:space="preserve">
+    <value>Knight Severely Injured Chance</value>
+  </data>
+  <data name="KnightBrutallyMauledChance" xml:space="preserve">
+    <value>Knight Brutally Mauled Chance</value>
+  </data>
+  <data name="KnightMaimedChance" xml:space="preserve">
+    <value>Knight Maimed Chance</value>
+  </data>
+  <data name="KnightOneLeggedChance" xml:space="preserve">
+    <value>Knight One Legged Chance</value>
+  </data>
+  <data name="KnightOneEyedChance" xml:space="preserve">
+    <value>Knight One Eyed Chance</value>
+  </data>
+  <data name="KnightDisfiguredChance" xml:space="preserve">
+    <value>Knight Disfigured Chance</value>
+  </data>
+  <data name="KnightSlainChance" xml:space="preserve">
+    <value>Knight Slain Chance</value>
+  </data>
+  <data name="KnightPrisonerChance" xml:space="preserve">
+    <value>Knight Prisoner Chance</value>
+  </data>
+  <data name="AllControlled" xml:space="preserve">
+    <value>All Controlled</value>
+  </data>
+  <data name="FriendlyOnly" xml:space="preserve">
+    <value>Friendly Only</value>
+  </data>
+  <data name="AllSeparate" xml:space="preserve">
+    <value>All Separate</value>
+  </data>
+  <data name="Dynamic" xml:space="preserve">
+    <value>Dynamic</value>
+  </data>
+  <data name="ModRequirements" xml:space="preserve">
+    <value>Mod Requirements</value>
+  </data>
+  <data name="Playthroughs" xml:space="preserve">
+    <value>Playthroughs</value>
+  </data>
+  <data name="Selected" xml:space="preserve">
+    <value>Selected</value>
+  </data>
+  <data name="CrusaderKings" xml:space="preserve">
+    <value>Crusader Kings</value>
+  </data>
+  <data name="RequiresAttila" xml:space="preserve">
+    <value>This playthrough requires Total War: Attila. Set the Attila path in Mod Settings to enable it. (requires Total War: Attila)</value>
+  </data>
+  <data name="RequiresRome2" xml:space="preserve">
+    <value>This playthrough requires Total War: Rome 2. Set the Rome 2 path in Mod Settings to enable it. (requires Total War: Rome 2)</value>
+  </data>
+  <data name="RequiresEitherGame" xml:space="preserve">
+    <value>This playthrough requires Total War: Attila or Total War: Rome 2. Set at least one game path in Mod Settings to enable it. (requires Total War: Attila or Rome 2)</value>
+  </data>
+</root>
