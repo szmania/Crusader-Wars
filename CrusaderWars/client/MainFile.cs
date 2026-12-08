@@ -387,6 +387,17 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                 }
             }
             return allErrors;
+            // Validate Dynasties (optional subfolder, CC-325; same graceful-skip pattern as Weather).
+            string dynastiesDir = Path.Combine(unitMapperDirectory, "Dynasties");
+            string dynastiesSchema = Path.Combine(schemasDir, "dynasties.xsd");
+            if (Directory.Exists(dynastiesDir) && File.Exists(dynastiesSchema))
+            {
+                foreach (var file in Directory.GetFiles(dynastiesDir, "*.xml"))
+                {
+                    allErrors.AddRange(mod_manager.XmlValidator.Validate(file, dynastiesSchema));
+                }
+            }
+            return allErrors;
         }
 
         bool VerifyEnabledUnitMappers()
