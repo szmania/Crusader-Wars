@@ -31,7 +31,7 @@ using CrusaderWars.process;
 namespace CrusaderWars
 {
     [SupportedOSPlatform("windows")]
-    public partial class HomePage : Form
+public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
     {
         private LoadingScreen? loadingScreen;
         private Thread? loadingThread;
@@ -55,6 +55,9 @@ namespace CrusaderWars
         private Label playthroughSubmodsListLabel = null!;
         private Label playthroughGameMappingTitleLabel = null!;
         private Label playthroughGameMappingListLabel = null!;
+
+        // Language Selector UI Elements
+        private ComboBox languageSelectorComboBox = null!;
 
         private int _myVariable = 0;
         private bool _lastUnitMappersEnabled = true;
@@ -107,7 +110,7 @@ namespace CrusaderWars
             ExecuteButton.Font = new Font("Yu Gothic UI", 16f, FontStyle.Bold);
             ContinueBattleButton.Font = new Font("Yu Gothic UI", 12f, FontStyle.Bold);
             LaunchAutoFixerButton.Font = new Font("Yu Gothic UI", 12f, FontStyle.Bold);
-            LaunchAutoFixerButton.Text = "Battle Tools";
+            LaunchAutoFixerButton.Text = LocalizationService.GetString("BattleTools");
             btt_debug.Font = new Font("Microsoft Sans Serif", 12f);
             infoLabel.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Bold);
             viewLogsLink.Font = new Font("Microsoft Sans Serif", 12f, FontStyle.Bold);
@@ -194,7 +197,7 @@ namespace CrusaderWars
             }
             else
             {
-                labelMappersVersion.Text = "(mappers version unknown)"; // Default
+                labelMappersVersion.Text = LocalizationService.GetString("MappersVersionUnknown"); // Default
             }
             Program.Logger.Debug($"Current App Version: {_updater?.AppVersion ?? "unknown"}");
 
@@ -430,7 +433,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             string activePlaythroughTag = GetActivePlaythroughTag();
             if (string.IsNullOrEmpty(activePlaythroughTag))
             {
-                MessageBox.Show("No Unit Mapper has been selected. Please select a playthrough in the Mod Settings.", "No Playthrough Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(LocalizationService.GetString("NoPlaythroughSelected"), LocalizationService.GetString("NoPlaythroughSelectedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
 
@@ -439,7 +442,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                 string customMapperTag = client.ModOptions.GetSelectedCustomMapper();
                 if (string.IsNullOrEmpty(customMapperTag))
                 {
-                    MessageBox.Show("The 'Custom' playthrough is active, but no custom unit mapper has been selected from the dropdown in Mod Settings.", "Custom Mapper Not Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show(LocalizationService.GetString("CustomMapperNotSelected"), LocalizationService.GetString("CustomMapperNotSelectedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return false;
                 }
             }
@@ -574,8 +577,8 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
 
                 if (!gamePaths || !unitMappers)
                 {
-                    if (!gamePaths) infoLabel.Text = "Games Paths Missing! Select your game paths on the Mod Settings screen.";
-                    else infoLabel.Text = "No Unit Mappers Enabled! Select a Playthrough on the Mod Settings screen.";
+                    if (!gamePaths) infoLabel.Text = LocalizationService.GetString("GamesPathsMissing");
+                    else infoLabel.Text = LocalizationService.GetString("NoUnitMappersEnabled");
                     ExecuteButton.Enabled = false;
                     infoLabel.ForeColor = Color.White;
                     infoLabel.BackColor = Color.FromArgb(180, 74, 0, 0);
@@ -589,10 +592,8 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                 else if (gamePaths && unitMappers)
                 {
                     ExecuteButton.Enabled = true;
-                    infoLabel.Text = "Ready to Start!";
+                    infoLabel.Text = LocalizationService.GetString("ReadyToStart");
                     infoLabel.ForeColor = Color.WhiteSmoke;
-                    infoLabel.BackColor = _originalInfoLabelBackColor;
-                    infoLabel.ForeColor = Original_Color;
                     infoLabel.BackColor = _originalInfoLabelBackColor;
                     if (_isPulsing)
                     {
@@ -618,7 +619,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             {
                 if (!client.ModOptions.GetLinuxSetupCompleted())
                 {
-                    var result = MessageBox.Show("It looks like you are running on Linux. Would you like to run the Linux Setup Wizard to configure the game for Proton?", "Linux Environment Detected", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    var result = MessageBox.Show(LocalizationService.GetString("LinuxSetupPrompt"), LocalizationService.GetString("LinuxEnvironmentDetected"), MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                     if (result == DialogResult.Yes)
                     {
                         using (var wizard = new client.LinuxSetup.LinuxSetupWizard())
@@ -769,6 +770,9 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             // Initialize and configure Playthrough Display
             InitializePlaythroughDisplay();
 
+            // Initialize Language Selector Dropdown
+            InitializeLanguageSelector();
+
             // Options.ReadOptionsFile(); // REMOVED: Moved to constructor
             // Removed the block:
             // if (Options.optionsValuesCollection != null)
@@ -783,16 +787,16 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             UpdatePlaythroughDisplay(); // Initial update
 
             // Set ToolTips
-            InformationToolTip.SetToolTip(ExecuteButton, "Start or continue a Crusader Conflicts campaign by launching Crusader Kings 3.");
-            InformationToolTip.SetToolTip(ContinueBattleButton, "Restart the current Total War: Attila battle without reloading Crusader Kings 3. Use this if the battle crashed or you want to try again.");
-            InformationToolTip.SetToolTip(SettingsBtn, "Configure game paths, battle options, and unit mappers.");
-            InformationToolTip.SetToolTip(WebsiteBTN, "Visit the official Crusader Conflicts website for news and updates.");
-            InformationToolTip.SetToolTip(SteamBTN, "View the Crusader Conflicts mod on the Steam Workshop.");
-            InformationToolTip.SetToolTip(viewLogsLink, "Click to find the debug.log file. Please share this file on our Discord for troubleshooting help.");
-            InformationToolTip.SetToolTip(discordLink, "Join our Discord community for help and updates.");
+            InformationToolTip.SetToolTip(ExecuteButton, LocalizationService.GetString("TooltipExecuteButton"));
+            InformationToolTip.SetToolTip(ContinueBattleButton, LocalizationService.GetString("TooltipContinueBattle"));
+            InformationToolTip.SetToolTip(SettingsBtn, LocalizationService.GetString("TooltipSettings"));
+            InformationToolTip.SetToolTip(WebsiteBTN, LocalizationService.GetString("TooltipWebsite"));
+            InformationToolTip.SetToolTip(SteamBTN, LocalizationService.GetString("TooltipSteam"));
+            InformationToolTip.SetToolTip(viewLogsLink, LocalizationService.GetString("TooltipViewLogs"));
+            InformationToolTip.SetToolTip(discordLink, LocalizationService.GetString("TooltipDiscord"));
 
-            InformationToolTip.SetToolTip(labelVersion, "Crusader Conflicts application version.");
-            InformationToolTip.SetToolTip(labelMappersVersion, "Version of the installed Unit Mappers.");
+            InformationToolTip.SetToolTip(labelVersion, LocalizationService.GetString("TooltipAppVersion"));
+            InformationToolTip.SetToolTip(labelMappersVersion, LocalizationService.GetString("TooltipMappersVersion"));
 
             infoLabel.ForeColor = Color.WhiteSmoke;
             infoLabel.MaximumSize = new Size(1000, 0);
@@ -1081,6 +1085,169 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
         }
 
 
+
+        /// <summary>
+        /// Builds the language selector dropdown (bottom-right, leftmost of BottomRightFlowPanel)
+        /// per the CC-328 design spec (.cecli.design.md §3/§9): owner-drawn ComboBox showing a
+        /// flag (or placeholder chip) plus the language's native name. Selecting an item calls
+        /// LocalizationService.SetLanguage, which persists the choice; visible strings re-apply
+        /// via ILocalizableForm without an application restart.
+        /// </summary>
+        private void InitializeLanguageSelector()
+        {
+            languageSelectorComboBox = new ComboBox
+            {
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                DrawMode = DrawMode.OwnerDrawFixed,
+                ItemHeight = 26,
+                Width = 170,
+                DropDownWidth = 200,
+                FlatStyle = FlatStyle.Flat,
+                BackColor = Color.FromArgb(37, 37, 37),
+                ForeColor = Color.WhiteSmoke,
+                Font = new Font("Segoe UI", 9.75f),
+                Margin = new Padding(0, 0, 8, 0),
+                Name = "languageSelectorComboBox",
+                AccessibleName = "Language",
+                TabStop = true,
+            };
+
+            // Stable display order (design spec §3.6): English first, then alphabetical by English name.
+            string[] orderedCodes = { "en", "fr", "de", "ja", "ko", "pl", "pt", "ru", "zh-CN", "es", "tr" };
+            foreach (var code in orderedCodes)
+            {
+                if (LocalizationService.SupportedLanguages.TryGetValue(code, out var info))
+                    languageSelectorComboBox.Items.Add(info);
+            }
+
+            languageSelectorComboBox.DrawItem += LanguageSelector_DrawItem;
+            languageSelectorComboBox.SelectedIndexChanged += LanguageSelector_SelectedIndexChanged;
+
+            // Preselect the active language without firing a redundant re-apply: the handler
+            // ignores events while _suppressLanguageSelection is set.
+            _suppressLanguageSelection = true;
+            int idx = languageSelectorComboBox.Items
+                .Cast<LocalizationService.LanguageInfo>()
+                .ToList()
+                .FindIndex(l => l.Code.Equals(LocalizationService.CurrentCulture.Name, StringComparison.OrdinalIgnoreCase));
+            languageSelectorComboBox.SelectedIndex = idx >= 0 ? idx : 0;
+            _suppressLanguageSelection = false;
+
+            InformationToolTip.SetToolTip(languageSelectorComboBox, LocalizationService.GetString("TooltipLanguage"));
+
+            // Leftmost of the bottom-right group (design spec §3.1): Discord stays pinned to the corner.
+            BottomRightFlowPanel.Controls.Add(languageSelectorComboBox);
+            BottomRightFlowPanel.Controls.SetChildIndex(languageSelectorComboBox, 0);
+        }
+
+        private bool _suppressLanguageSelection = false;
+
+        private void LanguageSelector_DrawItem(object? sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= languageSelectorComboBox.Items.Count) return;
+            e.DrawBackground();
+
+            var lang = (LocalizationService.LanguageInfo)languageSelectorComboBox.Items[e.Index];
+            bool selected = (e.State & DrawItemState.Selected) != 0;
+            bool focused = (e.State & DrawItemState.Focus) != 0;
+
+            Color back = selected ? Color.FromArgb(128, 53, 0) : Color.FromArgb(37, 37, 37);
+            Color fore = selected ? Color.White : Color.WhiteSmoke;
+            using (var b = new SolidBrush(back))
+                e.Graphics.FillRectangle(b, e.Bounds);
+
+            // DPI-proportional flag: height = row height - 10, width = 3:2 ratio (design spec §3.3).
+            int flagH = Math.Max(10, e.Bounds.Height - 10);
+            int flagW = flagH * 3 / 2;
+            var flagRect = new Rectangle(e.Bounds.X + 4,
+                                         e.Bounds.Y + (e.Bounds.Height - flagH) / 2,
+                                         flagW, flagH);
+
+            DrawFlagOrPlaceholder(e.Graphics, flagRect, lang.FlagResource);
+
+            TextRenderer.DrawText(e.Graphics, lang.NativeName, e.Font,
+                new Point(e.Bounds.X + flagW + 12,
+                          e.Bounds.Y + (e.Bounds.Height - e.Font!.Height) / 2),
+                fore);
+
+            if (focused) e.DrawFocusRectangle();
+        }
+
+        /// <summary>
+        /// Draws the language flag from Properties.Resources when available; otherwise falls
+        /// back to a muted placeholder chip with the 2-letter code (design spec §4.3). Real
+        /// PNG flags can be added later with no code change — only new resources.
+        /// </summary>
+        private static void DrawFlagOrPlaceholder(Graphics g, Rectangle rect, string flagResource)
+        {
+            try
+            {
+                var bmp = Properties.Resources.ResourceManager.GetObject(flagResource) as Bitmap;
+                if (bmp != null)
+                {
+                    g.DrawImage(bmp, rect);
+                    return;
+                }
+            }
+            catch
+            {
+                // Resource missing — fall through to the placeholder renderer.
+            }
+
+            // Placeholder chip: muted per-language fill + 1px border + centered 2-letter code.
+            var placeholderColors = new Dictionary<string, Color>(StringComparer.OrdinalIgnoreCase)
+            {
+                { "en", Color.FromArgb(0x3A, 0x5A, 0x78) },
+                { "fr", Color.FromArgb(0x4A, 0x5A, 0x78) },
+                { "de", Color.FromArgb(0x55, 0x55, 0x55) },
+                { "ja", Color.FromArgb(0x7A, 0x4A, 0x5A) },
+                { "ko", Color.FromArgb(0x5A, 0x5A, 0x7A) },
+                { "pl", Color.FromArgb(0x6E, 0x55, 0x60) },
+                { "pt", Color.FromArgb(0x4A, 0x6E, 0x5A) },
+                { "ru", Color.FromArgb(0x6E, 0x4A, 0x4A) },
+                { "zh-CN", Color.FromArgb(0x8A, 0x3A, 0x3A) },
+                { "es", Color.FromArgb(0x7A, 0x6A, 0x3A) },
+                { "tr", Color.FromArgb(0x5A, 0x3A, 0x6E) },
+            };
+            Color fill = placeholderColors.TryGetValue(flagResource, out var c) ? c : Color.FromArgb(0x4D, 0x4D, 0x4D);
+            using (var b = new SolidBrush(fill))
+                g.FillRectangle(b, rect);
+            using (var p = new Pen(Color.FromArgb(0x4D, 0x4D, 0x4D)))
+                g.DrawRectangle(p, rect.X, rect.Y, rect.Width - 1, rect.Height - 1);
+
+            string code = flagResource.Length >= 2 ? flagResource.Substring(flagResource.Length - 2).ToUpperInvariant() : "";
+            TextRenderer.DrawText(g, code, new Font("Segoe UI", 7f),
+                rect, Color.WhiteSmoke,
+                TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+        }
+
+        private void LanguageSelector_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (_suppressLanguageSelection) return;
+            if (languageSelectorComboBox.SelectedItem is not LocalizationService.LanguageInfo lang) return;
+
+            if (LocalizationService.SetLanguage(lang.Code))
+            {
+                Program.Logger.Debug($"Language changed to '{lang.Code}'.");
+                ApplyLocalization();
+            }
+        }
+
+        /// <summary>
+        /// Re-applies all localized strings on this form after a language change (ILocalizableForm).
+        /// </summary>
+        public void ApplyLocalization()
+        {
+            // Playthrough panel labels (created in InitializePlaythroughDisplay).
+            if (playthroughTitleLabel != null) playthroughTitleLabel.Text = LocalizationService.GetString("ActivePlaythrough");
+            if (playthroughSubmodsTitleLabel != null) playthroughSubmodsTitleLabel.Text = LocalizationService.GetString("OptionalSubMods");
+            if (playthroughGameMappingTitleLabel != null) playthroughGameMappingTitleLabel.Text = LocalizationService.GetString("TotalWarGameByEra");
+
+            // Battle-state dependent texts.
+            UpdateUIForBattleState();
+            UpdatePlaythroughDisplay();
+        }
+
         private void InitializePlaythroughDisplay()
         {
             playthroughPanel = new Panel();
@@ -1107,7 +1274,7 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             playthroughPictureBox.BackColor = Color.Transparent;
 
             // Title Label
-            playthroughTitleLabel.Text = "Active Playthrough:";
+            playthroughTitleLabel.Text = LocalizationService.GetString("ActivePlaythrough");
             playthroughTitleLabel.Font = new Font("Microsoft Sans Serif", 10f, FontStyle.Bold);
             playthroughTitleLabel.ForeColor = Color.WhiteSmoke;
             playthroughTitleLabel.Location = new Point(playthroughPictureBox.Right + 10, 10);
@@ -1121,7 +1288,7 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             playthroughNameLabel.MaximumSize = new Size(190, 0); // 0 for unlimited height
 
             // Submods Title Label
-            playthroughSubmodsTitleLabel.Text = "Optional Sub-Mods:";
+            playthroughSubmodsTitleLabel.Text = LocalizationService.GetString("OptionalSubMods");
             playthroughSubmodsTitleLabel.Font = new Font("Microsoft Sans Serif", 9f, FontStyle.Bold | FontStyle.Underline);
             playthroughSubmodsTitleLabel.ForeColor = Color.WhiteSmoke;
             playthroughSubmodsTitleLabel.Location = new Point(playthroughPictureBox.Right + 10, playthroughNameLabel.Bottom + 5);
@@ -1137,7 +1304,7 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             playthroughSubmodsListLabel.Visible = false; // Initially hidden
 
             // Total War Game by Era Title Label
-            playthroughGameMappingTitleLabel.Text = "Total War Game by Era:";
+            playthroughGameMappingTitleLabel.Text = LocalizationService.GetString("TotalWarGameByEra");
             playthroughGameMappingTitleLabel.Font = new Font("Microsoft Sans Serif", 9f, FontStyle.Bold | FontStyle.Underline);
             playthroughGameMappingTitleLabel.ForeColor = Color.WhiteSmoke;
             playthroughGameMappingTitleLabel.Location = new Point(playthroughPictureBox.Right + 10, playthroughSubmodsListLabel.Bottom + 5);
@@ -1299,7 +1466,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 playthroughPictureBox.Image?.Dispose();
                 playthroughPictureBox.Image = null;
                 playthroughPictureBox.Visible = false;
-                playthroughNameLabel.Text = "None Selected - Go to Mod Settings";
+                playthroughNameLabel.Text = LocalizationService.GetString("NoneSelected");
                 playthroughNameLabel.ForeColor = Color.FromArgb(255, 128, 128); // Soft red
                 playthroughPanel.Visible = true;
                 playthroughSubmodsTitleLabel.Visible = false;
@@ -1513,7 +1680,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             // Create a custom form for the notification
             using (Form notificationForm = new Form())
             {
-                notificationForm.Text = "Crusader Conflicts: Latest Updates";
+                notificationForm.Text = LocalizationService.GetString("LatestUpdates");
                 notificationForm.ClientSize = new Size(550, 500);
                 notificationForm.FormBorderStyle = FormBorderStyle.FixedDialog;
                 notificationForm.StartPosition = FormStartPosition.CenterParent;
@@ -1600,9 +1767,9 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
             if (battleInProgress)
             {
-                ExecuteButton.Text = "Start CK3";
-                ContinueBattleButton.Text = "Continue Battle";
-                infoLabel.Text = "A battle is in progress!";
+                ExecuteButton.Text = LocalizationService.GetString("StartCK3");
+                ContinueBattleButton.Text = LocalizationService.GetString("ContinueBattle");
+                infoLabel.Text = LocalizationService.GetString("BattleInProgress");
 
                 // Resize buttons to fit side-by-by
                 ExecuteButton.Size = new Size(197, 115);
@@ -1612,7 +1779,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             else
             {
                 ExecuteButton.Text = ""; // Use image text
-                infoLabel.Text = "Ready to Start!";
+                infoLabel.Text = LocalizationService.GetString("ReadyToStart");
 
                 // Restore original button size
                 ExecuteButton.Size = new Size(197, 115);
@@ -1853,10 +2020,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             if (enabledMods.Contains("pdx_120158.mod"))
                             {
                                 Program.Logger.Debug("Incompatible Paradox Plaza version of Crusader Conflicts mod found in enabled_mods.");
-                                MessageBox.Show("It appears you have the Paradox Plaza version of the 'Crusader Conflicts' mod enabled in your Paradox Launcher playset.\n\n" +
-                                                "This version is incompatible with the Crusader Conflicts application.\n\n" +
-                                                "Please unsubscribe from the Paradox Plaza version and enable the local 'crusader_conflicts.mod' provided with this application instead.",
-                                                "Incompatible Mod Version Detected",
+                                MessageBox.Show(LocalizationService.GetString("IncompatibleModVersion"),
+                                                LocalizationService.GetString("IncompatibleModVersionTitle"),
                                                 MessageBoxButtons.OK,
                                                 MessageBoxIcon.Error);
                                 return; // Stop execution
@@ -1867,8 +2032,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             if (!isBaseModEnabled)
                             {
                                 Program.Logger.Debug("Crusader Conflicts mod (local or steam) not found in enabled_mods in dlc_load.json.");
-                                var result = MessageBox.Show("It appears the Crusader Conflicts CK3 mod is not enabled in your Paradox Launcher playset. Be sure to enable the mod and run the playset at least once in CK3 before starting Crusader Conflicts. Do you still want to continue?",
-                                                             "Crusader Conflicts Mod Not Enabled",
+                                var result = MessageBox.Show(LocalizationService.GetString("ModNotEnabled"),
+                                                             LocalizationService.GetString("ModNotEnabledTitle"),
                                                              MessageBoxButtons.YesNo,
                                                              MessageBoxIcon.Warning);
                                 if (result == DialogResult.No)
@@ -1964,8 +2129,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             if (activePlaythrough == "AGOT" && (enabledMods.Contains(lotrPatch) || enabledMods.Contains(tfePatch) || enabledMods.Contains(tfePatchSteam)))
                             {
                                 Program.Logger.Debug("AGOT playthrough is active, but another compatibility patch is also enabled.");
-                                MessageBox.Show("You have the 'A Game of Thrones' playthrough selected, but a compatibility patch for another major mod (like Realms in Exile or The Fallen Eagle) is also enabled.\n\nThis can cause issues. Please disable the other compatibility patches before continuing.",
-                                                "Incorrect Compatibility Patch Enabled",
+                                MessageBox.Show(LocalizationService.GetString("IncorrectCompatPatch"),
+                                                LocalizationService.GetString("IncorrectCompatPatchTitle"),
                                                 MessageBoxButtons.OK,
                                                 MessageBoxIcon.Warning);
                                 return;
@@ -1978,8 +2143,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                 Program.Logger.Debug(
                                     "Realms in Exile playthrough is active, but another compatibility patch is also enabled.");
                                 MessageBox.Show(
-                                    "You have the 'Realms in Exile (LOTR)' playthrough selected, but a compatibility patch for another major mod (like AGOT or The Fallen Eagle) is also enabled.\n\nThis can cause issues. Please disable the other compatibility patches before continuing.",
-                                    "Incorrect Compatibility Patch Enabled",
+                                    LocalizationService.GetString("IncorrectCompatPatch"),
+                                    LocalizationService.GetString("IncorrectCompatPatchTitle"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
                                 return;
@@ -1988,8 +2153,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             if (activePlaythrough == "TheFallenEagle" && (enabledMods.Contains(agotPatch) || enabledMods.Contains(lotrPatch)))
                             {
                                 Program.Logger.Debug("The Fallen Eagle playthrough is active, but another compatibility patch is also enabled.");
-                                MessageBox.Show("You have 'The Fallen Eagle' playthrough selected, but a compatibility patch for another major mod (like AGOT or Realms in Exile) is also enabled.\n\nThis can cause issues. Please disable the other compatibility patches before continuing.",
-                                    "Incorrect Compatibility Patch Enabled",
+                                MessageBox.Show(LocalizationService.GetString("IncorrectCompatPatch"),
+                                    LocalizationService.GetString("IncorrectCompatPatchTitle"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
                                 return;
@@ -2029,8 +2194,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             if (activePlaythrough == "BookmarksPlus" && enabledMods.Contains(agotPatch) || enabledMods.Contains(lotrPatch))
                             {
                                 Program.Logger.Debug("Bookmarks+ playthrough is active, but AGOT patch is also enabled.");
-                                MessageBox.Show("You have the 'Bookmarks+ (pre-768)' playthrough selected, but the compatibility patch for 'A Game of Thrones' is also enabled in your Paradox Launcher playset.\n\nThis can cause issues. Please disable the 'A Game of Thrones' patch before continuing.",
-                                    "Incorrect Compatibility Patch Enabled",
+                                MessageBox.Show(LocalizationService.GetString("IncorrectCompatPatch"),
+                                    LocalizationService.GetString("IncorrectCompatPatchTitle"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
                                 return;
@@ -2155,8 +2320,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                         {
                                             Program.Logger.Debug("Missing mapper-declared CK3 mods: " + string.Join(", ", missingCk3Mods.Select(p => p.fileName)));
                                             string missingList = string.Join(Environment.NewLine, missingCk3Mods.Select(p => p.displayName != null ? $"{p.displayName} ({p.fileName})" : p.fileName));
-                                            var result = MessageBox.Show("The following CK3 mods required by the active playthrough are not enabled in your Paradox Launcher playset:" + Environment.NewLine + Environment.NewLine + missingList + Environment.NewLine + Environment.NewLine + "Do you still want to continue?",
-                                                                         "CK3 Mods Not Enabled",
+                                            var result = MessageBox.Show(LocalizationService.GetString("CK3ModsNotEnabled", missingList),
+                                                                         LocalizationService.GetString("CK3ModsNotEnabledTitle"),
                                                                          MessageBoxButtons.YesNo,
                                                                          MessageBoxIcon.Warning);
                                             if (result == DialogResult.No)
@@ -2192,8 +2357,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
             if (BattleState.IsBattleInProgress())
             {
-                var confirmResult = MessageBox.Show("Starting a new battle will discard your progress from the current one in TW:Attila. Are you sure you want to continue?",
-                                                     "Confirm Start CK3",
+                var confirmResult = MessageBox.Show(LocalizationService.GetString("ConfirmStartCK3"),
+                                                     LocalizationService.GetString("ConfirmStartCK3Title"),
                                                      MessageBoxButtons.YesNo,
                                                      MessageBoxIcon.Warning);
                 if (confirmResult == DialogResult.No)
@@ -2252,7 +2417,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 }
 
                 Program.Logger.Debug("Starting main loop, waiting for CK3 battle.");
-                this.Text = "Crusader Conflicts (Waiting for CK3 battle...)";
+                this.Text = LocalizationService.GetString("AppTitleWaitingBattle");
 
                 if (battleJustCompleted)
                 {
@@ -2291,7 +2456,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                     catch (Exception ex)
                     {
                         Program.Logger.Debug($"Error clearing log files: {ex.Message}");
-                        MessageBox.Show("An unexpected error occurred while clearing log files!", "Crusader Conflicts: Error",
+                        MessageBox.Show(LocalizationService.GetString("UnexpectedErrorClearingLogs"), LocalizationService.GetString("ErrorTitle"),
                             MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                         break; // Exit retry loop on unexpected error
                     }
@@ -2300,9 +2465,9 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 if (!filesCleared)
                 {
                     // If files could not be cleared after retries, break from the main loop
-                    infoLabel.Text = "Ready to start!";
+                    infoLabel.Text = LocalizationService.GetString("ReadyToStart");
                     ExecuteButton.Enabled = true;
-                    this.Text = "Crusader Conflicts";
+                    this.Text = LocalizationService.GetString("AppTitle");
                     break;
                 }
 
@@ -2316,11 +2481,11 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                     catch (Exception ex)
                     {
                         Program.Logger.Debug($"Error creating Attila shortcut: {ex.Message}");
-                        MessageBox.Show("Error creating Attila shortcut!", "Crusader Conflicts: File Error",
+                        MessageBox.Show(LocalizationService.GetString("ErrorCreatingShortcut"), LocalizationService.GetString("FileErrorTitle"),
                         MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                        infoLabel.Text = "Ready to start!";
+                        infoLabel.Text = LocalizationService.GetString("ReadyToStart");
                         ExecuteButton.Enabled = true;
-                        this.Text = "Crusader Conflicts";
+                        this.Text = LocalizationService.GetString("AppTitle");
                         break;
                     }
                 }
@@ -2338,11 +2503,11 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 catch (Exception ex)
                 {
                     Program.Logger.Debug($"Error starting CK3: {ex.Message}");
-                    MessageBox.Show("Couldn't find 'ck3.exe'. Change the Crusader Kings 3 path. ", "Crusader Conflicts: Path Error",
+                    MessageBox.Show(LocalizationService.GetString("PathError", "ck3.exe", "Crusader Kings 3"), LocalizationService.GetString("PathErrorTitle"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                    infoLabel.Text = "Ready to start!";
+                    infoLabel.Text = LocalizationService.GetString("ReadyToStart");
                     ExecuteButton.Enabled = true;
-                    this.Text = "Crusader Conflicts";
+                    this.Text = LocalizationService.GetString("AppTitle");
                     break;
                 }
 
@@ -2363,17 +2528,17 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                         {
                             if (ModOptions.CloseCK3DuringBattle())
                             {
-                                infoLabel.Text = "Battle complete! Loading 'battle_results.ck3' into CK3...";
+                                infoLabel.Text = LocalizationService.GetString("BattleCompleteLoadResults");
                             }
                             else
                             {
                                 await Task.Delay(5000); // Delay to allow CK3 to recognize the new save file
-                                infoLabel.Text = "Battle complete! In CK3, use 'Continue' or load 'battle_results.ck3' save.";
+                                infoLabel.Text = LocalizationService.GetString("BattleCompleteContinue");
                             }
                         }
                         else
                         {
-                            infoLabel.Text = "Waiting for CK3 battle...";
+                            infoLabel.Text = LocalizationService.GetString("WaitingForCK3Battle");
                         }
                         // Paste the line here
                         ExecuteButton.Size = new Size(197, 115);
@@ -2419,7 +2584,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                         ExecuteButton.BackgroundImage = Properties.Resources.start_new;
                                     }
                                     UpdateUIForBattleState();
-                                    this.Text = "Crusader Conflicts";
+                                    this.Text = LocalizationService.GetString("AppTitle");
                                     return;
                                 }
 
@@ -2431,11 +2596,11 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                         catch (Exception ex)
                         {
                             Program.Logger.Debug($"Error searching for battle in log: {ex.Message}");
-                            MessageBox.Show("Error searching for battle. ", "Crusader Conflicts: Critical Error",
+                            MessageBox.Show(LocalizationService.GetString("ErrorSearchingBattle"), LocalizationService.GetString("CriticalErrorTitle"),
                             MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                            infoLabel.Text = "Ready to start!";
+                            infoLabel.Text = LocalizationService.GetString("ReadyToStart");
                             ExecuteButton.Enabled = true;
-                            this.Text = "Crusader Conflicts";
+                            this.Text = LocalizationService.GetString("AppTitle");
                             if (loadingScreen != null) CloseLoadingScreen();
                             break;
                         }
@@ -2451,8 +2616,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             UpdateLoadingScreenMessage("Getting data from CK3 save file...");
                             StartLoadingScreen();
 
-                            infoLabel.Text = "Reading CK3 battle data...";
-                            this.Text = "Crusader Conflicts (Reading CK3 battle data...)";
+                            infoLabel.Text = LocalizationService.GetString("ReadingCK3BattleData");
+                            this.Text = LocalizationService.GetString("AppTitleReadingBattle");
                             this.Hide();
 
                             logFile.Position = 0;
@@ -2485,8 +2650,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             if (loadingScreen != null) CloseLoadingScreen();
                             MessageBox.Show($"Error reading TW:Attila battle data: {ex.Message}", "Crusader Conflicts: Data Error",
                             MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
-                            infoLabel.Text = "Waiting for CK3 battle...";
-                            this.Text = "Crusader Conflicts (Waiting for CK3 battle...)";
+                            infoLabel.Text = LocalizationService.GetString("WaitingForCK3Battle");
+                            this.Text = LocalizationService.GetString("AppTitleWaitingBattle");
 
                             //Data Clear
                             Data.Reset();
@@ -2666,8 +2831,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                     {
                         ProcessCommands.ResumeProcess();
                     }
-                    infoLabel.Text = "Waiting for CK3 battle...";
-                    this.Text = "Crusader Conflicts (Waiting for CK3 battle...)";
+                    infoLabel.Text = LocalizationService.GetString("WaitingForCK3Battle");
+                    this.Text = LocalizationService.GetString("AppTitleWaitingBattle");
 
                     //Data Clear
                     Data.Reset();
@@ -2710,7 +2875,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 ContinueBattleButton.Enabled = true;
                 LaunchAutoFixerButton.Enabled = true;
             }
-            this.Text = "Crusader Conflicts";
+            this.Text = LocalizationService.GetString("AppTitle");
         }
 
         private async Task<bool> WaitForFileAccess(string filePath, CancellationToken token)
@@ -2804,8 +2969,9 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             ExecuteButton.BackgroundImage = Properties.Resources.start_new_disabled;
 
             // Update status label immediately
-            infoLabel.Text = $"Preparing {(_gameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila")} battle...";
-            this.Text = $"Crusader Conflicts (Preparing {(_gameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila")} battle...)";
+            string twDisplayName = _gameType == "rome_2" ? LocalizationService.GetString("TWRome2") : LocalizationService.GetString("TWAttila");
+            infoLabel.Text = LocalizationService.GetString("PreparingBattle", twDisplayName);
+            this.Text = LocalizationService.GetString("AppTitlePreparingBattle", twDisplayName);
             await Task.Delay(50); // Allow UI to update
 
             // Ensure Attila shortcut exists
@@ -2817,14 +2983,14 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             if (string.IsNullOrEmpty(logSnippet))
             {
                 Program.Logger.Debug("Failed to load battle context. Log snippet is missing or empty.");
-                MessageBox.Show("Could not continue the battle. The battle context file is missing.", "Crusader Conflicts: Continue Battle Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(LocalizationService.GetString("ContinueBattleError", LocalizationService.GetString("BattleContextFileMissing")), LocalizationService.GetString("ContinueBattleErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 _myVariable = 0;
                 ExecuteButton.Enabled = true;
                 ContinueBattleButton.Enabled = true;
                 LaunchAutoFixerButton.Enabled = true; // Re-enable Battle Tools button
                 ExecuteButton.BackgroundImage = Properties.Resources.start_new;
-                infoLabel.Text = "A battle is in progress!"; // Reset status on early exit
-                this.Text = "Crusader Conflicts"; // Reset status on early exit
+                infoLabel.Text = LocalizationService.GetString("BattleInProgress"); // Reset status on early exit
+                this.Text = LocalizationService.GetString("AppTitle"); // Reset status on early exit
                 return;
             }
             Data.Reset(); // ADDED as per plan
@@ -2871,24 +3037,24 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 ContinueBattleButton.Enabled = true;
                 LaunchAutoFixerButton.Enabled = true; // Re-enable Battle Tools button
                 ExecuteButton.BackgroundImage = Properties.Resources.start_new;
-                infoLabel.Text = "A battle is in progress!"; // Reset status on early exit
-                this.Text = "Crusader Conflicts"; // Reset status on early exit
+                infoLabel.Text = LocalizationService.GetString("BattleInProgress"); // Reset status on early exit
+                this.Text = LocalizationService.GetString("AppTitle"); // Reset status on early exit
                 return;
             }
 
             bool regenerateAndRestart = true; // Default behavior
 
             string twProcessName = _gameType == "rome_2" ? "Rome2" : "Attila";
-            string twDisplayName = _gameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila";
+            string twRunningName = _gameType == "rome_2" ? LocalizationService.GetString("TWRome2") : LocalizationService.GetString("TWAttila");
             Process[] attilaProcesses = Process.GetProcessesByName(twProcessName);
             if (attilaProcesses.Length > 0)
             {
-                string message = $"{twDisplayName} is already running.\n\n" +
+                string message = $"{twRunningName} is already running.\n\n" +
                                  "Do you want to restart it to ensure the latest battle data is loaded?\n\n" +
-                                 $"• Yes: Restart {twDisplayName}. (Recommended to retry the battle)\n" +
+                                 $"• Yes: Restart {twRunningName}. (Recommended to retry the battle)\n" +
                                  "• No: Continue with the current session. (If the CC launcher closed unexpectedly)\n" +
                                  "• Cancel: Do nothing.";
-                string title = $"{twDisplayName} is Running";
+                string title = $"{twRunningName} is Running";
                 DialogResult result = MessageBox.Show(message, title, MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question);
 
                 if (result == DialogResult.Yes)
@@ -2910,8 +3076,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                     {
                         ExecuteButton.BackgroundImage = Properties.Resources.start_new;
                     }
-                    infoLabel.Text = "A battle is in progress!"; // Reset status on early exit
-                    this.Text = "Crusader Conflicts"; // Reset status on early exit
+                    infoLabel.Text = LocalizationService.GetString("BattleInProgress"); // Reset status on early exit
+                    this.Text = LocalizationService.GetString("AppTitle"); // Reset status on early exit
                     _battleMonitoringCts.Cancel(); // Cancel the newly created CTS if user aborts
                     return;
                 }
@@ -3555,8 +3721,8 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 }
                 else
                 {
-                    MessageBox.Show("Log folder not found! Please report this to developers.",
-                                    "Crusader Conflicts: Log Location Error",
+                    MessageBox.Show(LocalizationService.GetString("LogFolderNotFound"),
+                                    LocalizationService.GetString("LogLocationErrorTitle"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Information);
                 }
@@ -3923,7 +4089,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
             if (Process.GetProcessesByName("ck3").Length > 0)
             {
-                var closeResult = MessageBox.Show("Crusader Kings III is currently running. It must be closed to update the mods.\n\nDo you want to close it now?", "Close Crusader Kings III?", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                var closeResult = MessageBox.Show(LocalizationService.GetString("CloseCK3Prompt"), LocalizationService.GetString("CloseCK3Title"), MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
                 if (closeResult == DialogResult.Yes)
                 {
                     Games.CloseCrusaderKingsProcess();
@@ -3931,7 +4097,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 }
                 else
                 {
-                    MessageBox.Show("Mod update cancelled because Crusader Kings III was not closed.", "Update Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(LocalizationService.GetString("ModUpdateCancelled"), LocalizationService.GetString("UpdateCancelledTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Program.Logger.Debug("Mod update cancelled by user because CK3 is running.");
                     return false; // User cancelled
                 }
@@ -3969,7 +4135,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 catch (Exception ex)
                 {
                     Program.Logger.Debug($"Failed to update mod '{mod.Name}'. Error: {ex.Message}");
-                    MessageBox.Show($"Failed to update the mod '{mod.Name}'.\n\nPlease ensure you have the correct permissions for the CK3 mod directory and that no other programs (like antivirus) are blocking access.\n\nError: {ex.Message}", "Mod Update Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("ModUpdateFailedDetail", mod.Name, ex.Message), LocalizationService.GetString("ModUpdateFailedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     // Stop on first error to prevent further issues
                     return false; // Update failed
                 }
@@ -3977,7 +4143,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
             if (successCount == modsToUpdate.Count)
             {
-                MessageBox.Show("The selected CK3 mods have been successfully updated.", "Update Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(LocalizationService.GetString("ModsUpdated"), LocalizationService.GetString("UpdateComplete"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Program.Logger.Debug("CK3 mod update process completed successfully.");
                 return true; // All updates successful
             }
@@ -4023,7 +4189,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         private void LaunchAutoFixerButton_Click(object sender, EventArgs e)
         {
             string originalInfoText = infoLabel.Text;
-            infoLabel.Text = "Loading Battle Tools...";
+            infoLabel.Text = LocalizationService.GetString("LoadingBattleTools");
 
             if (!PrepareBattleDataContext())
             {
@@ -4046,7 +4212,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 BattleProcessor.AutofixState.AutofixStrategy.DeploymentZoneEditor
             };
 
-            infoLabel.Text = "Select a tool to fix the battle...";
+            infoLabel.Text = LocalizationService.GetString("SelectTool");
             infoLabel.ForeColor = Original_Color;
             infoLabel.BackColor = _originalInfoLabelBackColor;
             var (result, chosenStrategy) = BattleProcessor.ShowPostCrashAutofixPrompt(this, availableStrategies, isCrash: true);
@@ -4067,7 +4233,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
             if (changesMade)
             {
-                infoLabel.Text = "Battle settings saved. Click 'Continue Battle' to apply them.";
+                infoLabel.Text = LocalizationService.GetString("SettingsSaved");
             }
             else
             {
@@ -4088,7 +4254,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 string? logSnippet = BattleState.LoadLogSnippet();
                 if (logSnippet == null)
                 {
-                    MessageBox.Show("Could not find the saved battle information (log snippet). The AutoFixer cannot run without it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("AutoFixerContextMissing"), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 DataSearch.Search(logSnippet);
@@ -4112,7 +4278,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 string? selectedPlaythrough = ModOptions.GetSelectedPlaythrough();
                 if (string.IsNullOrEmpty(selectedPlaythrough))
                 {
-                    MessageBox.Show("No playthrough is selected. The AutoFixer cannot run without knowing which unit mapper to use.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("AutoFixerNoPlaythrough"), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
@@ -4123,7 +4289,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
                 if (string.IsNullOrEmpty(UnitMappers_BETA.GetLoadedUnitMapperName()))
                 {
-                    MessageBox.Show($"Could not load the unit mapper for the selected playthrough '{selectedPlaythrough}'. It might not be compatible with the current game year.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("MapperLoadError", selectedPlaythrough), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 Program.Logger.Debug($"LaunchAutoFixer: Loaded unit mapper '{UnitMappers_BETA.GetLoadedUnitMapperName()}' for playthrough '{selectedPlaythrough}'.");
@@ -4139,7 +4305,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 var (attackerArmies, defenderArmies) = ArmiesReader.ReadBattleArmies();
                 if (attackerArmies == null || defenderArmies == null || !attackerArmies.Any() || !defenderArmies.Any())
                 {
-                    MessageBox.Show("Could not read army data. Ensure a battle is properly saved and ready to continue.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("AutoFixerArmyReadError"), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 Program.Logger.Debug($"LaunchAutoFixer: Read {attackerArmies.Count} attacker and {defenderArmies.Count} defender armies.");
@@ -4254,7 +4420,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 string? logSnippet = BattleState.LoadLogSnippet();
                 if (logSnippet == null)
                 {
-                    MessageBox.Show("Could not find the saved battle information (log snippet). The tool cannot run without it.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("ToolContextMissing"), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 DataSearch.Search(logSnippet);
@@ -4277,7 +4443,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 string? selectedPlaythrough = ModOptions.GetSelectedPlaythrough();
                 if (string.IsNullOrEmpty(selectedPlaythrough))
                 {
-                    MessageBox.Show("No playthrough is selected. The tool cannot run without knowing which unit mapper to use.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("ToolNoPlaythrough"), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
 
@@ -4288,7 +4454,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
                 if (string.IsNullOrEmpty(UnitMappers_BETA.GetLoadedUnitMapperName()))
                 {
-                    MessageBox.Show($"Could not load the unit mapper for the selected playthrough '{selectedPlaythrough}'. It might not be compatible with the current game year.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("MapperLoadError", selectedPlaythrough), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 Program.Logger.Debug($"LaunchDeploymentZoneEditor: Loaded unit mapper '{UnitMappers_BETA.GetLoadedUnitMapperName()}' for playthrough '{selectedPlaythrough}'.");
@@ -4316,7 +4482,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 var (attackerArmies, defenderArmies) = ArmiesReader.ReadBattleArmies();
                 if (attackerArmies == null || defenderArmies == null || !attackerArmies.Any() || !defenderArmies.Any())
                 {
-                    MessageBox.Show("Could not read army data.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(LocalizationService.GetString("ToolArmyReadError"), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return false;
                 }
                 int total_soldiers = attackerArmies.Sum(a => a.GetTotalSoldiers()) + defenderArmies.Sum(a => a.GetTotalSoldiers());
@@ -4368,7 +4534,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                         if (toolForm.IsReset)
                         {
                             BattleState.ClearDeploymentZoneOverrides();
-                            MessageBox.Show("Default deployment zones have been restored and saved.", "Settings Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MessageBox.Show(LocalizationService.GetString("DefaultZonesRestored"), LocalizationService.GetString("SettingsSavedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                             return true;
                         }
                         else
@@ -4392,7 +4558,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                             };
 
                             BattleState.SavePersistentBattleSettings();
-                            MessageBox.Show("Deployment zones have been saved. They will be applied when you click 'Continue Battle'.", "Settings Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MessageBox.Show(LocalizationService.GetString("DeploymentZonesSaved"), LocalizationService.GetString("SettingsSavedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                             return true;
                         }
                     }
@@ -4401,7 +4567,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
             catch (Exception ex)
             {
                 Program.Logger.Debug($"Error in LaunchDeploymentZoneEditor: {ex.Message}");
-                MessageBox.Show($"An unexpected error occurred: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(LocalizationService.GetString("AutoFixerError", ex.Message), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             return false;
         }

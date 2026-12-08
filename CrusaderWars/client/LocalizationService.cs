@@ -6,6 +6,7 @@ using System.Reflection;
 using System.Resources;
 using System.Threading;
 using System.Windows.Forms;
+using System.Xml;
 
 namespace CrusaderWars.client
 {
@@ -149,4 +150,75 @@ namespace CrusaderWars.client
             }
             catch (Exception ex)
             {
-                Program.Logger.Debug($
+                Program.Logger.Debug($"Error loading language preference: {ex.Message}");
+            }
+
+            // No saved preference: auto-detect from the OS on first launch.
+            _currentCulture = DetectSystemLanguage();
+        }
+
+        /// <summary>
+        /// Maps the current OS UI culture to a supported language, falling back to English.
+        /// </summary>
+        private static CultureInfo DetectSystemLanguage()
+        {
+            CultureInfo ui = CultureInfo.CurrentUICulture;
+
+            // Exact match first (e.g. "zh-CN"), then neutral parent (e.g. "fr-FR" -> "fr").
+            if (SupportedLanguages.ContainsKey(ui.Name))
+                return CultureInfo.GetCultureInfo(ui.Name);
+            if (SupportedLanguages.ContainsKey(ui.TwoLetterISOLanguageName))
+                return CultureInfo.GetCultureInfo(ui.TwoLetterISOLanguageName);
+
+            return CultureInfo.GetCultureInfo("en");
+        }
+
+        /// <summary>
+        /// Persist the language preference to settings/Language.xml.
+        /// </summary>
+        private static void SaveLanguagePreference(string languageCode)
+        {
+            try
+            {
+                string dir = Path.GetDirectoryName(_settingsFile)!;
+                if (!Directory.Exists(dir)) Directory.CreateDirectory(dir);
+
+                XmlDocument doc = new XmlDocument();
+                if (File.Exists(_settingsFile))
+                    doc.Load(_settingsFile);
+                else
+                    doc.AppendChild(doc.CreateXmlDeclaration("1.0", "UTF-8", null));
+
+                XmlElement? root = doc.DocumentElement;
+                if (root == null || root.Name != "Localization")
+                {
+                    root = doc.CreateElement("Localization");
+                    doc.AppendChild(root);
+                }
+
+                XmlNode? node = root.SelectSingleNode("Language");
+                if (node == null)
+                {
+                    node = doc.CreateElement("Language");
+                    root.AppendChild(node);
+                }
+                node.InnerText = languageCode;
+                doc.Save(_settingsFile);
+            }
+            catch (Exception ex)
+            {
+                Program.Logger.Debug($"Error saving language preference: {ex.Message}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// Implemented by forms that support runtime language switching. When the user
+    /// changes the language, ApplyLocalization is called on every registered form so
+    /// visible text updates without an application restart.
+    /// </summary>
+    public interface ILocalizableForm
+    {
+        void ApplyLocalization();
+    }
+}

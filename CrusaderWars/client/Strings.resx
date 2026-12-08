@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -439,9 +439,6 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
   <data name="CK3ModUpdatesAvailableTitle" xml:space="preserve">
     <value>CK3 Mod Updates Available</value>
   </data>
-  <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
-  </data>
   <data name="Cancel" xml:space="preserve">
     <value>Cancel</value>
   </data>
@@ -687,5 +684,163 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
   </data>
   <data name="RequiresEitherGame" xml:space="preserve">
     <value>This playthrough requires Total War: Attila or Total War: Rome 2. Set at least one game path in Mod Settings to enable it. (requires Total War: Attila or Rome 2)</value>
+  </data>
+  <!-- Tooltips (CC-328) -->
+  <data name="TooltipExecuteButton" xml:space="preserve">
+    <value>Start or continue a Crusader Conflicts campaign by launching Crusader Kings 3.</value>
+  </data>
+  <data name="TooltipContinueBattle" xml:space="preserve">
+    <value>Restart the current Total War: Attila battle without reloading Crusader Kings 3. Use this if the battle crashed or you want to try again.</value>
+  </data>
+  <data name="TooltipSettings" xml:space="preserve">
+    <value>Configure game paths, battle options, and unit mappers.</value>
+  </data>
+  <data name="TooltipWebsite" xml:space="preserve">
+    <value>Visit the official Crusader Conflicts website for news and updates.</value>
+  </data>
+  <data name="TooltipSteam" xml:space="preserve">
+    <value>View the Crusader Conflicts mod on the Steam Workshop.</value>
+  </data>
+  <data name="TooltipViewLogs" xml:space="preserve">
+    <value>Click to find the debug.log file. Please share this file on our Discord for troubleshooting help.</value>
+  </data>
+  <data name="TooltipDiscord" xml:space="preserve">
+    <value>Join our Discord community for help and updates.</value>
+  </data>
+  <data name="TooltipAppVersion" xml:space="preserve">
+    <value>Crusader Conflicts application version.</value>
+  </data>
+  <data name="TooltipMappersVersion" xml:space="preserve">
+    <value>Version of the installed Unit Mappers.</value>
+  </data>
+  <data name="TooltipLanguage" xml:space="preserve">
+    <value>Select language</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="AppTitleWaitingBattle" xml:space="preserve">
+    <value>Crusader Conflicts (Waiting for CK3 battle...)</value>
+  </data>
+  <data name="AppTitleReadingBattle" xml:space="preserve">
+    <value>Crusader Conflicts (Reading CK3 battle data...)</value>
+  </data>
+  <data name="CustomMapperNotSelected" xml:space="preserve">
+    <value>The 'Custom' playthrough is active, but no custom unit mapper has been selected from the dropdown in Mod Settings.</value>
+  </data>
+  <data name="CustomMapperNotSelectedTitle" xml:space="preserve">
+    <value>Custom Mapper Not Selected</value>
+  </data>
+  <data name="UnexpectedErrorClearingLogs" xml:space="preserve">
+    <value>An unexpected error occurred while clearing log files!</value>
+  </data>
+  <data name="ErrorCreatingShortcut" xml:space="preserve">
+    <value>Error creating Attila shortcut!</value>
+  </data>
+  <data name="ConfirmStartCK3Title" xml:space="preserve">
+    <value>Confirm Start CK3</value>
+  </data>
+  <data name="PreparingBattle" xml:space="preserve">
+    <value>Preparing {0} battle...</value>
+  </data>
+  <data name="CloseCK3Title" xml:space="preserve">
+    <value>Close Crusader Kings III?</value>
+  </data>
+  <data name="ModUpdateFailedDetail" xml:space="preserve">
+    <value>Failed to update the mod '{0}'.
+
+Please ensure you have the correct permissions for the CK3 mod directory and that no other programs (like antivirus) are blocking access.
+
+Error: {1}</value>
+  </data>
+  <data name="SettingsSavedTitle" xml:space="preserve">
+    <value>Settings Saved</value>
+  </data>
+  <data name="NoPlaythroughSelectedTitle" xml:space="preserve">
+    <value>No Playthrough Selected</value>
+  </data>
+  <data name="LinuxSetupPrompt" xml:space="preserve">
+    <value>It looks like you are running on Linux. Would you like to run the Linux Setup Wizard to configure the game for Proton?</value>
+  </data>
+  <data name="LinuxEnvironmentDetected" xml:space="preserve">
+    <value>Linux Environment Detected</value>
+  </data>
+  <data name="SelectLanguage" xml:space="preserve">
+    <value>Select language</value>
+  </data>
+  <data name="MappersVersionUnknown" xml:space="preserve">
+    <value>(mappers version unknown)</value>
+  </data>
+  <data name="ErrorSearchingBattle" xml:space="preserve">
+    <value>Error searching for battle.</value>
+  </data>
+  <data name="LoadingBattleTools" xml:space="preserve">
+    <value>Loading Battle Tools...</value>
+  </data>
+  <data name="BattleSettingsSaved" xml:space="preserve">
+    <value>Battle settings saved. Click 'Continue Battle' to apply them.</value>
+  </data>
+  <data name="AutoFixerContextMissing" xml:space="preserve">
+    <value>Could not find the saved battle information (log snippet). The AutoFixer cannot run without it.</value>
+  </data>
+  <data name="AutoFixerNoPlaythrough" xml:space="preserve">
+    <value>No playthrough is selected. The AutoFixer cannot run without knowing which unit mapper to use.</value>
+  </data>
+  <data name="AutoFixerArmyReadError" xml:space="preserve">
+    <value>Could not read army data. Ensure a battle is properly saved and ready to continue.</value>
+  </data>
+  <data name="ToolContextMissing" xml:space="preserve">
+    <value>Could not find the saved battle information (log snippet). The tool cannot run without it.</value>
+  </data>
+  <data name="ToolNoPlaythrough" xml:space="preserve">
+    <value>No playthrough is selected. The tool cannot run without knowing which unit mapper to use.</value>
+  </data>
+  <data name="ToolArmyReadError" xml:space="preserve">
+    <value>Could not read army data.</value>
+  </data>
+  <data name="LogFolderNotFound" xml:space="preserve">
+    <value>Log folder not found! Please report this to developers.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Error</value>
+  </data>
+  <data name="WarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Warning</value>
+  </data>
+  <data name="InformationTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Information</value>
+  </data>
+  <data name="QuestionTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Question</value>
+  </data>
+  <data name="DataErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Data Error</value>
+  </data>
+  <data name="FileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: File Error</value>
+  </data>
+  <data name="CriticalErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Critical Error</value>
+  </data>
+  <data name="SaveErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Save Error</value>
+  </data>
+  <data name="UIErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: UI Error</value>
+  </data>
+  <data name="ConfigurationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Configuration Error</value>
+  </data>
+  
+  
+  
+  <data name="BattleContextFileMissing" xml:space="preserve">
+    <value>The battle context file is missing.</value>
+  </data>
+  <data name="LogLocationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Log Location Error</value>
+  </data>
+  <data name="AppTitlePreparingBattle" xml:space="preserve">
+    <value>Crusader Conflicts (Preparing {0} battle...)</value>
   </data>
 </root>
