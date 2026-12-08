@@ -376,7 +376,9 @@ namespace CrusaderWars.twbattle
                             {
                                 string ownerTitle = unit.GetOwner()?.GetPrimaryTitleKey() ?? string.Empty;
                                 string titleInfo = (unit.GetRegimentType() == RegimentType.MenAtArms || unit.GetRegimentType() == RegimentType.Commander || unit.GetRegimentType() == RegimentType.Knight) && !string.IsNullOrEmpty(ownerTitle) ? $", Title: {ownerTitle}" : string.Empty;
-                                string unitDetails = $", Culture: {unit.GetCulture()}, Heritage: {unit.GetHeritage()}, Faction: {unit.GetAttilaFaction()}{titleInfo}";
+                                string ownerDynasty = unit.GetOwner()?.GetDynastyId() ?? string.Empty;
+                                string dynastyInfo = !string.IsNullOrEmpty(ownerDynasty) && (unit.GetRegimentType() == RegimentType.MenAtArms || unit.GetRegimentType() == RegimentType.Commander || unit.GetRegimentType() == RegimentType.Knight) && UnitMappers_BETA.GetDynastyOverrideForUnit(unit) == ownerDynasty ? $", Dynasty: {ownerDynasty}" : string.Empty;
+                                string unitDetails = $", Culture: {unit.GetCulture()}, Heritage: {unit.GetHeritage()}, Faction: {unit.GetAttilaFaction()}{titleInfo}{dynastyInfo}";
 
                                 if (unit.GetRegimentType() == RegimentType.Knight)
                                 {
@@ -396,7 +398,7 @@ namespace CrusaderWars.twbattle
                                             {
                                                 foreach (var knight in bodyguardKnights.OrderByDescending(k => k.GetProwess()))
                                                 {
-                                                    string knightUnitDetails = $", Culture: {knight.GetCultureName()}, Heritage: {knight.GetHeritageName()}, Faction: {faction}" + (!string.IsNullOrEmpty(unit.GetOwner()?.GetPrimaryTitleKey()) ? $", Title: {unit.GetOwner()!.GetPrimaryTitleKey()}" : string.Empty);
+                                                    string knightUnitDetails = $", Culture: {knight.GetCultureName()}, Heritage: {knight.GetHeritageName()}, Faction: {faction}" + (!string.IsNullOrEmpty(unit.GetOwner()?.GetPrimaryTitleKey()) ? $", Title: {unit.GetOwner()!.GetPrimaryTitleKey()}" : string.Empty) + dynastyInfo;
                                                     Program.Logger.Debug($"    - Knight: {knight.GetName()}, Attila Unit: {attilaKey}, Soldiers: {knight.GetSoldiers()}{knightUnitDetails}, Prowess: {knight.GetProwess()}");
                                                 }
                                             }
@@ -481,7 +483,9 @@ namespace CrusaderWars.twbattle
                             {
                                 string ownerTitle = unit.GetOwner()?.GetPrimaryTitleKey() ?? string.Empty;
                                 string titleInfo = (unit.GetRegimentType() == RegimentType.MenAtArms || unit.GetRegimentType() == RegimentType.Commander || unit.GetRegimentType() == RegimentType.Knight) && !string.IsNullOrEmpty(ownerTitle) ? $", Title: {ownerTitle}" : string.Empty;
-                                string unitDetails = $", Culture: {unit.GetCulture()}, Heritage: {unit.GetHeritage()}, Faction: {unit.GetAttilaFaction()}{titleInfo}";
+                                string ownerDynasty = unit.GetOwner()?.GetDynastyId() ?? string.Empty;
+                                string dynastyInfo = !string.IsNullOrEmpty(ownerDynasty) && (unit.GetRegimentType() == RegimentType.MenAtArms || unit.GetRegimentType() == RegimentType.Commander || unit.GetRegimentType() == RegimentType.Knight) && UnitMappers_BETA.GetDynastyOverrideForUnit(unit) == ownerDynasty ? $", Dynasty: {ownerDynasty}" : string.Empty;
+                                string unitDetails = $", Culture: {unit.GetCulture()}, Heritage: {unit.GetHeritage()}, Faction: {unit.GetAttilaFaction()}{titleInfo}{dynastyInfo}";
 
                                 if (unit.GetRegimentType() == RegimentType.Knight)
                                 {
@@ -501,7 +505,7 @@ namespace CrusaderWars.twbattle
                                             {
                                                 foreach (var knight in bodyguardKnights.OrderByDescending(k => k.GetProwess()))
                                                 {
-                                                    string knightUnitDetails = $", Culture: {knight.GetCultureName()}, Heritage: {knight.GetHeritageName()}, Faction: {faction}" + (!string.IsNullOrEmpty(unit.GetOwner()?.GetPrimaryTitleKey()) ? $", Title: {unit.GetOwner()!.GetPrimaryTitleKey()}" : string.Empty);
+                                                    string knightUnitDetails = $", Culture: {knight.GetCultureName()}, Heritage: {knight.GetHeritageName()}, Faction: {faction}" + (!string.IsNullOrEmpty(unit.GetOwner()?.GetPrimaryTitleKey()) ? $", Title: {unit.GetOwner()!.GetPrimaryTitleKey()}" : string.Empty) + dynastyInfo;
                                                     Program.Logger.Debug($"    - Knight: {knight.GetName()}, Attila Unit: {attilaKey}, Soldiers: {knight.GetSoldiers()}{knightUnitDetails}, Prowess: {knight.GetProwess()}");
                                                 }
                                             }

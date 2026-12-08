@@ -34,6 +34,8 @@ namespace CrusaderWars.client
         private const string BuggyMarker = " [BUGGY UNIT?]";
         // Root node text of the title-specific units group in the available tree.
         private const string TitleUnitsRootText = "Title Units";
+        // Root node text of the dynasty-specific units group in the available tree (CC-325).
+        private const string DynastyUnitsRootText = "Dynasty Units";
         // Owner-drawn spinner state (no image assets): rotating arc angle in degrees.
         private int _spinnerAngle = 0;
         // Safety timeout for telemetry fetches (user request): an unreachable backend must
@@ -333,8 +335,15 @@ namespace CrusaderWars.client
                         {
                             nodeTitleKey = UnitMappers_BETA.GetTitleOverrideForUnit(unitGroup.First()) ?? "";
                         }
+                        // Dynasty override annotation (CC-325): when the unit's natural mapping came
+                        // from a Dynasties XML entry, show the owning CK3 dynasty ID alongside the title.
+                        string nodeDynastyKey = "";
+                        if (regimentType == RegimentType.MenAtArms || regimentType == RegimentType.Commander || regimentType == RegimentType.Knight)
+                        {
+                            nodeDynastyKey = UnitMappers_BETA.GetDynastyOverrideForUnit(unitGroup.First()) ?? "";
+                        }
                         string titleInfo = string.IsNullOrEmpty(nodeTitleKey) ? "" : $" [Title: {nodeTitleKey}]";
-
+                        string dynastyInfo = string.IsNullOrEmpty(nodeDynastyKey) ? "" : $" [Dynasty: {nodeDynastyKey}]";
                         string displayName;
                         if (regimentType == RegimentType.MenAtArms)
                         {
@@ -343,16 +352,16 @@ namespace CrusaderWars.client
                                 maxCategory = UnitMappers_BETA.GetMenAtArmMaxCategory(nameToShow) ?? "Unit";
                                 maaMaxCategoryCache[nameToShow] = maxCategory;
                             }
-                            displayName = $"MAA-{nameToShow}: {attilaKeyDisplay} [{maxCategory}]{titleInfo} ({unitCount} units, {totalSoldiers} men)";
+                            displayName = $"MAA-{nameToShow}: {attilaKeyDisplay} [{maxCategory}]{titleInfo}{dynastyInfo} ({unitCount} units, {totalSoldiers} men)";
                         }
                         else
                         {
-                            displayName = $"{nameToShow}:{attilaKeyDisplay}{titleInfo} ({unitCount} units, {totalSoldiers} men)";
+                            displayName = $"{nameToShow}:{attilaKeyDisplay}{titleInfo}{dynastyInfo} ({unitCount} units, {totalSoldiers} men)";
                         }
 
                         var groupNode = new TreeNode(displayName)
                         {
-                            Tag = new { TypeIdentifier = nameToShow, RegimentType = regimentType, IsSplitLevyNode = false, AttilaKey = nodeAttilaKey, TitleKey = nodeTitleKey }
+                            Tag = new { TypeIdentifier = nameToShow, RegimentType = regimentType, IsSplitLevyNode = false, AttilaKey = nodeAttilaKey, TitleKey = nodeTitleKey, DynastyKey = nodeDynastyKey }
                         };
                         factionNode.Nodes.Add(groupNode);
                     }
@@ -540,6 +549,34 @@ namespace CrusaderWars.client
             // --- Title-specific units (mapper Titles XML) ---
             // Separate root: a title can span multiple factions, so nesting under one faction
             // would be ambiguous. Hidden entirely when the mapper has no Titles data.
+
+            // --- Dynasty-specific units (mapper Dynasties XML) ---
+            // Separate root, mirroring Title Units: a dynasty can span multiple factions, and
+            // dynasties override titles in the mapper priority chain. Hidden when the mapper
+            // has no Dynasties data.
+            var dynastyUnits = UnitMappers_BETA.GetDynastyAvailableUnits();
+            if (dynastyUnits.Any())
+            {
+                var dynastyRootNode = new TreeNode(DynastyUnitsRootText);
+                foreach (var dynastyGroup in dynastyUnits.GroupBy(u => u.DynastyKey!).OrderBy(g => g.Key, StringComparer.Ordinal))
+                {
+                    var dynastyNode = new TreeNode(dynastyGroup.Key);
+                    foreach (var typeGroup in dynastyGroup.GroupBy(u => u.UnitType).OrderBy(g => g.Key))
+                    {
+                        // Correct "Levies" to "Levy" for display (same as faction groups)
+                        string typeDisplayName = typeGroup.Key == "Levies" ? "Levy" : typeGroup.Key;
+                        var typeNode = new TreeNode(typeDisplayName);
+                        dynastyNode.Nodes.Add(typeNode);
+
+                        foreach (var unit in SortAvailableUnits(typeGroup, typeGroup.Key))
+                        {
+                            typeNode.Nodes.Add(CreateAvailableUnitLeafNode(unit));
+                        }
+                    }
+                    dynastyRootNode.Nodes.Add(dynastyNode);
+                }
+                roots.Add(dynastyRootNode);
+            }
             var titleUnits = UnitMappers_BETA.GetTitleAvailableUnits();
             if (titleUnits.Any())
             {
@@ -1229,8 +1266,6 @@ namespace CrusaderWars.client
             else if (isShiftPressed)
             {
                 TreeNode lastSelectedNode = _selectedCurrentNodes.LastOrDefault();
-                ClearNodeSelection();
-
                 if (lastSelectedNode != null && lastSelectedNode.TreeView == e.Node.TreeView)
                 {
                     SelectRange(lastSelectedNode, e.Node);
@@ -1239,6 +1274,7 @@ namespace CrusaderWars.client
                 {
                     AddNodeToSelection(e.Node);
                 }
+
             }
         }
 
@@ -1257,6 +1293,13 @@ namespace CrusaderWars.client
                         foreach (TreeNode typeNode in titleNode.Nodes)
                             foreach (TreeNode unitNode in typeNode.Nodes)
                                 yield return (titleNode.Text, unitNode);
+                }
+                else if (rootNode.Text == DynastyUnitsRootText)
+                {
+                    foreach (TreeNode dynastyNode in rootNode.Nodes)
+                        foreach (TreeNode typeNode in dynastyNode.Nodes)
+                            foreach (TreeNode unitNode in typeNode.Nodes)
+                                yield return (dynastyNode.Text, unitNode);
                 }
                 else
                 {

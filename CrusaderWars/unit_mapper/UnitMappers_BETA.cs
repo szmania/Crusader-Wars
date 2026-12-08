@@ -202,6 +202,9 @@ private static Dictionary<string, (string X, string Y, List<string>? orientation
         // Memoizes GetTitleOverrideForUnit per (title key, unit name, regiment type, rank).
         // Invalidated by ClearFactionCache().
         private static Dictionary<(string titleKey, string unitName, RegimentType regimentType, int characterRank), string?>? _titleOverrideCache;
+        // CC-325 follow-up: memoizes GetDynastyOverrideForUnit per (dynasty key, unit name,
+        // regiment type, rank). Invalidated by ClearFactionCache() alongside _titleOverrideCache.
+        private static Dictionary<(string dynastyKey, string unitName, RegimentType regimentType, int characterRank), string?>? _dynastyOverrideCache;
         // CC-325: Title-specific available units parsed from the mapper's Dynasties folder
         // (null until first use). Invalidated by ClearFactionCache().
         private static List<AvailableUnit>? _dynastyAvailableUnitsCache;
@@ -215,6 +218,7 @@ private static Dictionary<string, (string X, string Y, List<string>? orientation
             _titleAvailableUnitsCache = null;
             _titleOverrideCache = null;
             _dynastyAvailableUnitsCache = null;
+            _dynastyOverrideCache = null;
         }
 
         private static void EnsureFactionCacheLoaded()
@@ -4053,6 +4057,74 @@ return byTag.Values.ToList();
             }
 
             _titleOverrideCache[cacheKey] = result;
+            return result;
+        }
+
+        /// <summary>
+        /// CC-325 follow-up: Returns the CK3 dynasty ID when the unit's natural mapping
+        /// (OriginalAttilaKey, set in ProcessUnitKeyResult) came from a Dynasties XML override —
+        /// i.e. the owner's dynasty ID resolves to the same unit key. Mirrors SearchInDynastiesFile's
+        /// scan but compares the found key against the unit's natural key instead of returning it,
+        /// so faction/title-mapped units (and units whose dynasty entry does not match their type)
+        /// return null. Cached per (dynasty key, unit name, regiment type, rank); invalidated by
+        /// ClearFactionCache(). Returns null when the owner has no dynasty, the mapper has no
+        /// Dynasties folder, or the unit is not dynasty-mapped.
+        /// </summary>
+        public static string? GetDynastyOverrideForUnit(Unit unit)
+        {
+            if (unit == null) return null;
+
+            string dynastyKey = unit.GetOwner()?.GetDynastyId() ?? string.Empty;
+            if (string.IsNullOrEmpty(dynastyKey)) return null;
+
+            string naturalKey = unit.OriginalAttilaKey;
+            if (string.IsNullOrEmpty(naturalKey) || naturalKey == NOT_FOUND_KEY) return null;
+
+            var cacheKey = (dynastyKey, unit.GetName(), unit.GetRegimentType(), unit.CharacterRank);
+            _dynastyOverrideCache ??= new Dictionary<(string, string, RegimentType, int), string?>();
+            if (_dynastyOverrideCache.TryGetValue(cacheKey, out var cached)) return cached;
+
+            string? result = null;
+            if (LoadedUnitMapper_FolderPath != null)
+            {
+                string dynasties_folder_path = LoadedUnitMapper_FolderPath + @"\Dynasties";
+                if (Directory.Exists(dynasties_folder_path))
+                {
+                    string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
+                    var files_paths = GetSortedFilePaths(dynasties_folder_path, priorityFilePattern);
+
+                    foreach (var xml_file in files_paths)
+                    {
+                        if (Path.GetExtension(xml_file) != ".xml") continue;
+                        try
+                        {
+                            XmlDocument DynastiesFile = new XmlDocument();
+                            DynastiesFile.Load(xml_file);
+                            if (DynastiesFile.DocumentElement == null) continue;
+
+                            foreach (XmlNode element in DynastiesFile.DocumentElement.ChildNodes)
+                            {
+                                if (element as XmlNode is XmlComment) continue;
+                                if (element.Attributes?["dynasty_key"]?.Value != dynastyKey) continue;
+
+                                var (foundKey, _) = FindUnitKeyInFaction(element, unit, null);
+                                if (foundKey != NOT_FOUND_KEY && foundKey == naturalKey)
+                                {
+                                    result = dynastyKey;
+                                    break;
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            Program.Logger.Debug($"Error reading dynasties file '{Path.GetFileName(xml_file)}' in GetDynastyOverrideForUnit: {ex.Message}");
+                        }
+                        if (result != null) break;
+                    }
+                }
+            }
+
+            _dynastyOverrideCache[cacheKey] = result;
             return result;
         }
 
