@@ -386,7 +386,6 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                     allErrors.AddRange(mod_manager.XmlValidator.Validate(file, weatherSchema));
                 }
             }
-            return allErrors;
             // Validate Dynasties (optional subfolder, CC-325; same graceful-skip pattern as Weather).
             string dynastiesDir = Path.Combine(unitMapperDirectory, "Dynasties");
             string dynastiesSchema = Path.Combine(schemasDir, "dynasties.xsd");
