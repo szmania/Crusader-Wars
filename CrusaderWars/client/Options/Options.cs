@@ -190,9 +190,30 @@ namespace CrusaderWars
         /// so the two can never overlap and their combined bounds define the form's
         /// vertical scroll range when the window is smaller than the content.
         /// </summary>
-private void PositionModManagerBelowPlaythroughs()
+        private void PositionModManagerBelowPlaythroughs()
         {
             TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom + 16);
+            UpdateScrollHostScrollRange();
+        }
+
+        /// <summary>
+        /// Forces ScrollHost's scroll range to cover the full content bounds.
+        /// AutoScroll normally derives the range from the union of its direct children,
+        /// but that computation has failed to engage on this form before (v1/v2 history);
+        /// AutoScrollMinSize makes the range explicit and is honored because ScrollHost
+        /// contains no Right/Bottom-anchored children (the documented AutoScroll killer).
+        /// Measured from live runtime bounds, so it adapts to DPI scaling and content changes.
+        /// </summary>
+        private void UpdateScrollHostScrollRange()
+        {
+            int right = 0;
+            int bottom = 0;
+            foreach (Control c in ScrollHost.Controls)
+            {
+                right = Math.Max(right, c.Right + c.Margin.Right);
+                bottom = Math.Max(bottom, c.Bottom + c.Margin.Bottom);
+            }
+            ScrollHost.AutoScrollMinSize = new Size(right, bottom);
         }
 
 
@@ -1562,6 +1583,9 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             // Expanding the Mod Manager grows this.Height and could push the window past the
             // screen again; the cap clamps it and AutoScroll provides the scrollbar instead.
             CapFormSizeToWorkingArea();
+            // Content height changed (Mod Manager expanded/collapsed); refresh the
+            // explicit scroll range so the scrollbar tracks the new content bounds.
+            UpdateScrollHostScrollRange();
         }
 
 
