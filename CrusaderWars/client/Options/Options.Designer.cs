@@ -1005,6 +1005,8 @@ this.TableLayoutModManager.TabIndex = 0;
             this.ScrollHost.ResumeLayout(false);
             this.PerformLayout();
 
+            this.ScrollHost.Resize += (s, e) => UpdateScrollHostScrollRange();
+
             // Scrolling is owned by ScrollHost (Dock=Fill, AutoScroll=true). The form itself
             // must NOT scroll — form-level AutoScroll is inert because CloseBtn is anchored
             // Top|Right on the form (documented WinForms behavior, see .cecli.plans.md §4).
