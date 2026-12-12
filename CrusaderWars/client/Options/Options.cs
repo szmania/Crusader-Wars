@@ -192,7 +192,7 @@ namespace CrusaderWars
         /// </summary>
         private void PositionModManagerBelowPlaythroughs()
         {
-            TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom + 16);
+TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom);
             UpdateScrollHostScrollRange();
         }
 
