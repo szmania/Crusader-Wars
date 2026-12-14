@@ -501,6 +501,41 @@ public static int GetKnightPrisonerChance()
             return optionsValuesCollection.TryGetValue("LinuxSetupCompleted", out var value) && bool.TryParse(value, out bool result) && result;
         }
         // Game-agnostic accessors (Phase 1)
+        public static bool GetMacSetupCompleted()
+        {
+            return optionsValuesCollection.TryGetValue("MacSetupCompleted", out var value) && bool.TryParse(value, out bool result) && result;
+        }
+        public static void SetMacSetupCompleted(bool completed)
+        {
+            try
+            {
+                string file = @".\\settings\\Options.xml";
+                XmlDocument xmlDoc = new XmlDocument();
+                xmlDoc.Load(file);
+
+                var node = xmlDoc.SelectSingleNode("//Option [@name='MacSetupCompleted']");
+                if (node == null)
+                {
+                    XmlElement newOption = xmlDoc.CreateElement("Option");
+                    newOption.SetAttribute("name", "MacSetupCompleted");
+                    node = newOption;
+                    xmlDoc.DocumentElement?.AppendChild(node);
+                }
+                node.InnerText = completed ? "True" : "False";
+                xmlDoc.Save(file);
+
+                if (optionsValuesCollection.ContainsKey("MacSetupCompleted"))
+                    optionsValuesCollection["MacSetupCompleted"] = completed ? "True" : "False";
+                else
+                    optionsValuesCollection.Add("MacSetupCompleted", completed ? "True" : "False");
+
+                Program.Logger.Debug($"MacSetupCompleted set to {completed}.");
+            }
+            catch (Exception ex)
+            {
+                Program.Logger.Debug($"Error setting MacSetupCompleted: {ex.Message}");
+            }
+        }
         public static string GetGamePath(string gameType)
         {
             return gameType switch

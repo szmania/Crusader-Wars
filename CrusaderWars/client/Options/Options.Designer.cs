@@ -50,6 +50,7 @@
             this.Rome2Btn = new System.Windows.Forms.Button();
             this.Status_Rome2_Icon = new System.Windows.Forms.PictureBox();
             this.btnLinuxSetup = new System.Windows.Forms.Button();
+            this.btnMacSetup = new System.Windows.Forms.Button();
             this.ToolTip_Attila = new System.Windows.Forms.ToolTip(this.components);
             this.label1 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
@@ -85,6 +86,7 @@
             this.Btn_GamePaths = new System.Windows.Forms.Button();
             this.Btn_OS = new System.Windows.Forms.Button();
             this.btnLinuxSetup = new System.Windows.Forms.Button();
+            this.btnMacSetup = new System.Windows.Forms.Button();
             this.ScrollHost.SuspendLayout();
             this.TableLayoutPlaythroughs.SuspendLayout();
             this.TableLayoutModManager.SuspendLayout();
@@ -905,6 +907,7 @@ this.TableLayoutModManager.TabIndex = 0;
             //
             // OSPanel
             //
+            this.OSPanel.Controls.Add(this.btnMacSetup);
             this.OSPanel.Controls.Add(this.btnLinuxSetup);
             this.OSPanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.OSPanel.Location = new System.Drawing.Point(0, 0);
@@ -932,9 +935,28 @@ this.TableLayoutModManager.TabIndex = 0;
             this.ToolTip_Options.SetToolTip(this.btnLinuxSetup, "Run the setup wizard to configure the game for Linux/Proton.");
             this.btnLinuxSetup.Click += new System.EventHandler(this.btnLinuxSetup_Click);
             //
-            // 
+            // btnMacSetup
+            //
+            this.btnMacSetup.AutoSize = true;
+            this.btnMacSetup.BackColor = System.Drawing.Color.LightGray;
+            this.btnMacSetup.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("Btn_CK3Tab.BackgroundImage")));
+            this.btnMacSetup.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnMacSetup.FlatAppearance.BorderColor = System.Drawing.Color.Black;
+            this.btnMacSetup.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMacSetup.Font = new System.Drawing.Font("Paradox King Script", 9.749999F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnMacSetup.ForeColor = System.Drawing.Color.White;
+            this.btnMacSetup.Location = new System.Drawing.Point(20, 60);
+            this.btnMacSetup.Name = "btnMacSetup";
+            this.btnMacSetup.TabIndex = 40;
+            this.btnMacSetup.Text = "Mac Setup";
+            this.btnMacSetup.UseVisualStyleBackColor = false;
+            this.btnMacSetup.Visible = false;
+            this.ToolTip_Options.SetToolTip(this.btnMacSetup, "Run the setup wizard to configure the game for macOS/Wine.");
+            this.btnMacSetup.Click += new System.EventHandler(this.btnMacSetup_Click);
+            //
+            //
             // ScrollHost
-            // 
+            //
             // Owns all scrolling for the Options window. The form itself never scrolls:
             // per WinForms docs, any child anchored Right/Bottom makes the container behave
             // as if AutoScroll were false — CloseBtn (Top|Right) sits on the form, so
@@ -1035,19 +1057,20 @@ this.TableLayoutModManager.TabIndex = 0;
         internal System.Windows.Forms.Button Btn_OS;
         internal System.Windows.Forms.Panel OSPanel;
         internal System.Windows.Forms.Button btnLinuxSetup;
+        internal System.Windows.Forms.Button btnMacSetup;
         internal System.Windows.Forms.DataGridViewCheckBoxColumn ActiveBoxes;
         internal System.Windows.Forms.DataGridViewImageColumn ImageColumn;
         internal System.Windows.Forms.DataGridViewTextBoxColumn ModName;
         internal System.Windows.Forms.DataGridViewImageColumn StatusColumn;
         internal System.Windows.Forms.Button Btn_AGOTTab;
         internal System.Windows.Forms.Button Btn_BookmarksPlusTab;
-internal System.Windows.Forms.Button Btn_CustomTab;
+        internal System.Windows.Forms.Button Btn_CustomTab;
         private System.Windows.Forms.PictureBox Status_Ck3_Icon;
-private System.Windows.Forms.PictureBox Status_Attila_Icon;
+        private System.Windows.Forms.PictureBox Status_Attila_Icon;
         private System.Windows.Forms.PictureBox Status_Rome2_Icon;
         private System.Windows.Forms.Button CloseBtn;
         private System.Windows.Forms.Button ck3Btn;
-private System.Windows.Forms.Button AttilaBtn;
+        private System.Windows.Forms.Button AttilaBtn;
         private System.Windows.Forms.Button Rome2Btn;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;

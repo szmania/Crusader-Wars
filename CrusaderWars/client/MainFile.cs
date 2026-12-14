@@ -639,8 +639,22 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                 }
             }
 
+            // Mac Setup Wizard Check
+            if (new client.MacSetup.Services.MacEnvironmentDetector().IsRunningOnMac() && !client.ModOptions.GetMacSetupCompleted())
+            {
+                var result = MessageBox.Show("It looks like you are running on macOS. Would you like to run the Mac Setup Wizard to configure the game for Wine/CrossOver?", "macOS Environment Detected", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (result == DialogResult.Yes)
+                {
+                    using (var wizard = new client.MacSetup.MacSetupWizard())
+                    {
+                        wizard.ShowDialog();
+                    }
+                }
+            }
+
             // Initialize cross-platform process controller
             InitializeProcessController();
+
 
             Program.Logger.Debug("Form1_Load event triggered.");
             //Load Game Paths
@@ -1744,10 +1758,19 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         public void EnsureGameShortcuts()
         {
             // Shortcut creation uses Windows Script Host; skip on Linux (the Linux Setup
-            // wizard generates its own launchers under data/attila).
+            // wizard generates its own launchers under data/attila) and on Mac (the Mac
+            // Setup wizard writes start-mac.command instead).
             if (new client.LinuxSetup.Services.LinuxEnvironmentDetector().IsRunningOnLinux())
             {
                 Program.Logger.Debug("Running on Linux, skipping proactive Windows shortcut creation.");
+                return;
+            }
+
+            // Shortcut creation uses Windows Script Host; skip on macOS too (the Mac Setup
+            // wizard generates its own .command launchers).
+            if (new client.MacSetup.Services.MacEnvironmentDetector().IsRunningOnMac())
+            {
+                Program.Logger.Debug("Running on macOS, skipping proactive Windows shortcut creation.");
                 return;
             }
 

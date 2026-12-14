@@ -25,6 +25,30 @@ This project builds upon the foundational concepts of the original open-source G
 - **Atmospheric Weather Effects** The in-game month influences the battle's weather, creating an immersive seasonal atmosphere. Increased winter severity in CK3 translates to harsher winter conditions and effects on the Total War battlefield.
 - **Seamless Integration** Launch Total War: Attila with the correct mods and battle setup at the press of a button. After the battle, the edited save file is automatically compressed and re-integrated into Crusader Kings 3 for lightning-fast loading.
 - **Built-in Attila Mod Manager** Easily manage and enable/disable required and optional Total War: Attila mods directly from the Crusader Conflicts options menu.
+
+# macOS Setup (Experimental)
+Crusader Conflicts now supports macOS via Wine or CrossOver. This feature is currently in experimental status.
+
+### Accessing the Setup Wizard
+1. Open the **Options** menu in the application.
+2. Navigate to the **Operating System** tab.
+3. Click the **Mac Setup** button to launch the configuration wizard.
+
+### Configuration Steps
+The wizard will guide you through the following steps:
+1. **Detection**: Automatically identifies your macOS environment, Wine distribution (CrossOver, Homebrew, or WineHQ), Steam installation, and Total War: Attila path.
+2. **Wine Prefix**: Allows you to reuse an existing CrossOver bottle or create a dedicated Wine prefix (`~/.crusader-conflicts-net-pfx`) for the application.
+3. **.NET Framework**: Installs the required .NET Framework 4.7.2 into your prefix using `winetricks`.
+4. **Mod Symlinking**: Creates symbolic links for your Steam Workshop mods to ensure they are correctly recognized by the game under Wine.
+5. **Launcher Creation**: Generates a `start-mac.command` script. This script is used to launch the game with the correct environment variables and mod configurations.
+6. **Steam Configuration**: Provides instructions for setting the correct launch options in Steam (`%command% used_mods_cc.txt`).
+
+### Important Considerations
+- **Gatekeeper**: macOS may quarantine the generated launcher script. If the script fails to run, you may need to remove the quarantine attribute by running the following command in Terminal:
+  ```bash
+  xattr -d com.apple.quarantine /path/to/start-mac.command
+  ```
+- **Testing on other systems**: For development or troubleshooting on non-macOS systems, you can force the Mac detection logic by setting the environment variable `CC_MAC=true`.
 # Roadmap
 Here you can see all our concepts, ideas, and plans for the mod.
 [Join our Discord to see the roadmap and discuss the mod!](https://discord.gg/X64pMysa)
