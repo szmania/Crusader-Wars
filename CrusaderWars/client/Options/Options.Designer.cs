@@ -1003,9 +1003,13 @@ this.TableLayoutModManager.TabIndex = 0;
             this.OSPanel.PerformLayout();
             this.TableLayoutGamePaths.ResumeLayout(false);
             this.ScrollHost.ResumeLayout(false);
+            // The form's own SuspendLayout() (line 95) must be paired with ResumeLayout,
+            // otherwise the form's layout stays suspended and Dock=Fill children
+            // (ScrollHost) never re-layout on runtime resize — the panel stays frozen at
+            // its design-time 1530x1080 and AutoScroll never sees a smaller client.
+            this.ResumeLayout(false);
             this.PerformLayout();
 
-            this.ScrollHost.Resize += (s, e) => UpdateScrollHostScrollRange();
 
             // Scrolling is owned by ScrollHost (Dock=Fill, AutoScroll=true). The form itself
             // must NOT scroll — form-level AutoScroll is inert because CloseBtn is anchored

@@ -45,6 +45,9 @@ namespace CrusaderWars
             // Mod Manager pinned below it so the two never overlap and their combined
             // bounds define the form's scroll range (AutoScroll).
             TableLayoutPlaythroughs.SizeChanged += (s, e) => PositionModManagerBelowPlaythroughs();
+            // Wired here rather than in InitializeComponent(): the WinForms designer cannot
+            // parse lambdas in the generated file and fails to reopen the form in VS.
+            ScrollHost.Resize += (s, e) => UpdateScrollHostScrollRange();
         }
 
         private void PulseTimer_Tick(object? sender, EventArgs e)
@@ -192,7 +195,7 @@ namespace CrusaderWars
         /// </summary>
         private void PositionModManagerBelowPlaythroughs()
         {
-TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom);
+            TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom);
             UpdateScrollHostScrollRange();
         }
 
@@ -208,10 +211,17 @@ TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom);
         {
             int right = 0;
             int bottom = 0;
+            // Child bounds are reported in the scrolled coordinate space: once the user
+            // scrolls, AutoScrollPosition is negative and every child's Right/Bottom is
+            // shifted by that offset. Subtract it to recover the true content extent,
+            // otherwise a recompute while scrolled (resize, Mod Manager toggle) shrinks
+            // the scroll range by the scroll offset and jumps the view back to the top.
+            int offsetX = -ScrollHost.AutoScrollPosition.X;
+            int offsetY = -ScrollHost.AutoScrollPosition.Y;
             foreach (Control c in ScrollHost.Controls)
             {
-                right = Math.Max(right, c.Right + c.Margin.Right);
-                bottom = Math.Max(bottom, c.Bottom + c.Margin.Bottom);
+                right = Math.Max(right, c.Right + offsetX + c.Margin.Right);
+                bottom = Math.Max(bottom, c.Bottom + offsetY + c.Margin.Bottom);
             }
             ScrollHost.AutoScrollMinSize = new Size(right, bottom);
         }
