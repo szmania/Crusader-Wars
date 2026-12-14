@@ -39,6 +39,15 @@ namespace CrusaderWars
             _pulseTimer = new Timer();
             _pulseTimer.Interval = 500;
             _pulseTimer.Tick += PulseTimer_Tick;
+
+            // The Playthroughs panel is AutoSize: its height changes with DPI scaling and
+            // with the dynamic playthrough tabs built in ReadUnitMappersOptions(). Keep the
+            // Mod Manager pinned below it so the two never overlap and their combined
+            // bounds define the form's scroll range (AutoScroll).
+            TableLayoutPlaythroughs.SizeChanged += (s, e) => PositionModManagerBelowPlaythroughs();
+            // Wired here rather than in InitializeComponent(): the WinForms designer cannot
+            // parse lambdas in the generated file and fails to reopen the form in VS.
+            ScrollHost.Resize += (s, e) => UpdateScrollHostScrollRange();
         }
 
         private void PulseTimer_Tick(object? sender, EventArgs e)
@@ -161,8 +170,66 @@ namespace CrusaderWars
             }
         }
 
+        /// <summary>
+        /// Shrinks the window to the monitor's working area when DPI scaling makes it
+        /// larger than the screen. The process is system-DPI-aware (app.manifest), so
+        /// Form.Size and Screen.WorkingArea are in the same device-pixel space. Without
+        /// this cap the OS clips the oversized window and AutoScroll never engages,
+        /// because the client area still contains all content in form coordinates.
+        /// </summary>
+        private void CapFormSizeToWorkingArea()
+        {
+            Rectangle workingArea = Screen.FromControl(this).WorkingArea;
+            if (Width > workingArea.Width || Height > workingArea.Height)
+            {
+                Size = new Size(Math.Min(Width, workingArea.Width),
+                                Math.Min(Height, workingArea.Height));
+                CenterToParent(); // resizing keeps the old top-left; re-center so no edge sits off-screen
+            }
+        }
+
+        /// <summary>
+        /// Pins the Mod Manager section directly below the AutoSize Playthroughs section
+        /// so the two can never overlap and their combined bounds define the form's
+        /// vertical scroll range when the window is smaller than the content.
+        /// </summary>
+        private void PositionModManagerBelowPlaythroughs()
+        {
+            TableLayoutModManager.Location = new Point(20, TableLayoutPlaythroughs.Bottom);
+            UpdateScrollHostScrollRange();
+        }
+
+        /// <summary>
+        /// Forces ScrollHost's scroll range to cover the full content bounds.
+        /// AutoScroll normally derives the range from the union of its direct children,
+        /// but that computation has failed to engage on this form before (v1/v2 history);
+        /// AutoScrollMinSize makes the range explicit and is honored because ScrollHost
+        /// contains no Right/Bottom-anchored children (the documented AutoScroll killer).
+        /// Measured from live runtime bounds, so it adapts to DPI scaling and content changes.
+        /// </summary>
+        private void UpdateScrollHostScrollRange()
+        {
+            int right = 0;
+            int bottom = 0;
+            // Child bounds are reported in the scrolled coordinate space: once the user
+            // scrolls, AutoScrollPosition is negative and every child's Right/Bottom is
+            // shifted by that offset. Subtract it to recover the true content extent,
+            // otherwise a recompute while scrolled (resize, Mod Manager toggle) shrinks
+            // the scroll range by the scroll offset and jumps the view back to the top.
+            int offsetX = -ScrollHost.AutoScrollPosition.X;
+            int offsetY = -ScrollHost.AutoScrollPosition.Y;
+            foreach (Control c in ScrollHost.Controls)
+            {
+                right = Math.Max(right, c.Right + offsetX + c.Margin.Right);
+                bottom = Math.Max(bottom, c.Bottom + offsetY + c.Margin.Bottom);
+            }
+            ScrollHost.AutoScrollMinSize = new Size(right, bottom);
+        }
+
+
         private void Options_Load(object sender, EventArgs e)
         {
+            CapFormSizeToWorkingArea();
             if (new LinuxEnvironmentDetector().IsRunningOnLinux())
             {
                 btnLinuxSetup.Visible = true;
@@ -181,6 +248,9 @@ namespace CrusaderWars
 
             SubmodManager.LoadActiveSubmods();
             ReadUnitMappersOptions();
+            // Explicit call covers the case where the playthrough panel's size did not change
+            // from the designer value, so SizeChanged never fired.
+            PositionModManagerBelowPlaythroughs();
             ReadOptionsFile();
             SetOptionsUIData();
             Status_Refresh();
@@ -1520,6 +1590,12 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
 
             this.TableLayoutModManager.Anchor = originalAnchor;
             this.ResumeLayout(true);
+            // Expanding the Mod Manager grows this.Height and could push the window past the
+            // screen again; the cap clamps it and AutoScroll provides the scrollbar instead.
+            CapFormSizeToWorkingArea();
+            // Content height changed (Mod Manager expanded/collapsed); refresh the
+            // explicit scroll range so the scrollbar tracks the new content bounds.
+            UpdateScrollHostScrollRange();
         }
 
 
