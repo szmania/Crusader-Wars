@@ -16,8 +16,7 @@ namespace CrusaderWars.client.MacSetup.Steps
         private void InitializeComponent()
         {
             this.lblSteamConfigStatus = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.lblSteamConfigStatus)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
+            this.SuspendLayout();
             // 
             // lblSteamConfigStatus
             // 
@@ -31,10 +30,10 @@ namespace CrusaderWars.client.MacSetup.Steps
             // 
             // SteamConfigStepControl
             // 
-            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.Controls.Add(this.lblSteamConfigStatus);
             this.Name = "SteamConfigStepControl";
-            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         private System.Windows.Forms.Label lblSteamConfigStatus;

@@ -120,9 +120,18 @@ namespace CrusaderWars
 
         private void btnMacSetup_Click(object sender, EventArgs e)
         {
-            using (var wizard = new MacSetupWizard())
+            try
             {
-                wizard.ShowDialog();
+                using (var wizard = new MacSetupWizard())
+                {
+                    wizard.ShowDialog();
+                }
+            }
+            catch (Exception ex)
+            {
+                Program.Logger.Log(ex);
+                MessageBox.Show($"Error launching the Mac Setup Wizard: {ex.Message}", "Crusader Conflicts: Error",
+                                MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

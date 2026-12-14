@@ -69,6 +69,8 @@ namespace CrusaderWars.client.MacSetup
             
             if (!await RunDetectionStep())
             {
+                btnNext.Enabled = false;
+                btnBack.Enabled = false;
                 return;
             }
         }
@@ -102,6 +104,10 @@ namespace CrusaderWars.client.MacSetup
             if (!isMac)
             {
                 lblStatus.Text = "Error: Not running on macOS. This wizard is for macOS users.";
+                MessageBox.Show("macOS was not detected on this system.\n\n" +
+                                "The Mac Setup Wizard configures Crusader Conflicts for macOS (Wine/CrossOver) and cannot run on Windows or Linux.\n\n" +
+                                "For testing on a non-macOS development machine, set the environment variable CC_MAC=true before launching the application.",
+                                "macOS Not Detected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return false;
             }
             progressBar.Value = 10;

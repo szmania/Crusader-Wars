@@ -16,8 +16,7 @@ namespace CrusaderWars.client.MacSetup.Steps
         private void InitializeComponent()
         {
             this.lblShortcutStatus = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.lblShortcutStatus)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
+            this.SuspendLayout();
             // 
             // lblShortcutStatus
             // 
@@ -31,10 +30,10 @@ namespace CrusaderWars.client.MacSetup.Steps
             // 
             // ShortcutCreationStepControl
             // 
-            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.Controls.Add(this.lblShortcutStatus);
             this.Name = "ShortcutCreationStepControl";
-            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         private System.Windows.Forms.Label lblShortcutStatus;
