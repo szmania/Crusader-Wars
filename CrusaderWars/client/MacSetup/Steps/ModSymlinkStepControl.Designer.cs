@@ -16,8 +16,7 @@ namespace CrusaderWars.client.MacSetup.Steps
         private void InitializeComponent()
         {
             this.lblModSymlinkStatus = new System.Windows.Forms.Label();
-            ((System.ComponentModel.ISupportInitialize)(this.lblModSymlinkStatus)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
+            this.SuspendLayout();
             // 
             // lblModSymlinkStatus
             // 
@@ -31,10 +30,10 @@ namespace CrusaderWars.client.MacSetup.Steps
             // 
             // ModSymlinkStepControl
             // 
-            ((System.ComponentModel.ISupportInitialize)(this)).BeginInit();
             this.Controls.Add(this.lblModSymlinkStatus);
             this.Name = "ModSymlinkStepControl";
-            ((System.ComponentModel.ISupportInitialize)(this)).EndInit();
+            this.ResumeLayout(false);
+            this.PerformLayout();
         }
 
         private System.Windows.Forms.Label lblModSymlinkStatus;
