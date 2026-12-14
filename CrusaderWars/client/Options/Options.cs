@@ -13,6 +13,7 @@ using System.Media;
 using Control = System.Windows.Forms.Control;
 using CrusaderWars.client.LinuxSetup;
 using CrusaderWars.client.LinuxSetup.Services;
+using CrusaderWars.client.MacSetup;
 using CrusaderWars.mod_manager;
 using CrusaderWars.unit_mapper;
 using System.Runtime.Versioning;
@@ -117,6 +118,14 @@ namespace CrusaderWars
             }
         }
 
+        private void btnMacSetup_Click(object sender, EventArgs e)
+        {
+            using (var wizard = new MacSetupWizard())
+            {
+                wizard.ShowDialog();
+            }
+        }
+
         private void Btn_GamePaths_Click(object sender, EventArgs e)
         {
             ChangeSystemTab(TableLayoutGamePaths);
@@ -166,6 +175,7 @@ namespace CrusaderWars
             if (new LinuxEnvironmentDetector().IsRunningOnLinux())
             {
                 btnLinuxSetup.Visible = true;
+                btnMacSetup.Visible = true;
                 if (Btn_OS != null) Btn_OS.Visible = true;
             }
             else
@@ -173,6 +183,7 @@ namespace CrusaderWars
                 // Make visible for easier testing on non-Linux systems
                 if (Btn_OS != null) Btn_OS.Visible = true;
                 btnLinuxSetup.Visible = true;
+                btnMacSetup.Visible = true;
             }
             Program.Logger.Debug("Options form loading...");
             General_Tab = new UC_GeneralOptions();
@@ -408,6 +419,7 @@ namespace CrusaderWars
                 var SelectedCustomMapper_Value = GetOptionValue(xmlDoc, "SelectedCustomMapper", "");
                 var CombineKnights_Value = GetOptionValue(xmlDoc, "CombineKnights", "Disabled");
                 var LinuxSetupCompleted_Value = GetOptionValue(xmlDoc, "LinuxSetupCompleted", "False");
+                var MacSetupCompleted_Value = GetOptionValue(xmlDoc, "MacSetupCompleted", "False");
                 var LevyMinSize_Value = GetOptionValue(xmlDoc, "LevyMinSize", "10");
                 var SendAnonymousTelemetry_Value = GetOptionValue(xmlDoc, "SendAnonymousTelemetry", "Enabled");
                 var HybridCulturePopup_Value = GetOptionValue(xmlDoc, "HybridCulturePopup", "Disabled");
@@ -456,6 +468,7 @@ namespace CrusaderWars
                 ModOptions.optionsValuesCollection.Add("CombineKnights", CombineKnights_Value);
                 ModOptions.optionsValuesCollection.Add("LinuxSetupCompleted", LinuxSetupCompleted_Value);
                 ModOptions.optionsValuesCollection.Add("LevyMinSize", LevyMinSize_Value);
+                ModOptions.optionsValuesCollection.Add("MacSetupCompleted", MacSetupCompleted_Value);
                 ModOptions.optionsValuesCollection.Add("SendAnonymousTelemetry", SendAnonymousTelemetry_Value);
                 ModOptions.optionsValuesCollection.Add("HybridCulturePopup", HybridCulturePopup_Value);
                 ModOptions.SelectedCustomMapper = SelectedCustomMapper_Value;
@@ -532,6 +545,7 @@ namespace CrusaderWars
                 AddDefaultOption(xmlDoc, root, "SelectedCustomMapper", string.Empty);
                 AddDefaultOption(xmlDoc, root, "CombineKnights", "Disabled");
                 AddDefaultOption(xmlDoc, root, "LinuxSetupCompleted", "False");
+                AddDefaultOption(xmlDoc, root, "MacSetupCompleted", "False");
                 AddDefaultOption(xmlDoc, root, "LevyMinSize", "10");
                 AddDefaultOption(xmlDoc, root, "SendAnonymousTelemetry", "Enabled");
                 AddDefaultOption(xmlDoc, root, "HybridCulturePopup", "Disabled");
@@ -952,6 +966,19 @@ namespace CrusaderWars
                     LinuxSetupCompleted_Node.InnerText = ModOptions.optionsValuesCollection["LinuxSetupCompleted"];
                 }
 
+
+                var MacSetupCompleted_Node = xmlDoc.SelectSingleNode("//Option [@name='MacSetupCompleted']");
+                if (MacSetupCompleted_Node != null && ModOptions.optionsValuesCollection.ContainsKey("MacSetupCompleted"))
+                {
+                    MacSetupCompleted_Node.InnerText = ModOptions.optionsValuesCollection["MacSetupCompleted"];
+                }
+                else if (MacSetupCompleted_Node == null)
+                {
+                    XmlElement newOption = xmlDoc.CreateElement("Option");
+                    newOption.SetAttribute("name", "MacSetupCompleted");
+                    newOption.InnerText = ModOptions.optionsValuesCollection.TryGetValue("MacSetupCompleted", out var macVal) ? macVal : "False";
+                    xmlDoc.DocumentElement?.AppendChild(newOption);
+                }
                 xmlDoc.Save(file);
                 Program.Logger.Debug("Options saved to file.");
 
