@@ -21,7 +21,7 @@ using Timer = System.Windows.Forms.Timer;
 namespace CrusaderWars
 {
     [SupportedOSPlatform("windows")]
-    public partial class Options : Form
+    public partial class Options : Form, ILocalizableForm
     {
         private Timer _pulseTimer;
         private bool _isPulsing = false;
@@ -39,6 +39,7 @@ namespace CrusaderWars
             _pulseTimer = new Timer();
             _pulseTimer.Interval = 500;
             _pulseTimer.Tick += PulseTimer_Tick;
+
         }
 
         private void PulseTimer_Tick(object? sender, EventArgs e)
@@ -174,6 +175,7 @@ namespace CrusaderWars
                 if (Btn_OS != null) Btn_OS.Visible = true;
                 btnLinuxSetup.Visible = true;
             }
+
             Program.Logger.Debug("Options form loading...");
             General_Tab = new UC_GeneralOptions();
             Units_Tab = new UC_UnitsOptions();
@@ -208,7 +210,7 @@ namespace CrusaderWars
             // Set initial state for Mod Manager (expanded by default)
             _isModManagerExpanded = true; // Explicitly set to true for default expanded state
             ModManagerTabControl.Visible = _isModManagerExpanded;
-            toggleModManagerButton.Text = "Mod Manager [?]";
+            toggleModManagerButton.Text = ModManagerToggleLabel();
             ToolTip_Options.SetToolTip(toggleModManagerButton, client.LocalizationService.GetString("TooltipCollapseModManager"));
 
             // Set default system tab
@@ -988,7 +990,7 @@ private void Rome2Btn_Click(object sender, EventArgs e)
 
             // Open the file explorer dialog
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
-            openFileDialog1.Title = "Select 'Rome2.exe' from the installation folder";
+            openFileDialog1.Title = LocalizationService.GetString("SelectRome2Exe");
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
                 string Rome2_Path = openFileDialog1.FileName; // Get the selected file path
@@ -1074,7 +1076,7 @@ Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__
 
             // Open the file explorer dialog
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
-            openFileDialog1.Title = "Select 'ck3.exe' from the installation folder";
+            openFileDialog1.Title = LocalizationService.GetString("SelectCK3Exe");
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
 
@@ -1094,7 +1096,7 @@ Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__
 
             // Open the file explorer dialog
             OpenFileDialog openFileDialog1 = new OpenFileDialog();
-            openFileDialog1.Title = "Select 'Attila.exe' from the installation folder";
+            openFileDialog1.Title = LocalizationService.GetString("SelectAttilaExe");
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
 
@@ -1506,7 +1508,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 // Expanding
                 this.Height += panelHeight;
                 this.TableLayoutModManager.Height += panelHeight;
-                toggleModManagerButton.Text = "Mod Manager [?]";
+                toggleModManagerButton.Text = ModManagerToggleLabel();
                 ToolTip_Options.SetToolTip(toggleModManagerButton, client.LocalizationService.GetString("TooltipCollapseModManager"));
             }
             else
@@ -1514,7 +1516,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 // Collapsing
                 this.Height -= panelHeight;
                 this.TableLayoutModManager.Height -= panelHeight;
-                toggleModManagerButton.Text = "Mod Manager [?]";
+                toggleModManagerButton.Text = ModManagerToggleLabel();
                 ToolTip_Options.SetToolTip(toggleModManagerButton, client.LocalizationService.GetString("TooltipExpandModManager"));
             }
 
@@ -2131,9 +2133,118 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
 
             Program.Logger.Debug("Playthrough tabs refreshed.");
         }
+        /// <summary>
+        /// Re-applies all localized strings on the Options form after a language change
+        /// (ILocalizableForm). Refreshes section labels, system/mod-options tab buttons,
+        /// the Mod Manager toggle + tab headers + grid columns, and every tooltip, then
+        /// delegates to the embedded option controls so their labels/tooltips update too.
+        /// Selection state (combo boxes, checkboxes, numeric values) is never touched.
+        /// </summary>
+        public void ApplyLocalization()
+        {
+            if (InvokeRequired) { BeginInvoke(new Action(ApplyLocalization)); return; }
+
+            // Section labels
+            if (label1 != null) label1.Text = LocalizationService.GetString("Playthroughs");
+            if (label2 != null) label2.Text = LocalizationService.GetString("GamePaths");
+            if (label3 != null) label3.Text = LocalizationService.GetString("ModOptions");
+
+            // System tab buttons
+            Btn_GamePaths.Text = LocalizationService.GetString("GamePaths");
+            Btn_OS.Text = LocalizationService.GetString("OperatingSystem");
+            btnLinuxSetup.Text = LocalizationService.GetString("LinuxSetup");
+
+            // Mod Options tab buttons
+            Btn_GeneralTab.Text = LocalizationService.GetString("General");
+            Btn_UnitsTab.Text = LocalizationService.GetString("UnitScaleMax");
+            Btn_CandKTab.Text = LocalizationService.GetString("CmdrKnights");
+
+            // Playthrough tab buttons: designer tabs carry their tag as Text-key; dynamic
+            // tabs store the playthrough tag in Tag and use ScreenNameShort as label.
+            // Re-derive the label the same way BuildPlaythroughTabs does.
+            foreach (var btn in _playthroughTabButtons)
+            {
+                if (btn == null) continue;
+                if (btn.Tag is string tag && tag.Length > 0)
+                {
+                    // Dynamic button: look up the friendly screen name from the playthrough info.
+                    var info = UnitMappers_BETA.GetPlaythroughInfoByTag(tag);
+                    btn.Text = !string.IsNullOrEmpty(info?.ScreenNameShort) ? info.ScreenNameShort : tag;
+                }
+                else
+                {
+                    // Designer buttons: match by control identity.
+                    if (ReferenceEquals(btn, Btn_CK3Tab)) btn.Text = LocalizationService.GetString("CK3");
+                    else if (ReferenceEquals(btn, Btn_TFETab)) btn.Text = LocalizationService.GetString("TheFallenEagle");
+                    else if (ReferenceEquals(btn, Btn_LOTRTab)) btn.Text = LocalizationService.GetString("RealmsInExile");
+                    else if (ReferenceEquals(btn, Btn_AGOTTab)) btn.Text = LocalizationService.GetString("AGOT");
+                    else if (ReferenceEquals(btn, Btn_BookmarksPlusTab)) btn.Text = LocalizationService.GetString("BookmarksPlus");
+                    else if (ReferenceEquals(btn, Btn_CustomTab)) btn.Text = LocalizationService.GetString("Custom");
+                }
+            }
+
+            // Mod Manager toggle + tab headers + grid columns
+            toggleModManagerButton.Text = ModManagerToggleLabel();
+            ToolTip_Options.SetToolTip(toggleModManagerButton,
+                LocalizationService.GetString(_isModManagerExpanded ? "TooltipCollapseModManager" : "TooltipExpandModManager"));
+            tabPageAttila.Text = LocalizationService.GetString("AttilaModManager");
+            tabPageRome2.Text = LocalizationService.GetString("Rome2ModManager");
+            if (ModManager != null)
+            {
+                ActiveBoxes.HeaderText = LocalizationService.GetString("Active");
+                ImageColumn.HeaderText = LocalizationService.GetString("Image");
+                ModName.HeaderText = LocalizationService.GetString("ModName");
+                StatusColumn.HeaderText = LocalizationService.GetString("Status");
+            }
+            if (ModManagerRome2 != null)
+            {
+                ActiveBoxesRome2.HeaderText = LocalizationService.GetString("Active");
+                ImageColumnRome2.HeaderText = LocalizationService.GetString("Image");
+                ModNameRome2.HeaderText = LocalizationService.GetString("ModName");
+                StatusColumnRome2.HeaderText = LocalizationService.GetString("Status");
+            }
+
+            // Game-path tooltips + open-file dialog titles
+            ToolTip_Attila.SetToolTip(ck3Btn, Properties.Settings.Default.VAR_ck3_path);
+            ToolTip_Attila.SetToolTip(AttilaBtn, Properties.Settings.Default.VAR_attila_path);
+            ToolTip_Attila.SetToolTip(Rome2Btn, Properties.Settings.Default.VAR_rome2_path);
+            ToolTip_Attila.ToolTipTitle = LocalizationService.GetString("AttilaPath");
+
+            // Option tab button tooltips
+            ToolTip_Options.SetToolTip(Btn_GeneralTab, LocalizationService.GetString("TooltipGeneralTab"));
+            ToolTip_Options.SetToolTip(Btn_UnitsTab, LocalizationService.GetString("TooltipUnitsTab"));
+            ToolTip_Options.SetToolTip(Btn_CandKTab, LocalizationService.GetString("TooltipCandKTab"));
+
+            // Playthrough tab button tooltips
+            ToolTip_UnitMappers.SetToolTip(Btn_CK3Tab, LocalizationService.GetString("TooltipCK3Tab"));
+            ToolTip_UnitMappers.SetToolTip(Btn_TFETab, LocalizationService.GetString("TooltipTFETab"));
+            ToolTip_UnitMappers.SetToolTip(Btn_LOTRTab, LocalizationService.GetString("TooltipLOTRTab"));
+            ToolTip_UnitMappers.SetToolTip(Btn_AGOTTab, LocalizationService.GetString("TooltipAGOTTab"));
+            ToolTip_UnitMappers.SetToolTip(Btn_BookmarksPlusTab, LocalizationService.GetString("TooltipBookmarksPlusTab"));
+            ToolTip_UnitMappers.SetToolTip(Btn_CustomTab, LocalizationService.GetString("TooltipCustomTab"));
+
+            ToolTip_Options.SetToolTip(btnLinuxSetup, LocalizationService.GetString("TooltipLinuxSetup"));
+
+            // Embedded option controls
+            General_Tab?.ApplyLocalization();
+            Units_Tab?.ApplyLocalization();
+            (CandK_Tab as UC_CommandersAndKnightsOptions)?.ApplyLocalization();
+
+            // Force the owner-drawn tab control to repaint with the new header text
+            ModManagerTabControl?.Invalidate();
+        }
+
+        // "Mod Manager [▲]" / "Mod Manager [▼]" — arrow reflects expand state, word is localized.
+        private string ModManagerToggleLabel()
+        {
+            string arrow = _isModManagerExpanded ? "▲" : "▼";
+            return $"{LocalizationService.GetString("ModManager")} [{arrow}]";
+        }
+
         private void Options_FormClosing(object sender, FormClosingEventArgs e)
         {
             Program.Logger.Debug("Options form closing event triggered.");
+
 
             // Save Combine Knights setting before closing
             UC_CommandersAndKnightsOptions? candKOptions = CandK_Tab as UC_CommandersAndKnightsOptions;
@@ -2161,7 +2272,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                     }
                     errorMessage += "\nPlease adjust the values in the 'Cmdr/Knights' tab.";
 
-                    MessageBox.Show(errorMessage, "Crusader Conflicts: Configuration Error",
+                    MessageBox.Show(errorMessage, LocalizationService.GetString("ConfigurationError"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Error);
 

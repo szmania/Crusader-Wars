@@ -122,7 +122,7 @@
             this.label_CloseCK3.Name = "label_CloseCK3";
             this.label_CloseCK3.Size = new System.Drawing.Size(186, 19);
             this.label_CloseCK3.TabIndex = 14;
-            this.label_CloseCK3.Text = "Close CK3 during battle:";
+            this.label_CloseCK3.Text = LocalizationService.GetString("LabelCloseCK3");
             //
             // OptionSelection_CloseCK3
             //
@@ -140,8 +140,7 @@
             this.OptionSelection_CloseCK3.Name = "OptionSelection_CloseCK3";
             this.OptionSelection_CloseCK3.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_CloseCK3.TabIndex = 15;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_CloseCK3, "Enabled: Crusader Kings 3 will close during TW:Attila battles\r\nDisabled: CK3 will" +
-        " stay open but suspended during battles");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_CloseCK3, LocalizationService.GetString("TooltipCloseCK3"));
             //
             // label1
             //
@@ -152,7 +151,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(214, 19);
             this.label1.TabIndex = 10;
-            this.label1.Text = "Dynamic Unit Cards Names:";
+            this.label1.Text = LocalizationService.GetString("LabelDynamicUnitCardsNames");
             //
             // OptionSelection_TimeLimit
             //
@@ -170,7 +169,7 @@
             this.OptionSelection_TimeLimit.Name = "OptionSelection_TimeLimit";
             this.OptionSelection_TimeLimit.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_TimeLimit.TabIndex = 5;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_TimeLimit, "Enabled: 60 minutes time limit for battles.\r\nDisabled: No time limit.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_TimeLimit, LocalizationService.GetString("TooltipBattlesTimeLimit"));
             //
             // label6
             //
@@ -181,7 +180,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(145, 19);
             this.label6.TabIndex = 4;
-            this.label6.Text = "Battles Time limit:";
+            this.label6.Text = LocalizationService.GetString("LabelBattlesTimeLimit");
             //
             // label5
             //
@@ -192,7 +191,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(164, 19);
             this.label5.TabIndex = 3;
-            this.label5.Text = "Use starting armies:";
+            this.label5.Text = LocalizationService.GetString("LabelUseStartingArmies");
             //
             // OptionSelection_CloseAttila
             //
@@ -210,9 +209,7 @@
             this.OptionSelection_CloseAttila.Name = "OptionSelection_CloseAttila";
             this.OptionSelection_CloseAttila.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_CloseAttila.TabIndex = 0;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_CloseAttila, "Enabled: the Total War game (Attila or Rome 2) will shutdown after battles, making you not see the results scree" +
-        "n in it.\r\nDisabled: the Total War game will not shutdown after battles, needing you to c" +
-        "lose it manually after battles.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_CloseAttila, LocalizationService.GetString("TooltipCloseTotalWarGame"));
             //
             // label4
             //
@@ -223,7 +220,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(197, 19);
             this.label4.TabIndex = 1;
-            this.label4.Text = "Close Total War game after battle:";
+            this.label4.Text = LocalizationService.GetString("LabelCloseTotalWarGame");
             //
             // OptionSelection_FullArmies
             //
@@ -242,9 +239,7 @@
             this.OptionSelection_FullArmies.Name = "OptionSelection_FullArmies";
             this.OptionSelection_FullArmies.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_FullArmies.TabIndex = 2;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_FullArmies, "Enabled: Attila battles number will be the starting amount of soldiers from CK3 b" +
-        "attles.\r\nDisabled: Attila battles numbers will be the current amount of soldiers" +
-        " from CK3 battles.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_FullArmies, LocalizationService.GetString("TooltipFullArmies"));
             //
             // label7
             //
@@ -255,7 +250,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(137, 19);
             this.label7.TabIndex = 6;
-            this.label7.Text = "Battle Maps Size:";
+            this.label7.Text = LocalizationService.GetString("LabelBattleMapsSize");
             //
             // label8
             //
@@ -266,7 +261,7 @@
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(180, 19);
             this.label8.TabIndex = 8;
-            this.label8.Text = "Defensive Deployables:";
+            this.label8.Text = LocalizationService.GetString("LabelDefensiveDeployables");
             //
             // OptionSelection_BattleMapsSize
             //
@@ -286,7 +281,7 @@
             this.OptionSelection_BattleMapsSize.Name = "OptionSelection_BattleMapsSize";
             this.OptionSelection_BattleMapsSize.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_BattleMapsSize.TabIndex = 7;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_BattleMapsSize, resources.GetString("OptionSelection_BattleMapsSize.ToolTip"));
+            this.General_ToopTip.SetToolTip(this.OptionSelection_BattleMapsSize, LocalizationService.GetString("TooltipBattleMapsSize"));
             //
             // OptionSelection_DefensiveDeployables
             //
@@ -304,8 +299,7 @@
             this.OptionSelection_DefensiveDeployables.Name = "OptionSelection_DefensiveDeployables";
             this.OptionSelection_DefensiveDeployables.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_DefensiveDeployables.TabIndex = 9;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_DefensiveDeployables, "Enabled: Defending armies get defensive deployables.\r\nDisabled: No defensive depl" +
-        "oyables.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_DefensiveDeployables, LocalizationService.GetString("TooltipDefensiveDeployables"));
             //
             // OptionSelection_UnitCards
             //
@@ -323,8 +317,7 @@
             this.OptionSelection_UnitCards.Name = "OptionSelection_UnitCards";
             this.OptionSelection_UnitCards.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_UnitCards.TabIndex = 11;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_UnitCards, "Disabled: Unit card names will be from the Attila mods.\r\nEnabled: Unit card names" +
-        " will use the names from CK3.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_UnitCards, LocalizationService.GetString("TooltipDynamicUnitCardsNames"));
             //
             // OptionSelection_SeparateArmies
             //
@@ -343,7 +336,7 @@
             this.OptionSelection_SeparateArmies.Name = "OptionSelection_SeparateArmies";
             this.OptionSelection_SeparateArmies.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_SeparateArmies.TabIndex = 13;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_SeparateArmies, resources.GetString("OptionSelection_SeparateArmies.ToolTip"));
+            this.General_ToopTip.SetToolTip(this.OptionSelection_SeparateArmies, LocalizationService.GetString("TooltipArmiesControl"));
             //
             // label2
             //
@@ -354,7 +347,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(129, 19);
             this.label2.TabIndex = 12;
-            this.label2.Text = "Armies Control:";
+            this.label2.Text = LocalizationService.GetString("LabelArmiesControl");
             //
             // label_SiegeEngines
             //
@@ -365,7 +358,7 @@
             this.label_SiegeEngines.Name = "label_SiegeEngines";
             this.label_SiegeEngines.Size = new System.Drawing.Size(222, 19);
             this.label_SiegeEngines.TabIndex = 16;
-            this.label_SiegeEngines.Text = "Siege Engines in Field Battles:";
+            this.label_SiegeEngines.Text = LocalizationService.GetString("LabelSiegeEnginesInFieldBattles");
             //
             // OptionSelection_SiegeEngines
             //
@@ -383,9 +376,7 @@
             this.OptionSelection_SiegeEngines.Name = "OptionSelection_SiegeEngines";
             this.OptionSelection_SiegeEngines.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_SiegeEngines.TabIndex = 17;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_SiegeEngines, "Enabled: Siege engines (e.g. trebuchets, mangonels) can appear in field battles.\r" +
-        "\nDisabled: Siege engines will be excluded from field battles. This does not aff" +
-        "ect sieges.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_SiegeEngines, LocalizationService.GetString("TooltipSiegeEnginesInFieldBattles"));
             //
             // label_ShowPostBattleReport
             //
@@ -396,7 +387,7 @@
             this.label_ShowPostBattleReport.Name = "label_ShowPostBattleReport";
             this.label_ShowPostBattleReport.Size = new System.Drawing.Size(208, 19);
             this.label_ShowPostBattleReport.TabIndex = 18;
-            this.label_ShowPostBattleReport.Text = "Show Post-Battle Report:";
+            this.label_ShowPostBattleReport.Text = LocalizationService.GetString("LabelShowPostBattleReport");
             //
             // OptionSelection_ShowPostBattleReport
             //
@@ -414,8 +405,7 @@
             this.OptionSelection_ShowPostBattleReport.Name = "OptionSelection_ShowPostBattleReport";
             this.OptionSelection_ShowPostBattleReport.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_ShowPostBattleReport.TabIndex = 19;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_ShowPostBattleReport, "Enabled: Shows a detailed report screen after each battle.\r\nDisabled: Skips the r" +
-            "eport screen and returns directly to CK3.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_ShowPostBattleReport, LocalizationService.GetString("TooltipShowPostBattleReport"));
             //
             // label_SendTelemetry
             //
@@ -426,7 +416,7 @@
             this.label_SendTelemetry.Name = "label_SendTelemetry";
             this.label_SendTelemetry.Size = new System.Drawing.Size(216, 19);
             this.label_SendTelemetry.TabIndex = 20;
-            this.label_SendTelemetry.Text = "Send Anonymous Telemetry:";
+            this.label_SendTelemetry.Text = LocalizationService.GetString("LabelSendAnonymousTelemetry");
             //
             // OptionSelection_SendTelemetry
             //
@@ -445,9 +435,7 @@
             this.OptionSelection_SendTelemetry.Name = "OptionSelection_SendTelemetry";
             this.OptionSelection_SendTelemetry.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_SendTelemetry.TabIndex = 21;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_SendTelemetry, "Enabled: sends the list of Attila unit keys used in each battle (crashes and succ" +
-        "essful battles) to the Crusader Conflicts team, along with your playthrough tag." +
-        " No personal data is sent.\r\nDisabled: no battle data is sent.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_SendTelemetry, LocalizationService.GetString("TooltipSendAnonymousTelemetry"));
             //
             // label_OptInPreReleases
             //
@@ -458,7 +446,7 @@
             this.label_OptInPreReleases.Name = "label_OptInPreReleases";
             this.label_OptInPreReleases.Size = new System.Drawing.Size(186, 19);
             this.label_OptInPreReleases.TabIndex = 22;
-            this.label_OptInPreReleases.Text = "Opt-in for Early Access:";
+            this.label_OptInPreReleases.Text = LocalizationService.GetString("LabelOptInPreReleases");
             //
             // OptionSelection_OptInPreReleases
             //
@@ -477,7 +465,7 @@
             this.OptionSelection_OptInPreReleases.Name = "OptionSelection_OptInPreReleases";
             this.OptionSelection_OptInPreReleases.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_OptInPreReleases.TabIndex = 23;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_OptInPreReleases, "Enabled: the app checks for and offers pre-release (early access) updates.\r\nDisabled: only stable releases are offered.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_OptInPreReleases, LocalizationService.GetString("TooltipOptInPreReleases"));
             //
             // label_HybridCulturePopup
             //
@@ -488,7 +476,7 @@
             this.label_HybridCulturePopup.Name = "label_HybridCulturePopup";
             this.label_HybridCulturePopup.Size = new System.Drawing.Size(250, 19);
             this.label_HybridCulturePopup.TabIndex = 22;
-            this.label_HybridCulturePopup.Text = "Show Hybrid Culture match popup:";
+            this.label_HybridCulturePopup.Text = LocalizationService.GetString("LabelHybridCulturePopup");
             //
             // OptionSelection_HybridCulturePopup
             //
@@ -507,7 +495,7 @@
             this.OptionSelection_HybridCulturePopup.Name = "OptionSelection_HybridCulturePopup";
             this.OptionSelection_HybridCulturePopup.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_HybridCulturePopup.TabIndex = 23;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_HybridCulturePopup, "Enabled: shows a popup when a CK3 culture/heritage has no mapping in the active unit mapper, so you can pick a matching culture.\r\nDisabled: unmapped cultures silently fall back to the Default faction.");
+            this.General_ToopTip.SetToolTip(this.OptionSelection_HybridCulturePopup, LocalizationService.GetString("TooltipHybridCulturePopup"));
             //
             // General_ToopTip
             //

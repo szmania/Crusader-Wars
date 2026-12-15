@@ -573,13 +573,13 @@ namespace CrusaderWars.client
         {
             if (_selectedCurrentNodes.Count == 0 || tvAvailableUnits.SelectedNode == null)
             {
-                MessageBox.Show("Please select one or more unit groups from the 'Current Battle' list and one unit from the 'Available Replacements' list.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(LocalizationService.GetString("UR_SelectionRequired"), LocalizationService.GetString("UR_SelectionRequiredTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
             if (tvAvailableUnits.SelectedNode.Tag == null)
             {
-                MessageBox.Show("Please select a specific unit to replace with, not a category.", "Invalid Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(LocalizationService.GetString("UR_InvalidSelection"), LocalizationService.GetString("UR_InvalidSelectionTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -680,7 +680,7 @@ namespace CrusaderWars.client
                 string message = ModOptions.GetSendAnonymousTelemetry()
                     ? "The backend returned no known-buggy unit keys for your playthrough / year range, so there is nothing to replace."
                     : "No buggy-unit data is available (anonymous telemetry is disabled). Enable telemetry in Options to download known-buggy unit data from the backend.";
-                MessageBox.Show(message, "No Buggy Units", MessageBoxButtons.OK, MessageBoxIcon.Information);
+MessageBox.Show(message, LocalizationService.GetString("UR_NoBuggyUnitsTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -721,7 +721,7 @@ namespace CrusaderWars.client
 
             if (!buggyNodes.Any())
             {
-                MessageBox.Show("No buggy units were found in the current battle.", "No Buggy Units", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(LocalizationService.GetString("UR_NoBuggyUnits"), LocalizationService.GetString("UR_NoBuggyUnitsTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -821,10 +821,10 @@ namespace CrusaderWars.client
             if (unreplaceable.Any())
             {
                 sb.AppendLine();
-                sb.AppendLine("Could not find a replacement for:");
+                sb.AppendLine(LocalizationService.GetString("UR_NoReplacementFound"));
                 foreach (var key in unreplaceable.Distinct()) sb.AppendLine($"  {key}");
             }
-            MessageBox.Show(sb.ToString(), "Replace All Buggy Units", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(sb.ToString(), LocalizationService.GetString("UR_ReplaceAllBuggyTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         /// <summary>
@@ -971,7 +971,7 @@ namespace CrusaderWars.client
 
         private void btnReset_Click(object sender, EventArgs e)
         {
-            var confirmResult = MessageBox.Show("Are you sure you want to reset all saved unit replacements? This cannot be undone.",
+            var confirmResult = MessageBox.Show(LocalizationService.GetString("UR_ResetConfirm"),
                                              "Confirm Reset",
                                              MessageBoxButtons.YesNo,
                                              MessageBoxIcon.Warning);
@@ -980,7 +980,7 @@ namespace CrusaderWars.client
                 Replacements.Clear();
                 BattleState.ClearManualUnitReplacements(); // This will clear and save
                 UpdateCurrentUnitsTreeVisuals();
-                MessageBox.Show("All saved unit replacements have been cleared.", "Reset Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(LocalizationService.GetString("UR_ResetCleared"), LocalizationService.GetString("UR_ResetCompleteTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 
@@ -993,7 +993,7 @@ namespace CrusaderWars.client
             var saved = BattleState.ManualUnitReplacements;
             if (!saved.Any())
             {
-                MessageBox.Show("No unit replacements are currently saved in persistent_settings.json.", "Saved Replacements", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(LocalizationService.GetString("UR_NoSavedReplacements"), LocalizationService.GetString("UR_SavedReplacementsTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
@@ -1020,7 +1020,7 @@ namespace CrusaderWars.client
                 sb.AppendLine();
             }
 
-            MessageBox.Show(sb.ToString(), "Saved Unit Replacements (persistent_settings.json)", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show(sb.ToString(), LocalizationService.GetString("UR_SavedReplacementsReportTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void UpdateCurrentUnitsTreeVisuals()
@@ -1380,7 +1380,7 @@ namespace CrusaderWars.client
 
                 if (!searchResults.Any())
                 {
-                    MessageBox.Show("No matches found.", "Search", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show(LocalizationService.GetString("UR_NoMatches"), LocalizationService.GetString("UR_SearchTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
         }

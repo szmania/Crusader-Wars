@@ -1,4 +1,6 @@
-﻿namespace CrusaderWars
+using CrusaderWars.client;
+
+namespace CrusaderWars
 {
     partial class Options
     {
@@ -163,7 +165,7 @@
             this.AttilaBtn.Name = "AttilaBtn";
             this.AttilaBtn.Size = new System.Drawing.Size(130, 122);
             this.AttilaBtn.TabIndex = 14;
-            this.ToolTip_Attila.SetToolTip(this.AttilaBtn, "AAttila");
+            this.ToolTip_Attila.SetToolTip(this.AttilaBtn, LocalizationService.GetString("AttilaPath"));
             this.AttilaBtn.UseVisualStyleBackColor = false;
             this.AttilaBtn.Click += new System.EventHandler(this.AttilaBtn_Click);
             this.AttilaBtn.MouseHover += new System.EventHandler(this.AttilaBtn_MouseHover);
@@ -195,14 +197,14 @@
             this.Rome2Btn.Name = "Rome2Btn";
             this.Rome2Btn.Size = new System.Drawing.Size(130, 122);
             this.Rome2Btn.TabIndex = 16;
-            this.ToolTip_Attila.SetToolTip(this.Rome2Btn, "Select Rome2.exe from your Total War: Rome 2 installation folder");
+            this.ToolTip_Attila.SetToolTip(this.Rome2Btn, LocalizationService.GetString("Options_TooltipRome2Path"));
             this.Rome2Btn.UseVisualStyleBackColor = false;
             this.Rome2Btn.Click += new System.EventHandler(this.Rome2Btn_Click);
             this.Rome2Btn.MouseHover += new System.EventHandler(this.Rome2Btn_MouseHover);
             //
             // ToolTip_Attila
             //
-            this.ToolTip_Attila.ToolTipTitle = "Attila Path";
+            this.ToolTip_Attila.ToolTipTitle = LocalizationService.GetString("AttilaPath");
             //
             // label1
             //
@@ -214,7 +216,7 @@
             this.label1.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.label1.Size = new System.Drawing.Size(107, 21);
             this.label1.TabIndex = 16;
-            this.label1.Text = "Playthroughs";
+            this.label1.Text = LocalizationService.GetString("Playthroughs");
             //
             // label2
             //
@@ -225,7 +227,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(110, 21);
             this.label2.TabIndex = 17;
-            this.label2.Text = "Game Paths";
+            this.label2.Text = LocalizationService.GetString("GamePaths");
             //
             // ToolTip_UnitMappers
             //
@@ -244,14 +246,14 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(105, 21);
             this.label3.TabIndex = 26;
-            this.label3.Text = "Mod Options";
+            this.label3.Text = LocalizationService.GetString("ModOptions");
             //
             // ToolTip_Options
             //
             this.ToolTip_Options.AutoPopDelay = 5000;
             this.ToolTip_Options.InitialDelay = 500;
             this.ToolTip_Options.ReshowDelay = 100;
-            this.ToolTip_Options.ToolTipTitle = "Option";
+            this.ToolTip_Options.ToolTipTitle = LocalizationService.GetString("UM_OptionsTitle");
             //
             // OptionsPanel
             //
@@ -289,8 +291,8 @@
             this.Btn_GeneralTab.Name = "Btn_GeneralTab";
             this.Btn_GeneralTab.Size = new System.Drawing.Size(69, 28);
             this.Btn_GeneralTab.TabIndex = 0;
-            this.Btn_GeneralTab.Text = "General";
-            this.ToolTip_Options.SetToolTip(this.Btn_GeneralTab, "General game and battle options.");
+            this.Btn_GeneralTab.Text = LocalizationService.GetString("General");
+            this.ToolTip_Options.SetToolTip(this.Btn_GeneralTab, LocalizationService.GetString("TooltipGeneralTab"));
             this.Btn_GeneralTab.UseVisualStyleBackColor = false;
             this.Btn_GeneralTab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Btn_GeneralTab.Click += new System.EventHandler(this.Btn_GeneralTab_Click);
@@ -309,8 +311,8 @@
             this.Btn_UnitsTab.Name = "Btn_UnitsTab";
             this.Btn_UnitsTab.Size = new System.Drawing.Size(110, 28);
             this.Btn_UnitsTab.TabIndex = 1;
-            this.Btn_UnitsTab.Text = "Unit Scale/Max";
-            this.ToolTip_Options.SetToolTip(this.Btn_UnitsTab, "Options for unit sizes and battle scale.");
+            this.Btn_UnitsTab.Text = LocalizationService.GetString("UnitScaleMax");
+            this.ToolTip_Options.SetToolTip(this.Btn_UnitsTab, LocalizationService.GetString("TooltipUnitsTab"));
             this.Btn_UnitsTab.UseVisualStyleBackColor = false;
             this.Btn_UnitsTab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Btn_UnitsTab.Click += new System.EventHandler(this.Btn_UnitsTab_Click);
@@ -329,8 +331,8 @@
             this.Btn_CandKTab.Name = "Btn_CandKTab";
             this.Btn_CandKTab.Size = new System.Drawing.Size(100, 28);
             this.Btn_CandKTab.TabIndex = 3;
-            this.Btn_CandKTab.Text = "Cmdr/Knights";
-            this.ToolTip_Options.SetToolTip(this.Btn_CandKTab, "Options for commander and knight wound and capture chances.");
+            this.Btn_CandKTab.Text = LocalizationService.GetString("CmdrKnights");
+            this.ToolTip_Options.SetToolTip(this.Btn_CandKTab, LocalizationService.GetString("TooltipCandKTab"));
             this.Btn_CandKTab.UseVisualStyleBackColor = false;
             this.Btn_CandKTab.Click += new System.EventHandler(this.Btn_CandKTab_Click);
             this.Btn_CandKTab.Cursor = System.Windows.Forms.Cursors.Hand;
@@ -351,7 +353,7 @@
             this.toggleModManagerButton.Name = "toggleModManagerButton";
             this.toggleModManagerButton.Size = new System.Drawing.Size(361, 21); // Initial size, will autosize based on content
             this.toggleModManagerButton.TabIndex = 29; // Reusing label4's old TabIndex
-            this.toggleModManagerButton.Text = "Mod Manager [▲]"; // Default text for expanded state
+            this.toggleModManagerButton.Text = LocalizationService.GetString("Options_ModManagerToggleExpanded"); // Default text for expanded state
             this.toggleModManagerButton.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.toggleModManagerButton.UseVisualStyleBackColor = false;
             this.toggleModManagerButton.Click += new System.EventHandler(this.toggleModManagerButton_Click);
@@ -381,7 +383,7 @@
             dataGridViewCellStyle5.BackColor = System.Drawing.SystemColors.ControlLightLight;
             dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle5.NullValue = "Not Found";
+            dataGridViewCellStyle5.NullValue = LocalizationService.GetString("UM_NotFound");
             dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.ControlLightLight;
             dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.ControlText;
             dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
@@ -412,7 +414,7 @@
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
             this.ActiveBoxes.DefaultCellStyle = dataGridViewCellStyle2;
             this.ActiveBoxes.FalseValue = "Disabled";
-            this.ActiveBoxes.HeaderText = "Active";
+            this.ActiveBoxes.HeaderText = LocalizationService.GetString("Active");
             this.ActiveBoxes.IndeterminateValue = "Disabled";
             this.ActiveBoxes.Name = "ActiveBoxes";
             this.ActiveBoxes.Resizable = System.Windows.Forms.DataGridViewTriState.False;
@@ -425,7 +427,7 @@
             dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle3.NullValue = "System.Drawing.Bitmap";
             this.ImageColumn.DefaultCellStyle = dataGridViewCellStyle3;
-            this.ImageColumn.HeaderText = "Image";
+            this.ImageColumn.HeaderText = LocalizationService.GetString("Image");
             this.ImageColumn.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Stretch;
             this.ImageColumn.Name = "ImageColumn";
             this.ImageColumn.ReadOnly = true;
@@ -441,14 +443,14 @@
             dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(37)))), ((int)(((byte)(37)))));
             dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
             this.ModName.DefaultCellStyle = dataGridViewCellStyle4;
-            this.ModName.HeaderText = "Mod Name";
+            this.ModName.HeaderText = LocalizationService.GetString("ModName");
             this.ModName.Name = "ModName";
             this.ModName.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             //
             // StatusColumn
             //
             this.StatusColumn.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.StatusColumn.HeaderText = "Status";
+            this.StatusColumn.HeaderText = LocalizationService.GetString("Status");
             this.StatusColumn.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Stretch;
             this.StatusColumn.Name = "StatusColumn";
             this.StatusColumn.ReadOnly = true;
@@ -516,7 +518,7 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.tabPageAttila.Padding = new System.Windows.Forms.Padding(6);
             this.tabPageAttila.Size = new System.Drawing.Size(850, 270);
             this.tabPageAttila.TabIndex = 0;
-this.tabPageAttila.Text = "Attila Mod Manager";
+this.tabPageAttila.Text = LocalizationService.GetString("AttilaModManager");
             // UseVisualStyleBackColor must be false, otherwise WinForms paints the light
             // visual-style page background and ignores BackColor.
             this.tabPageAttila.UseVisualStyleBackColor = false;
@@ -530,7 +532,7 @@ this.tabPageAttila.Text = "Attila Mod Manager";
             this.tabPageRome2.Padding = new System.Windows.Forms.Padding(6);
             this.tabPageRome2.Size = new System.Drawing.Size(850, 270);
             this.tabPageRome2.TabIndex = 1;
-this.tabPageRome2.Text = "Rome 2 Mod Manager";
+this.tabPageRome2.Text = LocalizationService.GetString("Rome2ModManager");
             this.tabPageRome2.UseVisualStyleBackColor = false;
             this.tabPageRome2.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             //
@@ -561,7 +563,7 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             this.ActiveBoxesRome2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.ActiveBoxesRome2.DefaultCellStyle = dataGridViewCellStyle2;
             this.ActiveBoxesRome2.FalseValue = "Disabled";
-            this.ActiveBoxesRome2.HeaderText = "Active";
+            this.ActiveBoxesRome2.HeaderText = LocalizationService.GetString("Active");
             this.ActiveBoxesRome2.IndeterminateValue = "Disabled";
             this.ActiveBoxesRome2.Name = "ActiveBoxesRome2";
             this.ActiveBoxesRome2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
@@ -572,7 +574,7 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             //
             this.ImageColumnRome2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.ImageColumnRome2.DefaultCellStyle = dataGridViewCellStyle3;
-            this.ImageColumnRome2.HeaderText = "Image";
+            this.ImageColumnRome2.HeaderText = LocalizationService.GetString("Image");
             this.ImageColumnRome2.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Stretch;
             this.ImageColumnRome2.Name = "ImageColumnRome2";
             this.ImageColumnRome2.ReadOnly = true;
@@ -583,14 +585,14 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             //
             this.ModNameRome2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.ModNameRome2.DefaultCellStyle = dataGridViewCellStyle4;
-            this.ModNameRome2.HeaderText = "Mod Name";
+            this.ModNameRome2.HeaderText = LocalizationService.GetString("ModName");
             this.ModNameRome2.Name = "ModNameRome2";
             this.ModNameRome2.Resizable = System.Windows.Forms.DataGridViewTriState.False;
             //
             // StatusColumnRome2
             //
             this.StatusColumnRome2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.StatusColumnRome2.HeaderText = "Status";
+            this.StatusColumnRome2.HeaderText = LocalizationService.GetString("Status");
             this.StatusColumnRome2.ImageLayout = System.Windows.Forms.DataGridViewImageCellLayout.Stretch;
             this.StatusColumnRome2.Name = "StatusColumnRome2";
             this.StatusColumnRome2.ReadOnly = true;
@@ -639,8 +641,8 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             this.Btn_CK3Tab.Name = "Btn_CK3Tab";
             this.Btn_CK3Tab.Size = new System.Drawing.Size(113, 28);
             this.Btn_CK3Tab.TabIndex = 0;
-            this.Btn_CK3Tab.Text = "CK3";
-            this.ToolTip_UnitMappers.SetToolTip(this.Btn_CK3Tab, "Standard Crusader Kings 3 time frame with the Age of Justinian 555, Anno Domini 919, and Medieval Kingdoms 1212 AD mods for Attila");
+            this.Btn_CK3Tab.Text = LocalizationService.GetString("CK3");
+            this.ToolTip_UnitMappers.SetToolTip(this.Btn_CK3Tab, LocalizationService.GetString("TooltipCK3Tab"));
             this.Btn_CK3Tab.UseVisualStyleBackColor = false;
             this.Btn_CK3Tab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Btn_CK3Tab.Click += new System.EventHandler(this.Btn_CK3Tab_Click);
@@ -659,8 +661,8 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             this.Btn_TFETab.Name = "Btn_TFETab";
             this.Btn_TFETab.Size = new System.Drawing.Size(123, 28);
             this.Btn_TFETab.TabIndex = 1;
-            this.ToolTip_UnitMappers.SetToolTip(this.Btn_TFETab, "Uses The Fallen Eagle Mod for CK3, with the FireForged Empire mod for Attila.");
-            this.Btn_TFETab.Text = "The Fallen Eagle";
+            this.ToolTip_UnitMappers.SetToolTip(this.Btn_TFETab, LocalizationService.GetString("TooltipTFETab"));
+            this.Btn_TFETab.Text = LocalizationService.GetString("TheFallenEagle");
             this.Btn_TFETab.UseVisualStyleBackColor = false;
             this.Btn_TFETab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Btn_TFETab.Click += new System.EventHandler(this.Btn_TFETab_Click);
@@ -679,8 +681,8 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             this.Btn_LOTRTab.Name = "Btn_LOTRTab";
             this.Btn_LOTRTab.Size = new System.Drawing.Size(114, 28);
             this.Btn_LOTRTab.TabIndex = 2;
-            this.ToolTip_UnitMappers.SetToolTip(this.Btn_LOTRTab, "Lord of the Rings playthrough. Uses the CK3 mod LOTR: Realms in Exile and the Attila mod \"Dawnless Days\".");
-            this.Btn_LOTRTab.Text = "Realms in Exile";
+            this.ToolTip_UnitMappers.SetToolTip(this.Btn_LOTRTab, LocalizationService.GetString("TooltipLOTRTab"));
+            this.Btn_LOTRTab.Text = LocalizationService.GetString("RealmsInExile");
             this.Btn_LOTRTab.UseVisualStyleBackColor = false;
             this.Btn_LOTRTab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Btn_LOTRTab.Click += new System.EventHandler(this.Btn_LOTRTab_Click);
@@ -699,8 +701,8 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             this.Btn_AGOTTab.Name = "Btn_AGOTTab";
             this.Btn_AGOTTab.Size = new System.Drawing.Size(80, 28);
             this.Btn_AGOTTab.TabIndex = 3;
-            this.ToolTip_UnitMappers.SetToolTip(this.Btn_AGOTTab, "A Game of Thrones playthrough with AGOT ck3 mod and Seven Kingdoms TW:Attila mod");
-            this.Btn_AGOTTab.Text = "AGOT";
+            this.ToolTip_UnitMappers.SetToolTip(this.Btn_AGOTTab, LocalizationService.GetString("TooltipAGOTTab"));
+            this.Btn_AGOTTab.Text = LocalizationService.GetString("AGOT");
             this.Btn_AGOTTab.UseVisualStyleBackColor = false;
             this.Btn_AGOTTab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Btn_AGOTTab.Click += new System.EventHandler(this.Btn_AGOTTab_Click);
@@ -719,8 +721,8 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             this.Btn_BookmarksPlusTab.Name = "Btn_BookmarksPlusTab";
             this.Btn_BookmarksPlusTab.Size = new System.Drawing.Size(100, 28);
             this.Btn_BookmarksPlusTab.TabIndex = 4;
-            this.ToolTip_UnitMappers.SetToolTip(this.Btn_BookmarksPlusTab, "Bookmarks+ mod (pre-768)");
-            this.Btn_BookmarksPlusTab.Text = "Bookmarks+";
+            this.ToolTip_UnitMappers.SetToolTip(this.Btn_BookmarksPlusTab, LocalizationService.GetString("TooltipBookmarksPlusTab"));
+            this.Btn_BookmarksPlusTab.Text = LocalizationService.GetString("BookmarksPlus");
             this.Btn_BookmarksPlusTab.UseVisualStyleBackColor = false;
             this.Btn_BookmarksPlusTab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Btn_BookmarksPlusTab.Click += new System.EventHandler(this.Btn_BookmarksPlusTab_Click);
@@ -739,8 +741,8 @@ this.tabPageRome2.Text = "Rome 2 Mod Manager";
             this.Btn_CustomTab.Name = "Btn_CustomTab";
             this.Btn_CustomTab.Size = new System.Drawing.Size(80, 28);
             this.Btn_CustomTab.TabIndex = 5;
-            this.ToolTip_UnitMappers.SetToolTip(this.Btn_CustomTab, "Custom playthrough with a custom unit mapper.");
-            this.Btn_CustomTab.Text = "Custom";
+            this.ToolTip_UnitMappers.SetToolTip(this.Btn_CustomTab, LocalizationService.GetString("TooltipCustomTab"));
+            this.Btn_CustomTab.Text = LocalizationService.GetString("Custom");
             this.Btn_CustomTab.UseVisualStyleBackColor = false;
             this.Btn_CustomTab.Cursor = System.Windows.Forms.Cursors.Hand;
             this.Btn_CustomTab.Click += new System.EventHandler(this.Btn_CustomTab_Click);
@@ -869,7 +871,7 @@ this.TableLayoutModManager.TabIndex = 0;
             this.Btn_GamePaths.Name = "Btn_GamePaths";
             this.Btn_GamePaths.Size = new System.Drawing.Size(113, 28);
             this.Btn_GamePaths.TabIndex = 0;
-            this.Btn_GamePaths.Text = "Game Paths";
+            this.Btn_GamePaths.Text = LocalizationService.GetString("GamePaths");
             this.Btn_GamePaths.UseVisualStyleBackColor = false;
             this.Btn_GamePaths.Click += new System.EventHandler(this.Btn_GamePaths_Click);
             //
@@ -885,7 +887,7 @@ this.TableLayoutModManager.TabIndex = 0;
             this.Btn_OS.Name = "Btn_OS";
             this.Btn_OS.Size = new System.Drawing.Size(123, 28);
             this.Btn_OS.TabIndex = 1;
-            this.Btn_OS.Text = "Operating System";
+            this.Btn_OS.Text = LocalizationService.GetString("OperatingSystem");
             this.Btn_OS.UseVisualStyleBackColor = false;
             this.Btn_OS.Click += new System.EventHandler(this.Btn_OS_Click);
             //
@@ -922,10 +924,10 @@ this.TableLayoutModManager.TabIndex = 0;
             this.btnLinuxSetup.Location = new System.Drawing.Point(20, 20);
             this.btnLinuxSetup.Name = "btnLinuxSetup";
             this.btnLinuxSetup.TabIndex = 39;
-            this.btnLinuxSetup.Text = "Linux Setup";
+            this.btnLinuxSetup.Text = LocalizationService.GetString("LinuxSetup");
             this.btnLinuxSetup.UseVisualStyleBackColor = false;
             this.btnLinuxSetup.Visible = false;
-            this.ToolTip_Options.SetToolTip(this.btnLinuxSetup, "Run the setup wizard to configure the game for Linux/Proton.");
+            this.ToolTip_Options.SetToolTip(this.btnLinuxSetup, LocalizationService.GetString("TooltipLinuxSetup"));
             this.btnLinuxSetup.Click += new System.EventHandler(this.btnLinuxSetup_Click);
             //
             // Options
@@ -956,7 +958,7 @@ this.TableLayoutModManager.TabIndex = 0;
             this.Name = "Options";
             this.ShowInTaskbar = true;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Options";
+            this.Text = LocalizationService.GetString("UM_OptionsTitle");
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Options_FormClosing);
             this.Load += new System.EventHandler(this.Options_Load);
             this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.Options_MouseDown);
