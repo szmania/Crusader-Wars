@@ -145,6 +145,29 @@ namespace CrusaderWars
             }
         }
 
+        /// <summary>Parses the CC-171 ambush markers from the CK3 log: 'AmbushStance:true|false'
+        /// (army-window stance toggle) and 'StationarySide:player|ai' (stationary defender).</summary>
+        private static void IdentifyAmbushMarkers(string log)
+        {
+            twbattle.BattleState.AmbushStanceEnabled = log.Contains("AmbushStance:true");
+
+            // StationarySide is optional: absent means no stationary-defender bonus applies.
+            if (log.Contains("StationarySide:player"))
+            {
+                twbattle.BattleState.StationarySide = "player";
+            }
+            else if (log.Contains("StationarySide:ai"))
+            {
+                twbattle.BattleState.StationarySide = "ai";
+            }
+            else
+            {
+                twbattle.BattleState.StationarySide = null;
+            }
+
+            Program.Logger.Debug($"Ambush markers parsed: stance={twbattle.BattleState.AmbushStanceEnabled}, stationarySide={twbattle.BattleState.StationarySide ?? "none"}.");
+        }
+
         private static void SearchSiegeData(string log)
         {
             Program.Logger.Debug("Searching for siege-specific data in log...");
@@ -220,6 +243,12 @@ namespace CrusaderWars
              ---------------------------------------------*/
 
             IdentifyBattleType(log);
+
+            // CC-171 ambush: the army-window stance toggle and the stationary-defender marker
+            // are surfaced by window_combat.gui right after BattleType:BATTLE. Both markers are
+            // always emitted (true and false variants) so an absent marker is distinguishable
+            // from a disabled stance.
+            IdentifyAmbushMarkers(log);
             DateSearch(log);
             BattleNameSearch(log);
 

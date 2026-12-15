@@ -13,6 +13,23 @@ namespace CrusaderWars.twbattle
         public static bool IsSiegeBattle { get; set; }
         public static string? BattleType { get; set; }
         public static bool HasReliefArmy { get; set; }
+
+        /// <summary>True when the army-window ambush stance toggle was enabled for this battle
+        /// (CK3 variable 'cc_ambush_stance', surfaced in the log as 'AmbushStance:true').</summary>
+        public static bool AmbushStanceEnabled { get; set; }
+        /// <summary>Which side was the stationary defender when attacked, for the ambush x3
+        /// multiplier. Values: "player", "ai", or null when the log carries no marker.
+        /// CK3-side logging for this marker is still required (see .cecli.plans.md Phase 2).</summary>
+        public static string? StationarySide { get; set; }
+        /// <summary>Resolved ambush outcome for this battle (None | Player | Ai).</summary>
+        public static AmbushSide AmbushSide { get; set; } = AmbushSide.None;
+        /// <summary>Effective ambush chance used for the resolved side, for logging.</summary>
+        public static double AmbushEffectiveChance { get; set; } = 0.0;
+        /// <summary>True when the stationary x3 multiplier was applied to the ambusher's chance.</summary>
+        public static bool AmbushStationaryApplied { get; set; } = false;
+        /// <summary>True once the ambush outcome has been resolved for this battle, so autofix
+        /// re-runs of ProcessBattle do not re-roll the result.</summary>
+        public static bool AmbushResolved { get; set; }
         public static string? AutofixDeploymentSizeOverride { get; set; } = null;
         public static bool? AutofixDeploymentRotationOverride { get; set; } = null;
         public static string? AutofixAttackerDirectionOverride { get; set; } = null;
@@ -145,6 +162,13 @@ namespace CrusaderWars.twbattle
             IsSiegeBattle = false;
             BattleType = null;
             HasReliefArmy = false;
+
+            AmbushStanceEnabled = false;
+            StationarySide = null;
+            AmbushSide = AmbushSide.None;
+            AmbushEffectiveChance = 0.0;
+            AmbushStationaryApplied = false;
+            AmbushResolved = false;
             BattleCrashedAtLeastOnce = false; // Reset crash flag for the next battle
             ClearAutofixOverrides(); // Reset autofix overrides
             if (System.IO.File.Exists(StateFile))

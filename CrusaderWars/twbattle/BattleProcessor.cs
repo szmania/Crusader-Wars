@@ -130,6 +130,9 @@ namespace CrusaderWars.twbattle
 
             BattleFile.SetArmiesSides(attacker_armies, defender_armies);
 
+            // CC-171: resolve the ambush outcome once per battle (autofix re-runs must not re-roll).
+            ResolveAmbush(attacker_armies, defender_armies);
+
             // Culture mapping: if any CK3 culture/heritage failed to resolve to a Total War
             // faction, prompt the user to pick a mapper culture before battle files are written.
             // The popup writes its choices into CultureMappingOverrideStore, which
@@ -279,6 +282,10 @@ namespace CrusaderWars.twbattle
                         header.AppendLine($"Location: {province} ({terrain})");
                         header.AppendLine($"Belligerents: {leftRealm} (Attackers in log) vs. {rightRealm} (Defenders in log)");
                         header.AppendLine($"Initial Strength: {left_side_total} vs. {right_side_total}");
+                        if (BattleState.AmbushSide != AmbushSide.None)
+                        {
+                            header.AppendLine($"{AmbushResolver.DescribeSide(BattleState.AmbushSide)} (chance {BattleState.AmbushEffectiveChance:P0}{(BattleState.AmbushStationaryApplied ? ", stationary defender x3" : "")})");
+                        }
                         header.AppendLine("-------------------------------------------------------------------------");
                         header.AppendLine($"--- PRE-BATTLE ARMY COMPOSITION (Scaled for {CurrentGameDisplayName}) ---");
                         header.AppendLine("-------------------------------------------------------------------------");
@@ -1568,6 +1575,82 @@ namespace CrusaderWars.twbattle
 
 
             return true; // Success
+        }
+
+        /// <summary>
+        /// CC-171: resolves whether this battle is an ambush and which side is the ambusher.
+        /// Runs once per battle (guarded by BattleState.AmbushResolved) so autofix re-runs of
+        /// ProcessBattle keep the same outcome. Writes the side-identification line to the debug
+        /// log; the battle.log header line is emitted separately during file generation.
+        /// </summary>
+        private static void ResolveAmbush(List<Army> attacker_armies, List<Army> defender_armies)
+        {
+            if (BattleState.AmbushResolved) return;
+            BattleState.AmbushResolved = true;
+
+            // Ambush is a field-battle mechanic only (sieges have their own battle type).
+            if (BattleState.IsSiegeBattle)
+            {
+                BattleState.AmbushSide = AmbushSide.None;
+                return;
+            }
+            var playerArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsPlayer()).ToList();
+            var enemyArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsEnemy()).ToList();
+            int playerSoldiers = playerArmies.Sum(a => a.GetTotalSoldiers());
+            int aiSoldiers = enemyArmies.Sum(a => a.GetTotalSoldiers());
+
+            bool playerSideStationary = string.Equals(BattleState.StationarySide, "player", StringComparison.OrdinalIgnoreCase);
+            bool aiSideStationary = string.Equals(BattleState.StationarySide, "ai", StringComparison.OrdinalIgnoreCase);
+
+            // CC-171 Phase 3: chance settings come from the options collection (percent values,
+            // default 5%). Keys written by the Mod Settings UI; absent keys fall back to defaults.
+            (double playerChance, double aiChance) = ReadAmbushChanceOptions();
+
+            var outcome = AmbushResolver.Resolve(
+                playerSoldiers,
+                aiSoldiers,
+                BattleState.AmbushStanceEnabled,
+                playerSideStationary,
+                aiSideStationary,
+                playerChance: playerChance,
+                aiChance: aiChance);
+
+            BattleState.AmbushSide = outcome.Side;
+            BattleState.AmbushEffectiveChance = outcome.EffectiveChance;
+            BattleState.AmbushStationaryApplied = outcome.StationaryApplied;
+
+            if (outcome.IsAmbush)
+            {
+                Program.Logger.Debug($"{AmbushResolver.DescribeSide(outcome.Side)} (chance {outcome.EffectiveChance:P0}, stationary x3 applied: {outcome.StationaryApplied}). Player soldiers: {playerSoldiers}, AI soldiers: {aiSoldiers}.");
+            }
+            else
+            {
+                Program.Logger.Debug($"No ambush this battle (stance enabled: {BattleState.AmbushStanceEnabled}, stationary side: {BattleState.StationarySide ?? "none"}). Player soldiers: {playerSoldiers}, AI soldiers: {aiSoldiers}.");
+            }
+        }
+
+
+        /// <summary>
+        /// CC-171 Phase 3: reads the configurable ambush chances from the options collection.
+        /// Values are percentages (0-100), clamped; missing/invalid values fall back to the
+        /// per-side resolver defaults (5% for both sides).
+        /// </summary>
+        private static (double playerChance, double aiChance) ReadAmbushChanceOptions()
+        {
+            static double ParsePercent(string? raw, double fallback)
+            {
+                if (raw != null && int.TryParse(raw.Trim('%'), out int value))
+                {
+                    return Math.Clamp(value, 0, 100) / 100.0;
+                }
+                return fallback;
+            }
+
+            client.ModOptions.optionsValuesCollection.TryGetValue("AmbushPlayerChance", out string? playerRaw);
+            client.ModOptions.optionsValuesCollection.TryGetValue("AmbushAiChance", out string? aiRaw);
+            return (
+                ParsePercent(playerRaw, AmbushResolver.DefaultPlayerChance),
+                ParsePercent(aiRaw, AmbushResolver.DefaultAiChance));
         }
 
         private static CharacterReport GetCharacterReport(dynamic character)
