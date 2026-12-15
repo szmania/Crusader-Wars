@@ -471,6 +471,8 @@ namespace CrusaderWars
                 var SeparateArmies_Value = GetOptionValue(xmlDoc, "SeparateArmies", "Friendly Only");
                 var SiegeEnginesInFieldBattles_Value = GetOptionValue(xmlDoc, "SiegeEnginesInFieldBattles", "Enabled");
                 var ShowPostBattleReport_Value = GetOptionValue(xmlDoc, "ShowPostBattleReport", "Enabled");
+                var CoastalBattleFrequency_Value = GetOptionValue(xmlDoc, "CoastalBattleFrequency", "30");
+                var RiverCrossingBattleFrequency_Value = GetOptionValue(xmlDoc, "RiverCrossingBattleFrequency", "75");
 
                 // New Commander and Knight wound chances
                 var CommanderWoundedChance_Value = GetOptionValue(xmlDoc, "CommanderWoundedChance", "65");
@@ -524,6 +526,8 @@ namespace CrusaderWars
                 ModOptions.optionsValuesCollection.Add("AutoScaleUnits", AutoScaleUnits_Value);
                 ModOptions.optionsValuesCollection.Add("SiegeEnginesInFieldBattles", SiegeEnginesInFieldBattles_Value);
                 ModOptions.optionsValuesCollection.Add("ShowPostBattleReport", ShowPostBattleReport_Value);
+                ModOptions.optionsValuesCollection.Add("CoastalBattleFrequency", CoastalBattleFrequency_Value);
+                ModOptions.optionsValuesCollection.Add("RiverCrossingBattleFrequency", RiverCrossingBattleFrequency_Value);
                 ModOptions.optionsValuesCollection.Add("CommanderWoundedChance", CommanderWoundedChance_Value);
                 ModOptions.optionsValuesCollection.Add("CommanderSeverelyInjuredChance", CommanderSeverelyInjuredChance_Value);
                 ModOptions.optionsValuesCollection.Add("CommanderBrutallyMauledChance", CommanderBrutallyMauledChance_Value);
@@ -628,6 +632,8 @@ namespace CrusaderWars
                 AddDefaultOption(xmlDoc, root, "LevyMinSize", "10");
                 AddDefaultOption(xmlDoc, root, "SendAnonymousTelemetry", "Enabled");
                 AddDefaultOption(xmlDoc, root, "HybridCulturePopup", "Disabled");
+                AddDefaultOption(xmlDoc, root, "CoastalBattleFrequency", "30");
+                AddDefaultOption(xmlDoc, root, "RiverCrossingBattleFrequency", "75");
 
                 xmlDoc.Save(file);
                 Program.Logger.Debug("Default Options.xml file created successfully.");
@@ -700,6 +706,8 @@ namespace CrusaderWars
                     General_Tab.SetSendAnonymousTelemetry(ModOptions.optionsValuesCollection["SendAnonymousTelemetry"]);
                     General_Tab.SetOptInPreReleases(ModOptions.optionsValuesCollection["OptInPreReleases"]);
                     General_Tab.SetHybridCulturePopup(ModOptions.optionsValuesCollection["HybridCulturePopup"]);
+                    General_Tab.SetCoastalBattleFrequency(ModOptions.optionsValuesCollection["CoastalBattleFrequency"]);
+                    General_Tab.SetRiverCrossingBattleFrequency(ModOptions.optionsValuesCollection["RiverCrossingBattleFrequency"]);
                 }
 
 
@@ -933,7 +941,13 @@ namespace CrusaderWars
                     ModOptions.optionsValuesCollection["OptInPreReleases"] = optInPreReleasesValue;
 
                     var HybridCulturePopup_Node = xmlDoc.SelectSingleNode("//Option [@name='HybridCulturePopup']");
-                    if (HybridCulturePopup_Node != null) HybridCulturePopup_Node.InnerText = General_Tab.GetHybridCulturePopup();
+if (HybridCulturePopup_Node != null) HybridCulturePopup_Node.InnerText = General_Tab.GetHybridCulturePopup();
+
+                    var CoastalBattleFrequency_Node = xmlDoc.SelectSingleNode("//Option [@name='CoastalBattleFrequency']");
+                    if (CoastalBattleFrequency_Node != null) CoastalBattleFrequency_Node.InnerText = General_Tab.GetCoastalBattleFrequency();
+
+                    var RiverCrossingBattleFrequency_Node = xmlDoc.SelectSingleNode("//Option [@name='RiverCrossingBattleFrequency']");
+                    if (RiverCrossingBattleFrequency_Node != null) RiverCrossingBattleFrequency_Node.InnerText = General_Tab.GetRiverCrossingBattleFrequency();
                 }
 
 

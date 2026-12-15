@@ -95,18 +95,13 @@
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 13;
+            this.tableLayoutPanel1.RowCount = 15;
             this.tableLayoutPanel1.Controls.Add(this.label_HybridCulturePopup, 0, 12);
             this.tableLayoutPanel1.Controls.Add(this.OptionSelection_HybridCulturePopup, 1, 12);
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            this.tableLayoutPanel1.Controls.Add(this.label_CoastalBattleFrequency, 0, 13);
+            this.tableLayoutPanel1.Controls.Add(this.OptionSelection_CoastalBattleFrequency, 1, 13);
+            this.tableLayoutPanel1.Controls.Add(this.label_RiverCrossingBattleFrequency, 0, 14);
+            this.tableLayoutPanel1.Controls.Add(this.OptionSelection_RiverCrossingBattleFrequency, 1, 14);
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
@@ -488,7 +483,11 @@
             this.label_HybridCulturePopup.Name = "label_HybridCulturePopup";
             this.label_HybridCulturePopup.Size = new System.Drawing.Size(250, 19);
             this.label_HybridCulturePopup.TabIndex = 22;
-            this.label_HybridCulturePopup.Text = "Show Hybrid Culture match popup:";
+this.label_HybridCulturePopup.Text = "Show Hybrid Culture match popup:";
+            this.label_CoastalBattleFrequency = new System.Windows.Forms.Label();
+            this.OptionSelection_CoastalBattleFrequency = new System.Windows.Forms.ComboBox();
+            this.label_RiverCrossingBattleFrequency = new System.Windows.Forms.Label();
+            this.OptionSelection_RiverCrossingBattleFrequency = new System.Windows.Forms.ComboBox();
             //
             // OptionSelection_HybridCulturePopup
             //
@@ -561,6 +560,10 @@
         private System.Windows.Forms.Label label_OptInPreReleases;
         private System.Windows.Forms.ComboBox OptionSelection_OptInPreReleases;
         private System.Windows.Forms.Label label_HybridCulturePopup;
-        private System.Windows.Forms.ComboBox OptionSelection_HybridCulturePopup;
+private System.Windows.Forms.ComboBox OptionSelection_HybridCulturePopup;
+        private System.Windows.Forms.Label label_CoastalBattleFrequency;
+        private System.Windows.Forms.ComboBox OptionSelection_CoastalBattleFrequency;
+        private System.Windows.Forms.Label label_RiverCrossingBattleFrequency;
+        private System.Windows.Forms.ComboBox OptionSelection_RiverCrossingBattleFrequency;
     }
 }
