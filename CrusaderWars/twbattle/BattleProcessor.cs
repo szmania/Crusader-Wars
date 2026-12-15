@@ -1670,7 +1670,10 @@ namespace CrusaderWars.twbattle
                 if (!armyKnights.Any()) continue;
 
                 // Sort knights by prowess (highest first) to assign best knights to MAA
-                var sortedKnights = armyKnights.OrderByDescending(k => k.GetProwess()).ToList();
+                // CW-331 (AGOT Kingsguard): filter Kingsguard OUT of MAA-command candidates.
+                // Kingsguard are identified from the CK3 save via knight.IsKingsguard (not unit-key
+                // matching) and always remain in the combined knights unit — they never lead MAA.
+                var sortedKnights = armyKnights.Where(k => !k.IsKingsguard).OrderByDescending(k => k.GetProwess()).ToList();
 
                 // Find MAA units that could be led by knights
                 var maaUnits = army.Units.Where(u => u.GetRegimentType() == RegimentType.MenAtArms).ToList();
@@ -1694,32 +1697,39 @@ namespace CrusaderWars.twbattle
                     if (knightIndex >= sortedKnights.Count) break;
 
                     var knight = sortedKnights[knightIndex];
-                    maaUnit.KnightCommander = knight;
-                    knightIndex++;
-
-                    Program.Logger.Debug($"Assigned knight {knight.GetName()} (Prowess: {knight.GetProwess()}) to lead MAA unit {maaUnit.GetName()}");
-
-                    // Remove the knight from its original KnightSystem so it doesn't appear in the combined bodyguard unit.
-                    army.Knights?.RemoveKnight(knight);
-                    if (army.MergedArmies != null)
+                    // CW-331 (AGOT Kingsguard): identified from the CK3 save (KingsguardScanner)
+                    // via knight.IsKingsguard — never unit-key pattern matching.
+                    bool isKingsguard = knight.IsKingsguard;
+                    if (!isKingsguard)
                     {
-                        foreach (var mergedArmy in army.MergedArmies)
+                        maaUnit.KnightCommander = knight;
+                        // Remove the knight from its original KnightSystem so it doesn't appear in the combined bodyguard unit.
+                        army.Knights?.RemoveKnight(knight);
+                        if (army.MergedArmies != null)
                         {
-                            mergedArmy.Knights?.RemoveKnight(knight);
+                            foreach (var mergedArmy in army.MergedArmies)
+                            {
+                                mergedArmy.Knights?.RemoveKnight(knight);
+                            }
+                        }
+                        // Find the combined knights unit and subtract this knight's soldiers.
+                        var combinedKnightsUnit = army.Units.FirstOrDefault(u => u.GetRegimentType() == RegimentType.Knight);
+                        if (combinedKnightsUnit != null)
+                        {
+                            int soldiersToRemove = knight.GetSoldiers();
+                            combinedKnightsUnit.AddSoldiers(-soldiersToRemove);
+                            Program.Logger.Debug($"Removed {soldiersToRemove} soldiers from combined knights unit for knight {knight.GetName()}.");
                         }
                     }
-
-                    // Find the combined knights unit and subtract this knight's soldiers.
-                    var combinedKnightsUnit = army.Units.FirstOrDefault(u => u.GetRegimentType() == RegimentType.Knight);
-                    if (combinedKnightsUnit != null)
+                    else
                     {
-                        int soldiersToRemove = knight.GetSoldiers();
-                        combinedKnightsUnit.AddSoldiers(-soldiersToRemove);
-                        Program.Logger.Debug($"Removed {soldiersToRemove} soldiers from combined knights unit for knight {knight.GetName()}.");
+                        // Kingsguard stays in the combined knights unit — it is NOT removed from the
+                        // KnightSystem and its soldiers are NOT subtracted, so it still exists as a unit.
+                        Program.Logger.Debug($"  - SKIPPING Kingsguard '{knight.GetName()}' from MAA command - remains in the combined knights unit.");
                     }
+                    knightIndex++;
                 }
             }
-
             Program.Logger.Debug("Finished processing prominent knights.");
         }
 
