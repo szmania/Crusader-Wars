@@ -262,8 +262,8 @@ namespace CrusaderWars.locs
                                             {
                                                 knightNames.Add("etc...");
                                             }
-                                            string knightList = string.Join(" | ", knightNames);
-                                            newName = $"Knights ({knightList}){commanderNameSuffix}";
+                                            // CW-331 (AGOT Kingsguard): shows a Kingsguard label when the combined unit contains kingsguard members.
+                                            newName = CombinedKnightsLabel(knightsInUnit) + commanderNameSuffix;
                                         }
                                         // Bodyguard Unit
                                         else
@@ -561,6 +561,28 @@ namespace CrusaderWars.locs
                 default:
                     return unit.GetName();
             }
+        }
+
+        /// <summary>
+        /// CW-331 (AGOT Kingsguard): label for the combined knights unit. When any member is
+        /// kingsguard, shows "Kingsguard" with the Lord Commander first, then other members.
+        /// Returns the generic "Knights (names...)" form when no kingsguard are present.
+        /// </summary>
+        public static string CombinedKnightsLabel(List<Knight> knightsInUnit)
+        {
+            var ordered = knightsInUnit ?? new List<Knight>();
+            bool anyKingsguard = ordered.Any(k => k.IsKingsguard);
+            var orderedForDisplay = anyKingsguard
+                ? ordered.OrderByDescending(k => CrusaderWars.data.save_file.KingsguardScanner.IsLordCommander(k.GetID()))
+                         .ThenByDescending(k => k.IsKingsguard)
+                         .ThenByDescending(k => k.GetProwess())
+                         .ToList()
+                : ordered.OrderByDescending(k => k.GetProwess()).ToList();
+
+            var names = orderedForDisplay.Select(k => k.GetName()).Take(5).ToList();
+            if (orderedForDisplay.Count > 5) names.Add("etc...");
+            string list = string.Join(" | ", names);
+            return anyKingsguard ? $"Kingsguard ({list})" : $"Knights ({list})";
         }
     }
 }

@@ -181,6 +181,7 @@ namespace CrusaderWars.data.save_file
             ClearFilesData();
             // Data.Reset(); // Reset all static data containers and extraction flags -- REMOVED as per plan
             Program.Logger.Debug("Previous save data cleared.");
+            KingsguardScanner.Reset(); // CW-331: fresh kingsguard membership per save read
             long startMemoryt = GC.GetTotalMemory(false);
 
             using (FileStream saveFile = File.Open(savePath, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite))
@@ -226,7 +227,9 @@ namespace CrusaderWars.data.save_file
                     SearchKeys.Wars(line);
                     SearchKeys.VassalContracts(line);
                     SearchKeys.Opinions(line);
+                    KingsguardScanner.ScanLine(line); // CW-331: AGOT kingsguard membership scan
                 }
+                KingsguardScanner.Finish(); // CW-331: finalize kingsguard membership set
                 long endMemoryt = GC.GetTotalMemory(false);
                 long memoryUsaget = endMemoryt - startMemoryt;
                 Program.Logger.Debug($"Finished reading save file. Memory Usage: {memoryUsaget / 1048576} megabytes");

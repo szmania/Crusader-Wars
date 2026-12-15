@@ -208,6 +208,20 @@ knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.Get
                 Program.Logger.Debug($"  - Knight unit assigned CharacterRank: {knights_unit.CharacterRank}");
                 var (knightKey, isSiegeKnight) = UnitMappers_BETA.GetUnitKey(knights_unit);
 
+                // CW-331 (AGOT Kingsguard): when the combined knights unit contains kingsguard
+                // members, prefer the mapper's dedicated kingsguard unit key for the faction.
+                int kingsguardCount = knightSystem.GetKnightsList().Count(k => k.IsKingsguard);
+                if (kingsguardCount > 0)
+                {
+                    string? kingsguardKey = UnitMappers_BETA.GetKingsguardUnitKey(knights_unit.GetAttilaFaction());
+                    if (!string.IsNullOrEmpty(kingsguardKey))
+                    {
+                        Program.Logger.Debug($"  - {kingsguardCount} kingsguard member(s) in army {army.ID}; using kingsguard unit key '{kingsguardKey}' instead of '{knightKey}'.");
+                        knightKey = kingsguardKey!;
+                        isSiegeKnight = false;
+                    }
+                }
+
                 if (twbattle.BattleProcessor.AutofixReplacements.TryGetValue(knightKey, out var replacement))
                 {
                     knightKey = replacement.replacementKey;

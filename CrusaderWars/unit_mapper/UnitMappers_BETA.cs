@@ -4128,6 +4128,65 @@ return byTag.Values.ToList();
             return result;
         }
 
+        // CW-331 (AGOT Kingsguard): MenAtArm type under which mappers declare the
+        // Kingsguard unit. GetKingsguardUnitKey resolves its Attila unit key per faction.
+        public const string KINGSGUARD_MAA_TYPE = "agot_kingsguard";
+
+        /// <summary>
+        /// CW-331: Returns the Attila unit key mapped for the Kingsguard unit
+        /// (<see cref="KINGSGUARD_MAA_TYPE"/>) under the given faction, or null when the
+        /// active mapper has no such entry (non-AGOT mappers, or mapper not yet updated).
+        /// Falls back from the specific faction to the Default faction, mirroring the
+        /// other faction lookups in this class.
+        /// </summary>
+        public static string? GetKingsguardUnitKey(string? attilaFaction)
+        {
+            if (LoadedUnitMapper_FolderPath == null) return null;
+
+            string factions_folder_path = LoadedUnitMapper_FolderPath + @"\Factions";
+            if (!Directory.Exists(factions_folder_path)) return null;
+
+            string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
+            var files_paths = GetSortedFilePaths(factions_folder_path, priorityFilePattern);
+            files_paths.Reverse(); // Prioritize submods over base mappers
+
+            string? defaultFactionKey = null;
+            foreach (var xml_file in files_paths)
+            {
+                if (Path.GetExtension(xml_file) != ".xml") continue;
+                try
+                {
+                    XmlDocument doc = new XmlDocument();
+                    doc.Load(xml_file);
+                    if (doc.DocumentElement == null) continue;
+
+                    // Specific faction wins immediately; Default is remembered as fallback.
+                    if (!string.IsNullOrEmpty(attilaFaction))
+                    {
+                        XmlNode? factionNode = doc.SelectSingleNode($"/Factions/Faction[@name='{attilaFaction}']");
+                        XmlNode? maaNode = factionNode?.SelectSingleNode($"MenAtArm[@type='{KINGSGUARD_MAA_TYPE}']");
+                        string? key = maaNode?.Attributes?["key"]?.Value;
+                        if (!string.IsNullOrEmpty(key)) return key;
+                    }
+
+                    if (defaultFactionKey == null)
+                    {
+                        XmlNode? defaultNode = doc.SelectSingleNode("/Factions/Faction[@name='Default' or @name='DEFAULT']");
+                        XmlNode? defaultMaa = defaultNode?.SelectSingleNode($"MenAtArm[@type='{KINGSGUARD_MAA_TYPE}']");
+                        defaultFactionKey = defaultMaa?.Attributes?["key"]?.Value;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    Program.Logger.Debug($"Error reading factions file '{Path.GetFileName(xml_file)}' in GetKingsguardUnitKey: {ex.Message}");
+                }
+            }
+
+            if (string.IsNullOrEmpty(defaultFactionKey))
+                Program.Logger.Debug($"GetKingsguardUnitKey: no MenAtArm[@type='{KINGSGUARD_MAA_TYPE}'] found for faction '{attilaFaction}' or Default. Kingsguard will use the normal knight unit key.");
+            return defaultFactionKey;
+        }
+
         public static bool IsUnitKeySiege(string unitKey)
         {
             if (string.IsNullOrEmpty(unitKey) || LoadedUnitMapper_FolderPath == null) return false;

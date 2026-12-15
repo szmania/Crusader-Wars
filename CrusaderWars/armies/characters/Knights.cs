@@ -70,6 +70,10 @@ namespace CrusaderWars
         public int GetKills() { return Kills; }
         public List<(int, string)> GetTraits() { return Traits ?? new List<(int, string)>(); }
 
+        // CW-331 (AGOT Kingsguard): true when this knight's character ID is in the
+        // Iron Throne kingsguard member list scanned from the CK3 save.
+        public bool IsKingsguard => CrusaderWars.data.save_file.KingsguardScanner.IsMember(ID);
+
         internal void SetHasFallen(bool yn) { hasFallen = yn; }
         public void SetKills(int kills) { Kills = kills; }
         public void ChangeCulture(Culture cul) { CultureObj = cul; }
