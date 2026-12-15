@@ -105,3 +105,17 @@
 	cc_op_help_desc_um: "#high Attila battles run poorly/lags!#! - Lower your graphics options in Attila, lower the #clickable Battle Scale#! options. Also make sure that Crusader Kings 3 is being completely suspended in the background.\n#high Attila battles unit numbers don't match #clickable Unit Size #!options!#! - Review Attila graphics option for UNIT SIZE is set to ULTRA. Lower than ULTRA will result in smaller units.\n#high Attila crashes when trying to load!#! - Review that you are NOT using the 1212 AD Scripts mod.\n#high Clicking the Play Battle Button does nothing!#! - Review that you are launching CK3 via the CrusaderConflicts.exe clicking the center flag icon, do not manually launch CK3 from Steam.\n#high Why can't I control some battles!#! - Manual battles are only available when the player character is personally commanding the army.\n\n#high Discord - #! https://discord.gg/eFZTprHh3j"
 	cc_op_thank_hsub_um: "1212 AD Mod Team"
 	cc_op_thank_desc_um: "For making an insanely expansive medieval mod for Attila so we can use more relevant units!"
+
+	#
+	#
+	### Ambush Stance (CC-171) ###
+	cc_ambush_stance_button: "Ambush Stance"
+	cc_ambush_stance_tooltip: "Increases ambush likelihood when enabled"
+
+	#
+	#
+	### Ambush Chances (CC-171) ###
+	cc_op_ambush_player_head: "Player Ambush Chance"
+	cc_op_ambush_player_desc: "Chance that your army ambushes the AI when your ambush stance is enabled in the army window. The ambusher gains a combat advantage.\n\n#high Default value is 5% #!\n#i Set to 0% to never ambush#!"
+	cc_op_ambush_ai_head: "AI Ambush Chance"
+	cc_op_ambush_ai_desc: "Chance that the AI ambushes your army. Automatically increases to 15% when the AI army is smaller than yours.\n\n#high Default value is 5% #!\n#i Set to 0% to never be ambushed#!"

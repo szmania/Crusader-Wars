@@ -765,7 +765,158 @@ window = {
                             text = cc_op_control1_desc
                             #raw_text = "Description about control options may make the game much eaiser"
                         }
+                    }
 
+                    vbox_component_entry = {
+                        blockoverride "vce_name"
+                        {
+                            text = cc_op_ambush_player_head
+                        }
+
+                        blockoverride "vce_area"
+                        {
+                            hbox = {
+                                spacing = 20
+
+                                hbox = {
+                                    icon = {
+                                        size = { 150 150 }
+                                        texture = "gfx/interface/illustrations/council/bg_council_chancellor.dds"
+                                    }
+                                }
+
+                                vbox = {
+                                    button_standard_big = {
+                                        text = "0% (Never)"
+onclick = "[PdxGuiTriggerAllAnimations('print_ambush_player_0')]"
+                                        state = {
+                                            name = "print_ambush_player_0"
+                                            duration = 0.01
+                                            on_start = "[ExecuteConsoleCommand(Concatenate('AmbushPlayerChance:', '0'))]"
+                                        }
+                                        onclick = "[GetVariableSystem.Set( 'AmbushPlayerChance', '0' )]"
+                                        down = "[GetVariableSystem.HasValue( 'AmbushPlayerChance', '0' )]"
+                                    }
+
+                                    button_standard_big = {
+                                        text = "5% (Default)"
+onclick = "[PdxGuiTriggerAllAnimations('print_ambush_player_5')]"
+                                        state = {
+                                            name = "print_ambush_player_5"
+                                            duration = 0.01
+                                            on_start = "[ExecuteConsoleCommand(Concatenate('AmbushPlayerChance:', '5'))]"
+                                        }
+                                        onclick = "[GetVariableSystem.Set( 'AmbushPlayerChance', '5' )]"
+                                        down = "[GetVariableSystem.HasValue( 'AmbushPlayerChance', '5' )]"
+                                    }
+
+                                    button_standard_big = {
+                                        text = "10%"
+onclick = "[PdxGuiTriggerAllAnimations('print_ambush_player_10')]"
+                                        state = {
+                                            name = "print_ambush_player_10"
+                                            duration = 0.01
+                                            on_start = "[ExecuteConsoleCommand(Concatenate('AmbushPlayerChance:', '10'))]"
+                                        }
+                                        onclick = "[GetVariableSystem.Set( 'AmbushPlayerChance', '10' )]"
+                                        down = "[GetVariableSystem.HasValue( 'AmbushPlayerChance', '10' )]"
+                                    }
+
+                                    button_standard_big = {
+                                        text = "20%"
+onclick = "[PdxGuiTriggerAllAnimations('print_ambush_player_20')]"
+                                        state = {
+                                            name = "print_ambush_player_20"
+                                            duration = 0.01
+                                            on_start = "[ExecuteConsoleCommand(Concatenate('AmbushPlayerChance:', '20'))]"
+                                        }
+                                        onclick = "[GetVariableSystem.Set( 'AmbushPlayerChance', '20' )]"
+                                        down = "[GetVariableSystem.HasValue( 'AmbushPlayerChance', '20' )]"
+                                    }
+                                }
+                            }
+                        }
+
+                        blockoverride "vce_desc"
+                        {
+                            text = cc_op_ambush_player_desc
+                        }
+                    }
+
+                    vbox_component_entry = {
+                        blockoverride "vce_name"
+                        {
+                            text = cc_op_ambush_ai_head
+                        }
+
+                        blockoverride "vce_area"
+                        {
+                            hbox = {
+                                spacing = 20
+
+                                hbox = {
+                                    icon = {
+                                        size = { 150 150 }
+                                        texture = "gfx/interface/illustrations/council/bg_council_steward.dds"
+                                    }
+                                }
+
+                                vbox = {
+                                    button_standard_big = {
+                                        text = "0% (Never)"
+onclick = "[PdxGuiTriggerAllAnimations('print_ambush_ai_0')]"
+                                        state = {
+                                            name = "print_ambush_ai_0"
+                                            duration = 0.01
+                                            on_start = "[ExecuteConsoleCommand(Concatenate('AmbushAiChance:', '0'))]"
+                                        }
+                                        onclick = "[GetVariableSystem.Set( 'AmbushAiChance', '0' )]"
+                                        down = "[GetVariableSystem.HasValue( 'AmbushAiChance', '0' )]"
+                                    }
+
+                                    button_standard_big = {
+                                        text = "5% (Default)"
+onclick = "[PdxGuiTriggerAllAnimations('print_ambush_ai_5')]"
+                                        state = {
+                                            name = "print_ambush_ai_5"
+                                            duration = 0.01
+                                            on_start = "[ExecuteConsoleCommand(Concatenate('AmbushAiChance:', '5'))]"
+                                        }
+                                        onclick = "[GetVariableSystem.Set( 'AmbushAiChance', '5' )]"
+                                        down = "[GetVariableSystem.HasValue( 'AmbushAiChance', '5' )]"
+                                    }
+
+                                    button_standard_big = {
+                                        text = "10%"
+onclick = "[PdxGuiTriggerAllAnimations('print_ambush_ai_10')]"
+                                        state = {
+                                            name = "print_ambush_ai_10"
+                                            duration = 0.01
+                                            on_start = "[ExecuteConsoleCommand(Concatenate('AmbushAiChance:', '10'))]"
+                                        }
+                                        onclick = "[GetVariableSystem.Set( 'AmbushAiChance', '10' )]"
+                                        down = "[GetVariableSystem.HasValue( 'AmbushAiChance', '10' )]"
+                                    }
+
+                                    button_standard_big = {
+                                        text = "20%"
+onclick = "[PdxGuiTriggerAllAnimations('print_ambush_ai_20')]"
+                                        state = {
+                                            name = "print_ambush_ai_20"
+                                            duration = 0.01
+                                            on_start = "[ExecuteConsoleCommand(Concatenate('AmbushAiChance:', '20'))]"
+                                        }
+                                        onclick = "[GetVariableSystem.Set( 'AmbushAiChance', '20' )]"
+                                        down = "[GetVariableSystem.HasValue( 'AmbushAiChance', '20' )]"
+                                    }
+                                }
+                            }
+                        }
+
+                        blockoverride "vce_desc"
+                        {
+                            text = cc_op_ambush_ai_desc
+                        }
                     }
 
                     vbox_component_entry = {

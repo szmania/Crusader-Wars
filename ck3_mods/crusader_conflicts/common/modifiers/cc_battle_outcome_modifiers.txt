@@ -31,3 +31,11 @@ cc_mourning_battle_modifier = {
 	martial = -1
 	stress_gain_mult = 0.1
 }
+
+# Granted to the ambusher's commander and knights when an ambush battle
+# occurs (2 years). Applied by the cc_battle_outcomes.txt on_action chain
+# when the CrusaderWars battle processor flags the battle as an ambush.
+cc_ambush_advantage_modifier = {
+	icon = martial_positive
+	advantage = 5
+}

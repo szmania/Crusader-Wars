@@ -1358,8 +1358,22 @@ window = {
 			state = {
 				name = "log_keyword"
 				duration = 0.01
-				next = "save_game"
+				next = "log_ambush_stance"
 				on_finish = "[ExecuteConsoleCommand('BattleType:BATTLE')]"
+			}
+
+			state = {
+				name = "log_ambush_stance"
+				duration = 0.01
+				next = "log_stationary_side"
+				on_finish = "[ExecuteConsoleCommand(Select_CString(GetVariableSystem.Exists('cc_ambush_stance'), 'AmbushStance:true', 'AmbushStance:false'))]"
+			}
+
+			state = {
+				name = "log_stationary_side"
+				duration = 0.01
+				next = "save_game"
+				on_finish = "[ExecuteConsoleCommand(Select_CString(And(Not(CombatWindow.GetLeftCombatSide.GetArmy.IsMoving),CombatWindow.GetRightCombatSide.GetArmy.IsMoving), Select_CString(CombatWindow.GetLeftSideCommander.IsPlayer, 'StationarySide:player', 'StationarySide:ai'), Select_CString(And(CombatWindow.GetLeftCombatSide.GetArmy.IsMoving, Not(CombatWindow.GetRightCombatSide.GetArmy.IsMoving)), Select_CString(CombatWindow.GetRightSideCommander.IsPlayer, 'StationarySide:player', 'StationarySide:ai'), 'StationarySide:none')))]"
 			}
 
 			state = {
@@ -1688,8 +1702,22 @@ window = {
 			state = {
 				name = "log_keyword"
 				duration = 0.01
-				next = "save_game"
+				next = "log_ambush_stance"
 				on_finish = "[ExecuteConsoleCommand('BattleType:BATTLE')]"
+			}
+
+			state = {
+				name = "log_ambush_stance"
+				duration = 0.01
+				next = "log_stationary_side"
+				on_finish = "[ExecuteConsoleCommand(Select_CString(GetVariableSystem.Exists('cc_ambush_stance'), 'AmbushStance:true', 'AmbushStance:false'))]"
+			}
+
+			state = {
+				name = "log_stationary_side"
+				duration = 0.01
+				next = "save_game"
+				on_finish = "[ExecuteConsoleCommand(Select_CString(And(Not(CombatWindow.GetLeftCombatSide.GetArmy.IsMoving),CombatWindow.GetRightCombatSide.GetArmy.IsMoving), Select_CString(CombatWindow.GetLeftSideCommander.IsPlayer, 'StationarySide:player', 'StationarySide:ai'), Select_CString(And(CombatWindow.GetLeftCombatSide.GetArmy.IsMoving, Not(CombatWindow.GetRightCombatSide.GetArmy.IsMoving)), Select_CString(CombatWindow.GetRightSideCommander.IsPlayer, 'StationarySide:player', 'StationarySide:ai'), 'StationarySide:none')))]"
 			}
 
 			state = {
@@ -2017,8 +2045,22 @@ window = {
 			state = {
 				name = "log_keyword"
 				duration = 0.01
-				next = "save_game"
+				next = "log_ambush_stance"
 				on_finish = "[ExecuteConsoleCommand('BattleType:BATTLE')]"
+			}
+
+			state = {
+				name = "log_ambush_stance"
+				duration = 0.01
+				next = "log_stationary_side"
+				on_finish = "[ExecuteConsoleCommand(Select_CString(GetVariableSystem.Exists('cc_ambush_stance'), 'AmbushStance:true', 'AmbushStance:false'))]"
+			}
+
+			state = {
+				name = "log_stationary_side"
+				duration = 0.01
+				next = "save_game"
+				on_finish = "[ExecuteConsoleCommand(Select_CString(And(Not(CombatWindow.GetLeftCombatSide.GetArmy.IsMoving),CombatWindow.GetRightCombatSide.GetArmy.IsMoving), Select_CString(CombatWindow.GetLeftSideCommander.IsPlayer, 'StationarySide:player', 'StationarySide:ai'), Select_CString(And(CombatWindow.GetLeftCombatSide.GetArmy.IsMoving, Not(CombatWindow.GetRightCombatSide.GetArmy.IsMoving)), Select_CString(CombatWindow.GetRightSideCommander.IsPlayer, 'StationarySide:player', 'StationarySide:ai'), 'StationarySide:none')))]"
 			}
 
 			state = {
@@ -2352,8 +2394,22 @@ window = {
 			state = {
 				name = "log_keyword"
 				duration = 0.01
-				next = "save_game"
+				next = "log_ambush_stance"
 				on_finish = "[ExecuteConsoleCommand('BattleType:BATTLE')]"
+			}
+
+			state = {
+				name = "log_ambush_stance"
+				duration = 0.01
+				next = "log_stationary_side"
+				on_finish = "[ExecuteConsoleCommand(Select_CString(GetVariableSystem.Exists('cc_ambush_stance'), 'AmbushStance:true', 'AmbushStance:false'))]"
+			}
+
+			state = {
+				name = "log_stationary_side"
+				duration = 0.01
+				next = "save_game"
+				on_finish = "[ExecuteConsoleCommand(Select_CString(And(Not(CombatWindow.GetLeftCombatSide.GetArmy.IsMoving),CombatWindow.GetRightCombatSide.GetArmy.IsMoving), Select_CString(CombatWindow.GetLeftSideCommander.IsPlayer, 'StationarySide:player', 'StationarySide:ai'), Select_CString(And(CombatWindow.GetLeftCombatSide.GetArmy.IsMoving, Not(CombatWindow.GetRightCombatSide.GetArmy.IsMoving)), Select_CString(CombatWindow.GetRightSideCommander.IsPlayer, 'StationarySide:player', 'StationarySide:ai'), 'StationarySide:none')))]"
 			}
 
 			state = {
