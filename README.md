@@ -243,17 +243,16 @@ public partial class MyForm : Form, ILocalizableForm
 #### Designer-Controlled Controls
 
 For controls initialized in `.Designer.cs`, use `ComponentResourceManager`:
-```
-
-#### Main-Menu Button Images
-
-The main-menu buttons (**Settings**, **Steam**, **Website**) use language-neutral images (no embedded English text) with localized text painted at runtime via `LocalizationService.GetString` in `MainFile.cs`. Text is drawn in the button's `Paint` event, so language switching updates button text immediately without a restart. Button images live in `CrusaderWars/Resources/` and are wired into `Properties/Resources.resx` + `Properties/Resources.Designer.cs`.
 
 ```csharp
 // In InitializeComponent()
 resources.ApplyResources(this.myButton, "myButton");
 // The .resx file must contain entries for myButton.Text, myButton.ToolTip, etc.
 ```
+
+#### Main-Menu Button Images
+
+The main-menu buttons (**Settings**, **Steam**, **Website**) use language-neutral images (no embedded English text) with localized text painted at runtime via `LocalizationService.GetString` in `MainFile.cs`. Text is drawn in the button's `Paint` event, so language switching updates button text immediately without a restart. Button images live in `CrusaderWars/Resources/` and are wired into `Properties/Resources.resx` + `Properties/Resources.Designer.cs`.
 
 ## Validation
 
