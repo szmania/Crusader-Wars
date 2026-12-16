@@ -30,6 +30,7 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
     </Compile>
+    <Compile Remove="obj\**" />
     <!-- The following line is for an auto-generated file, typically not edited directly -->
     
   </ItemGroup>
@@ -47,6 +48,7 @@
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Remove="obj\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -54,6 +56,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Remove="obj\**" />
   </ItemGroup>
 
   <ItemGroup>
