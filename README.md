@@ -25,6 +25,7 @@ This project builds upon the foundational concepts of the original open-source G
 - **Atmospheric Weather Effects** The in-game month influences the battle's weather, creating an immersive seasonal atmosphere. Increased winter severity in CK3 translates to harsher winter conditions and effects on the Total War battlefield.
 - **Seamless Integration** Launch Total War: Attila with the correct mods and battle setup at the press of a button. After the battle, the edited save file is automatically compressed and re-integrated into Crusader Kings 3 for lightning-fast loading.
 - **Built-in Attila Mod Manager** Easily manage and enable/disable required and optional Total War: Attila mods directly from the Crusader Conflicts options menu.
+- **Ambush Mechanics** Set up devastating ambushes with the new army window ambush stance toggle. When enabled, your armies gain a chance to ambush enemy forces, deploying on their flanks while the defender is caught in a vulnerable central column. AI commanders can also ambush you, with increased likelihood when outnumbered. Stationary armies gain a 3x ambush chance multiplier when attacked. Successful ambushes grant a battle advantage modifier to the winning commander and knights in CK3.
 
 # macOS Setup (Experimental)
 Crusader Conflicts now supports macOS via Wine or CrossOver. This feature is currently in experimental status.
