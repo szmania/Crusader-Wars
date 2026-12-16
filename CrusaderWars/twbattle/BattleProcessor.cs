@@ -1312,6 +1312,14 @@ namespace CrusaderWars.twbattle
                     Program.Logger.Debug("Editing Living.txt file...");
                     BattleResult.EditLivingFile(attacker_armies, defender_armies);
 
+                    //  EDIT AMBUSH FLAGS (CC-171 Phase 5)
+                    //  Writes cc_ambush_flag into the ambusher side's commander/knight
+                    //  character blocks so the CK3 on_action can apply the ambush modifier.
+                    //  Must run AFTER EditLivingFile: it reads the edited temp living file
+                    //  and layers the flag on top of the already-applied changes.
+                    BattleResult.EditAmbushFlags(attacker_armies, defender_armies);
+
+
                     //  EDIT COURT POSITIONS FILE
                     //  Note: This is now called internally by EditLivingFile to ensure correct sequence
 
@@ -1618,6 +1626,15 @@ namespace CrusaderWars.twbattle
             BattleState.AmbushSide = outcome.Side;
             BattleState.AmbushEffectiveChance = outcome.EffectiveChance;
             BattleState.AmbushStationaryApplied = outcome.StationaryApplied;
+
+            // CC-171 Phase 4: record which combat side is the ambusher so the deployment
+            // zone logic can give it the two flank zones and the ambushee the middle column.
+            if (outcome.Side == AmbushSide.Player)
+                BattleState.AmbushAmbusherCombatSide = playerArmies.FirstOrDefault()?.CombatSide;
+            else if (outcome.Side == AmbushSide.Ai)
+                BattleState.AmbushAmbusherCombatSide = enemyArmies.FirstOrDefault()?.CombatSide;
+            else
+                BattleState.AmbushAmbusherCombatSide = null;
 
             if (outcome.IsAmbush)
             {

@@ -741,7 +741,14 @@ namespace CrusaderWars
                 bool shouldPlayerRotateDeployment = playerCommanderTraits?.ShouldRotateDeployment(player_main_army.CombatSide, TerrainGenerator.TerrainType) ?? false;
                 bool shouldEnemyRotateDeployment = enemyCommanderTraits?.ShouldRotateDeployment(enemy_main_army.CombatSide, TerrainGenerator.TerrainType) ?? false;
 
-                if (shouldPlayerRotateDeployment || shouldEnemyRotateDeployment)
+                // CC-171 Phase 4: ambush battles use the ambush deployment geometry
+                // (two flank zones for the ambusher, one middle column for the ambushee)
+                // instead of the standard opposing-edge deployment.
+                if (BattleState.AmbushSide != AmbushSide.None && !BattleState.IsSiegeBattle)
+                {
+                    Deployments.beta_SetAmbushDeployment(total_soldiers, BattleState.AmbushSide);
+                }
+                else if (shouldPlayerRotateDeployment || shouldEnemyRotateDeployment)
                 {
                     Deployments.beta_SetSidesDirections(total_soldiers, battleMap, true);
                 }

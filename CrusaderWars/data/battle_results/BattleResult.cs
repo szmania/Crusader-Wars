@@ -596,6 +596,216 @@ namespace CrusaderWars.data.battle_results
             }
         }
 
+        /// <summary>
+        /// Injects the cc_ambush_flag variable into a character block's alive_data.variables.data
+        /// using CK3's own save format (verified against a real save:
+        /// alive_data={ variables={ data={ { flag=NAME data={} } } } }). Returns false when the
+        /// block has no alive_data (dead character) or the structure is unexpected - the flag is
+        /// then skipped, never guessed at.
+        /// </summary>
+        private static bool InjectAmbushVariable(List<string> charBlock)
+        {
+            const string flagEntry = "{ flag=cc_ambush_flag data={} }";
+
+            int aliveIdx = charBlock.FindIndex(l => l.Trim() == "alive_data={");
+            if (aliveIdx == -1) return false;
+
+            // Find the end of the alive_data block (brace-balanced from its opening line).
+            int aliveDepth = 0, aliveEnd = -1;
+            for (int i = aliveIdx; i < charBlock.Count; i++)
+            {
+                aliveDepth += charBlock[i].Count(c => c == '{');
+                aliveDepth -= charBlock[i].Count(c => c == '}');
+                if (aliveDepth <= 0 && i > aliveIdx) { aliveEnd = i; break; }
+            }
+            if (aliveEnd == -1) return false;
+
+            // Find variables={ inside alive_data.
+            int varIdx = -1;
+            for (int i = aliveIdx + 1; i < aliveEnd; i++)
+            {
+                if (charBlock[i].Trim() == "variables={") { varIdx = i; break; }
+            }
+
+            if (varIdx == -1)
+            {
+                // No variables block yet: create it as the first entry inside alive_data.
+                string indent = charBlock[aliveIdx].Substring(0, charBlock[aliveIdx].IndexOf('{')) + "\t";
+                charBlock.InsertRange(aliveIdx + 1, new[]
+                {
+                    indent + "variables={",
+                    indent + "\tdata={ " + flagEntry + " }",
+                    indent + "}"
+                });
+                return true;
+            }
+
+            // variables exists: locate its data={ child and the end of the variables block.
+            int varDepth = 0, varEnd = -1, dataIdx = -1;
+            for (int i = varIdx; i < charBlock.Count; i++)
+            {
+                if (dataIdx == -1 && i > varIdx && charBlock[i].Trim() == "data={") dataIdx = i;
+                varDepth += charBlock[i].Count(c => c == '{');
+                varDepth -= charBlock[i].Count(c => c == '}');
+                if (varDepth <= 0 && i > varIdx) { varEnd = i; break; }
+            }
+            if (varEnd == -1) return false;
+
+            if (dataIdx != -1 && dataIdx < varEnd)
+            {
+                // Insert the flag as the first entry inside the existing data block.
+                string indent = charBlock[dataIdx].Substring(0, charBlock[dataIdx].IndexOf('{')) + "\t";
+                charBlock.Insert(dataIdx + 1, indent + flagEntry);
+            }
+            else
+            {
+                // variables exists but has no data child: add one.
+                string indent = charBlock[varIdx].Substring(0, charBlock[varIdx].IndexOf('{')) + "\t";
+                charBlock.Insert(varIdx + 1, indent + "data={ " + flagEntry + " }");
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// CC-171 Phase 5: writes the cc_ambush_flag variable into the living.txt character
+        /// blocks of the ambusher side's commander and knights, so the CK3 on_action
+        /// (cc_battle_outcome_winner) can apply cc_ambush_advantage_modifier when the battle
+        /// outcome is processed after reload. CK3 stores character variables as
+        /// alive_data={ variables={ data={ { flag=NAME data={} } } } }; the flag is injected
+        /// there so has_variable = cc_ambush_flag reads it. No-op when no ambush occurred.
+        /// </summary>
+        public static void EditAmbushFlags(List<Army> attacker_armies, List<Army> defender_armies)
+        {
+            if (twbattle.BattleState.AmbushSide == twbattle.AmbushSide.None)
+            {
+                Program.Logger.Debug("No ambush this battle - skipping ambush flag write.");
+                return;
+            }
+
+            // Collect the ambusher side's armies: Player -> IsPlayer(), Ai -> IsEnemy().
+            bool ambusherIsPlayer = twbattle.BattleState.AmbushSide == twbattle.AmbushSide.Player;
+            var ambusherArmies = attacker_armies.Concat(defender_armies)
+                .Where(a => ambusherIsPlayer ? a.IsPlayer() : a.IsEnemy())
+                .ToList();
+
+            // Fallback: map via the combat side recorded by ResolveAmbush if the army flags
+            // came up empty (e.g. sides not yet assigned).
+            if (!ambusherArmies.Any() && !string.IsNullOrEmpty(twbattle.BattleState.AmbushAmbusherCombatSide))
+            {
+                string side = twbattle.BattleState.AmbushAmbusherCombatSide;
+                ambusherArmies = (side == "attacker" ? attacker_armies : defender_armies).ToList();
+                Program.Logger.Debug($"Ambush flag: army flags empty, fell back to combat side '{side}' ({ambusherArmies.Count} armies).");
+            }
+
+            if (!ambusherArmies.Any())
+            {
+                Program.Logger.Debug("Ambush flag: no ambusher-side armies found - skipping ambush flag write.");
+                return;
+            }
+
+            // Collect the ambusher side's commander and knight character IDs.
+            var ambusherCharIds = new HashSet<string>();
+            foreach (var army in ambusherArmies)
+            {
+                if (army.Commander != null && !string.IsNullOrEmpty(army.Commander.ID))
+                    ambusherCharIds.Add(army.Commander.ID);
+                if (army.Knights != null)
+                {
+                    foreach (var knight in army.Knights.GetKnightsList() ?? new List<Knight>())
+                    {
+                        if (!string.IsNullOrEmpty(knight.GetID()))
+                            ambusherCharIds.Add(knight.GetID());
+                    }
+                }
+                // Merged armies can carry their own commanders/knights.
+                if (army.MergedArmies != null)
+                {
+                    foreach (var merged in army.MergedArmies)
+                    {
+                        if (merged.Commander != null && !string.IsNullOrEmpty(merged.Commander.ID))
+                            ambusherCharIds.Add(merged.Commander.ID);
+                        if (merged.Knights != null)
+                        {
+                            foreach (var knight in merged.Knights.GetKnightsList() ?? new List<Knight>())
+                            {
+                                if (!string.IsNullOrEmpty(knight.GetID()))
+                                    ambusherCharIds.Add(knight.GetID());
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!ambusherCharIds.Any())
+            {
+                Program.Logger.Debug("Ambush flag: no ambusher commander/knight IDs found - skipping ambush flag write.");
+                return;
+            }
+
+            Program.Logger.Debug($"Writing cc_ambush_flag to {ambusherCharIds.Count} ambusher character(s): {string.Join(", ", ambusherCharIds)}");
+
+            // CC-171 BUG FIX: read from the TEMP file (EditLivingFile's output) so the
+            // flag is layered on top of the already-edited living data. Reading the
+            // original here would overwrite the temp file and lose every EditLivingFile
+            // change (dead_data, prison_data, court_data, gold/landed transfers).
+            // Writing back to the same temp path is safe: EditLivingFile has fully
+            // finished by the time this runs (called after it in ProcessBattle).
+            string livingPath = Writter.DataTEMPFilesPaths.Living_Path();
+            string tempPath = Writter.DataTEMPFilesPaths.Living_Path();
+            if (!File.Exists(livingPath) || new FileInfo(livingPath).Length == 0)
+            {
+                Program.Logger.Debug($"Ambush flag: edited living.txt not found or empty at '{livingPath}' - skipping.");
+                return;
+            }
+
+            int flagsWritten = 0;
+            using (StreamReader streamReader = new StreamReader(livingPath))
+            using (StreamWriter streamWriter = new StreamWriter(tempPath))
+            {
+                streamWriter.NewLine = "\n";
+                string? line;
+
+                while ((line = streamReader.ReadLine()) != null)
+                {
+                    if (Regex.IsMatch(line, @"^\d+={")) // Start of a character block
+                    {
+                        string char_id = Regex.Match(line, @"\d+").Value;
+
+                        if (ambusherCharIds.Contains(char_id))
+                        {
+                            // Buffer the whole character block (brace-balanced), same as EditLivingFile.
+                            List<string> charBlock = new List<string> { line };
+                            int braceCount = line.Count(c => c == '{') - line.Count(c => c == '}');
+                            while (braceCount > 0 && (line = streamReader.ReadLine()) != null)
+                            {
+                                charBlock.Add(line);
+                                braceCount += line.Count(c => c == '{');
+                                braceCount -= line.Count(c => c == '}');
+                            }
+
+                            if (InjectAmbushVariable(charBlock))
+                            {
+                                flagsWritten++;
+                                Program.Logger.Debug($"Ambush flag written to character {char_id}.");
+                            }
+                            else
+                            {
+                                Program.Logger.Debug($"Ambush flag NOT written to character {char_id}: no alive_data block (dead character or unexpected format).");
+                            }
+
+                            foreach (string blockLine in charBlock)
+                                streamWriter.WriteLine(blockLine);
+
+                            continue;
+                        }
+                    }
+
+                    streamWriter.WriteLine(line);
+                }
+            }
+
+            Program.Logger.Debug($"Ambush flag write complete: {flagsWritten} of {ambusherCharIds.Count} targeted character block(s) updated.");
+        }
         public static void EditLivingFile(List<Army> attacker_armies, List<Army> defender_armies)
         {
             Program.Logger.Debug("Editing Living file...");
