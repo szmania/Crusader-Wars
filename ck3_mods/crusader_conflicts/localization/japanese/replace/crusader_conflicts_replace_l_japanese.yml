@@ -33,6 +33,7 @@
  cc_humbling_defeat_modifier:0 "[cc_humbling_defeat|E]"
  cc_decisive_victory_modifier:0 "[cc_decisive_victory|E]"
  cc_mourning_battle_modifier:0 "[cc_mourning_battle|E]"
+ cc_ambush_advantage_modifier:0 "[cc_ambush_advantage|E]"
  defender_river:0 "[cc_advantage_river|E] 渡河の防衛"
  defender_river_large:0 "[cc_advantage_big_river|E] 大きな川の渡河を守る"
  defender_strait:0 "[cc_advantage_strait|E] 海峡越えの防衛"

@@ -403,6 +403,9 @@
  game_concept_cc_mourning_battle:0 "Оплакивание павшего родственника"
  game_concept_cc_mourning_battle_desc:0 "Близкий родственник погиб в бою. Этот персонаж оплакивает свою утрату."
 
+ game_concept_cc_ambush_advantage:0 "Засада"
+ game_concept_cc_ambush_advantage_desc:0 "Командир, устроивший засаду, подготовил ловушку и ударил с неожиданной позиции. Этот командир имеет преимущество!"
+
 # ===========================================================================
 # Crusader Conflicts sync: missing keys copied verbatim from localization\english
 # (English fallback values; translators may replace the values in place later).

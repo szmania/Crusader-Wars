@@ -403,6 +403,9 @@
  game_concept_cc_mourning_battle:0 "De luto por un pariente caído"
  game_concept_cc_mourning_battle_desc:0 "Un pariente cercano murió en batalla. Este personaje lamenta su pérdida."
 
+ game_concept_cc_ambush_advantage:0 "Emboscada"
+ game_concept_cc_ambush_advantage_desc:0 "El comandante emboscado tendió una trampa y atacó desde una posición inesperada. ¡Este comandante tiene la ventaja!"
+
 # ===========================================================================
 # Crusader Conflicts sync: missing keys copied verbatim from localization\english
 # (English fallback values; translators may replace the values in place later).

@@ -403,6 +403,9 @@
  game_concept_cc_mourning_battle:0 "哀悼逝去的亲人"
  game_concept_cc_mourning_battle_desc:0 "一位近亲在战斗中被杀。这个角色哀悼他们的损失。"
 
+ game_concept_cc_ambush_advantage:0 "伏击"
+ game_concept_cc_ambush_advantage_desc:0 "设伏的指挥官布置了陷阱，从意想不到的位置发起攻击。这位指挥官占据优势！"
+
 # ===========================================================================
 # Crusader Conflicts sync: missing keys copied verbatim from localization\english
 # (English fallback values; translators may replace the values in place later).

@@ -403,6 +403,9 @@
  game_concept_cc_mourning_battle:0 "Trauer um einen gefallenen Kin"
  game_concept_cc_mourning_battle_desc:0 "Ein enger Verwandter wurde im Kampf getötet. Dieser Charakter trauert um seinen Verlust."
 
+ game_concept_cc_ambush_advantage:0 "Hinterhalt"
+ game_concept_cc_ambush_advantage_desc:0 "Der Befehlshaber im Hinterhalt legte eine Falle und schlug aus einer unerwarteten Position zu. Dieser Befehlshaber hat den Vorteil!"
+
 # ===========================================================================
 # Crusader Conflicts sync: missing keys copied verbatim from localization\english
 # (English fallback values; translators may replace the values in place later).

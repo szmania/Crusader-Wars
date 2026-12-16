@@ -422,6 +422,9 @@
  game_concept_cc_mourning_battle:0 "亡くなった親族を悼む"
  game_concept_cc_mourning_battle_desc:0 "近親者が戦いで殺されました。この登場人物は彼らの喪失を悲しんでいます。"
 
+ game_concept_cc_ambush_advantage:0 "待ち伏せ"
+ game_concept_cc_ambush_advantage_desc:0 "待ち伏せした指揮官が罠を仕掛け、予想外の位置から攻撃しました。この指揮官が有利です！"
+
  cc_traits_conditions: "#S 条件：#!\n"
  cc_traits_affects: "#S 軍隊を強化します:#!\n"
  

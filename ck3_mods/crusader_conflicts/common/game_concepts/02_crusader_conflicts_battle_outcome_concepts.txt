@@ -18,3 +18,8 @@ cc_decisive_victory = {
 cc_mourning_battle = {
 	texture = "gfx/interface/icons/combat_effects/supply_state_running_low_advantage.dds"
 }
+
+
+cc_ambush_advantage = {
+	texture = "gfx/interface/icons/advantage_leading.dds"
+}

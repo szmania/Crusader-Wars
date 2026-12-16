@@ -421,5 +421,8 @@ cc_accolade_modifier_unbreakable: "[crusader_conflicts_2|E] Jednostka [cc_knight
  game_concept_cc_decisive_victory_desc:0 "Zdecydowane zwycięstwo, w którym strona wroga została zniszczona. Tego dowódcy nie da się zatrzymać!"
  game_concept_cc_mourning_battle:0 "Opłakiwanie upadłego krewnego"
  game_concept_cc_mourning_battle_desc:0 "Bliski krewny zginął w bitwie. Ta postać opłakuje swoją stratę."
+
+ game_concept_cc_ambush_advantage:0 "Zasadzka"
+ game_concept_cc_ambush_advantage_desc:0 "Dowódca w zasadzce zastawił pułapkę i uderzył z nieoczekiwanej pozycji. Ten dowódca ma przewagę!"
  cc_traits_conditions: "#S Warunki:#!\n"
  cc_traits_affects: "#S Wzmacnia armię:#!\n"

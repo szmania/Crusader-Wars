@@ -133,11 +133,34 @@ namespace CrusaderWars.terrain
         }
 
         static string attacker_direction = "", defender_direction = "";
+
+        // CC-171: ambush deployment zones registered by beta_SetAmbushDeployment, keyed by
+        // deployment direction, so UnitsDeploymentsPosition can clamp units to the ambush
+        // geometry instead of the standard direction-based zone. Cleared by the non-ambush
+        // beta_Set* methods so the state never leaks into a following battle.
+        static bool ambush_active = false;
+        static readonly Dictionary<string, DeploymentArea> ambush_zones = new Dictionary<string, DeploymentArea>();
+
+        /// <summary>True while the current battle uses ambush deployment geometry.</summary>
+        public static bool IsAmbushDeploymentActive => ambush_active;
+
+        /// <summary>CC-171: fetches the ambush zone registered for the given deployment direction.</summary>
+        public static bool TryGetAmbushZone(string direction, out DeploymentArea? zone)
+        {
+            if (ambush_active && ambush_zones.TryGetValue(direction, out var found))
+            {
+                zone = found;
+                return true;
+            }
+            zone = null;
+            return false;
+        }
         static string? attacker_deployment, defender_deployment = "";
 
         public static void beta_SetSidesDirections(int total_soldiers,
             (string x, string y, string[] attacker_dir, string[] defender_dir) battle_map, bool shouldRotateDeployment)
         {
+            ambush_active = false; // CC-171: leave ambush geometry behind
             bool useRotatedDeployment = BattleState.AutofixDeploymentRotationOverride ?? shouldRotateDeployment;
             //All directions battle maps
             if (battle_map.attacker_dir[0] == "All")
@@ -174,6 +197,7 @@ namespace CrusaderWars.terrain
 
         public static void beta_SetSiegeDeployment((string x, string y, string[] attacker_dir, string[] defender_dir) battle_map, int total_soldiers, List<string>? besiegerOrientations)
         {
+            ambush_active = false; // CC-171: sieges never use ambush geometry
             siege_center_x = "0.00";
             siege_center_y = "0.00";
 
@@ -217,6 +241,101 @@ namespace CrusaderWars.terrain
 
             // Attacker is at the map edge.
             attacker_deployment = Directions.SetDirection(attacker_direction, total_soldiers);
+        }
+
+        /// <summary>
+        /// CC-171 Phase 4: builds the ambush deployment geometry for a field battle.
+        /// The ambusher side gets two flank zones (left/right of the map); the ambushee
+        /// gets one narrow middle column (direction E/W so units stack vertically).
+        /// Zone sizes are fractions of playable_boundary so Medium/Big/Huge, Dynamic and
+        /// the autofix size override all scale for free.
+        /// </summary>
+        public static void beta_SetAmbushDeployment(int total_soldiers, AmbushSide ambusherSide)
+        {
+            // Same playable_boundary source DeploymentArea uses; honour the autofix size
+            // override for the category so the autofixer's map-size fix still applies.
+            string map_size_source = BattleState.AutofixDeploymentSizeOverride ?? ModOptions.DeploymentsZones();
+            // ModOptions.SetMapSize reads the raw option and ignores the autofix override,
+            // so when the autofixer forces a size we map the category to its dimension directly.
+            string map_dimension_str = map_size_source switch
+            {
+                "Medium" => "1000",
+                "Big" => "1500",
+                "Huge" => "2000",
+                _ => ModOptions.SetMapSize(total_soldiers, false), // Dynamic (and unknown)
+            };
+            float map_dimension = float.Parse(map_dimension_str, CultureInfo.InvariantCulture);
+            float playable_boundary = map_dimension / 2f;
+
+            const float buffer = 100f;
+            float zone_height = (playable_boundary - buffer) * 2f;
+            float ambusher_width = playable_boundary * 0.45f;
+            float ambusher_centre_x = playable_boundary * 0.5f;
+            // ponytail: defender column width is a fixed 250m (one unit-width plus spacing);
+            // upgrade path: derive from the widest unit in the ambushee army if columns overflow.
+            const float defender_column_width = 250f;
+
+            // The ambusher anchors to its left flank zone; the ambushee deploys in a
+            // middle column facing it (direction E/W => vertical stack in UnitsPositionament).
+            string ambusher_direction = "W";
+            string ambushee_direction = "E";
+
+            // Ambusher XML: two <deployment_area> blocks (left + right flank).
+            DeploymentArea left_zone = new DeploymentArea(-ambusher_centre_x, 0f, ambusher_width, zone_height);
+            DeploymentArea right_zone = new DeploymentArea(+ambusher_centre_x, 0f, ambusher_width, zone_height);
+            string ambusher_deployment_xml =
+                EmitDeploymentArea(left_zone, ROTATION_180º) +
+                EmitDeploymentArea(right_zone, ROTATION_360º);
+
+            // Ambushee XML: one narrow middle column.
+            DeploymentArea column_zone = new DeploymentArea(0f, 0f, defender_column_width, zone_height);
+            string ambushee_deployment_xml = EmitDeploymentArea(column_zone, ROTATION_0º);
+
+            // Register the zones so UnitsDeploymentsPosition clamps units to the ambush
+            // geometry (the ambusher anchors to its left flank zone; the ambushee to the column).
+            ambush_active = true;
+            ambush_zones.Clear();
+            ambush_zones[ambusher_direction] = left_zone;
+            ambush_zones[ambushee_direction] = column_zone;
+
+            // Map AmbushSide (Player/Ai) onto the combat sides set by SetArmiesSides.
+            // AmbushAmbusherCombatSide (set by BattleProcessor.ResolveAmbush) already records
+            // the ambusher's combat side; fall back to the Player==attacker convention.
+            string ambusher_combat_side = BattleState.AmbushAmbusherCombatSide
+                ?? (ambusherSide == AmbushSide.Player ? "attacker" : "defender");
+            string ambushee_combat_side = ambusher_combat_side == "attacker" ? "defender" : "attacker";
+
+            if (ambusher_combat_side == "attacker")
+            {
+                attacker_direction = ambusher_direction;
+                defender_direction = ambushee_direction;
+                attacker_deployment = ambusher_deployment_xml;
+                defender_deployment = ambushee_deployment_xml;
+            }
+            else
+            {
+                defender_direction = ambusher_direction;
+                attacker_direction = ambushee_direction;
+                defender_deployment = ambusher_deployment_xml;
+                attacker_deployment = ambushee_deployment_xml;
+            }
+
+            BattleState.AmbushDeploymentApplied = true;
+            Program.Logger.Debug($"Ambush deployment applied: ambusher side '{ambusherSide}' on combat side '{ambusher_combat_side}' " +
+                                 $"(direction {ambusher_direction}, two flank zones {ambusher_width:F0}x{zone_height:F0} at x=±{ambusher_centre_x:F0}); " +
+                                 $"ambushee column {defender_column_width:F0}x{zone_height:F0} (direction {ambushee_direction}). " +
+                                 $"Map size source '{map_size_source}', playable boundary {playable_boundary:F0}.");
+        }
+
+        /// <summary>CC-171: emits one &lt;deployment_area&gt; XML block for an explicit-geometry zone.</summary>
+        private static string EmitDeploymentArea(DeploymentArea area, string orientation)
+        {
+            return "<deployment_area>\n" +
+                      $"<centre x =\"{area.X}\" y =\"{area.Y}\"/>\n" +
+                      $"<width metres =\"{area.Width}\"/>\n" +
+                      $"<height metres =\"{area.Height}\"/>\n" +
+                      $"<orientation radians =\"{orientation}\"/>\n" +
+                      "</deployment_area>\n\n";
         }
 
         public static string? beta_GetDeployment(string combat_side)
@@ -430,6 +549,25 @@ namespace CrusaderWars.terrain
             this.MaxY = centerY + (height / 2f);
         }
 
+        /// <summary>
+        /// CC-171 Phase 4: explicit-geometry constructor for ambush deployment zones.
+        /// Centre/width/height are supplied directly; Min/Max are computed exactly as the
+        /// direction-based constructor does at the end of its body. The existing
+        /// direction-based path is untouched so field/siege geometry stays byte-identical.
+        /// </summary>
+        public DeploymentArea(float centerX, float centerY, float width, float height)
+        {
+            this.X = centerX.ToString("F2", CultureInfo.InvariantCulture);
+            this.Y = centerY.ToString("F2", CultureInfo.InvariantCulture);
+            this.Width = width.ToString("F2", CultureInfo.InvariantCulture);
+            this.Height = height.ToString("F2", CultureInfo.InvariantCulture);
+
+            // Set Min/Max for unit placement clamping (same maths as the direction ctor)
+            this.MinX = centerX - (width / 2f);
+            this.MaxX = centerX + (width / 2f);
+            this.MinY = centerY - (height / 2f);
+            this.MaxY = centerY + (height / 2f);
+        }
         private float GetDeploymentDepth(float playable_boundary, float buffer)
         {
             if (BattleState.IsSiegeBattle)
@@ -491,7 +629,17 @@ namespace CrusaderWars.terrain
                 }
             }
 
-            _deploymentArea = new DeploymentArea(direction, option_map_size, total_soldiers, isGarrisonDeployment);
+            // CC-171: in ambush battles, clamp units to the registered ambush zone for this
+            // direction (ambusher flank zone / ambushee middle column) instead of the
+            // standard direction-based zone.
+            if (Deployments.TryGetAmbushZone(direction, out DeploymentArea? ambushZone) && ambushZone != null)
+            {
+                _deploymentArea = ambushZone;
+            }
+            else
+            {
+                _deploymentArea = new DeploymentArea(direction, option_map_size, total_soldiers, isGarrisonDeployment);
+            }
 
             if (BattleState.IsSiegeBattle)
             {

@@ -30,6 +30,12 @@ namespace CrusaderWars.twbattle
         /// <summary>True once the ambush outcome has been resolved for this battle, so autofix
         /// re-runs of ProcessBattle do not re-roll the result.</summary>
         public static bool AmbushResolved { get; set; }
+        /// <summary>Combat side ("attacker" | "defender") of the ambusher, used by the
+        /// ambush deployment zone logic. Null when no ambush occurred.</summary>
+        public static string? AmbushAmbusherCombatSide { get; set; } = null;
+        /// <summary>True once the ambush deployment zones have been applied to battle-file
+        /// generation (logging parity with AmbushResolved).</summary>
+        public static bool AmbushDeploymentApplied { get; set; }
         public static string? AutofixDeploymentSizeOverride { get; set; } = null;
         public static bool? AutofixDeploymentRotationOverride { get; set; } = null;
         public static string? AutofixAttackerDirectionOverride { get; set; } = null;
@@ -169,6 +175,8 @@ namespace CrusaderWars.twbattle
             AmbushEffectiveChance = 0.0;
             AmbushStationaryApplied = false;
             AmbushResolved = false;
+            AmbushAmbusherCombatSide = null;
+            AmbushDeploymentApplied = false;
             BattleCrashedAtLeastOnce = false; // Reset crash flag for the next battle
             ClearAutofixOverrides(); // Reset autofix overrides
             if (System.IO.File.Exists(StateFile))

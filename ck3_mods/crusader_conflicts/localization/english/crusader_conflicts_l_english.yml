@@ -422,6 +422,9 @@
  game_concept_cc_mourning_battle:0 "Mourning a Fallen Kin"
  game_concept_cc_mourning_battle_desc:0 "A close kin was slain in battle. This character mourns their loss."
 
+ game_concept_cc_ambush_advantage:0 "Ambush"
+ game_concept_cc_ambush_advantage_desc:0 "The ambushing commander laid a trap and struck from an unexpected position. This commander holds the advantage!"
+
  cc_traits_conditions:"#S Conditions:#!\n"
  cc_traits_affects:"#S Boosts army:#!\n"
  

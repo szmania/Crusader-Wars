@@ -3,6 +3,7 @@
  cc_humbling_defeat_modifier:0 "[cc_humbling_defeat|E]"
  cc_decisive_victory_modifier:0 "[cc_decisive_victory|E]"
  cc_mourning_battle_modifier:0 "[cc_mourning_battle|E]"
+ cc_ambush_advantage_modifier:0 "[cc_ambush_advantage|E]"
 
 # ===========================================================================
 # Crusader Conflicts sync: missing keys copied verbatim from localization\english

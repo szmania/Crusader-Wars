@@ -422,6 +422,9 @@
  game_concept_cc_mourning_battle:0 "죽은 친족을 애도하다"
  game_concept_cc_mourning_battle_desc:0 "가까운 친척이 전투에서 살해당했습니다. 이 캐릭터는 자신의 상실을 애도합니다."
 
+ game_concept_cc_ambush_advantage:0 "매복"
+ game_concept_cc_ambush_advantage_desc:0 "매복한 사령관이 함정을 설치하고 예상치 못한 위치에서 공격했습니다. 이 사령관이 유리합니다!"
+
  cc_traits_conditions: "#S 정황:#!\n"
  cc_traits_affects: "#S 군대를 강화합니다:#!\n"
  
