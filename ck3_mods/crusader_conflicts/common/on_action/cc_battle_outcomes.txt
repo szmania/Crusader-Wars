@@ -39,6 +39,23 @@ cc_battle_outcome_winner = {
 				add_character_modifier = { modifier = cc_decisive_victory_modifier years = 2 }
 			}
 		}
+
+		# CC-171 Ambush: if the winning side's commander was the ambusher (flag written
+		# into the save by the CrusaderWars C# battle processor), grant the ambush
+		# advantage to the commander and every knight on that side, then clear the
+		# one-shot flag so it cannot re-trigger on a later battle. Winner-only: an
+		# ambusher who LOST does not get an "ambush advantage" bonus.
+		if = {
+			limit = { side_commander = { has_variable = cc_ambush_flag } }
+			side_commander ?= {
+				add_character_modifier = { modifier = cc_ambush_advantage_modifier years = 2 }
+				remove_variable = cc_ambush_flag
+			}
+			every_side_knight ?= {
+				add_character_modifier = { modifier = cc_ambush_advantage_modifier years = 2 }
+				remove_variable = cc_ambush_flag
+			}
+		}
 	}
 }
 
@@ -49,6 +66,17 @@ cc_battle_outcome_loser = {
 		}
 		every_side_knight ?= {
 			add_character_modifier = { modifier = cc_humbling_defeat_modifier years = 2 }
+		}
+
+	# CC-171: clear stale ambush flags on the losing side (the ambusher lost).
+	# Without this a flag left on a losing ambusher's commander/knights could
+	# spuriously grant the ambush bonus in a LATER battle where that character
+	# is on the winning side. Removing an unset variable is a safe no-op.
+		side_commander ?= {
+			remove_variable = cc_ambush_flag
+		}
+		every_side_knight ?= {
+			remove_variable = cc_ambush_flag
 		}
 	}
 }
