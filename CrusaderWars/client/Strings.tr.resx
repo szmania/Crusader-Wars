@@ -12,160 +12,158 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-
-  <!-- Turkish translations - placeholder values (English) pending translation -->
   <data name="ReadyToStart" xml:space="preserve">
-    <value>Ready to Start!</value>
+    <value>Başlamaya Hazır!</value>
   </data>
   <data name="GamesPathsMissing" xml:space="preserve">
-    <value>Games Paths Missing! Select your game paths on the Mod Settings screen.</value>
+    <value>Oyun yolları eksik! Mod Ayarları ekranından oyun yollarınızı seçin.</value>
   </data>
   <data name="NoUnitMappersEnabled" xml:space="preserve">
-    <value>No Unit Mappers Enabled! Select a Playthrough on the Mod Settings screen.</value>
+    <value>Etkin birim eşleyici yok! Mod Ayarları ekranından bir oyun turu seçin.</value>
   </data>
   <data name="ActivePlaythrough" xml:space="preserve">
-    <value>Active Playthrough:</value>
+    <value>Etkin oyun turu:</value>
   </data>
   <data name="OptionalSubMods" xml:space="preserve">
-    <value>Optional Sub-Mods:</value>
+    <value>İsteğe Bağlı Alt Modlar:</value>
   </data>
   <data name="TotalWarGameByEra" xml:space="preserve">
-    <value>Total War Game by Era:</value>
+    <value>Döneme Göre Total War Oyunu:</value>
   </data>
   <data name="NoneSelected" xml:space="preserve">
-    <value>None Selected - Go to Mod Settings</value>
+    <value>Hiçbiri seçilmedi — Mod Ayarları'na gidin</value>
   </data>
   <data name="WaitingForCK3Battle" xml:space="preserve">
-    <value>Waiting for CK3 battle...</value>
+    <value>CK3 savaşı bekleniyor...</value>
   </data>
   <data name="ReadingCK3BattleData" xml:space="preserve">
-    <value>Reading CK3 battle data...</value>
+    <value>CK3 savaş verileri okunuyor...</value>
   </data>
   <data name="BattleCompleteLoadResults" xml:space="preserve">
-    <value>Battle complete! Loading 'battle_results.ck3' into CK3...</value>
+    <value>Savaş tamamlandı! 'battle_results.ck3' kaydı CK3'e yükleniyor...</value>
   </data>
   <data name="BattleCompleteContinue" xml:space="preserve">
-    <value>Battle complete! In CK3, use 'Continue' or load 'battle_results.ck3' save.</value>
+    <value>Savaş tamamlandı! CK3'te 'Devam' seçeneğini kullanın veya 'battle_results.ck3' kaydını yükleyin.</value>
   </data>
   <data name="BattleInProgress" xml:space="preserve">
-    <value>A battle is in progress!</value>
+    <value>Bir savaş devam ediyor!</value>
   </data>
   <data name="StartCK3" xml:space="preserve">
-    <value>Start CK3</value>
+    <value>CK3'yı Başlat</value>
   </data>
   <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
+    <value>Savaşa Devam Et</value>
   </data>
   <data name="BattleTools" xml:space="preserve">
-    <value>Battle Tools</value>
+    <value>Savaş Araçları</value>
   </data>
   <data name="ViewLogs" xml:space="preserve">
-    <value>View Logs</value>
+    <value>Günlükleri Görüntüle</value>
   </data>
   <data name="Discord" xml:space="preserve">
     <value>Discord</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>Web Sitesi</value>
   </data>
   <data name="Steam" xml:space="preserve">
     <value>Steam</value>
   </data>
   <data name="Settings" xml:space="preserve">
-    <value>Settings</value>
+    <value>Ayarlar</value>
   </data>
   <data name="Close" xml:space="preserve">
-    <value>Close</value>
+    <value>Kapat</value>
   </data>
   <data name="Playthrough" xml:space="preserve">
     <value>Playthrough</value>
   </data>
   <data name="ModManager" xml:space="preserve">
-    <value>Mod Manager</value>
+    <value>Mod Yöneticisi</value>
   </data>
   <data name="GamePaths" xml:space="preserve">
-    <value>Game Paths</value>
+    <value>Oyun Yolları</value>
   </data>
   <data name="OperatingSystem" xml:space="preserve">
-    <value>Operating System</value>
+    <value>İşletim Sistemi</value>
   </data>
   <data name="LinuxSetup" xml:space="preserve">
-    <value>Linux Setup</value>
+    <value>Linux Kurulumu</value>
   </data>
   <data name="ModOptions" xml:space="preserve">
-    <value>Mod Options</value>
+    <value>Mod Seçenekleri</value>
   </data>
   <data name="General" xml:space="preserve">
-    <value>General</value>
+    <value>Genel</value>
   </data>
   <data name="UnitScaleMax" xml:space="preserve">
-    <value>Unit Scale/Max</value>
+    <value>Birim Ölçeği/Maks.</value>
   </data>
   <data name="CmdrKnights" xml:space="preserve">
-    <value>Cmdr/Knights</value>
+    <value>Kum./Şövalyeler</value>
   </data>
   <data name="AttilaModManager" xml:space="preserve">
-    <value>Attila Mod Manager</value>
+    <value>Attila Mod Yöneticisi</value>
   </data>
   <data name="Rome2ModManager" xml:space="preserve">
-    <value>Rome 2 Mod Manager</value>
+    <value>Rome 2 Mod Yöneticisi</value>
   </data>
   <data name="SelectCK3Exe" xml:space="preserve">
-    <value>Select 'ck3.exe' from the installation folder</value>
+    <value>Kurulum klasöründen 'ck3.exe' dosyasını seçin</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Select 'Attila.exe' from the installation folder</value>
+    <value>Kurulum klasöründen 'Attila.exe' dosyasını seçin</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
-    <value>Select 'Rome2.exe' from the installation folder</value>
+    <value>Kurulum klasöründen 'Rome2.exe' dosyasını seçin</value>
   </data>
   <data name="IncompatibleModVersion" xml:space="preserve">
-    <value>It appears you have the Paradox Plaza version of the 'Crusader Conflicts' mod enabled in your Paradox Launcher playset.
+    <value>Paradox Launcher oyun setinizde 'Crusader Conflicts' modunun Paradox Plaza sürümünün etkin olduğu görülüyor.
 
-This version is incompatible with the Crusader Conflicts application.
+Bu sürüm Crusader Conflicts uygulamasıyla uyumsuzdur.
 
-Please unsubscribe from the Paradox Plaza version and enable the local 'crusader_conflicts.mod' provided with this application instead.</value>
+Lütfen Paradox Plaza sürümünün aboneliğini iptal edin ve bunun yerine bu uygulamayla birlikte gelen yerel 'crusader_conflicts.mod' dosyasını etkinleştirin.</value>
   </data>
   <data name="ModNotEnabled" xml:space="preserve">
-    <value>It appears the Crusader Conflicts CK3 mod is not enabled in your Paradox Launcher playset. Be sure to enable the mod and run the playset at least once in CK3 before starting Crusader Conflicts. Do you still want to continue?</value>
+    <value>Crusader Conflicts CK3 modunun Paradox Launcher oyun setinizde etkin olmadığı görülüyor. Crusader Conflicts'u başlatmadan önce modu etkinleştirdiğinizden ve oyun setini CK3'te en az bir kez çalıştırdığınızdan emin olun. Yine de devam etmek istiyor musunuz?</value>
   </data>
   <data name="AGOTPatchNotEnabled" xml:space="preserve">
-    <value>You have the '{0}' playthrough selected, but the required compatibility patch is not enabled in your Paradox Launcher playset.
+    <value>'{0}' oyun turu seçili, ancak gerekli uyumluluk yaması Paradox Launcher oyun setinizde etkin değil.
 
-Required patch: {1} (or its Steam Workshop version)
+Gerekli yama: {1} (veya Steam Workshop sürümü)
 
-Do you still want to continue?</value>
+Yine de devam etmek istiyor musunuz?</value>
   </data>
   <data name="IncorrectCompatPatch" xml:space="preserve">
-    <value>You have the '{0}' playthrough selected, but a compatibility patch for another major mod is also enabled.
+    <value>'{0}' oyun turu seçili, ancak başka bir büyük mod için uyumluluk yaması da etkin.
 
-This can cause issues. Please disable the other compatibility patches before continuing.</value>
+Bu sorunlara yol açabilir. Devam etmeden önce diğer uyumluluk yamalarını devre dışı bırakın.</value>
   </data>
   <data name="LoadOrderWarning" xml:space="preserve">
     <value>{0}
 
-Your current load order might cause issues.
+Mevcut yükleme sıranız sorunlara yol açabilir.
 
-Do you still want to continue?</value>
+Yine de devam etmek istiyor musunuz?</value>
   </data>
   <data name="CK3ModsNotEnabled" xml:space="preserve">
-    <value>The following CK3 mods required by the active playthrough are not enabled in your Paradox Launcher playset:
+    <value>Etkin oyun turu için gereken şu CK3 modları Paradox Launcher oyun setinizde etkin değil:
 
 {0}
 
-Do you still want to continue?</value>
+Yine de devam etmek istiyor musunuz?</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
-    <value>Starting a new battle will discard your progress from the current one in TW:Attila. Are you sure you want to continue?</value>
+    <value>Yeni bir savaş başlatmak, TW:Attila'daki mevcut savaştaki ilerlemenizi siler. Devam etmek istediğinizden emin misiniz?</value>
   </data>
   <data name="TotalWarRunning" xml:space="preserve">
-    <value>{0} is already running.
+    <value>{0} zaten çalışıyor.
 
-Do you want to restart it to ensure the latest battle data is loaded?
+En son savaş verilerinin yüklendiğinden emin olmak için yeniden başlatmak istiyor musunuz?
 
-• Yes: Restart {0}. (Recommended to retry the battle)
-• No: Continue with the current session. (If the CC launcher closed unexpectedly)
-• Cancel: Do nothing.</value>
+• Evet: {0} yeniden başlat. (Savaşı yeniden denemek için önerilir)
+• Hayır: Mevcut oturumla devam et. (CC başlatıcısı beklenmedik şekilde kapandıysa)
+• İptal: Hiçbir şey yapma.</value>
   </data>
   <data name="TWProcessName" xml:space="preserve">
     <value>Total War: {0}</value>
@@ -177,321 +175,318 @@ Do you want to restart it to ensure the latest battle data is loaded?
     <value>Rome 2</value>
   </data>
   <data name="UnitMapperValidationFailed" xml:space="preserve">
-    <value>The selected unit mapper has validation errors and cannot be used.
-Please fix the following issues or select a different playthrough:</value>
+    <value>Seçilen birim eşleyici doğrulama hataları içeriyor ve kullanılamaz.
+Şu sorunları düzeltin veya başka bir oyun turu seçin:</value>
   </data>
   <data name="PlaythroughValidationFailed" xml:space="preserve">
-    <value>Your active playthrough '{0}' is no longer valid after the Unit Mapper update and has been disabled.
-Please resolve the following issues and then re-enable it in the Mod Settings:</value>
+    <value>Etkin oyun turunuz '{0}', birim eşleyici güncellemesinden sonra artık geçerli değil ve devre dışı bırakıldı.
+Şu sorunları çözün, ardından Mod Ayarları'ndan yeniden etkinleştirin:</value>
   </data>
   <data name="RevalidationSuccessful" xml:space="preserve">
-    <value>Your active playthrough '{0}' was successfully re-validated against the new Unit Mapper files.</value>
+    <value>Etkin oyun turunuz '{0}', yeni birim eşleyici dosyalarına karşı başarıyla yeniden doğrulandı.</value>
   </data>
   <data name="UnitMappersUpdated" xml:space="preserve">
-    <value>The Unit Mappers have been updated to {0}.
+    <value>Birim eşleyiciler {0} sürümüne güncellendi.
 
-The application will now re-validate your currently selected playthrough ('{1}') to ensure compatibility.</value>
+Uygulama, uyumluluğu sağlamak için şu anda seçili olan oyun turunuzu ('{1}') yeniden doğrulayacak.</value>
   </data>
   <data name="FileAccessError" xml:space="preserve">
-    <value>Could not clear temporary battle files. Another process may be locking them. Please restart the application.
+    <value>Geçici savaş dosyaları temizlenemedi. Başka bir işlem bunları kilitlemiş olabilir. Uygulamayı yeniden başlatın.
 
-Error: {0}</value>
+Hata: {0}</value>
   </data>
   <data name="PathError" xml:space="preserve">
-    <value>Couldn't find '{0}'. Change the {1} path.</value>
+    <value>'{0}' bulunamadı. {1} yolunu değiştirin.</value>
   </data>
   <data name="ShortcutMissing" xml:space="preserve">
-    <value>The required launcher shortcut was not found at '{0}'.
+    <value>Gerekli başlatıcı kısayolu '{0}' konumunda bulunamadı.
 {1}</value>
   </data>
   <data name="ShortcutMissingLinux" xml:space="preserve">
-    <value>Please run the Linux Setup wizard from the Mod Settings screen to generate it.</value>
+    <value>Oluşturmak için Mod Ayarları ekranından Linux Kurulum sihirbazını çalıştırın.</value>
   </data>
   <data name="ShortcutMissingWindows" xml:space="preserve">
-    <value>Please restart the process. The application should create it automatically.</value>
+    <value>İşlemi yeniden başlatın. Uygulama onu otomatik olarak oluşturmalıdır.</value>
   </data>
   <data name="SaveFileNotFound" xml:space="preserve">
-    <value>No CK3 save file found in the save games directory.</value>
+    <value>Kayıtlı oyunlar dizininde CK3 kayıt dosyası bulunamadı.</value>
   </data>
   <data name="SaveFileTimeout" xml:space="preserve">
-    <value>Timed out waiting for CK3 to finish writing the save file. The file may be locked or corrupted.</value>
+    <value>CK3'ün kayıt dosyasını yazmayı bitirmesi beklenirken zaman aşımı oluştu. Dosya kilitli veya bozuk olabilir.</value>
   </data>
   <data name="InvalidSaveFile" xml:space="preserve">
-    <value>Error reading the save file: The file is not a valid save or is corrupted.
+    <value>Kayıt dosyası okuma hatası: dosya geçerli bir kayıt değil veya bozuk.
 
-This often happens with Ironman or Cloud saves, which are not supported.
+Bu durum genellikle desteklenmeyen Ironman veya bulut kayıtlarında olur.
 
-Troubleshooting:
-1. Disable Ironman mode.
-2. Use local saves instead of Steam Cloud.
-3. Ensure the game has fully saved before a battle starts.
-4. Verify game files in Steam.</value>
+Sorun giderme:
+1. Ironman modunu devre dışı bırakın.
+2. Steam Cloud yerine yerel kayıtları kullanın.
+3. Bir savaş başlamadan önce oyunun tamamen kaydettiğinden emin olun.
+4. Steam'de oyun dosyalarını doğrulayın.</value>
   </data>
   <data name="ArmyDataError" xml:space="preserve">
-    <value>Error reading the battle armies.
+    <value>Savaş orduları okunurken hata oluştu.
 
-Possible causes:
-❌ Playing in Ironman mode
-❌ Using Steam Cloud saves
-❌ Playing in debug mode
-❌ Save file using old format
-❌ Unsupported CK3 mods
-❌ Crusader Conflicts CK3 mod is not at the bottom of your playset
+Olası nedenler:
+❌ Ironman modunda oynanıyor
+❌ Steam Cloud kayıtları kullanılıyor
+❌ Hata ayıklama modunda oynanıyor
+❌ Kayıt dosyası eski biçimde
+❌ Desteklenmeyen CK3 modları
+❌ Crusader Conflicts CK3 modu oyun setinizin sonunda değil
 
-Troubleshooting:
-1. Disable Ironman mode
-2. Use local saves instead of Steam Cloud
-3. Start a new non-debug game
-4. Verify game files in Steam
-5. Try a different save file
-6. Place Crusader Conflicts at the bottom of your playset</value>
+Sorun giderme:
+1. Ironman modunu devre dışı bırakın
+2. Steam Cloud yerine yerel kayıtları kullanın
+3. Hata ayıklama modu olmadan yeni bir oyun başlatın
+4. Steam'de oyun dosyalarını doğrulayın
+5. Farklı bir kayıt dosyası deneyin
+6. Crusader Conflicts'u oyun setinizin sonuna yerleştirin</value>
   </data>
   <data name="ContinueBattleError" xml:space="preserve">
-    <value>Could not continue the battle. {0}</value>
+    <value>Savaşa devam edilemedi. {0}</value>
   </data>
   <data name="BattleContextMissing" xml:space="preserve">
-    <value>Could not find saved battle information (log snippet). The tools cannot be used until a battle has been started and saved.</value>
+    <value>Kaydedilen savaş bilgileri (günlük parçası) bulunamadı. Bir savaş başlatılıp kaydedilene kadar araçlar kullanılamaz.</value>
   </data>
   <data name="BattleNotFound" xml:space="preserve">
-    <value>Battle Not Found</value>
+    <value>Savaş Bulunamadı</value>
   </data>
   <data name="SelectTool" xml:space="preserve">
-    <value>Select a tool to fix the battle...</value>
+    <value>Savaşı düzeltmek için bir araç seçin...</value>
   </data>
   <data name="SettingsSaved" xml:space="preserve">
-    <value>Battle settings saved. Click 'Continue Battle' to apply them.</value>
+    <value>Savaş ayarları kaydedildi. Uygulamak için 'Savaşa Devam Et' seçeneğine tıklayın.</value>
   </data>
   <data name="DefaultZonesRestored" xml:space="preserve">
-    <value>Default deployment zones have been restored and saved.</value>
+    <value>Varsayılan konuşlanma bölgeleri geri yüklendi ve kaydedildi.</value>
   </data>
   <data name="DeploymentZonesSaved" xml:space="preserve">
-    <value>Deployment zones have been saved. They will be applied when you click 'Continue Battle'.</value>
+    <value>Konuşlanma bölgeleri kaydedildi. 'Savaşa Devam Et' seçeneğine tıkladığınızda uygulanacaklar.</value>
   </data>
   <data name="AutoFixerError" xml:space="preserve">
-    <value>An unexpected error occurred: {0}</value>
+    <value>Beklenmeyen bir hata oluştu: {0}</value>
   </data>
   <data name="ArmyDataReadError" xml:space="preserve">
-    <value>Could not read army data. Ensure a battle is properly saved and ready to continue.</value>
+    <value>Ordu verileri okunamadı. Bir savaşın düzgün şekilde kaydedildiğinden ve devam etmeye hazır olduğundan emin olun.</value>
   </data>
   <data name="UnitNamesLoadError" xml:space="preserve">
-    <value>Could not load unit names required for the manual replacer. The process cannot continue.</value>
+    <value>Manuel değiştirme için gereken birim adları yüklenemedi. İşlem devam edemez.</value>
   </data>
   <data name="AvailableUnitsLoadError" xml:space="preserve">
-    <value>Could not load the list of available units. The process cannot continue.</value>
+    <value>Kullanılabilir birimlerin listesi yüklenemedi. İşlem devam edemez.</value>
   </data>
   <data name="MapperLoadError" xml:space="preserve">
-    <value>Could not load the unit mapper for the selected playthrough '{0}'. It might not be compatible with the current game year.</value>
+    <value>Seçilen '{0}' oyun turu için birim eşleyici yüklenemedi. Geçerli oyun yılıyla uyumlu olmayabilir.</value>
   </data>
   <data name="NoPlaythroughSelected" xml:space="preserve">
-    <value>No playthrough is selected. The tool cannot run without knowing which unit mapper to use.</value>
+    <value>Hiçbir oyun turu seçilmedi. Hangi birim eşleyicinin kullanılacağı bilinmeden araç çalıştırılamaz.</value>
   </data>
   <data name="CK3MustBeClosed" xml:space="preserve">
-    <value>Crusader Kings III must be closed to perform this update.</value>
+    <value>Bu güncellemeyi gerçekleştirmek için Crusader Kings III kapatılmalıdır.</value>
   </data>
   <data name="CloseCK3Prompt" xml:space="preserve">
-    <value>Crusader Kings III is currently running. It must be closed to update the mods.
+    <value>Crusader Kings III şu anda çalışıyor. Modları güncellemek için kapatılmalıdır.
 
-Do you want to close it now?</value>
+Şimdi kapatmak istiyor musunuz?</value>
   </data>
   <data name="ModUpdateCancelled" xml:space="preserve">
-    <value>Mod update cancelled because Crusader Kings III was not closed.</value>
+    <value>Crusader Kings III kapatılmadığı için mod güncellemesi iptal edildi.</value>
   </data>
   <data name="ModUpdateFailed" xml:space="preserve">
-    <value>Failed to update the mod '{0}'.
+    <value>'{0}' modu güncellenemedi.
 
-Please ensure you have the correct permissions for the CK3 mod directory and that no other programs (like antivirus) are blocking access.
+CK3 mod dizini için doğru izinlere sahip olduğunuzdan ve başka bir programın (antivirüs gibi) erişimi engellemediğinden emin olun.
 
-Error: {1}</value>
+Hata: {1}</value>
   </data>
   <data name="ModsUpdated" xml:space="preserve">
-    <value>The selected CK3 mods have been successfully updated.</value>
+    <value>Seçilen CK3 modları başarıyla güncellendi.</value>
   </data>
   <data name="UpdateComplete" xml:space="preserve">
-    <value>Update Complete</value>
+    <value>Güncelleme Tamamlandı</value>
   </data>
   <data name="CK3ModUpdatesSkipped" xml:space="preserve">
-    <value>All available mod updates have been skipped because you have the Steam Workshop versions installed:
+    <value>Steam Workshop sürümleri yüklü olduğu için mevcut tüm mod güncellemeleri atlandı:
 
 {0}
 
-No local mod updates will be performed.</value>
+Yerel mod güncellemesi yapılmayacak.</value>
   </data>
   <data name="CK3ModUpdatesAvailable" xml:space="preserve">
-    <value>Updates are available for your Crusader Kings III mods managed by this app.
+    <value>Bu uygulama tarafından yönetilen Crusader Kings III modlarınız için güncellemeler mevcut.
 
-The following mods will be updated:
+Şu modlar güncellenecek:
 {0}
 
-Mods will be updated in the following directory:
+Modlar şu dizinde güncellenecek:
 {1}
 
 {2}
 
-Crusader Kings III must be closed to perform this update.
+Bu güncellemeyi gerçekleştirmek için Crusader Kings III kapatılmalıdır.
 
-Do you want to update these mods now?</value>
+Bu modları şimdi güncellemek istiyor musunuz?</value>
   </data>
   <data name="CK3ModUpdatesSkippedSimple" xml:space="preserve">
-    <value>The following mods will NOT be updated because you have the Steam Workshop version installed:
+    <value>Steam Workshop sürümü yüklü olduğu için şu modlar güncellenmeyecek:
 {0}</value>
   </data>
   <data name="AppUpdateAvailable" xml:space="preserve">
-    <value>A new version of Crusader Conflicts has been installed. See the release notes online for details.</value>
+    <value>Crusader Conflicts'un yeni bir sürümü yüklendi. Ayrıntılar için çevrimiçi sürüm notlarına bakın.</value>
   </data>
   <data name="MappersUpdateAvailable" xml:space="preserve">
-    <value>A new version of the Unit Mappers has been installed. See the release notes online for details.</value>
+    <value>Birim eşleyicilerin yeni bir sürümü yüklendi. Ayrıntılar için çevrimiçi sürüm notlarına bakın.</value>
   </data>
   <data name="LatestUpdates" xml:space="preserve">
-    <value>Crusader Conflicts: Latest Updates</value>
+    <value>Crusader Conflicts: En Son Güncellemeler</value>
   </data>
   <data name="ViewAppReleaseNotes" xml:space="preserve">
-    <value>View App Release Notes</value>
+    <value>Uygulama Sürüm Notlarını Görüntüle</value>
   </data>
   <data name="ViewMappersReleaseNotes" xml:space="preserve">
-    <value>View Mappers Release Notes</value>
+    <value>Eşleyici Sürüm Notlarını Görüntüle</value>
   </data>
   <data name="PlaythroughChangedDuringBattle" xml:space="preserve">
-    <value>The active playthrough was changed while a battle was in progress. The previous battle has been discarded to prevent conflicts.</value>
+    <value>Savaş devam ederken etkin oyun turu değiştirildi. Çakışmaları önlemek için önceki savaş iptal edildi.</value>
   </data>
   <data name="BattleDiscarded" xml:space="preserve">
-    <value>Battle Discarded</value>
+    <value>Savaş iptal edildi</value>
   </data>
   <data name="WoundChanceValidation" xml:space="preserve">
-    <value>Wound chance percentages must total 100% for both Commanders and Knights.
+    <value>Yaralanma şansı yüzdeleri hem Komutanlar hem de Şövalyeler için toplam %100 olmalıdır.
 
-Commander Total: {0}%
-Knight Total: {1}%
+Komutan toplamı: {0}%
+Şövalye toplamı: {1}%
 
-Please adjust the values in the 'Cmdr/Knights' tab.</value>
+Değerleri 'Kum./Şövalyeler' sekmesinde ayarlayın.</value>
   </data>
   <data name="ConfigurationError" xml:space="preserve">
-    <value>Crusader Conflicts: Configuration Error</value>
+    <value>Crusader Conflicts: Yapılandırma Hatası</value>
   </data>
   <data name="DataError" xml:space="preserve">
-    <value>Crusader Conflicts: Data Error</value>
+    <value>Crusader Conflicts: Veri Hatası</value>
   </data>
   <data name="FileError" xml:space="preserve">
-    <value>Crusader Conflicts: File Error</value>
+    <value>Crusader Conflicts: Dosya Hatası</value>
   </data>
   <data name="SaveError" xml:space="preserve">
-    <value>Crusader Conflicts: Save Error</value>
+    <value>Crusader Conflicts: Kayıt Hatası</value>
   </data>
   <data name="CriticalError" xml:space="preserve">
-    <value>Crusader Conflicts: Critical Error</value>
+    <value>Crusader Conflicts: Kritik Hata</value>
   </data>
   <data name="UIError" xml:space="preserve">
-    <value>Crusader Conflicts: UI Error</value>
+    <value>Crusader Conflicts: Arayüz Hatası</value>
   </data>
   <data name="InvalidSaveFileTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Invalid Save File</value>
+    <value>Crusader Conflicts: Geçersiz Kayıt Dosyası</value>
   </data>
   <data name="ArmyDataErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Army Data Error</value>
+    <value>Crusader Conflicts: Ordu Verisi Hatası</value>
   </data>
   <data name="ContinueBattleErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Continue Battle Error</value>
+    <value>Crusader Conflicts: Savaşa Devam Hatası</value>
   </data>
   <data name="ModUpdateFailedTitle" xml:space="preserve">
-    <value>Mod Update Failed</value>
+    <value>Mod Güncellemesi Başarısız</value>
   </data>
   <data name="IncompatibleModVersionTitle" xml:space="preserve">
-    <value>Incompatible Mod Version Detected</value>
+    <value>Uyumsuz Mod Sürümü Algılandı</value>
   </data>
   <data name="ModNotEnabledTitle" xml:space="preserve">
-    <value>Crusader Conflicts Mod Not Enabled</value>
+    <value>Crusader Conflicts Modu Etkin Değil</value>
   </data>
   <data name="CompatibilityPatchNotEnabledTitle" xml:space="preserve">
-    <value>Compatibility Patch Not Enabled</value>
+    <value>Uyumluluk Yamasi Etkin Değil</value>
   </data>
   <data name="IncorrectCompatPatchTitle" xml:space="preserve">
-    <value>Incorrect Compatibility Patch Enabled</value>
+    <value>Yanlış Uyumluluk Yamasi Etkin</value>
   </data>
   <data name="ModLoadOrderWarningTitle" xml:space="preserve">
-    <value>Mod Load Order Warning</value>
+    <value>Mod Yükleme Sırası Uyarısı</value>
   </data>
   <data name="CK3ModsNotEnabledTitle" xml:space="preserve">
-    <value>CK3 Mods Not Enabled</value>
+    <value>CK3 Modları Etkin Değil</value>
   </data>
   <data name="PathErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Path Error</value>
+    <value>Crusader Conflicts: Yol Hatası</value>
   </data>
   <data name="ShortcutMissingTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Shortcut Missing</value>
+    <value>Crusader Conflicts: Kısayol Eksik</value>
   </data>
   <data name="UnitMapperValidationFailedTitle" xml:space="preserve">
-    <value>Unit Mapper Validation Failed</value>
+    <value>Birim Eşleyici Doğrulaması Başarısız</value>
   </data>
   <data name="PlaythroughValidationFailedTitle" xml:space="preserve">
-    <value>Playthrough Validation Failed</value>
+    <value>Oyun Turu Doğrulaması Başarısız</value>
   </data>
   <data name="UnitMappersUpdatedTitle" xml:space="preserve">
-    <value>Unit Mappers Updated</value>
+    <value>Birim Eşleyicileri Güncellendi</value>
   </data>
   <data name="FileLockErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: File Lock Error</value>
+    <value>Crusader Conflicts: Dosya Kilidi Hatası</value>
   </data>
   <data name="UpdateCancelledTitle" xml:space="preserve">
-    <value>Update Cancelled</value>
+    <value>Güncelleme İptal Edildi</value>
   </data>
   <data name="CK3ModUpdatesSkippedTitle" xml:space="preserve">
-    <value>CK3 Mod Updates Skipped</value>
+    <value>CK3 Mod Güncellemeleri Atlandı</value>
   </data>
   <data name="CK3ModUpdatesAvailableTitle" xml:space="preserve">
-    <value>CK3 Mod Updates Available</value>
-  </data>
-  <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
+    <value>CK3 Mod Güncellemeleri Mevcut</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
+    <value>İptal</value>
   </data>
   <data name="Yes" xml:space="preserve">
-    <value>Yes</value>
+    <value>Evet</value>
   </data>
   <data name="No" xml:space="preserve">
-    <value>No</value>
+    <value>Hayır</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="Warning" xml:space="preserve">
-    <value>Warning</value>
+    <value>Uyarı</value>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>Error</value>
+    <value>Hata</value>
   </data>
   <data name="Information" xml:space="preserve">
-    <value>Information</value>
+    <value>Bilgi</value>
   </data>
   <data name="Question" xml:space="preserve">
-    <value>Question</value>
+    <value>Soru</value>
   </data>
   <data name="AnyYear" xml:space="preserve">
-    <value>Any Year</value>
+    <value>Herhangi bir yıl</value>
   </data>
   <data name="SiegeBattle" xml:space="preserve">
-    <value>Siege Battle</value>
+    <value>Kuşatma Savaşı</value>
   </data>
   <data name="RiverStraitBattle" xml:space="preserve">
-    <value>River/Strait Battle</value>
+    <value>Nehir/Boğaz Savaşı</value>
   </data>
   <data name="CoastalBattle" xml:space="preserve">
-    <value>Coastal Battle</value>
+    <value>Kıyı Savaşı</value>
   </data>
   <data name="FieldBattle" xml:space="preserve">
-    <value>Field Battle</value>
+    <value>Meydan Savaşı</value>
   </data>
   <data name="UnknownProvince" xml:space="preserve">
-    <value>Unknown</value>
+    <value>Bilinmiyor</value>
   </data>
   <data name="Enabled" xml:space="preserve">
-    <value>Enabled</value>
+    <value>Etkin</value>
   </data>
   <data name="Disabled" xml:space="preserve">
-    <value>Disabled</value>
+    <value>Devre Dışı</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Özel</value>
   </data>
   <data name="CK3" xml:space="preserve">
     <value>CK3</value>
@@ -506,13 +501,13 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
     <value>A Game of Thrones (AGOT)</value>
   </data>
   <data name="BookmarksPlus" xml:space="preserve">
-    <value>Bookmarks+ (pre-768)</value>
+    <value>Bookmarks+ (768 öncesi)</value>
   </data>
   <data name="Medieval" xml:space="preserve">
-    <value>Medieval</value>
+    <value>Orta Çağ</value>
   </data>
   <data name="LateAntiquity" xml:space="preserve">
-    <value>Late Antiquity</value>
+    <value>Geç Antik Çağ</value>
   </data>
   <data name="Lotr" xml:space="preserve">
     <value>LOTR</value>
@@ -524,168 +519,1344 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
     <value>Rome 2</value>
   </data>
   <data name="Active" xml:space="preserve">
-    <value>Active</value>
+    <value>Etkin</value>
   </data>
   <data name="Image" xml:space="preserve">
-    <value>Image</value>
+    <value>Görsel</value>
   </data>
   <data name="ModName" xml:space="preserve">
-    <value>Mod Name</value>
+    <value>Mod Adı</value>
   </data>
   <data name="Status" xml:space="preserve">
-    <value>Status</value>
+    <value>Durum</value>
   </data>
   <data name="CloseCK3" xml:space="preserve">
-    <value>Close CK3</value>
+    <value>CK3'yı Kapat</value>
   </data>
   <data name="CloseAttila" xml:space="preserve">
-    <value>Close Attila</value>
+    <value>Attila'yı Kapat</value>
   </data>
   <data name="CloseTotalWarGame" xml:space="preserve">
-    <value>Close Total War Game After Battle</value>
+    <value>Savaştan Sonra Total War Oyununu Kapat</value>
   </data>
   <data name="FullArmies" xml:space="preserve">
-    <value>Full Armies</value>
+    <value>Tam Ordular</value>
   </data>
   <data name="TimeLimit" xml:space="preserve">
-    <value>Time Limit</value>
+    <value>Zaman Sınırı</value>
   </data>
   <data name="BattleMapsSize" xml:space="preserve">
-    <value>Battle Maps Size</value>
+    <value>Savaş Haritaları Boyutu</value>
   </data>
   <data name="DefensiveDeployables" xml:space="preserve">
-    <value>Defensive Deployables</value>
+    <value>Savunma Yapıları</value>
   </data>
   <data name="UnitCards" xml:space="preserve">
-    <value>Unit Cards</value>
+    <value>Birim Kartları</value>
   </data>
   <data name="SeparateArmies" xml:space="preserve">
-    <value>Separate Armies</value>
+    <value>Ayrı Ordular</value>
   </data>
   <data name="SiegeEnginesInFieldBattles" xml:space="preserve">
-    <value>Siege Engines in Field Battles</value>
+    <value>Meydan Savaşlarında Kuşatma Silahları</value>
   </data>
   <data name="ShowPostBattleReport" xml:space="preserve">
-    <value>Show Post Battle Report</value>
+    <value>Savaş Sonrası Raporu Göster</value>
   </data>
   <data name="SendAnonymousTelemetry" xml:space="preserve">
-    <value>Send Anonymous Telemetry</value>
+    <value>Anonim Telemetri Gönder</value>
   </data>
   <data name="OptInPreReleases" xml:space="preserve">
-    <value>Opt In Pre-Releases</value>
+    <value>Ön Sürümlere Katıl</value>
   </data>
   <data name="HybridCulturePopup" xml:space="preserve">
-    <value>Hybrid Culture Popup</value>
+    <value>Hibrit Küme Açılır Penceresi</value>
   </data>
   <data name="LeviesMax" xml:space="preserve">
-    <value>Levies Max</value>
+    <value>Maks. Levdar</value>
   </data>
   <data name="RangedMax" xml:space="preserve">
-    <value>Ranged Max</value>
+    <value>Maks. Menzilli</value>
   </data>
   <data name="InfantryMax" xml:space="preserve">
-    <value>Infantry Max</value>
+    <value>Maks. Piyade</value>
   </data>
   <data name="CavalryMax" xml:space="preserve">
-    <value>Cavalry Max</value>
+    <value>Maks. Süvari</value>
   </data>
   <data name="BattleScale" xml:space="preserve">
-    <value>Battle Scale</value>
+    <value>Savaş Ölçeği</value>
   </data>
   <data name="AutoScaleUnits" xml:space="preserve">
-    <value>Auto Scale Units</value>
+    <value>Birimleri otomatik ölçekle</value>
   </data>
   <data name="LevyMinSize" xml:space="preserve">
-    <value>Levy Min Size</value>
+    <value>Levdar Min. Boyutu</value>
   </data>
   <data name="CombineKnights" xml:space="preserve">
-    <value>Combine Knights</value>
+    <value>Şövalyeleri Birleştir</value>
   </data>
   <data name="CommanderWoundedChance" xml:space="preserve">
-    <value>Commander Wounded Chance</value>
+    <value>Şans: Komutan yaralandı</value>
   </data>
   <data name="CommanderSeverelyInjuredChance" xml:space="preserve">
-    <value>Commander Severely Injured Chance</value>
+    <value>Şans: Komutan ağır yaralandı</value>
   </data>
   <data name="CommanderBrutallyMauledChance" xml:space="preserve">
-    <value>Commander Brutally Mauled Chance</value>
+    <value>Şans: Komutan ağır şekilde dövüldü</value>
   </data>
   <data name="CommanderMaimedChance" xml:space="preserve">
-    <value>Commander Maimed Chance</value>
+    <value>Şans: Komutan sakatlandı</value>
   </data>
   <data name="CommanderOneLeggedChance" xml:space="preserve">
-    <value>Commander One Legged Chance</value>
+    <value>Şans: Komutan bir bacağını kaybetti</value>
   </data>
   <data name="CommanderOneEyedChance" xml:space="preserve">
-    <value>Commander One Eyed Chance</value>
+    <value>Şans: Komutan bir gözünü kaybetti</value>
   </data>
   <data name="CommanderDisfiguredChance" xml:space="preserve">
-    <value>Commander Disfigured Chance</value>
+    <value>Şans: Komutan yüzü bozuldu</value>
   </data>
   <data name="CommanderSlainChance" xml:space="preserve">
-    <value>Commander Slain Chance</value>
+    <value>Şans: Komutan öldürüldü</value>
   </data>
   <data name="CommanderPrisonerChance" xml:space="preserve">
-    <value>Commander Prisoner Chance</value>
+    <value>Şans: Komutan esir düştü</value>
   </data>
   <data name="KnightWoundedChance" xml:space="preserve">
-    <value>Knight Wounded Chance</value>
+    <value>Şans: Şövalye yaralandı</value>
   </data>
   <data name="KnightSeverelyInjuredChance" xml:space="preserve">
-    <value>Knight Severely Injured Chance</value>
+    <value>Şans: Şövalye ağır yaralandı</value>
   </data>
   <data name="KnightBrutallyMauledChance" xml:space="preserve">
-    <value>Knight Brutally Mauled Chance</value>
+    <value>Şans: Şövalye ağır şekilde dövüldü</value>
   </data>
   <data name="KnightMaimedChance" xml:space="preserve">
-    <value>Knight Maimed Chance</value>
+    <value>Şans: Şövalye sakatlandı</value>
   </data>
   <data name="KnightOneLeggedChance" xml:space="preserve">
-    <value>Knight One Legged Chance</value>
+    <value>Şans: Şövalye bir bacağını kaybetti</value>
   </data>
   <data name="KnightOneEyedChance" xml:space="preserve">
-    <value>Knight One Eyed Chance</value>
+    <value>Şans: Şövalye bir gözünü kaybetti</value>
   </data>
   <data name="KnightDisfiguredChance" xml:space="preserve">
-    <value>Knight Disfigured Chance</value>
+    <value>Şans: Şövalye yüzü bozuldu</value>
   </data>
   <data name="KnightSlainChance" xml:space="preserve">
-    <value>Knight Slain Chance</value>
+    <value>Şans: Şövalye öldürüldü</value>
   </data>
   <data name="KnightPrisonerChance" xml:space="preserve">
-    <value>Knight Prisoner Chance</value>
+    <value>Şans: Şövalye esir düştü</value>
   </data>
   <data name="AllControlled" xml:space="preserve">
-    <value>All Controlled</value>
+    <value>Tümü kontrol edilebilir</value>
   </data>
   <data name="FriendlyOnly" xml:space="preserve">
-    <value>Friendly Only</value>
+    <value>Yalnızca Müttefikler</value>
   </data>
   <data name="AllSeparate" xml:space="preserve">
-    <value>All Separate</value>
+    <value>Tümü ayrı</value>
   </data>
   <data name="Dynamic" xml:space="preserve">
-    <value>Dynamic</value>
+    <value>Dinamik</value>
   </data>
   <data name="ModRequirements" xml:space="preserve">
-    <value>Mod Requirements</value>
+    <value>Mod Gereksinimleri</value>
   </data>
   <data name="Playthroughs" xml:space="preserve">
     <value>Playthroughs</value>
   </data>
   <data name="Selected" xml:space="preserve">
-    <value>Selected</value>
+    <value>Seçili</value>
   </data>
   <data name="CrusaderKings" xml:space="preserve">
     <value>Crusader Kings</value>
   </data>
   <data name="RequiresAttila" xml:space="preserve">
-    <value>This playthrough requires Total War: Attila. Set the Attila path in Mod Settings to enable it. (requires Total War: Attila)</value>
+    <value>Bu oyun turu Total War: Attila gerektirir. Etkinleştirmek için Mod Ayarları'nda Attila yolunu ayarlayın. (Total War: Attila gerekir)</value>
   </data>
   <data name="RequiresRome2" xml:space="preserve">
-    <value>This playthrough requires Total War: Rome 2. Set the Rome 2 path in Mod Settings to enable it. (requires Total War: Rome 2)</value>
+    <value>Bu oyun turu Total War: Rome 2 gerektirir. Etkinleştirmek için Mod Ayarları'nda Rome 2 yolunu ayarlayın. (Total War: Rome 2 gerekir)</value>
   </data>
   <data name="RequiresEitherGame" xml:space="preserve">
-    <value>This playthrough requires Total War: Attila or Total War: Rome 2. Set at least one game path in Mod Settings to enable it. (requires Total War: Attila or Rome 2)</value>
+    <value>Bu oyun turu Total War: Attila veya Total War: Rome 2 gerektirir. Etkinleştirmek için Mod Ayarları'nda en az bir oyun yolu ayarlayın. (Total War: Attila veya Rome 2 gerekir)</value>
+  </data>
+  <data name="TooltipExecuteButton" xml:space="preserve">
+    <value>Crusader Kings 3'ü başlatarak bir Crusader Conflicts kampanyası başlatın veya devam ettirin.</value>
+  </data>
+  <data name="TooltipContinueBattle" xml:space="preserve">
+    <value>Crusader Kings 3'ü yeniden yüklemeden mevcut Total War: Attila savaşını yeniden başlatın. Savaş çöktüyse veya tekrar denemek istiyorsanız bunu kullanın.</value>
+  </data>
+  <data name="TooltipSettings" xml:space="preserve">
+    <value>Oyun yollarını, savaş seçeneklerini ve birim eşleyicileri yapılandırın.</value>
+  </data>
+  <data name="TooltipWebsite" xml:space="preserve">
+    <value>Haberler ve güncellemeler için resmi Crusader Conflicts web sitesini ziyaret edin.</value>
+  </data>
+  <data name="TooltipSteam" xml:space="preserve">
+    <value>Crusader Conflicts modunu Steam Workshop'ta görüntüleyin.</value>
+  </data>
+  <data name="TooltipViewLogs" xml:space="preserve">
+    <value>debug.log dosyasını bulmak için tıklayın. Sorun giderme yardımı için lütfen bu dosyayı Discord'umuzda paylaşın.</value>
+  </data>
+  <data name="TooltipDiscord" xml:space="preserve">
+    <value>Yardım ve güncellemeler için Discord topluluğumuza katılın.</value>
+  </data>
+  <data name="TooltipAppVersion" xml:space="preserve">
+    <value>Crusader Conflicts uygulama sürümü.</value>
+  </data>
+  <data name="TooltipMappersVersion" xml:space="preserve">
+    <value>Yüklü birim eşleyicilerinin sürümü.</value>
+  </data>
+  <data name="TooltipLanguage" xml:space="preserve">
+    <value>Dil seçin</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="AppTitleWaitingBattle" xml:space="preserve">
+    <value>Crusader Conflicts (CK3 savaşı bekleniyor...)</value>
+  </data>
+  <data name="AppTitleReadingBattle" xml:space="preserve">
+    <value>Crusader Conflicts (CK3 savaş verileri okunuyor...)</value>
+  </data>
+  <data name="CustomMapperNotSelected" xml:space="preserve">
+    <value>'Özel' oyun turu etkin, ancak Mod Ayarları'ndaki açılır listeden özel bir birim eşleyici seçilmedi.</value>
+  </data>
+  <data name="CustomMapperNotSelectedTitle" xml:space="preserve">
+    <value>Özel Eşleyici Seçilmedi</value>
+  </data>
+  <data name="UnexpectedErrorClearingLogs" xml:space="preserve">
+    <value>Günlük dosyaları temizlenirken beklenmeyen bir hata oluştu!</value>
+  </data>
+  <data name="ErrorCreatingShortcut" xml:space="preserve">
+    <value>Attila kısayolu oluşturulurken hata oluştu!</value>
+  </data>
+  <data name="ConfirmStartCK3Title" xml:space="preserve">
+    <value>CK3 Başlatmayı Onayla</value>
+  </data>
+  <data name="PreparingBattle" xml:space="preserve">
+    <value>{0} savaşı hazırlanıyor...</value>
+  </data>
+  <data name="CloseCK3Title" xml:space="preserve">
+    <value>Crusader Kings III kapatılsın mı?</value>
+  </data>
+  <data name="ModUpdateFailedDetail" xml:space="preserve">
+    <value>'{0}' modu güncellenemedi.
+
+CK3 mod dizini için doğru izinlere sahip olduğunuzdan ve başka bir programın (antivirüs gibi) erişimi engellemediğinden emin olun.
+
+Hata: {1}</value>
+  </data>
+  <data name="SettingsSavedTitle" xml:space="preserve">
+    <value>Ayarlar kaydedildi</value>
+  </data>
+  <data name="TotalWarRunningTitle" xml:space="preserve">
+    <value>{0} çalışıyor</value>
+  </data>
+  <data name="DirectoryCreationError" xml:space="preserve">
+    <value>Gerekli uygulama dizinleri oluşturulamadı. Lütfen izinleri kontrol edin.
+
+Hata: {0}</value>
+  </data>
+  <data name="DirectoryErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Dizin Hatası</value>
+  </data>
+  <data name="UnitMapperVersionFileError" xml:space="preserve">
+    <value>Eşleyici sürüm dosyasına erişim hatası. Lütfen uygulamanın ayarlar klasörüne yazma izinleri olduğundan emin olun.
+
+Hata: {0}</value>
+  </data>
+  <data name="FileAccessErrorTitle" xml:space="preserve">
+    <value>Dosya Erişim Hatası</value>
+  </data>
+  <data name="UnexpectedErrorCheckingUpdates" xml:space="preserve">
+    <value>Eşleyici güncellemeleri kontrol edilirken beklenmeyen bir hata oluştu: {0}</value>
+  </data>
+  <data name="RevalidationSuccessfulTitle" xml:space="preserve">
+    <value>Yeniden Doğrulama Başarılı</value>
+  </data>
+  <data name="IncorrectCompatPatchSpecific" xml:space="preserve">
+    <value>'{0}' oyun turu seçili, ancak '{1}' için uyumluluk yaması Paradox Launcher oyun setinizde etkin.
+
+Bu sorunlara neden olabilir. Devam etmeden önce '{1}' yamasını devre dışı bırakın.</value>
+  </data>
+  <data name="ErrorReadingBattleData" xml:space="preserve">
+    <value>TW:Attila savaş verileri okunurken hata oluştu: {0}</value>
+  </data>
+  <data name="ErrorReadingSaveFile" xml:space="preserve">
+    <value>Kayıt dosyası okunurken hata oluştu: {0}</value>
+  </data>
+  <data name="SaveFileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Kayıt Dosyası Hatası</value>
+  </data>
+  <data name="ArmyDataLoadFailed" xml:space="preserve">
+    <value>Ordu verileri yüklenemedi.
+
+Hata: {0}</value>
+  </data>
+  <data name="UnitReplacerLaunchError" xml:space="preserve">
+    <value>Birim Değiştirici başlatılırken beklenmeyen bir hata oluştu: {0}</value>
+  </data>
+  <data name="BattleDiscardedDetail" xml:space="preserve">
+    <value>Çakışmaları önlemek için önceki savaş iptal edildi.</value>
+  </data>
+  <data name="BattleDiscardedTitle" xml:space="preserve">
+    <value>Savaş İptal Edildi</value>
+  </data>
+  <data name="NoPlaythroughSelectedTitle" xml:space="preserve">
+    <value>Oyun Turu Seçilmedi</value>
+  </data>
+  <data name="LinuxSetupPrompt" xml:space="preserve">
+    <value>Linux üzerinde çalışıyor gibi görünüyorsunuz. Oyunu Proton için yapılandırmak üzere Linux Kurulum Sihirbazı'nı çalıştırmak ister misiniz?</value>
+  </data>
+  <data name="LinuxEnvironmentDetected" xml:space="preserve">
+    <value>Linux Ortamı Algılandı</value>
+  </data>
+  <data name="SelectLanguage" xml:space="preserve">
+    <value>Dil seçin</value>
+  </data>
+  <data name="MappersVersionUnknown" xml:space="preserve">
+    <value>(eşleyici sürümü bilinmiyor)</value>
+  </data>
+  <data name="ErrorSearchingBattle" xml:space="preserve">
+    <value>Savaş aranırken hata oluştu.</value>
+  </data>
+  <data name="LoadingBattleTools" xml:space="preserve">
+    <value>Savaş Araçları yükleniyor...</value>
+  </data>
+  <data name="BattleSettingsSaved" xml:space="preserve">
+    <value>Savaş ayarları kaydedildi. Uygulamak için 'Savaşa Devam Et'e tıklayın.</value>
+  </data>
+  <data name="AutoFixerContextMissing" xml:space="preserve">
+    <value>Kaydedilen savaş bilgileri (günlük parçası) bulunamadı. AutoFixer bunlar olmadan çalışamaz.</value>
+  </data>
+  <data name="AutoFixerNoPlaythrough" xml:space="preserve">
+    <value>Oyun turu seçilmedi. AutoFixer, hangi birim eşleyicinin kullanılacağını bilmeden çalışamaz.</value>
+  </data>
+  <data name="AutoFixerArmyReadError" xml:space="preserve">
+    <value>Ordu verileri okunamadı. Bir savaşın düzgün şekilde kaydedildiğinden ve devam etmeye hazır olduğundan emin olun.</value>
+  </data>
+  <data name="ToolContextMissing" xml:space="preserve">
+    <value>Kaydedilen savaş bilgileri (günlük parçası) bulunamadı. Araç bunlar olmadan çalışamaz.</value>
+  </data>
+  <data name="ToolNoPlaythrough" xml:space="preserve">
+    <value>Oyun turu seçilmedi. Araç, hangi birim eşleyicinin kullanılacağını bilmeden çalışamaz.</value>
+  </data>
+  <data name="ToolArmyReadError" xml:space="preserve">
+    <value>Ordu verileri okunamadı.</value>
+  </data>
+  <data name="LogFolderNotFound" xml:space="preserve">
+    <value>Günlük klasörü bulunamadı! Lütfen bunu geliştiricilere bildirin.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Hata</value>
+  </data>
+  <data name="WarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Uyarı</value>
+  </data>
+  <data name="InformationTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Bilgi</value>
+  </data>
+  <data name="QuestionTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Soru</value>
+  </data>
+  <data name="DataErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Veri Hatası</value>
+  </data>
+  <data name="FileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Dosya Hatası</value>
+  </data>
+  <data name="CriticalErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Kritik Hata</value>
+  </data>
+  <data name="SaveErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Kayıt Hatası</value>
+  </data>
+  <data name="UIErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Arayüz Hatası</value>
+  </data>
+  <data name="ConfigurationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Yapılandırma Hatası</value>
+  </data>
+  <data name="BattleContextFileMissing" xml:space="preserve">
+    <value>Savaş bağlam dosyası eksik.</value>
+  </data>
+  <data name="LogLocationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Günlük Konumu Hatası</value>
+  </data>
+  <data name="AppTitlePreparingBattle" xml:space="preserve">
+    <value>Crusader Conflicts ({0} savaşı hazırlanıyor...)</value>
+  </data>
+  <data name="DefaultOptionsFileInvalid" xml:space="preserve">
+    <value>Varsayılan Options.xml dosyası da geçersiz. Uygulama şimdi kapatılacak.</value>
+  </data>
+  <data name="ErrorReadingGameOptions" xml:space="preserve">
+    <value>Oyun seçenekleri okunurken hata oluştu. Modu yeniden başlatın ve tekrar deneyin</value>
+  </data>
+  <data name="ErrorCreatingDefaultOptions" xml:space="preserve">
+    <value>Varsayılan seçenekler dosyası oluşturulurken hata oluştu. Uygulama düzgün çalışmayabilir.</value>
+  </data>
+  <data name="ErrorCreatingDefaultPaths" xml:space="preserve">
+    <value>Varsayılan yollar dosyası oluşturulurken hata oluştu. Uygulama düzgün çalışmayabilir.</value>
+  </data>
+  <data name="ErrorSettingOptionsUI" xml:space="preserve">
+    <value>Seçenekler arayüzü ayarlanırken hata oluştu. Bazı seçenekler doğru görüntülenmeyebilir.</value>
+  </data>
+  <data name="OptionsValidationWarning" xml:space="preserve">
+    <value>Uyarı: Seçenekler dosyası kaydedildikten sonra doğrulamayı geçemedi. Bozulmuş olabilir.</value>
+  </data>
+  <data name="ErrorSavingOptions" xml:space="preserve">
+    <value>Oyun seçenekleri kaydedilirken hata oluştu. Değişiklikler kaydedilmeyebilir.</value>
+  </data>
+  <data name="Rome2Path" xml:space="preserve">
+    <value>Rome 2 Yolu</value>
+  </data>
+  <data name="AttilaPath" xml:space="preserve">
+    <value>Attila Yolu</value>
+  </data>
+  <data name="CK3Path" xml:space="preserve">
+    <value>Crusader Kings 3 Yolu</value>
+  </data>
+  <data name="TooltipCollapseModManager" xml:space="preserve">
+    <value>Mod Yöneticisi'ni daraltmak için tıklayın. Bu bölüm isteğe bağlı modları gösterir.</value>
+  </data>
+  <data name="TooltipExpandModManager" xml:space="preserve">
+    <value>Mod Yöneticisi'ni genişletmek için tıklayın. Bu bölüm isteğe bağlı modları gösterir.</value>
+  </data>
+  <data name="TooltipLinuxSetup" xml:space="preserve">
+    <value>Oyunu Linux/Proton için yapılandırmak üzere kurulum sihirbazını çalıştırın.</value>
+  </data>
+  <data name="FatalErrorTitle" xml:space="preserve">
+    <value>Ölümcül Hata</value>
+  </data>
+  <data name="SaveWarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Kayıt Uyarısı</value>
+  </data>
+  <data name="DefaultPathsFileInvalid" xml:space="preserve">
+    <value>Varsayılan Paths.xml dosyası da geçersiz. Uygulama şimdi kapatılacak.</value>
+  </data>
+  <data name="ErrorCreatingUnitMappersFile" xml:space="preserve">
+    <value>Varsayılan birim eşleyicileri dosyası (UnitMappers.xml) oluşturulurken hata oluştu.</value>
+  </data>
+  <data name="BattleSideError" xml:space="preserve">
+    <value>Savaşta oyuncu ve düşman tarafları belirlenemedi veya taraflardan birinin ordusu yok. Savaş devam edemez.</value>
+  </data>
+  <data name="BattleSideErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Savaş Hatası</value>
+  </data>
+  <data name="BattleCreateError" xml:space="preserve">
+    <value>Savaş oluşturulurken hata oluştu: {0}</value>
+  </data>
+  <data name="ApplicationError" xml:space="preserve">
+    <value>Hata: {0}</value>
+  </data>
+  <data name="ApplicationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Uygulama Hatası</value>
+  </data>
+  <data name="AppTitleProcessingResults" xml:space="preserve">
+    <value>Crusader Conflicts (sonuçlar işleniyor)</value>
+  </data>
+  <data name="ProcessingBattleResults" xml:space="preserve">
+    <value>{0} savaş sonuçları işleniyor...</value>
+  </data>
+  <data name="BattleResultsError" xml:space="preserve">
+    <value>{0} savaş sonuçları alınırken hata oluştu: {1}</value>
+  </data>
+  <data name="BattleResultsErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: {0} Savaş Sonuçları Hatası</value>
+  </data>
+  <data name="CrashReportPrompt" xml:space="preserve">
+    <value>{0}, savaş yüklenirken (ana menüden sonra) çöktü mü?</value>
+  </data>
+  <data name="CrashReportTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Çökme Raporu</value>
+  </data>
+  <data name="BackendUnreachable" xml:space="preserve">
+    <value>Crusader Conflicts arka ucuna ulaşılamadı (internet bağlantınızı kontrol edin).
+
+Bilinen hatalı birim verileri kullanılamıyor; otomatik düzeltici standart şüpheli listesini kullanacak.</value>
+  </data>
+  <data name="BackendUnreachableTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Arka Uca Erişilemedi</value>
+  </data>
+  <data name="AutofixNoUnits" xml:space="preserve">
+    <value>Otomatik düzeltme işlemi ordularda değiştirilebilir hiçbir özel birim bulamadı.
+
+Çökme başka bir nedenden kaynaklanıyor olabilir (ör. bir oyun hatası, güncel olmayan sürücüler veya bozuk bir kurulum).
+
+Savaş iptal edilecek.</value>
+  </data>
+  <data name="AutofixExhausted" xml:space="preserve">
+    <value>Otomatik düzeltme başarısız oldu. Mevcut tüm stratejiler denendi, ancak oyun yine çöktü.
+
+Savaş iptal edilecek.</value>
+  </data>
+  <data name="AutofixFailedTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Otomatik Düzeltme Başarısız</value>
+  </data>
+  <data name="ProcessingAnalyzingUnits" xml:space="preserve">
+    <value>İşleniyor: Değiştirilecek birimler analiz ediliyor...</value>
+  </data>
+  <data name="ProcessingChangingMapSize" xml:space="preserve">
+    <value>İşleniyor: Harita boyutu değiştiriliyor...</value>
+  </data>
+  <data name="ProcessingChangingDeployment" xml:space="preserve">
+    <value>İşleniyor: Konuşlanma değiştiriliyor...</value>
+  </data>
+  <data name="ProcessingChangingMapVariant" xml:space="preserve">
+    <value>İşleniyor: Harita varyantı değiştiriliyor...</value>
+  </data>
+  <data name="LoadingUnitReplacer" xml:space="preserve">
+    <value>Manuel birim değiştirici yükleniyor...</value>
+  </data>
+  <data name="LoadingDeploymentEditor" xml:space="preserve">
+    <value>Konuşlanma bölgesi düzenleyicisi yükleniyor...</value>
+  </data>
+  <data name="LinkOpenError" xml:space="preserve">
+    <value>Bağlantı açılamadı: {0}</value>
+  </data>
+  <data name="ReportCopied" xml:space="preserve">
+    <value>Savaş raporu panoya kopyalandı!</value>
+  </data>
+  <data name="ReportCopiedTitle" xml:space="preserve">
+    <value>Başarılı</value>
+  </data>
+  <data name="ReportCopyFailed" xml:space="preserve">
+    <value>Panoya kopyalanamadı: {0}</value>
+  </data>
+  <data name="AutofixerTools" xml:space="preserve">
+    <value>Otomatik Düzeltme Araçları</value>
+  </data>
+  <data name="FixUnits" xml:space="preserve">
+    <value>Birimleri Değiştir (Sorunlu özel birimleri otomatik olarak değiştir)</value>
+  </data>
+  <data name="FixMapSize" xml:space="preserve">
+    <value>Harita Boyutunu Değiştir (Daha büyük bir savaş alanı dene)</value>
+  </data>
+  <data name="FixDeployment" xml:space="preserve">
+    <value>Konuşlanmayı Değiştir (Ordu konumlarını döndür)</value>
+  </data>
+  <data name="FixMapVariant" xml:space="preserve">
+    <value>Harita Varyantını Değiştir (Farklı bir savaş alanı düzeni dene)</value>
+  </data>
+  <data name="ManualTools" xml:space="preserve">
+    <value>Manuel Araçlar</value>
+  </data>
+  <data name="ToolUnitReplacement" xml:space="preserve">
+    <value>Manuel Birim Değiştirme (Değiştirilecek belirli birimleri seçin)</value>
+  </data>
+  <data name="ToolDeploymentZone" xml:space="preserve">
+    <value>Konuşlanma Bölgesi Düzenleyicisi (Orduları elle konumlandırın)</value>
+  </data>
+  <data name="AutofixWarning" xml:space="preserve">
+    <value>Not: Bazı stratejiler hemen etkili olabilir, diğerleri manuel yapılandırma gerektirebilir.</value>
+  </data>
+  <data name="ApplyFix" xml:space="preserve">
+    <value>Düzeltmeyi Uygula</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>İleri</value>
+  </data>
+  <data name="NoSelectionTitle" xml:space="preserve">
+    <value>Seçim Yok</value>
+  </data>
+  <data name="SelectStrategyPrompt" xml:space="preserve">
+    <value>Lütfen bir strateji seçin.</value>
+  </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>Panoya Kopyala</value>
+  </data>
+  <data name="AutofixCrashHeader" xml:space="preserve">
+    <value>Savaş çöktü. Lütfen bir otomatik düzeltme stratejisi seçin:</value>
+  </data>
+  <data name="AutofixOptionsTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Otomatik Düzeltme Seçenekleri</value>
+  </data>
+  <data name="BattleToolsTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Savaş Araçları</value>
+  </data>
+  <data name="ReplaceButton" xml:space="preserve">
+    <value>&lt;-&gt; Değiştir &lt;-&gt;</value>
+  </data>
+  <data name="UR_CurrentUnits" xml:space="preserve">
+    <value>Mevcut Savaş Birimleri</value>
+  </data>
+  <data name="UR_AvailableUnits" xml:space="preserve">
+    <value>Kullanılabilir Yedek Birimler</value>
+  </data>
+  <data name="UR_Instructions" xml:space="preserve">
+    <value>Talimatlar</value>
+  </data>
+  <data name="UR_InstructionsText" xml:space="preserve">
+    <value>Birimler Nasıl Değiştirilir:
+
+1. Soldaki 'Mevcut Savaş Birimleri' listesinden bir veya daha fazla birim grubu seçin.
+
+   (Birden fazla grup seçmek için Ctrl+Tıklama kullanın).
+
+2. Sağdaki 'Kullanılabilir Yedek Birimler' listesinden değiştirilecek tek bir birim seçin.
+
+3. Grubu/grupları değiştirmek için işaretlemek üzere Değiştir düğmesine tıklayın.
+
+4. Farklı değişiklikler istiyorsanız diğer birim grupları için tekrar edin.
+
+
+
+- Bir grup içindeki tüm birimler (ör. tüm Levdar, tüm Uzun Yaylı Okçular) değiştirilecektir.
+
+- 'Geri Al' düğmesi bekleyen tüm değişiklikleri temizleyecektir.
+
+- Tüm değişiklikleri ayarlamayı bitirdiğinizde 'Tamam'a tıklayın.</value>
+  </data>
+  <data name="UR_Undo" xml:space="preserve">
+    <value>Geri Al</value>
+  </data>
+  <data name="UR_ReplaceAllBuggy" xml:space="preserve">
+    <value>Tüm Hatalıları Değiştir</value>
+  </data>
+  <data name="UR_TT_ReplaceAllBuggy" xml:space="preserve">
+    <value>Savaştaki bilinen her hatalı birimi, benzer türde hatalı olmayan bir birimle değiştirir (önce aynı fraksiyon, sonra miras kardeşleri, sonra Varsayılan). Temizlemek için 'Geri Al'a tıklayın.</value>
+  </data>
+  <data name="UR_ResetAll" xml:space="preserve">
+    <value>Tümünü Sıfırla</value>
+  </data>
+  <data name="UR_ApplyAllFactions" xml:space="preserve">
+    <value>Tüm fraksiyonlara uygula</value>
+  </data>
+  <data name="UR_TT_ApplyAllFactions" xml:space="preserve">
+    <value>İşaretlendiğinde, değişiklik yalnızca seçilen fraksiyon değil, aynı taraftaki HER fraksiyondaki bu birim türüne uygulanır.</value>
+  </data>
+  <data name="UR_ViewSaved" xml:space="preserve">
+    <value>Kaydedilenleri Görüntüle</value>
+  </data>
+  <data name="UR_TT_ViewSaved" xml:space="preserve">
+    <value>persistent_settings.json dosyasında şu anda kayıtlı birim değişikliklerini gösterir (oyun turuna göre gruplanmış).</value>
+  </data>
+  <data name="UR_LoadingUnitData" xml:space="preserve">
+    <value>Birim verileri yükleniyor…</value>
+  </data>
+  <data name="UR_TT_TreeCurrent" xml:space="preserve">
+    <value>Savaştaki birimlerin listesi. Değiştirilecek birden fazla birimi seçmek için Ctrl+Tıklama veya Shift+Tıklama kullanın.</value>
+  </data>
+  <data name="UR_TT_TreeAvailable" xml:space="preserve">
+    <value>Yedek olarak kullanabileceğiniz tüm olası birimlerin listesi. Bu listeden tek bir birim seçin.</value>
+  </data>
+  <data name="UR_TT_Replace" xml:space="preserve">
+    <value>Seçilen değişikliği solda seçilen birime/birimlere uygular.</value>
+  </data>
+  <data name="UR_TT_Undo" xml:space="preserve">
+    <value>Bu pencerede yaptığınız bekleyen tüm değişiklikleri temizler.</value>
+  </data>
+  <data name="UR_TT_Reset" xml:space="preserve">
+    <value>Tüm kaydedilen değişiklikleri temizler ve gelecekteki tüm savaşlar için varsayılanlara sıfırlar.</value>
+  </data>
+  <data name="UR_TT_OK" xml:space="preserve">
+    <value>Tüm değişiklikleri kaydeder ve savaşa devam eder.</value>
+  </data>
+  <data name="UR_TT_Cancel" xml:space="preserve">
+    <value>Tüm değişiklikleri atar ve bu pencereyi kapatır.</value>
+  </data>
+  <data name="UR_TT_SearchBox" xml:space="preserve">
+    <value>Aşağıdaki listedeki birimleri aramak için buraya yazın. Aramak için Enter tuşuna basın.</value>
+  </data>
+  <data name="UR_TT_Prev" xml:space="preserve">
+    <value>Önceki arama sonucuna git.</value>
+  </data>
+  <data name="UR_TT_Next" xml:space="preserve">
+    <value>Sonraki arama sonucuna git.</value>
+  </data>
+  <data name="UR_Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="UR_TT_SearchBtn" xml:space="preserve">
+    <value>Listede birim ara.</value>
+  </data>
+  <data name="UR_SearchLabel" xml:space="preserve">
+    <value>Ara:</value>
+  </data>
+  <data name="UR_FormTitle" xml:space="preserve">
+    <value>Birim Değiştirici</value>
+  </data>
+  <data name="UR_SelectionRequired" xml:space="preserve">
+    <value>Lütfen 'Mevcut Savaş' listesinden bir veya daha fazla birim grubu ve 'Kullanılabilir Yedekler' listesinden bir birim seçin.</value>
+  </data>
+  <data name="UR_SelectionRequiredTitle" xml:space="preserve">
+    <value>Seçim Gerekli</value>
+  </data>
+  <data name="UR_InvalidSelection" xml:space="preserve">
+    <value>Lütfen bir kategori değil, değiştirilecek belirli bir birim seçin.</value>
+  </data>
+  <data name="UR_InvalidSelectionTitle" xml:space="preserve">
+    <value>Geçersiz Seçim</value>
+  </data>
+  <data name="UR_NoBuggyUnits" xml:space="preserve">
+    <value>Mevcut savaşta hiçbir hatalı birim bulunamadı.</value>
+  </data>
+  <data name="UR_NoBuggyUnitsTitle" xml:space="preserve">
+    <value>Hatalı Birim Yok</value>
+  </data>
+  <data name="UR_NoReplacementFound" xml:space="preserve">
+    <value>Şunlar için yedek bulunamadı:</value>
+  </data>
+  <data name="UR_ReplaceAllBuggyTitle" xml:space="preserve">
+    <value>Tüm Hatalı Birimleri Değiştir</value>
+  </data>
+  <data name="UR_ResetConfirm" xml:space="preserve">
+    <value>Kaydedilen tüm birim değişikliklerini sıfırlamak istediğinizden emin misiniz? Bu işlem geri alınamaz.</value>
+  </data>
+  <data name="UR_ResetCleared" xml:space="preserve">
+    <value>Kaydedilen tüm birim değişiklikleri temizlendi.</value>
+  </data>
+  <data name="UR_ResetCompleteTitle" xml:space="preserve">
+    <value>Sıfırlama Tamamlandı</value>
+  </data>
+  <data name="UR_NoSavedReplacements" xml:space="preserve">
+    <value>persistent_settings.json dosyasında şu anda kayıtlı birim değişikliği yok.</value>
+  </data>
+  <data name="UR_SavedReplacementsTitle" xml:space="preserve">
+    <value>Kaydedilen Değişiklikler</value>
+  </data>
+  <data name="UR_SavedReplacementsReportTitle" xml:space="preserve">
+    <value>Kaydedilen Birim Değişiklikleri (persistent_settings.json)</value>
+  </data>
+  <data name="UR_NoMatches" xml:space="preserve">
+    <value>Eşleşme bulunamadı.</value>
+  </data>
+  <data name="UR_SearchTitle" xml:space="preserve">
+    <value>Arama</value>
+  </data>
+  <data name="LabelCloseCK3" xml:space="preserve">
+    <value>Savaş sırasında CK3'ü kapat:</value>
+  </data>
+  <data name="LabelDynamicUnitCardsNames" xml:space="preserve">
+    <value>Dinamik Birim Kartı Adları:</value>
+  </data>
+  <data name="LabelBattlesTimeLimit" xml:space="preserve">
+    <value>Savaş Zaman Sınırı:</value>
+  </data>
+  <data name="LabelUseStartingArmies" xml:space="preserve">
+    <value>Başlangıç ordularını kullan:</value>
+  </data>
+  <data name="LabelCloseTotalWarGame" xml:space="preserve">
+    <value>Savaştan sonra Total War oyununu kapat:</value>
+  </data>
+  <data name="LabelBattleMapsSize" xml:space="preserve">
+    <value>Savaş Haritaları Boyutu:</value>
+  </data>
+  <data name="LabelArmiesControl" xml:space="preserve">
+    <value>Ordu Kontrolü:</value>
+  </data>
+  <data name="LabelSiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>Meydan Savaşlarında Kuşatma Silahları:</value>
+  </data>
+  <data name="LabelShowPostBattleReport" xml:space="preserve">
+    <value>Savaş Sonrası Raporu Göster:</value>
+  </data>
+  <data name="LabelSendAnonymousTelemetry" xml:space="preserve">
+    <value>Anonim Telemetri Gönder:</value>
+  </data>
+  <data name="LabelOptInPreReleases" xml:space="preserve">
+    <value>Ön Sürümlere Katıl:</value>
+  </data>
+  <data name="LabelHybridCulturePopup" xml:space="preserve">
+    <value>Hibrit Kültür eşleşme açılır penceresini göster:</value>
+  </data>
+  <data name="LabelDefensiveDeployables" xml:space="preserve">
+    <value>Savunma Yapıları:</value>
+  </data>
+  <data name="TooltipCloseCK3" xml:space="preserve">
+    <value>Etkin: Crusader Kings 3, TW:Attila savaşları sırasında kapatılacak
+
+Devre dışı: CK3 açık kalacak ancak savaşlar sırasında askıya alınacak</value>
+  </data>
+  <data name="TooltipFullArmies" xml:space="preserve">
+    <value>Etkin: Attila savaşlarındaki birim sayısı, CK3 savaşlarındaki başlangıç asker sayısına eşit olacak.
+
+Devre dışı: Attila savaşlarındaki birim sayısı, CK3 savaşlarındaki mevcut asker sayısına eşit olacak.</value>
+  </data>
+  <data name="TooltipCloseTotalWarGame" xml:space="preserve">
+    <value>Etkin: Total War oyunu (Attila veya Rome 2) savaşlardan sonra kapatılacak, bu yüzden sonuç ekranını görmeyeceksiniz.
+
+Devre dışı: Total War oyunu savaşlardan sonra kapanmayacak — elle kapatmanız gerekir.</value>
+  </data>
+  <data name="TooltipBattlesTimeLimit" xml:space="preserve">
+    <value>Etkin: Savaşlar için 60 dakikalık zaman sınırı.
+
+Devre dışı: Zaman sınırı yok.</value>
+  </data>
+  <data name="TooltipBattleMapsSize" xml:space="preserve">
+    <value>Savaş haritası boyutunu ayarlar. Dinamik, haritayı savaştaki asker sayısına göre uyarlar.</value>
+  </data>
+  <data name="TooltipArmiesControl" xml:space="preserve">
+    <value>Savaşta orduların nasıl kontrol edileceğini belirler.</value>
+  </data>
+  <data name="TooltipDefensiveDeployables" xml:space="preserve">
+    <value>Etkin: Savunan ordular savunma yapıları alır.
+
+Devre dışı: Savunma yapısı yok.</value>
+  </data>
+  <data name="TooltipDynamicUnitCardsNames" xml:space="preserve">
+    <value>Devre dışı: Birim kartı adları Attila modlarından alınacak.
+
+Etkin: Birim kartı adları CK3'ten kullanılacak.</value>
+  </data>
+  <data name="TooltipSiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>Etkin: Kuşatma silahları (ör. mancınıklar) meydan savaşlarında görünebilir.
+
+Devre dışı: Kuşatma silahları meydan savaşlarından hariç tutulur. Kuşatmaları etkilemez.</value>
+  </data>
+  <data name="TooltipShowPostBattleReport" xml:space="preserve">
+    <value>Etkin: Her savaştan sonra ayrıntılı bir rapor ekranı gösterir.
+
+Devre dışı: Rapor ekranını atlar ve doğrudan CK3'e döner.</value>
+  </data>
+  <data name="TooltipSendAnonymousTelemetry" xml:space="preserve">
+    <value>Etkin: her savaşta kullanılan Attila birim anahtarlarının listesini (çökmeler ve başarılı savaşlar) oyun turu etiketinizle birlikte Crusader Conflicts ekibine gönderir. Kişisel veri gönderilmez.
+
+Devre dışı: savaş verisi gönderilmez.</value>
+  </data>
+  <data name="TooltipOptInPreReleases" xml:space="preserve">
+    <value>Etkin: uygulama ön sürüm (erken erişim) güncellemelerini kontrol eder ve sunar.
+
+Devre dışı: yalnızca kararlı sürümler sunulur.</value>
+  </data>
+  <data name="TooltipHybridCulturePopup" xml:space="preserve">
+    <value>Etkin: bir CK3 kültürü/mirasının etkin birim eşleyicide eşleşmesi olmadığında açılır pencere gösterir, böylece eşleşen bir kültür seçebilirsiniz.
+
+Devre dışı: eşleşmeyen kültürler sessizce varsayılan fraksiyona düşer.</value>
+  </data>
+  <data name="UnitTypeLevies" xml:space="preserve">
+    <value>Levdalar</value>
+  </data>
+  <data name="UnitTypeRanged" xml:space="preserve">
+    <value>Menzilli</value>
+  </data>
+  <data name="UnitTypeInfantry" xml:space="preserve">
+    <value>Piyade</value>
+  </data>
+  <data name="UnitTypeCavalry" xml:space="preserve">
+    <value>Süvari</value>
+  </data>
+  <data name="LabelBattleSizeScale" xml:space="preserve">
+    <value>Savaş boyutu ölçeğini yeniden düzenle:</value>
+  </data>
+  <data name="LabelAutoScaleUnitsMax" xml:space="preserve">
+    <value>Birimleri Otomatik Ölçekle (Maks.):</value>
+  </data>
+  <data name="LabelMinimumLevySize" xml:space="preserve">
+    <value>Minimum Levda Boyutu:</value>
+  </data>
+  <data name="TooltipLeviesMax" xml:space="preserve">
+    <value>Attila'da tek bir levda biriminin sahip olabileceği maksimum asker sayısını ayarlar.</value>
+  </data>
+  <data name="TooltipRangedMax" xml:space="preserve">
+    <value>Attila'da tek bir menzilli birimin sahip olabileceği maksimum asker sayısını ayarlar.</value>
+  </data>
+  <data name="TooltipInfantryMax" xml:space="preserve">
+    <value>Attila'da tek bir piyade biriminin sahip olabileceği maksimum asker sayısını ayarlar.</value>
+  </data>
+  <data name="TooltipCavalryMax" xml:space="preserve">
+    <value>Attila'da tek bir süvari biriminin sahip olabileceği maksimum asker sayısını ayarlar.</value>
+  </data>
+  <data name="TooltipBattleSizeScale" xml:space="preserve">
+    <value>Performansı artırmak için Attila savaşlarını daha düşük sayılara ölçekler.
+
+Attila'dan gelen savaş sonuçları CK3'e %100 ölçeklenecek.</value>
+  </data>
+  <data name="TooltipAutoScaleUnitsMax" xml:space="preserve">
+    <value>Etkin: CC, devasa ölçekli savaşlara göre Attila'nın sahip olabileceği maksimum asker sayısını otomatik ayarlar. (Önerilir)
+
+Devre dışı: Birimlerin maksimum boyutu her zaman kullanıcı ayarlarından alınır.</value>
+  </data>
+  <data name="TooltipMinimumLevySize" xml:space="preserve">
+    <value>Attila'da tek bir levda biriminin minimum asker sayısını ayarlar. Varsayılan 10. Aralık: 1-10000.</value>
+  </data>
+  <data name="LabelWoundGroup" xml:space="preserve">
+    <value>Yaralanma Şansları</value>
+  </data>
+  <data name="LabelCommandersHeader" xml:space="preserve">
+    <value>Komutanlar</value>
+  </data>
+  <data name="LabelKnightsHeader" xml:space="preserve">
+    <value>Şövalyeler</value>
+  </data>
+  <data name="LabelWoundedPct" xml:space="preserve">
+    <value>Yaralanma Şansı</value>
+  </data>
+  <data name="LabelSeverelyInjuredPct" xml:space="preserve">
+    <value>Ağır Yaralanma Şansı</value>
+  </data>
+  <data name="LabelBrutallyMauledPct" xml:space="preserve">
+    <value>Ağır Şekilde Dövülme Şansı</value>
+  </data>
+  <data name="LabelMaimedPct" xml:space="preserve">
+    <value>Sakatlanma Şansı</value>
+  </data>
+  <data name="LabelOneLeggedPct" xml:space="preserve">
+    <value>Tek Bacaklı Olma Şansı</value>
+  </data>
+  <data name="LabelOneEyedPct" xml:space="preserve">
+    <value>Tek Gözlü Olma Şansı</value>
+  </data>
+  <data name="LabelDisfiguredPct" xml:space="preserve">
+    <value>Yüzü Bozulma Şansı</value>
+  </data>
+  <data name="LabelSlainPct" xml:space="preserve">
+    <value>Öldürülme Şansı</value>
+  </data>
+  <data name="LabelPrisonerChancePct" xml:space="preserve">
+    <value>Esir Düşme Şansı</value>
+  </data>
+  <data name="LabelKnightSettings" xml:space="preserve">
+    <value>Şövalye Ayarları</value>
+  </data>
+  <data name="LabelCombineKnights" xml:space="preserve">
+    <value>Şövalyeleri Birleştir</value>
+  </data>
+  <data name="LabelResetToDefaults" xml:space="preserve">
+    <value>Varsayılanlara Sıfırla</value>
+  </data>
+  <data name="TotalPercent" xml:space="preserve">
+    <value>Toplam: %{0}</value>
+  </data>
+  <data name="TooltipPrisonerChance" xml:space="preserve">
+    <value>Komutanın/şövalyenin öldürülmek yerine esir alınma şansı.</value>
+  </data>
+  <data name="TooltipGroupCommanders" xml:space="preserve">
+    <value>Komutanın her yaralanma sonucunun şansları. Toplam %100 olmalıdır.</value>
+  </data>
+  <data name="TooltipGroupKnightsSettings" xml:space="preserve">
+    <value>Şövalyenin her yaralanma sonucunun şansları. Toplam %100 olmalıdır.</value>
+  </data>
+  <data name="TooltipCmdrWounded" xml:space="preserve">
+    <value>Komutan yaralanma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipCmdrSeverelyInjured" xml:space="preserve">
+    <value>Komutan ağır yaralanma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipCmdrBrutallyMauled" xml:space="preserve">
+    <value>Komutan ağır şekilde dövülme şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipCmdrMaimed" xml:space="preserve">
+    <value>Komutan sakatlanma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipCmdrOneLegged" xml:space="preserve">
+    <value>Komutan tek bacaklı olma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipCmdrOneEyed" xml:space="preserve">
+    <value>Komutan tek gözlü olma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipCmdrDisfigured" xml:space="preserve">
+    <value>Komutan yüzü bozulma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipSlainCommander" xml:space="preserve">
+    <value>Komutan öldürülme şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipKnightWounded" xml:space="preserve">
+    <value>Şövalye yaralanma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipKnightSeverelyInjured" xml:space="preserve">
+    <value>Şövalye ağır yaralanma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipKnightBrutallyMauled" xml:space="preserve">
+    <value>Şövalye ağır şekilde dövülme şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipKnightMaimed" xml:space="preserve">
+    <value>Şövalye sakatlanma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipKnightOneLegged" xml:space="preserve">
+    <value>Şövalye tek bacaklı olma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipKnightOneEyed" xml:space="preserve">
+    <value>Şövalye tek gözlü olma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipKnightDisfigured" xml:space="preserve">
+    <value>Şövalye yüzü bozulma şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipSlainKnight" xml:space="preserve">
+    <value>Şövalye öldürülme şansı yüzdesi.</value>
+  </data>
+  <data name="TooltipBtnReset" xml:space="preserve">
+    <value>Tüm komutan ve şövalye yaralanma şanslarını varsayılan değerlere sıfırlar.</value>
+  </data>
+  <data name="TooltipCombineKnights" xml:space="preserve">
+    <value>Mümkün olduğunda birden fazla şövalyeyi tek bir şövalye biriminde birleştirir.</value>
+  </data>
+  <data name="TooltipGeneralTab" xml:space="preserve">
+    <value>Genel oyun ve savaş seçenekleri.</value>
+  </data>
+  <data name="TooltipUnitsTab" xml:space="preserve">
+    <value>Birim boyutları ve savaş ölçeği seçenekleri.</value>
+  </data>
+  <data name="TooltipCandKTab" xml:space="preserve">
+    <value>Komutan ve şövalye yaralanma ve esir düşme şansları seçenekleri.</value>
+  </data>
+  <data name="TooltipCK3Tab" xml:space="preserve">
+    <value>Attila için Age of Justinian 555, Anno Domini 919 ve Medieval Kingdoms 1212 AD modlarıyla standart CK3 dönemi</value>
+  </data>
+  <data name="TooltipTFETab" xml:space="preserve">
+    <value>CK3 için The Fallen Eagle modunu, Attila için FireForged Empire modunu kullanır.</value>
+  </data>
+  <data name="TooltipLOTRTab" xml:space="preserve">
+    <value>Yüzüklerin Efendisi oyun turu. CK3 modu LOTR: Realms in Exile ve Attila modu "Dawnless Days" kullanır.</value>
+  </data>
+  <data name="TooltipAGOTTab" xml:space="preserve">
+    <value>AGOT ck3 modu ve Seven Kingdoms TW:Attila modu ile bir A Game of Thrones oyun turu</value>
+  </data>
+  <data name="TooltipBookmarksPlusTab" xml:space="preserve">
+    <value>Bookmarks+ modu (768 öncesi)</value>
+  </data>
+  <data name="TooltipCustomTab" xml:space="preserve">
+    <value>Özel birim eşleyici ile özel oyun turu.</value>
+  </data>
+  <data name="OptionSelection_BattleMapsSize.ToolTip" xml:space="preserve">
+    <value>Savaş haritası boyutunu ayarlar. Dinamik, haritayı savaştaki asker sayısına göre uyarlar.</value>
+  </data>
+  <data name="OptionSelection_SeparateArmies.ToolTip" xml:space="preserve">
+    <value>Savaşta orduların nasıl kontrol edileceğini belirler.</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Savaş Raporu</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Devam Et</value>
+  </data>
+  <data name="ReportBattleResult" xml:space="preserve">
+    <value>Savaş Sonucu: </value>
+  </data>
+  <data name="ReportSiegeResult" xml:space="preserve">
+    <value>Kuşatma Sonucu: </value>
+  </data>
+  <data name="ReportWallDamage" xml:space="preserve">
+    <value>Duvar Hasarı: </value>
+  </data>
+  <data name="ReportBattleName" xml:space="preserve">
+    <value>Savaş Adı: </value>
+  </data>
+  <data name="ReportBattleDate" xml:space="preserve">
+    <value>Savaş Tarihi: </value>
+  </data>
+  <data name="ReportLocationDetails" xml:space="preserve">
+    <value>Konum Ayrıntıları:</value>
+  </data>
+  <data name="ReportTimeOfDay" xml:space="preserve">
+    <value>Günün Saati: </value>
+  </data>
+  <data name="ReportSeason" xml:space="preserve">
+    <value>Mevsim: </value>
+  </data>
+  <data name="ReportWeather" xml:space="preserve">
+    <value>Hava Durumu: </value>
+  </data>
+  <data name="ReportProvinceName" xml:space="preserve">
+    <value>Eyalet Adı:</value>
+  </data>
+  <data name="ReportTotalDeployed" xml:space="preserve">
+    <value>Toplam Konuşlanan:</value>
+  </data>
+  <data name="ReportTotalLosses" xml:space="preserve">
+    <value>Toplam Kayıp:</value>
+  </data>
+  <data name="ReportTotalKills" xml:space="preserve">
+    <value>Toplam Öldürme:</value>
+  </data>
+  <data name="ReportTotalRemaining" xml:space="preserve">
+    <value>Toplam Kalan:</value>
+  </data>
+  <data name="ReportWarScoreChange" xml:space="preserve">
+    <value>Savaş Puanı Değişimi: </value>
+  </data>
+  <data name="ReportFormTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Savaş Raporu</value>
+  </data>
+  <data name="ReportTerrainPrefix" xml:space="preserve">
+    <value>Arazi: {0}</value>
+  </data>
+  <data name="ReportProvincePrefix" xml:space="preserve">
+    <value>Eyalet: {0}</value>
+  </data>
+  <data name="ReportWarScorePrefix" xml:space="preserve">
+    <value>Savaş Puanı Değişimi: {0}</value>
+  </data>
+  <data name="DZ_AttackerZone" xml:space="preserve">
+    <value>Saldıran Bölgesi</value>
+  </data>
+  <data name="DZ_DefenderZone" xml:space="preserve">
+    <value>Savunan Bölgesi</value>
+  </data>
+  <data name="DZ_Height" xml:space="preserve">
+    <value>Yükseklik:</value>
+  </data>
+  <data name="DZ_Width" xml:space="preserve">
+    <value>Genişlik:</value>
+  </data>
+  <data name="DZ_CenterY" xml:space="preserve">
+    <value>Merkez Y:</value>
+  </data>
+  <data name="DZ_CenterX" xml:space="preserve">
+    <value>Merkez X:</value>
+  </data>
+  <data name="DZ_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="DZ_Reset" xml:space="preserve">
+    <value>Sıfırla</value>
+  </data>
+  <data name="DZ_BattleDate" xml:space="preserve">
+    <value>Savaş Tarihi:</value>
+  </data>
+  <data name="DZ_BattleType" xml:space="preserve">
+    <value>Savaş Türü:</value>
+  </data>
+  <data name="DZ_Location" xml:space="preserve">
+    <value>Konum:</value>
+  </data>
+  <data name="DZ_Coords" xml:space="preserve">
+    <value>Koordinat:</value>
+  </data>
+  <data name="DZ_FormTitle" xml:space="preserve">
+    <value>Konuşlanma Bölgesi Düzenleyicisi</value>
+  </data>
+  <data name="DZ_PlayerAllianceZone" xml:space="preserve">
+    <value>Oyuncu İttifakı Bölgesi</value>
+  </data>
+  <data name="DZ_EnemyAllianceZone" xml:space="preserve">
+    <value>Düşman İttifakı Bölgesi</value>
+  </data>
+  <data name="DZ_ResetConfirm" xml:space="preserve">
+    <value>Gelecekteki tüm savaşlar için konuşlanma bölgelerini varsayılan konumlarına sıfırlamak istediğinizden emin misiniz?</value>
+  </data>
+  <data name="DZ_ResetDone" xml:space="preserve">
+    <value>Konuşlanma bölgeleri varsayılana sıfırlandı. Bu değişikliği kalıcı yapmak için 'Kaydet'e tıklayın.</value>
+  </data>
+  <data name="DZ_ResetCompleteTitle" xml:space="preserve">
+    <value>Sıfırlama Tamamlandı</value>
+  </data>
+  <data name="LS_GettingData" xml:space="preserve">
+    <value>CK3 kayıt dosyasından veriler alınıyor...</value>
+  </data>
+  <data name="BetaWarning" xml:space="preserve">
+    <value>Erken Orta Çağ eşleyicisi geçici olarak devre dışı</value>
+  </data>
+  <data name="CM_Header" xml:space="preserve">
+    <value>Aşağıdaki CK3 kültürleri aktif birim eşleyicide bulunamadı. Her biri için eşleşen bir kültür seçin:</value>
+  </data>
+  <data name="CM_UnmappedCultures" xml:space="preserve">
+    <value>Eşlenmemiş kültürler:</value>
+  </data>
+  <data name="CM_SearchLabel" xml:space="preserve">
+    <value>Kültür ara:</value>
+  </data>
+  <data name="CM_AvailableLabel" xml:space="preserve">
+    <value>Kullanılabilir kültürler (miras bakımından) — '→' TW fraksiyonunu gösterir; aramada Enter = sonraki eşleşme:</value>
+  </data>
+  <data name="CM_DontAskThis" xml:space="preserve">
+    <value>Bu hibrit kültür için tekrar sorma</value>
+  </data>
+  <data name="CM_DontAskAny" xml:space="preserve">
+    <value>Herhangi bir hibrit kültür için tekrar sorma</value>
+  </data>
+  <data name="CM_SelectionRequired" xml:space="preserve">
+    <value>Lütfen önce soldaki bir kültürü ve sağdaki bir değiştirmeyi seçin.</value>
+  </data>
+  <data name="CM_SelectionRequiredTitle" xml:space="preserve">
+    <value>Seçim Gerekli</value>
+  </data>
+  <data name="CM_FormTitle" xml:space="preserve">
+    <value>Hibrit Kültür Eşleştirme Gerekli</value>
+  </data>
+  <data name="WarnLabel" xml:space="preserve">
+    <value>Uyarı!</value>
+  </data>
+  <data name="Options_TooltipAttilaPath" xml:space="preserve">
+    <value>Total War: Attila kurulum klasöründen Attila.exe dosyasını seçin</value>
+  </data>
+  <data name="Options_TooltipRome2Path" xml:space="preserve">
+    <value>Total War: Rome 2 kurulum klasöründen Rome2.exe dosyasını seçin</value>
+  </data>
+  <data name="Options_ModManagerToggleExpanded" xml:space="preserve">
+    <value>Mod Yöneticisi [▲]</value>
+  </data>
+  <data name="Options_ModManagerToggleCollapsed" xml:space="preserve">
+    <value>Mod Yöneticisi [▼]</value>
+  </data>
+  <data name="YearRange" xml:space="preserve">
+    <value>Yıl Aralığı</value>
+  </data>
+  <data name="TWGameSelectionDescription" xml:space="preserve">
+    <value>Bu oyun turunda her dönem için hangi Total War oyununun çalışacağını seçin. Gri hücrelerde o oyun için eşleyici yoktur.</value>
+  </data>
+  <data name="TWGameSelectionTitle" xml:space="preserve">
+    <value>Total War Oyun Seçimi</value>
+  </data>
+  <data name="SS_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="SS_FormTitle" xml:space="preserve">
+    <value>Alt Mod Seçimi</value>
+  </data>
+  <data name="SS_OK" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="SS_Search" xml:space="preserve">
+    <value>Ara</value>
+  </data>
+  <data name="TWS_Attila" xml:space="preserve">
+    <value>Attila</value>
+  </data>
+  <data name="TWS_Cancel" xml:space="preserve">
+    <value>İptal</value>
+  </data>
+  <data name="TWS_EndYear" xml:space="preserve">
+    <value>Bitiş Yılı</value>
+  </data>
+  <data name="TWS_FormTitle" xml:space="preserve">
+    <value>Total War Oyun Seçimi</value>
+  </data>
+  <data name="TWS_Game" xml:space="preserve">
+    <value>Oyun</value>
+  </data>
+  <data name="TWS_Header" xml:space="preserve">
+    <value>Başlık</value>
+  </data>
+  <data name="TWS_None" xml:space="preserve">
+    <value>Yok</value>
+  </data>
+  <data name="TWS_Rome2" xml:space="preserve">
+    <value>Rome 2</value>
+  </data>
+  <data name="TWS_Save" xml:space="preserve">
+    <value>Kaydet</value>
+  </data>
+  <data name="TWS_StartYear" xml:space="preserve">
+    <value>Başlangıç Yılı</value>
+  </data>
+  <data name="UM_ColFound" xml:space="preserve">
+    <value>Bulundu</value>
+  </data>
+  <data name="UM_ColMissing" xml:space="preserve">
+    <value>Eksik</value>
+  </data>
+  <data name="UM_ColModName" xml:space="preserve">
+    <value>Mod Adı</value>
+  </data>
+  <data name="UM_ColStatus" xml:space="preserve">
+    <value>Durum</value>
+  </data>
+  <data name="UM_ModsHeader" xml:space="preserve">
+    <value>Modlar</value>
+  </data>
+  <data name="UM_RequiredMods" xml:space="preserve">
+    <value>Gerekli Modlar</value>
+  </data>
+  <data name="UM_SteamLink" xml:space="preserve">
+    <value>Steam Bağlantısı</value>
+  </data>
+  <data name="UM_Submods" xml:space="preserve">
+    <value>Alt Modlar</value>
+  </data>
+  <data name="UM_VerifyModsTooltip" xml:space="preserve">
+    <value>Gerekli modların yüklü olduğunu doğrulayın</value>
+  </data>
+  <data name="UM_ToggleTooltip" xml:space="preserve">
+    <value>Bu oyun turunu etkinleştirin veya devre dışı bırakın. Aynı anda yalnızca bir oyun turu etkin olabilir.</value>
+  </data>
+  <data name="UM_SubmodsTooltip" xml:space="preserve">
+    <value>Ek fraksiyonlar ve birimler ekleyen, Total War: Attila için desteklenen isteğe bağlı alt modları seçin.</value>
+  </data>
+  <data name="UM_TwGameTooltip" xml:space="preserve">
+    <value>Her dönem için bu oyun turunu hangi Total War oyununun çalıştıracağını seçin. Yalnızca hem Attila hem de Rome 2 bu oyun turu için eşleyiciye sahip olduğunda gösterilir.</value>
+  </data>
+  <data name="UM_SelectMapper" xml:space="preserve">
+    <value>Eşleyici Seç:</value>
+  </data>
+  <data name="UM_TwGameButton" xml:space="preserve">
+    <value>TW OYUN SEÇİMİ</value>
+  </data>
+  <data name="UM_SubmodsButton" xml:space="preserve">
+    <value>İSTEĞE BAĞLI ALT MODLAR</value>
+  </data>
+  <data name="UM_RequiredModsButton" xml:space="preserve">
+    <value>Gerekli Modlar</value>
+  </data>
+  <data name="SS_Description" xml:space="preserve">
+    <value>Etkinleştirmek istediğiniz alt modları seçin:</value>
+  </data>
+  <data name="SS_Title" xml:space="preserve">
+    <value>Oyun Turu İsteğe Bağlı Alt Mod Seçimi</value>
+  </data>
+  <data name="UM_NoMapperFolders" xml:space="preserve">
+    <value>Bu oyun turu için eşleyici klasörü bulunamadı.</value>
+  </data>
+  <data name="UM_SelectCustomMapperFirst" xml:space="preserve">
+    <value>Etkinleştirmeden önce açılır listeden özel bir eşleyici seçin.</value>
+  </data>
+  <data name="UM_ValidatingMods" xml:space="preserve">
+    <value>TW:Attila mod dosyaları doğrulanıyor...</value>
+  </data>
+  <data name="UM_ModVerificationComplete" xml:space="preserve">
+    <value>Crusader Conflicts: Mod Doğrulama Tamamlandı</value>
+  </data>
+  <data name="UM_SubmodsUpdated" xml:space="preserve">
+    <value>İsteğe bağlı alt mod seçimi başarıyla güncellendi.</value>
+  </data>
+  <data name="UM_ModsUpdated" xml:space="preserve">
+    <value>İsteğe bağlı mod seçimi başarıyla güncellendi.</value>
+  </data>
+  <data name="UM_CustomMapperTooltip" xml:space="preserve">
+    <value>Özel bir eşleyici seçin. Değerler, her özel eşleyici klasöründeki 'tag.txt' dosyasından alınır ve klasör adı 'Custom' önekiyle başlamalıdır.</value>
+  </data>
+  <data name="UM_NoMapperSelected" xml:space="preserve">
+    <value>Eşleyici Seçilmedi</value>
+  </data>
+  <data name="UM_LinkError" xml:space="preserve">
+    <value>Bağlantı Hatası</value>
+  </data>
+  <data name="UM_AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="UM_CouldNotOpenLink" xml:space="preserve">
+    <value>Bağlantı açılamadı: {0}
+
+Hata: {1}</value>
+  </data>
+  <data name="UM_NoInternetBeta" xml:space="preserve">
+    <value>İnternet bağlantısı yok. CK3 mod sürümünüz yeni beta sürümü içindir. Yeni CC başlatıcısını web sitesinden indirmeniz durumunda çökmeler oluşabilir!</value>
+  </data>
+  <data name="UM_UnexpectedError" xml:space="preserve">
+    <value>Beklenmeyen bir hata oluştu. Lütfen tekrar deneyin.</value>
+  </data>
+  <data name="UM_NoPlayerArmy" xml:space="preserve">
+    <value>Ordularınızdan hiçbiri bu savaşta mevcut değil! (Bu hata beklenmedikse, mod ayarlarındaki "Ordu Kontrolü" seçiminizi doğrulayın)</value>
+  </data>
+  <data name="UM_NoPlayerArmyTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Oyuncu Ordusu Yok</value>
+  </data>
+  <data name="UM_UserScriptConflict" xml:space="preserve">
+    <value>Crusader Conflicts: Kullanıcı Betik Modu Çakışması</value>
+  </data>
+  <data name="UM_ActionRequired" xml:space="preserve">
+    <value>Crusader Conflicts: İşlem Gerekli</value>
+  </data>
+  <data name="UM_XmlError" xml:space="preserve">
+    <value>Crusader Conflicts: XML Hatası</value>
+  </data>
+  <data name="UM_DefaultActiveSubmodsInvalid" xml:space="preserve">
+    <value>Varsayılan ActiveSubmods.xml dosyası da geçersiz. Uygulama şimdi kapatılacak.</value>
+  </data>
+  <data name="UM_DefaultMapperSelectionsInvalid" xml:space="preserve">
+    <value>Varsayılan MapperSelections.xml dosyası da geçersiz. Uygulama şimdi kapatılacak.</value>
+  </data>
+  <data name="UM_Swap" xml:space="preserve">
+    <value>↔ Değiştir</value>
+  </data>
+  <data name="UM_OptionsTitle" xml:space="preserve">
+    <value>Seçenekler</value>
+  </data>
+  <data name="UM_NotFound" xml:space="preserve">
+    <value>Bulunamadı</value>
   </data>
 </root>

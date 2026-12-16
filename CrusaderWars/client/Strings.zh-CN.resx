@@ -12,160 +12,158 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-
-  <!-- Simplified Chinese translations - placeholder values (English) pending translation -->
   <data name="ReadyToStart" xml:space="preserve">
-    <value>Ready to Start!</value>
+    <value>准备就绪！</value>
   </data>
   <data name="GamesPathsMissing" xml:space="preserve">
-    <value>Games Paths Missing! Select your game paths on the Mod Settings screen.</value>
+    <value>缺少游戏路径！请在模组设置界面中选择您的游戏路径。</value>
   </data>
   <data name="NoUnitMappersEnabled" xml:space="preserve">
-    <value>No Unit Mappers Enabled! Select a Playthrough on the Mod Settings screen.</value>
+    <value>未启用单位映射器！请在模组设置界面选择一个游戏进程。</value>
   </data>
   <data name="ActivePlaythrough" xml:space="preserve">
-    <value>Active Playthrough:</value>
+    <value>当前游戏进程：</value>
   </data>
   <data name="OptionalSubMods" xml:space="preserve">
-    <value>Optional Sub-Mods:</value>
+    <value>可选子模组：</value>
   </data>
   <data name="TotalWarGameByEra" xml:space="preserve">
-    <value>Total War Game by Era:</value>
+    <value>按时代划分的 Total War 游戏：</value>
   </data>
   <data name="NoneSelected" xml:space="preserve">
-    <value>None Selected - Go to Mod Settings</value>
+    <value>未选择 — 前往模组设置</value>
   </data>
   <data name="WaitingForCK3Battle" xml:space="preserve">
-    <value>Waiting for CK3 battle...</value>
+    <value>等待 CK3 战斗……</value>
   </data>
   <data name="ReadingCK3BattleData" xml:space="preserve">
-    <value>Reading CK3 battle data...</value>
+    <value>正在读取 CK3 战斗数据……</value>
   </data>
   <data name="BattleCompleteLoadResults" xml:space="preserve">
-    <value>Battle complete! Loading 'battle_results.ck3' into CK3...</value>
+    <value>战斗完成！正在将「battle_results.ck3」加载到 CK3……</value>
   </data>
   <data name="BattleCompleteContinue" xml:space="preserve">
-    <value>Battle complete! In CK3, use 'Continue' or load 'battle_results.ck3' save.</value>
+    <value>战斗完成！在 CK3 中使用「继续」，或加载「battle_results.ck3」存档。</value>
   </data>
   <data name="BattleInProgress" xml:space="preserve">
-    <value>A battle is in progress!</value>
+    <value>战斗正在进行！</value>
   </data>
   <data name="StartCK3" xml:space="preserve">
-    <value>Start CK3</value>
+    <value>启动 CK3</value>
   </data>
   <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
+    <value>继续战斗</value>
   </data>
   <data name="BattleTools" xml:space="preserve">
-    <value>Battle Tools</value>
+    <value>战斗工具</value>
   </data>
   <data name="ViewLogs" xml:space="preserve">
-    <value>View Logs</value>
+    <value>查看日志</value>
   </data>
   <data name="Discord" xml:space="preserve">
     <value>Discord</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>网站</value>
   </data>
   <data name="Steam" xml:space="preserve">
     <value>Steam</value>
   </data>
   <data name="Settings" xml:space="preserve">
-    <value>Settings</value>
+    <value>设置</value>
   </data>
   <data name="Close" xml:space="preserve">
-    <value>Close</value>
+    <value>关闭</value>
   </data>
   <data name="Playthrough" xml:space="preserve">
     <value>Playthrough</value>
   </data>
   <data name="ModManager" xml:space="preserve">
-    <value>Mod Manager</value>
+    <value>模组管理器</value>
   </data>
   <data name="GamePaths" xml:space="preserve">
-    <value>Game Paths</value>
+    <value>游戏路径</value>
   </data>
   <data name="OperatingSystem" xml:space="preserve">
-    <value>Operating System</value>
+    <value>操作系统</value>
   </data>
   <data name="LinuxSetup" xml:space="preserve">
-    <value>Linux Setup</value>
+    <value>Linux 设置</value>
   </data>
   <data name="ModOptions" xml:space="preserve">
-    <value>Mod Options</value>
+    <value>模组选项</value>
   </data>
   <data name="General" xml:space="preserve">
-    <value>General</value>
+    <value>常规</value>
   </data>
   <data name="UnitScaleMax" xml:space="preserve">
-    <value>Unit Scale/Max</value>
+    <value>单位规模/上限</value>
   </data>
   <data name="CmdrKnights" xml:space="preserve">
-    <value>Cmdr/Knights</value>
+    <value>指挥官/骑士</value>
   </data>
   <data name="AttilaModManager" xml:space="preserve">
-    <value>Attila Mod Manager</value>
+    <value>Attila 模组管理器</value>
   </data>
   <data name="Rome2ModManager" xml:space="preserve">
-    <value>Rome 2 Mod Manager</value>
+    <value>Rome 2 模组管理器</value>
   </data>
   <data name="SelectCK3Exe" xml:space="preserve">
-    <value>Select 'ck3.exe' from the installation folder</value>
+    <value>请从安装文件夹中选择「ck3.exe」</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Select 'Attila.exe' from the installation folder</value>
+    <value>请从安装文件夹中选择「Attila.exe」</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
-    <value>Select 'Rome2.exe' from the installation folder</value>
+    <value>请从安装文件夹中选择「Rome2.exe」</value>
   </data>
   <data name="IncompatibleModVersion" xml:space="preserve">
-    <value>It appears you have the Paradox Plaza version of the 'Crusader Conflicts' mod enabled in your Paradox Launcher playset.
+    <value>检测到您在 Paradox 启动器游戏集中启用了「Crusader Conflicts」模组的 Paradox Plaza 版本。
 
-This version is incompatible with the Crusader Conflicts application.
+该版本与 Crusader Conflicts 应用程序不兼容。
 
-Please unsubscribe from the Paradox Plaza version and enable the local 'crusader_conflicts.mod' provided with this application instead.</value>
+请取消订阅 Paradox Plaza 版本，改为启用本应用程序附带的本地「crusader_conflicts.mod」文件。</value>
   </data>
   <data name="ModNotEnabled" xml:space="preserve">
-    <value>It appears the Crusader Conflicts CK3 mod is not enabled in your Paradox Launcher playset. Be sure to enable the mod and run the playset at least once in CK3 before starting Crusader Conflicts. Do you still want to continue?</value>
+    <value>检测到 Crusader Conflicts CK3 模组尚未在 Paradox 启动器游戏集中启用。在启动 Crusader Conflicts 之前，请务必启用该模组并在 CK3 中至少运行一次游戏集。仍要继续吗？</value>
   </data>
   <data name="AGOTPatchNotEnabled" xml:space="preserve">
-    <value>You have the '{0}' playthrough selected, but the required compatibility patch is not enabled in your Paradox Launcher playset.
+    <value>您选择了「{0}」游戏进程，但所需的兼容性补丁尚未在 Paradox 启动器游戏集中启用。
 
-Required patch: {1} (or its Steam Workshop version)
+所需补丁：{1}（或其 Steam 创意工坊版本）
 
-Do you still want to continue?</value>
+仍要继续吗？</value>
   </data>
   <data name="IncorrectCompatPatch" xml:space="preserve">
-    <value>You have the '{0}' playthrough selected, but a compatibility patch for another major mod is also enabled.
+    <value>您选择了「{0}」游戏进程，但同时启用了另一个大型模组的兼容性补丁。
 
-This can cause issues. Please disable the other compatibility patches before continuing.</value>
+这可能导致问题。请在继续之前禁用其他兼容性补丁。</value>
   </data>
   <data name="LoadOrderWarning" xml:space="preserve">
     <value>{0}
 
-Your current load order might cause issues.
+您当前的加载顺序可能会引发问题。
 
-Do you still want to continue?</value>
+仍要继续吗？</value>
   </data>
   <data name="CK3ModsNotEnabled" xml:space="preserve">
-    <value>The following CK3 mods required by the active playthrough are not enabled in your Paradox Launcher playset:
+    <value>当前游戏进程所需的以下 CK3 模组尚未在 Paradox 启动器游戏集中启用：
 
 {0}
 
-Do you still want to continue?</value>
+仍要继续吗？</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
-    <value>Starting a new battle will discard your progress from the current one in TW:Attila. Are you sure you want to continue?</value>
+    <value>开始新战斗将放弃您在当前 TW:Attila 战斗中的进度。确定要继续吗？</value>
   </data>
   <data name="TotalWarRunning" xml:space="preserve">
-    <value>{0} is already running.
+    <value>{0} 已在运行。
 
-Do you want to restart it to ensure the latest battle data is loaded?
+是否要重新启动它以确保加载最新的战斗数据？
 
-• Yes: Restart {0}. (Recommended to retry the battle)
-• No: Continue with the current session. (If the CC launcher closed unexpectedly)
-• Cancel: Do nothing.</value>
+• 是：重新启动 {0}。（建议用于重试战斗）
+• 否：继续当前会话。（若 CC 启动器意外关闭）
+• 取消：不执行任何操作。</value>
   </data>
   <data name="TWProcessName" xml:space="preserve">
     <value>Total War: {0}</value>
@@ -177,321 +175,318 @@ Do you want to restart it to ensure the latest battle data is loaded?
     <value>Rome 2</value>
   </data>
   <data name="UnitMapperValidationFailed" xml:space="preserve">
-    <value>The selected unit mapper has validation errors and cannot be used.
-Please fix the following issues or select a different playthrough:</value>
+    <value>所选单位映射器包含验证错误，无法使用。
+请修复以下问题或选择其他游戏进程：</value>
   </data>
   <data name="PlaythroughValidationFailed" xml:space="preserve">
-    <value>Your active playthrough '{0}' is no longer valid after the Unit Mapper update and has been disabled.
-Please resolve the following issues and then re-enable it in the Mod Settings:</value>
+    <value>您的当前游戏进程「{0}」在单位映射器更新后已失效并被禁用。
+请解决以下问题，然后在模组设置中重新启用：</value>
   </data>
   <data name="RevalidationSuccessful" xml:space="preserve">
-    <value>Your active playthrough '{0}' was successfully re-validated against the new Unit Mapper files.</value>
+    <value>您的当前游戏进程「{0}」已成功根据新的单位映射器文件重新验证。</value>
   </data>
   <data name="UnitMappersUpdated" xml:space="preserve">
-    <value>The Unit Mappers have been updated to {0}.
+    <value>单位映射器已更新到 {0}。
 
-The application will now re-validate your currently selected playthrough ('{1}') to ensure compatibility.</value>
+应用程序将重新验证您当前选择的游戏进程（「{1}」）以确保兼容性。</value>
   </data>
   <data name="FileAccessError" xml:space="preserve">
-    <value>Could not clear temporary battle files. Another process may be locking them. Please restart the application.
+    <value>无法清除临时战斗文件。其他进程可能正在锁定这些文件。请重新启动应用程序。
 
-Error: {0}</value>
+错误：{0}</value>
   </data>
   <data name="PathError" xml:space="preserve">
-    <value>Couldn't find '{0}'. Change the {1} path.</value>
+    <value>找不到「{0}」。请更改 {1} 的路径。</value>
   </data>
   <data name="ShortcutMissing" xml:space="preserve">
-    <value>The required launcher shortcut was not found at '{0}'.
+    <value>在「{0}」处未找到所需的启动器快捷方式。
 {1}</value>
   </data>
   <data name="ShortcutMissingLinux" xml:space="preserve">
-    <value>Please run the Linux Setup wizard from the Mod Settings screen to generate it.</value>
+    <value>请在模组设置界面运行 Linux 设置向导来生成它。</value>
   </data>
   <data name="ShortcutMissingWindows" xml:space="preserve">
-    <value>Please restart the process. The application should create it automatically.</value>
+    <value>请重新启动进程。应用程序应会自动创建。</value>
   </data>
   <data name="SaveFileNotFound" xml:space="preserve">
-    <value>No CK3 save file found in the save games directory.</value>
+    <value>在存档目录中未找到 CK3 存档文件。</value>
   </data>
   <data name="SaveFileTimeout" xml:space="preserve">
-    <value>Timed out waiting for CK3 to finish writing the save file. The file may be locked or corrupted.</value>
+    <value>等待 CK3 完成写入存档文件时超时。文件可能已被锁定或损坏。</value>
   </data>
   <data name="InvalidSaveFile" xml:space="preserve">
-    <value>Error reading the save file: The file is not a valid save or is corrupted.
+    <value>读取存档文件出错：该文件不是有效的存档或已损坏。
 
-This often happens with Ironman or Cloud saves, which are not supported.
+这种情况常见于不受支持的 Ironman 模式或云存档。
 
-Troubleshooting:
-1. Disable Ironman mode.
-2. Use local saves instead of Steam Cloud.
-3. Ensure the game has fully saved before a battle starts.
-4. Verify game files in Steam.</value>
+故障排除：
+1. 禁用 Ironman 模式。
+2. 使用本地存档，而非 Steam 云存档。
+3. 确保游戏在战斗开始前已完全保存。
+4. 在 Steam 中验证游戏文件。</value>
   </data>
   <data name="ArmyDataError" xml:space="preserve">
-    <value>Error reading the battle armies.
+    <value>读取战斗军队数据出错。
 
-Possible causes:
-❌ Playing in Ironman mode
-❌ Using Steam Cloud saves
-❌ Playing in debug mode
-❌ Save file using old format
-❌ Unsupported CK3 mods
-❌ Crusader Conflicts CK3 mod is not at the bottom of your playset
+可能的原因：
+❌ 处于 Ironman 模式
+❌ 使用 Steam 云存档
+❌ 处于调试模式
+❌ 存档文件为旧格式
+❌ 不受支持的 CK3 模组
+❌ Crusader Conflicts CK3 模组未放在游戏集末尾
 
-Troubleshooting:
-1. Disable Ironman mode
-2. Use local saves instead of Steam Cloud
-3. Start a new non-debug game
-4. Verify game files in Steam
-5. Try a different save file
-6. Place Crusader Conflicts at the bottom of your playset</value>
+故障排除：
+1. 禁用 Ironman 模式
+2. 使用本地存档，而非 Steam 云存档
+3. 在非调试模式下开始新游戏
+4. 在 Steam 中验证游戏文件
+5. 尝试其他存档文件
+6. 将 Crusader Conflicts 放在游戏集末尾</value>
   </data>
   <data name="ContinueBattleError" xml:space="preserve">
-    <value>Could not continue the battle. {0}</value>
+    <value>无法继续战斗。{0}</value>
   </data>
   <data name="BattleContextMissing" xml:space="preserve">
-    <value>Could not find saved battle information (log snippet). The tools cannot be used until a battle has been started and saved.</value>
+    <value>找不到已保存的战斗信息（日志片段）。只有开始并保存战斗后才能使用工具。</value>
   </data>
   <data name="BattleNotFound" xml:space="preserve">
-    <value>Battle Not Found</value>
+    <value>未找到战斗</value>
   </data>
   <data name="SelectTool" xml:space="preserve">
-    <value>Select a tool to fix the battle...</value>
+    <value>选择一个工具来修复战斗……</value>
   </data>
   <data name="SettingsSaved" xml:space="preserve">
-    <value>Battle settings saved. Click 'Continue Battle' to apply them.</value>
+    <value>战斗设置已保存。点击「继续战斗」以应用。</value>
   </data>
   <data name="DefaultZonesRestored" xml:space="preserve">
-    <value>Default deployment zones have been restored and saved.</value>
+    <value>默认部署区域已恢复并保存。</value>
   </data>
   <data name="DeploymentZonesSaved" xml:space="preserve">
-    <value>Deployment zones have been saved. They will be applied when you click 'Continue Battle'.</value>
+    <value>部署区域已保存。点击「继续战斗」后将会应用。</value>
   </data>
   <data name="AutoFixerError" xml:space="preserve">
-    <value>An unexpected error occurred: {0}</value>
+    <value>发生意外错误：{0}</value>
   </data>
   <data name="ArmyDataReadError" xml:space="preserve">
-    <value>Could not read army data. Ensure a battle is properly saved and ready to continue.</value>
+    <value>无法读取军队数据。请确保战斗已正确保存且可以继续。</value>
   </data>
   <data name="UnitNamesLoadError" xml:space="preserve">
-    <value>Could not load unit names required for the manual replacer. The process cannot continue.</value>
+    <value>无法加载手动替换所需的单位名称。无法继续操作。</value>
   </data>
   <data name="AvailableUnitsLoadError" xml:space="preserve">
-    <value>Could not load the list of available units. The process cannot continue.</value>
+    <value>无法加载可用单位列表。无法继续操作。</value>
   </data>
   <data name="MapperLoadError" xml:space="preserve">
-    <value>Could not load the unit mapper for the selected playthrough '{0}'. It might not be compatible with the current game year.</value>
+    <value>无法为所选游戏进程「{0}」加载单位映射器。它可能与当前游戏年份不兼容。</value>
   </data>
   <data name="NoPlaythroughSelected" xml:space="preserve">
-    <value>No playthrough is selected. The tool cannot run without knowing which unit mapper to use.</value>
+    <value>未选择游戏进程。在不知道使用哪个单位映射器的情况下无法运行工具。</value>
   </data>
   <data name="CK3MustBeClosed" xml:space="preserve">
-    <value>Crusader Kings III must be closed to perform this update.</value>
+    <value>执行此更新必须关闭《十字军之王3》。</value>
   </data>
   <data name="CloseCK3Prompt" xml:space="preserve">
-    <value>Crusader Kings III is currently running. It must be closed to update the mods.
+    <value>《十字军之王3》正在运行。必须关闭它才能更新模组。
 
-Do you want to close it now?</value>
+要现在关闭吗？</value>
   </data>
   <data name="ModUpdateCancelled" xml:space="preserve">
-    <value>Mod update cancelled because Crusader Kings III was not closed.</value>
+    <value>由于未关闭《十字军之王3》，模组更新已取消。</value>
   </data>
   <data name="ModUpdateFailed" xml:space="preserve">
-    <value>Failed to update the mod '{0}'.
+    <value>更新模组「{0}」失败。
 
-Please ensure you have the correct permissions for the CK3 mod directory and that no other programs (like antivirus) are blocking access.
+请确保您拥有 CK3 模组目录的正确权限，并且没有其他程序（如杀毒软件）阻止访问。
 
-Error: {1}</value>
+错误：{1}</value>
   </data>
   <data name="ModsUpdated" xml:space="preserve">
-    <value>The selected CK3 mods have been successfully updated.</value>
+    <value>所选 CK3 模组已成功更新。</value>
   </data>
   <data name="UpdateComplete" xml:space="preserve">
-    <value>Update Complete</value>
+    <value>更新完成</value>
   </data>
   <data name="CK3ModUpdatesSkipped" xml:space="preserve">
-    <value>All available mod updates have been skipped because you have the Steam Workshop versions installed:
+    <value>由于您已安装 Steam 创意工坊版本，所有可用的模组更新均已跳过：
 
 {0}
 
-No local mod updates will be performed.</value>
+不会执行本地模组更新。</value>
   </data>
   <data name="CK3ModUpdatesAvailable" xml:space="preserve">
-    <value>Updates are available for your Crusader Kings III mods managed by this app.
+    <value>本应用管理的《十字军之王3》模组有可用更新。
 
-The following mods will be updated:
+以下模组将被更新：
 {0}
 
-Mods will be updated in the following directory:
+模组将在以下目录中更新：
 {1}
 
 {2}
 
-Crusader Kings III must be closed to perform this update.
+执行此更新必须关闭《十字军之王3》。
 
-Do you want to update these mods now?</value>
+是否现在更新这些模组？</value>
   </data>
   <data name="CK3ModUpdatesSkippedSimple" xml:space="preserve">
-    <value>The following mods will NOT be updated because you have the Steam Workshop version installed:
+    <value>由于您已安装 Steam 创意工坊版本，以下模组不会被更新：
 {0}</value>
   </data>
   <data name="AppUpdateAvailable" xml:space="preserve">
-    <value>A new version of Crusader Conflicts has been installed. See the release notes online for details.</value>
+    <value>已安装 Crusader Conflicts 的新版本。详情请查看在线发行说明。</value>
   </data>
   <data name="MappersUpdateAvailable" xml:space="preserve">
-    <value>A new version of the Unit Mappers has been installed. See the release notes online for details.</value>
+    <value>已安装单位映射器的新版本。详情请查看在线发行说明。</value>
   </data>
   <data name="LatestUpdates" xml:space="preserve">
-    <value>Crusader Conflicts: Latest Updates</value>
+    <value>Crusader Conflicts：最新更新</value>
   </data>
   <data name="ViewAppReleaseNotes" xml:space="preserve">
-    <value>View App Release Notes</value>
+    <value>查看应用程序发行说明</value>
   </data>
   <data name="ViewMappersReleaseNotes" xml:space="preserve">
-    <value>View Mappers Release Notes</value>
+    <value>查看映射器发行说明</value>
   </data>
   <data name="PlaythroughChangedDuringBattle" xml:space="preserve">
-    <value>The active playthrough was changed while a battle was in progress. The previous battle has been discarded to prevent conflicts.</value>
+    <value>战斗进行期间当前游戏进程发生了更改。为避免冲突，先前的战斗已被放弃。</value>
   </data>
   <data name="BattleDiscarded" xml:space="preserve">
-    <value>Battle Discarded</value>
+    <value>战斗已放弃</value>
   </data>
   <data name="WoundChanceValidation" xml:space="preserve">
-    <value>Wound chance percentages must total 100% for both Commanders and Knights.
+    <value>受伤概率百分比在指挥官和骑士中都必须总计为 100%。
 
-Commander Total: {0}%
-Knight Total: {1}%
+指挥官总计：{0}%
+骑士总计：{1}%
 
-Please adjust the values in the 'Cmdr/Knights' tab.</value>
+请在「指挥官/骑士」选项卡中调整数值。</value>
   </data>
   <data name="ConfigurationError" xml:space="preserve">
-    <value>Crusader Conflicts: Configuration Error</value>
+    <value>Crusader Conflicts：配置错误</value>
   </data>
   <data name="DataError" xml:space="preserve">
-    <value>Crusader Conflicts: Data Error</value>
+    <value>Crusader Conflicts：数据错误</value>
   </data>
   <data name="FileError" xml:space="preserve">
-    <value>Crusader Conflicts: File Error</value>
+    <value>Crusader Conflicts：文件错误</value>
   </data>
   <data name="SaveError" xml:space="preserve">
-    <value>Crusader Conflicts: Save Error</value>
+    <value>Crusader Conflicts：保存错误</value>
   </data>
   <data name="CriticalError" xml:space="preserve">
-    <value>Crusader Conflicts: Critical Error</value>
+    <value>Crusader Conflicts：严重错误</value>
   </data>
   <data name="UIError" xml:space="preserve">
-    <value>Crusader Conflicts: UI Error</value>
+    <value>Crusader Conflicts：界面错误</value>
   </data>
   <data name="InvalidSaveFileTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Invalid Save File</value>
+    <value>Crusader Conflicts：存档文件无效</value>
   </data>
   <data name="ArmyDataErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Army Data Error</value>
+    <value>Crusader Conflicts：军队数据错误</value>
   </data>
   <data name="ContinueBattleErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Continue Battle Error</value>
+    <value>Crusader Conflicts：继续战斗错误</value>
   </data>
   <data name="ModUpdateFailedTitle" xml:space="preserve">
-    <value>Mod Update Failed</value>
+    <value>模组更新失败</value>
   </data>
   <data name="IncompatibleModVersionTitle" xml:space="preserve">
-    <value>Incompatible Mod Version Detected</value>
+    <value>检测到不兼容的模组版本</value>
   </data>
   <data name="ModNotEnabledTitle" xml:space="preserve">
-    <value>Crusader Conflicts Mod Not Enabled</value>
+    <value>Crusader Conflicts 模组未启用</value>
   </data>
   <data name="CompatibilityPatchNotEnabledTitle" xml:space="preserve">
-    <value>Compatibility Patch Not Enabled</value>
+    <value>兼容性补丁未启用</value>
   </data>
   <data name="IncorrectCompatPatchTitle" xml:space="preserve">
-    <value>Incorrect Compatibility Patch Enabled</value>
+    <value>启用了错误的兼容性补丁</value>
   </data>
   <data name="ModLoadOrderWarningTitle" xml:space="preserve">
-    <value>Mod Load Order Warning</value>
+    <value>模组加载顺序警告</value>
   </data>
   <data name="CK3ModsNotEnabledTitle" xml:space="preserve">
-    <value>CK3 Mods Not Enabled</value>
+    <value>CK3 模组未启用</value>
   </data>
   <data name="PathErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Path Error</value>
+    <value>Crusader Conflicts：路径错误</value>
   </data>
   <data name="ShortcutMissingTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Shortcut Missing</value>
+    <value>Crusader Conflicts：缺少快捷方式</value>
   </data>
   <data name="UnitMapperValidationFailedTitle" xml:space="preserve">
-    <value>Unit Mapper Validation Failed</value>
+    <value>单位映射器验证失败</value>
   </data>
   <data name="PlaythroughValidationFailedTitle" xml:space="preserve">
-    <value>Playthrough Validation Failed</value>
+    <value>游戏进程验证失败</value>
   </data>
   <data name="UnitMappersUpdatedTitle" xml:space="preserve">
-    <value>Unit Mappers Updated</value>
+    <value>单位映射器已更新</value>
   </data>
   <data name="FileLockErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: File Lock Error</value>
+    <value>Crusader Conflicts：文件锁定错误</value>
   </data>
   <data name="UpdateCancelledTitle" xml:space="preserve">
-    <value>Update Cancelled</value>
+    <value>更新已取消</value>
   </data>
   <data name="CK3ModUpdatesSkippedTitle" xml:space="preserve">
-    <value>CK3 Mod Updates Skipped</value>
+    <value>CK3 模组更新已跳过</value>
   </data>
   <data name="CK3ModUpdatesAvailableTitle" xml:space="preserve">
-    <value>CK3 Mod Updates Available</value>
-  </data>
-  <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
+    <value>CK3 模组更新可用</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
+    <value>取消</value>
   </data>
   <data name="Yes" xml:space="preserve">
-    <value>Yes</value>
+    <value>是</value>
   </data>
   <data name="No" xml:space="preserve">
-    <value>No</value>
+    <value>否</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="Warning" xml:space="preserve">
-    <value>Warning</value>
+    <value>警告</value>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>Error</value>
+    <value>错误</value>
   </data>
   <data name="Information" xml:space="preserve">
-    <value>Information</value>
+    <value>信息</value>
   </data>
   <data name="Question" xml:space="preserve">
-    <value>Question</value>
+    <value>问题</value>
   </data>
   <data name="AnyYear" xml:space="preserve">
-    <value>Any Year</value>
+    <value>任意年份</value>
   </data>
   <data name="SiegeBattle" xml:space="preserve">
-    <value>Siege Battle</value>
+    <value>攻城战</value>
   </data>
   <data name="RiverStraitBattle" xml:space="preserve">
-    <value>River/Strait Battle</value>
+    <value>河流/海峡战斗</value>
   </data>
   <data name="CoastalBattle" xml:space="preserve">
-    <value>Coastal Battle</value>
+    <value>海岸战斗</value>
   </data>
   <data name="FieldBattle" xml:space="preserve">
-    <value>Field Battle</value>
+    <value>野战</value>
   </data>
   <data name="UnknownProvince" xml:space="preserve">
-    <value>Unknown</value>
+    <value>未知</value>
   </data>
   <data name="Enabled" xml:space="preserve">
-    <value>Enabled</value>
+    <value>启用</value>
   </data>
   <data name="Disabled" xml:space="preserve">
-    <value>Disabled</value>
+    <value>禁用</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>自定义</value>
   </data>
   <data name="CK3" xml:space="preserve">
     <value>CK3</value>
@@ -506,13 +501,13 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
     <value>A Game of Thrones (AGOT)</value>
   </data>
   <data name="BookmarksPlus" xml:space="preserve">
-    <value>Bookmarks+ (pre-768)</value>
+    <value>Bookmarks+（768 年之前）</value>
   </data>
   <data name="Medieval" xml:space="preserve">
-    <value>Medieval</value>
+    <value>中世纪</value>
   </data>
   <data name="LateAntiquity" xml:space="preserve">
-    <value>Late Antiquity</value>
+    <value>古典时代晚期</value>
   </data>
   <data name="Lotr" xml:space="preserve">
     <value>LOTR</value>
@@ -524,168 +519,1344 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
     <value>Rome 2</value>
   </data>
   <data name="Active" xml:space="preserve">
-    <value>Active</value>
+    <value>启用</value>
   </data>
   <data name="Image" xml:space="preserve">
-    <value>Image</value>
+    <value>图像</value>
   </data>
   <data name="ModName" xml:space="preserve">
-    <value>Mod Name</value>
+    <value>模组名称</value>
   </data>
   <data name="Status" xml:space="preserve">
-    <value>Status</value>
+    <value>状态</value>
   </data>
   <data name="CloseCK3" xml:space="preserve">
-    <value>Close CK3</value>
+    <value>关闭 CK3</value>
   </data>
   <data name="CloseAttila" xml:space="preserve">
-    <value>Close Attila</value>
+    <value>关闭 Attila</value>
   </data>
   <data name="CloseTotalWarGame" xml:space="preserve">
-    <value>Close Total War Game After Battle</value>
+    <value>战斗后关闭 Total War 游戏</value>
   </data>
   <data name="FullArmies" xml:space="preserve">
-    <value>Full Armies</value>
+    <value>满编军队</value>
   </data>
   <data name="TimeLimit" xml:space="preserve">
-    <value>Time Limit</value>
+    <value>时间限制</value>
   </data>
   <data name="BattleMapsSize" xml:space="preserve">
-    <value>Battle Maps Size</value>
+    <value>战斗地图尺寸</value>
   </data>
   <data name="DefensiveDeployables" xml:space="preserve">
-    <value>Defensive Deployables</value>
+    <value>防御工事</value>
   </data>
   <data name="UnitCards" xml:space="preserve">
-    <value>Unit Cards</value>
+    <value>单位卡</value>
   </data>
   <data name="SeparateArmies" xml:space="preserve">
-    <value>Separate Armies</value>
+    <value>分开的军队</value>
   </data>
   <data name="SiegeEnginesInFieldBattles" xml:space="preserve">
-    <value>Siege Engines in Field Battles</value>
+    <value>野战中的攻城武器</value>
   </data>
   <data name="ShowPostBattleReport" xml:space="preserve">
-    <value>Show Post Battle Report</value>
+    <value>显示战后报告</value>
   </data>
   <data name="SendAnonymousTelemetry" xml:space="preserve">
-    <value>Send Anonymous Telemetry</value>
+    <value>发送匿名遥测数据</value>
   </data>
   <data name="OptInPreReleases" xml:space="preserve">
-    <value>Opt In Pre-Releases</value>
+    <value>加入预发布版本</value>
   </data>
   <data name="HybridCulturePopup" xml:space="preserve">
-    <value>Hybrid Culture Popup</value>
+    <value>混合文化弹窗</value>
   </data>
   <data name="LeviesMax" xml:space="preserve">
-    <value>Levies Max</value>
+    <value>征召兵上限</value>
   </data>
   <data name="RangedMax" xml:space="preserve">
-    <value>Ranged Max</value>
+    <value>远程单位上限</value>
   </data>
   <data name="InfantryMax" xml:space="preserve">
-    <value>Infantry Max</value>
+    <value>步兵上限</value>
   </data>
   <data name="CavalryMax" xml:space="preserve">
-    <value>Cavalry Max</value>
+    <value>骑兵上限</value>
   </data>
   <data name="BattleScale" xml:space="preserve">
-    <value>Battle Scale</value>
+    <value>战斗规模</value>
   </data>
   <data name="AutoScaleUnits" xml:space="preserve">
-    <value>Auto Scale Units</value>
+    <value>自动缩放单位</value>
   </data>
   <data name="LevyMinSize" xml:space="preserve">
-    <value>Levy Min Size</value>
+    <value>征召兵最小规模</value>
   </data>
   <data name="CombineKnights" xml:space="preserve">
-    <value>Combine Knights</value>
+    <value>合并骑士</value>
   </data>
   <data name="CommanderWoundedChance" xml:space="preserve">
-    <value>Commander Wounded Chance</value>
+    <value>概率：指挥官受伤</value>
   </data>
   <data name="CommanderSeverelyInjuredChance" xml:space="preserve">
-    <value>Commander Severely Injured Chance</value>
+    <value>概率：指挥官重伤</value>
   </data>
   <data name="CommanderBrutallyMauledChance" xml:space="preserve">
-    <value>Commander Brutally Mauled Chance</value>
+    <value>概率：指挥官遭重创</value>
   </data>
   <data name="CommanderMaimedChance" xml:space="preserve">
-    <value>Commander Maimed Chance</value>
+    <value>概率：指挥官致残</value>
   </data>
   <data name="CommanderOneLeggedChance" xml:space="preserve">
-    <value>Commander One Legged Chance</value>
+    <value>概率：指挥官失去一条腿</value>
   </data>
   <data name="CommanderOneEyedChance" xml:space="preserve">
-    <value>Commander One Eyed Chance</value>
+    <value>概率：指挥官失去一只眼睛</value>
   </data>
   <data name="CommanderDisfiguredChance" xml:space="preserve">
-    <value>Commander Disfigured Chance</value>
+    <value>概率：指挥官毁容</value>
   </data>
   <data name="CommanderSlainChance" xml:space="preserve">
-    <value>Commander Slain Chance</value>
+    <value>概率：指挥官阵亡</value>
   </data>
   <data name="CommanderPrisonerChance" xml:space="preserve">
-    <value>Commander Prisoner Chance</value>
+    <value>概率：指挥官被俘</value>
   </data>
   <data name="KnightWoundedChance" xml:space="preserve">
-    <value>Knight Wounded Chance</value>
+    <value>概率：骑士受伤</value>
   </data>
   <data name="KnightSeverelyInjuredChance" xml:space="preserve">
-    <value>Knight Severely Injured Chance</value>
+    <value>概率：骑士重伤</value>
   </data>
   <data name="KnightBrutallyMauledChance" xml:space="preserve">
-    <value>Knight Brutally Mauled Chance</value>
+    <value>概率：骑士遭重创</value>
   </data>
   <data name="KnightMaimedChance" xml:space="preserve">
-    <value>Knight Maimed Chance</value>
+    <value>概率：骑士致残</value>
   </data>
   <data name="KnightOneLeggedChance" xml:space="preserve">
-    <value>Knight One Legged Chance</value>
+    <value>概率：骑士失去一条腿</value>
   </data>
   <data name="KnightOneEyedChance" xml:space="preserve">
-    <value>Knight One Eyed Chance</value>
+    <value>概率：骑士失去一只眼睛</value>
   </data>
   <data name="KnightDisfiguredChance" xml:space="preserve">
-    <value>Knight Disfigured Chance</value>
+    <value>概率：骑士毁容</value>
   </data>
   <data name="KnightSlainChance" xml:space="preserve">
-    <value>Knight Slain Chance</value>
+    <value>概率：骑士阵亡</value>
   </data>
   <data name="KnightPrisonerChance" xml:space="preserve">
-    <value>Knight Prisoner Chance</value>
+    <value>概率：骑士被俘</value>
   </data>
   <data name="AllControlled" xml:space="preserve">
-    <value>All Controlled</value>
+    <value>全部由玩家控制</value>
   </data>
   <data name="FriendlyOnly" xml:space="preserve">
-    <value>Friendly Only</value>
+    <value>仅限友军</value>
   </data>
   <data name="AllSeparate" xml:space="preserve">
-    <value>All Separate</value>
+    <value>全部分开</value>
   </data>
   <data name="Dynamic" xml:space="preserve">
-    <value>Dynamic</value>
+    <value>动态</value>
   </data>
   <data name="ModRequirements" xml:space="preserve">
-    <value>Mod Requirements</value>
+    <value>模组要求</value>
   </data>
   <data name="Playthroughs" xml:space="preserve">
     <value>Playthroughs</value>
   </data>
   <data name="Selected" xml:space="preserve">
-    <value>Selected</value>
+    <value>已选择</value>
   </data>
   <data name="CrusaderKings" xml:space="preserve">
     <value>Crusader Kings</value>
   </data>
   <data name="RequiresAttila" xml:space="preserve">
-    <value>This playthrough requires Total War: Attila. Set the Attila path in Mod Settings to enable it. (requires Total War: Attila)</value>
+    <value>此游戏进程需要 Total War: Attila。请在模组设置中设置 Attila 路径以启用它。（需要 Total War: Attila）</value>
   </data>
   <data name="RequiresRome2" xml:space="preserve">
-    <value>This playthrough requires Total War: Rome 2. Set the Rome 2 path in Mod Settings to enable it. (requires Total War: Rome 2)</value>
+    <value>此游戏进程需要 Total War: Rome 2。请在模组设置中设置 Rome 2 路径以启用它。（需要 Total War: Rome 2）</value>
   </data>
   <data name="RequiresEitherGame" xml:space="preserve">
-    <value>This playthrough requires Total War: Attila or Total War: Rome 2. Set at least one game path in Mod Settings to enable it. (requires Total War: Attila or Rome 2)</value>
+    <value>此游戏进程需要 Total War: Attila 或 Total War: Rome 2。请在模组设置中设置至少一个游戏路径以启用它。（需要 Total War: Attila 或 Rome 2）</value>
+  </data>
+  <data name="TooltipExecuteButton" xml:space="preserve">
+    <value>启动《十字军之王3》以开始或继续 Crusader Conflicts 战役。</value>
+  </data>
+  <data name="TooltipContinueBattle" xml:space="preserve">
+    <value>在不重新加载《十字军之王3》的情况下重新启动当前的《全面战争：阿提拉》战斗。如果战斗崩溃或想重试，请使用此功能。</value>
+  </data>
+  <data name="TooltipSettings" xml:space="preserve">
+    <value>配置游戏路径、战斗选项和单位映射器。</value>
+  </data>
+  <data name="TooltipWebsite" xml:space="preserve">
+    <value>访问 Crusader Conflicts 官方网站获取新闻和更新。</value>
+  </data>
+  <data name="TooltipSteam" xml:space="preserve">
+    <value>在 Steam 创意工坊中查看 Crusader Conflicts 模组。</value>
+  </data>
+  <data name="TooltipViewLogs" xml:space="preserve">
+    <value>点击以查找 debug.log 文件。如需故障排除帮助，请在我们的 Discord 上分享此文件。</value>
+  </data>
+  <data name="TooltipDiscord" xml:space="preserve">
+    <value>加入我们的 Discord 社区获取帮助和更新。</value>
+  </data>
+  <data name="TooltipAppVersion" xml:space="preserve">
+    <value>Crusader Conflicts 应用程序版本。</value>
+  </data>
+  <data name="TooltipMappersVersion" xml:space="preserve">
+    <value>已安装的单位映射器版本。</value>
+  </data>
+  <data name="TooltipLanguage" xml:space="preserve">
+    <value>选择语言</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="AppTitleWaitingBattle" xml:space="preserve">
+    <value>Crusader Conflicts（等待 CK3 战斗...）</value>
+  </data>
+  <data name="AppTitleReadingBattle" xml:space="preserve">
+    <value>Crusader Conflicts（正在读取 CK3 战斗数据...）</value>
+  </data>
+  <data name="CustomMapperNotSelected" xml:space="preserve">
+    <value>「自定义」游戏进程已激活，但尚未在模组设置的下拉菜单中选择自定义单位映射器。</value>
+  </data>
+  <data name="CustomMapperNotSelectedTitle" xml:space="preserve">
+    <value>未选择自定义映射器</value>
+  </data>
+  <data name="UnexpectedErrorClearingLogs" xml:space="preserve">
+    <value>清除日志文件时发生意外错误！</value>
+  </data>
+  <data name="ErrorCreatingShortcut" xml:space="preserve">
+    <value>创建 Attila 快捷方式时出错！</value>
+  </data>
+  <data name="ConfirmStartCK3Title" xml:space="preserve">
+    <value>确认启动 CK3</value>
+  </data>
+  <data name="PreparingBattle" xml:space="preserve">
+    <value>正在准备 {0} 战斗...</value>
+  </data>
+  <data name="CloseCK3Title" xml:space="preserve">
+    <value>关闭《十字军之王3》？</value>
+  </data>
+  <data name="ModUpdateFailedDetail" xml:space="preserve">
+    <value>更新模组「{0}」失败。
+
+请确保您对 CK3 模组目录具有正确的权限，并且没有其他程序（如杀毒软件）阻止访问。
+
+错误：{1}</value>
+  </data>
+  <data name="SettingsSavedTitle" xml:space="preserve">
+    <value>设置已保存</value>
+  </data>
+  <data name="TotalWarRunningTitle" xml:space="preserve">
+    <value>{0} 正在运行</value>
+  </data>
+  <data name="DirectoryCreationError" xml:space="preserve">
+    <value>无法创建所需的应用程序目录。请检查权限。
+
+错误：{0}</value>
+  </data>
+  <data name="DirectoryErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：目录错误</value>
+  </data>
+  <data name="UnitMapperVersionFileError" xml:space="preserve">
+    <value>访问映射器版本文件时出错。请确保应用程序对设置文件夹具有写入权限。
+
+错误：{0}</value>
+  </data>
+  <data name="FileAccessErrorTitle" xml:space="preserve">
+    <value>文件访问错误</value>
+  </data>
+  <data name="UnexpectedErrorCheckingUpdates" xml:space="preserve">
+    <value>检查映射器更新时发生意外错误：{0}</value>
+  </data>
+  <data name="RevalidationSuccessfulTitle" xml:space="preserve">
+    <value>重新验证成功</value>
+  </data>
+  <data name="IncorrectCompatPatchSpecific" xml:space="preserve">
+    <value>您选择了「{0}」游戏进程，但「{1}」的兼容性补丁已在您的 Paradox 启动器游戏集中启用。
+
+这可能会导致问题。请在继续之前禁用「{1}」补丁。</value>
+  </data>
+  <data name="ErrorReadingBattleData" xml:space="preserve">
+    <value>读取 TW:Attila 战斗数据时出错：{0}</value>
+  </data>
+  <data name="ErrorReadingSaveFile" xml:space="preserve">
+    <value>读取存档文件时出错：{0}</value>
+  </data>
+  <data name="SaveFileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：存档文件错误</value>
+  </data>
+  <data name="ArmyDataLoadFailed" xml:space="preserve">
+    <value>加载军队数据失败。
+
+错误：{0}</value>
+  </data>
+  <data name="UnitReplacerLaunchError" xml:space="preserve">
+    <value>启动单位替换器时发生意外错误：{0}</value>
+  </data>
+  <data name="BattleDiscardedDetail" xml:space="preserve">
+    <value>为避免冲突，已放弃之前的战斗。</value>
+  </data>
+  <data name="BattleDiscardedTitle" xml:space="preserve">
+    <value>战斗已放弃</value>
+  </data>
+  <data name="NoPlaythroughSelectedTitle" xml:space="preserve">
+    <value>未选择游戏进程</value>
+  </data>
+  <data name="LinuxSetupPrompt" xml:space="preserve">
+    <value>您似乎正在运行 Linux。是否要运行 Linux 设置向导来为 Proton 配置游戏？</value>
+  </data>
+  <data name="LinuxEnvironmentDetected" xml:space="preserve">
+    <value>检测到 Linux 环境</value>
+  </data>
+  <data name="SelectLanguage" xml:space="preserve">
+    <value>选择语言</value>
+  </data>
+  <data name="MappersVersionUnknown" xml:space="preserve">
+    <value>（映射器版本未知）</value>
+  </data>
+  <data name="ErrorSearchingBattle" xml:space="preserve">
+    <value>搜索战斗时出错。</value>
+  </data>
+  <data name="LoadingBattleTools" xml:space="preserve">
+    <value>正在加载战斗工具...</value>
+  </data>
+  <data name="BattleSettingsSaved" xml:space="preserve">
+    <value>战斗设置已保存。点击「继续战斗」以应用。</value>
+  </data>
+  <data name="AutoFixerContextMissing" xml:space="preserve">
+    <value>找不到已保存的战斗信息（日志片段）。没有它，AutoFixer 无法运行。</value>
+  </data>
+  <data name="AutoFixerNoPlaythrough" xml:space="preserve">
+    <value>未选择游戏进程。AutoFixer 在不知道使用哪个单位映射器的情况下无法运行。</value>
+  </data>
+  <data name="AutoFixerArmyReadError" xml:space="preserve">
+    <value>无法读取军队数据。请确保战斗已正确保存并可以继续。</value>
+  </data>
+  <data name="ToolContextMissing" xml:space="preserve">
+    <value>找不到已保存的战斗信息（日志片段）。没有它，工具无法运行。</value>
+  </data>
+  <data name="ToolNoPlaythrough" xml:space="preserve">
+    <value>未选择游戏进程。工具在不知道使用哪个单位映射器的情况下无法运行。</value>
+  </data>
+  <data name="ToolArmyReadError" xml:space="preserve">
+    <value>无法读取军队数据。</value>
+  </data>
+  <data name="LogFolderNotFound" xml:space="preserve">
+    <value>找不到日志文件夹！请向开发人员报告。</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：错误</value>
+  </data>
+  <data name="WarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts：警告</value>
+  </data>
+  <data name="InformationTitle" xml:space="preserve">
+    <value>Crusader Conflicts：信息</value>
+  </data>
+  <data name="QuestionTitle" xml:space="preserve">
+    <value>Crusader Conflicts：问题</value>
+  </data>
+  <data name="DataErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：数据错误</value>
+  </data>
+  <data name="FileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：文件错误</value>
+  </data>
+  <data name="CriticalErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：严重错误</value>
+  </data>
+  <data name="SaveErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：保存错误</value>
+  </data>
+  <data name="UIErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：界面错误</value>
+  </data>
+  <data name="ConfigurationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：配置错误</value>
+  </data>
+  <data name="BattleContextFileMissing" xml:space="preserve">
+    <value>缺少战斗上下文文件。</value>
+  </data>
+  <data name="LogLocationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：日志位置错误</value>
+  </data>
+  <data name="AppTitlePreparingBattle" xml:space="preserve">
+    <value>Crusader Conflicts（正在准备 {0} 战斗...）</value>
+  </data>
+  <data name="DefaultOptionsFileInvalid" xml:space="preserve">
+    <value>默认的 Options.xml 文件也无效。应用程序现在将退出。</value>
+  </data>
+  <data name="ErrorReadingGameOptions" xml:space="preserve">
+    <value>读取游戏选项时出错。请重新启动模组并重试</value>
+  </data>
+  <data name="ErrorCreatingDefaultOptions" xml:space="preserve">
+    <value>创建默认选项文件时出错。应用程序可能无法正常运行。</value>
+  </data>
+  <data name="ErrorCreatingDefaultPaths" xml:space="preserve">
+    <value>创建默认路径文件时出错。应用程序可能无法正常运行。</value>
+  </data>
+  <data name="ErrorSettingOptionsUI" xml:space="preserve">
+    <value>设置选项界面时出错。某些选项可能无法正确显示。</value>
+  </data>
+  <data name="OptionsValidationWarning" xml:space="preserve">
+    <value>警告：选项文件在保存后未通过验证。它可能已损坏。</value>
+  </data>
+  <data name="ErrorSavingOptions" xml:space="preserve">
+    <value>保存游戏选项时出错。更改可能无法保存。</value>
+  </data>
+  <data name="Rome2Path" xml:space="preserve">
+    <value>Rome 2 路径</value>
+  </data>
+  <data name="AttilaPath" xml:space="preserve">
+    <value>Attila 路径</value>
+  </data>
+  <data name="CK3Path" xml:space="preserve">
+    <value>Crusader Kings 3 路径</value>
+  </data>
+  <data name="TooltipCollapseModManager" xml:space="preserve">
+    <value>点击以折叠模组管理器。此部分显示可选模组。</value>
+  </data>
+  <data name="TooltipExpandModManager" xml:space="preserve">
+    <value>点击以展开模组管理器。此部分显示可选模组。</value>
+  </data>
+  <data name="TooltipLinuxSetup" xml:space="preserve">
+    <value>运行设置向导以针对 Linux/Proton 配置游戏。</value>
+  </data>
+  <data name="FatalErrorTitle" xml:space="preserve">
+    <value>严重错误</value>
+  </data>
+  <data name="SaveWarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts：保存警告</value>
+  </data>
+  <data name="DefaultPathsFileInvalid" xml:space="preserve">
+    <value>默认的 Paths.xml 文件也无效。应用程序现在将退出。</value>
+  </data>
+  <data name="ErrorCreatingUnitMappersFile" xml:space="preserve">
+    <value>创建默认单位映射器文件（UnitMappers.xml）时出错。</value>
+  </data>
+  <data name="BattleSideError" xml:space="preserve">
+    <value>无法确定战斗中玩家和敌方的阵营，或某一阵营没有军队。战斗无法继续。</value>
+  </data>
+  <data name="BattleSideErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：战斗错误</value>
+  </data>
+  <data name="BattleCreateError" xml:space="preserve">
+    <value>创建战斗时出错：{0}</value>
+  </data>
+  <data name="ApplicationError" xml:space="preserve">
+    <value>错误：{0}</value>
+  </data>
+  <data name="ApplicationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：应用程序错误</value>
+  </data>
+  <data name="AppTitleProcessingResults" xml:space="preserve">
+    <value>Crusader Conflicts（正在处理结果）</value>
+  </data>
+  <data name="ProcessingBattleResults" xml:space="preserve">
+    <value>正在处理 {0} 战斗结果……</value>
+  </data>
+  <data name="BattleResultsError" xml:space="preserve">
+    <value>获取 {0} 战斗结果时出错：{1}</value>
+  </data>
+  <data name="BattleResultsErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：{0} 战斗结果错误</value>
+  </data>
+  <data name="CrashReportPrompt" xml:space="preserve">
+    <value>{0} 在加载战斗时（主菜单之后）是否崩溃了？</value>
+  </data>
+  <data name="CrashReportTitle" xml:space="preserve">
+    <value>Crusader Conflicts：崩溃报告</value>
+  </data>
+  <data name="BackendUnreachable" xml:space="preserve">
+    <value>无法连接 Crusader Conflicts 后端（请检查您的网络连接）。
+
+已知故障单位数据不可用；自动修复程序将使用标准嫌疑列表。</value>
+  </data>
+  <data name="BackendUnreachableTitle" xml:space="preserve">
+    <value>Crusader Conflicts：后端无法访问</value>
+  </data>
+  <data name="AutofixNoUnits" xml:space="preserve">
+    <value>自动修复进程未在军队中找到任何可替换的自定义单位。
+
+崩溃可能由其他原因引起（例如游戏错误、过时的驱动程序或损坏的安装）。
+
+战斗将被中止。</value>
+  </data>
+  <data name="AutofixExhausted" xml:space="preserve">
+    <value>自动修复失败。已尝试所有可用策略，但游戏仍然崩溃。
+
+战斗将被中止。</value>
+  </data>
+  <data name="AutofixFailedTitle" xml:space="preserve">
+    <value>Crusader Conflicts：自动修复失败</value>
+  </data>
+  <data name="ProcessingAnalyzingUnits" xml:space="preserve">
+    <value>处理中：正在分析待替换单位……</value>
+  </data>
+  <data name="ProcessingChangingMapSize" xml:space="preserve">
+    <value>处理中：正在更改地图尺寸……</value>
+  </data>
+  <data name="ProcessingChangingDeployment" xml:space="preserve">
+    <value>处理中：正在更改部署……</value>
+  </data>
+  <data name="ProcessingChangingMapVariant" xml:space="preserve">
+    <value>处理中：正在更改地图变体……</value>
+  </data>
+  <data name="LoadingUnitReplacer" xml:space="preserve">
+    <value>正在加载手动单位替换器……</value>
+  </data>
+  <data name="LoadingDeploymentEditor" xml:space="preserve">
+    <value>正在加载部署区域编辑器……</value>
+  </data>
+  <data name="LinkOpenError" xml:space="preserve">
+    <value>无法打开链接：{0}</value>
+  </data>
+  <data name="ReportCopied" xml:space="preserve">
+    <value>战斗报告已复制到剪贴板！</value>
+  </data>
+  <data name="ReportCopiedTitle" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="ReportCopyFailed" xml:space="preserve">
+    <value>复制到剪贴板失败：{0}</value>
+  </data>
+  <data name="AutofixerTools" xml:space="preserve">
+    <value>自动修复工具</value>
+  </data>
+  <data name="FixUnits" xml:space="preserve">
+    <value>更改单位（自动替换有问题的自定义单位）</value>
+  </data>
+  <data name="FixMapSize" xml:space="preserve">
+    <value>更改地图尺寸（尝试更大的战场）</value>
+  </data>
+  <data name="FixDeployment" xml:space="preserve">
+    <value>更改部署（旋转军队位置）</value>
+  </data>
+  <data name="FixMapVariant" xml:space="preserve">
+    <value>更改地图变体（尝试不同的战场布局）</value>
+  </data>
+  <data name="ManualTools" xml:space="preserve">
+    <value>手动工具</value>
+  </data>
+  <data name="ToolUnitReplacement" xml:space="preserve">
+    <value>手动单位替换（选择要替换的特定单位）</value>
+  </data>
+  <data name="ToolDeploymentZone" xml:space="preserve">
+    <value>部署区域编辑器（手动布置军队）</value>
+  </data>
+  <data name="AutofixWarning" xml:space="preserve">
+    <value>注意：部分策略可能立即生效，其他策略则需要手动配置。</value>
+  </data>
+  <data name="ApplyFix" xml:space="preserve">
+    <value>应用修复</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="NoSelectionTitle" xml:space="preserve">
+    <value>未选择</value>
+  </data>
+  <data name="SelectStrategyPrompt" xml:space="preserve">
+    <value>请选择一个策略。</value>
+  </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>复制到剪贴板</value>
+  </data>
+  <data name="AutofixCrashHeader" xml:space="preserve">
+    <value>战斗已崩溃。请选择一个自动修复策略：</value>
+  </data>
+  <data name="AutofixOptionsTitle" xml:space="preserve">
+    <value>Crusader Conflicts：自动修复选项</value>
+  </data>
+  <data name="BattleToolsTitle" xml:space="preserve">
+    <value>Crusader Conflicts：战斗工具</value>
+  </data>
+  <data name="ReplaceButton" xml:space="preserve">
+    <value>&lt;-&gt; 替换 &lt;-&gt;</value>
+  </data>
+  <data name="UR_CurrentUnits" xml:space="preserve">
+    <value>当前战斗单位</value>
+  </data>
+  <data name="UR_AvailableUnits" xml:space="preserve">
+    <value>可用替换单位</value>
+  </data>
+  <data name="UR_Instructions" xml:space="preserve">
+    <value>说明</value>
+  </data>
+  <data name="UR_InstructionsText" xml:space="preserve">
+    <value>如何替换单位：
+
+1. 在左侧「当前战斗单位」列表中选择一个或多个单位组。
+
+   （按住 Ctrl 单击可选择多个组）。
+
+2. 在右侧「可用替换单位」列表中选择要替换成的单个单位。
+
+3. 点击「替换」按钮标记待替换的组。
+
+4. 如果需要不同的替换方案，请对其他单位组重复以上操作。
+
+
+
+- 组内的所有单位（例如全部征召兵、全部长弓手）都会被替换。
+
+- 「撤销」按钮会清除所有待处理的替换。
+
+- 设置完所有替换后，点击「确定」。</value>
+  </data>
+  <data name="UR_Undo" xml:space="preserve">
+    <value>撤销</value>
+  </data>
+  <data name="UR_ReplaceAllBuggy" xml:space="preserve">
+    <value>替换全部故障单位</value>
+  </data>
+  <data name="UR_TT_ReplaceAllBuggy" xml:space="preserve">
+    <value>将战斗中的每个已知故障单位替换为类型相近的正常单位（优先同阵营，其次同传承，最后为默认单位）。点击「撤销」可清除。</value>
+  </data>
+  <data name="UR_ResetAll" xml:space="preserve">
+    <value>全部重置</value>
+  </data>
+  <data name="UR_ApplyAllFactions" xml:space="preserve">
+    <value>应用于所有阵营</value>
+  </data>
+  <data name="UR_TT_ApplyAllFactions" xml:space="preserve">
+    <value>勾选后，此替换会应用于同一方所有阵营中的该单位类型，而不仅是当前选中的阵营。</value>
+  </data>
+  <data name="UR_ViewSaved" xml:space="preserve">
+    <value>查看已保存</value>
+  </data>
+  <data name="UR_TT_ViewSaved" xml:space="preserve">
+    <value>显示当前保存在 persistent_settings.json 中的单位替换（按游戏进程分组）。</value>
+  </data>
+  <data name="UR_LoadingUnitData" xml:space="preserve">
+    <value>正在加载单位数据……</value>
+  </data>
+  <data name="UR_TT_TreeCurrent" xml:space="preserve">
+    <value>当前战斗中的单位列表。按住 Ctrl 单击或 Shift 单击可选择多个待替换单位。</value>
+  </data>
+  <data name="UR_TT_TreeAvailable" xml:space="preserve">
+    <value>可用作替换的全部单位列表。请从此列表中选择一个单位。</value>
+  </data>
+  <data name="UR_TT_Replace" xml:space="preserve">
+    <value>将所选替换应用到左侧选中的单位。</value>
+  </data>
+  <data name="UR_TT_Undo" xml:space="preserve">
+    <value>清除本窗口中尚未应用的所有替换。</value>
+  </data>
+  <data name="UR_TT_Reset" xml:space="preserve">
+    <value>清除所有已保存的替换，并为之后所有战斗恢复默认值。</value>
+  </data>
+  <data name="UR_TT_OK" xml:space="preserve">
+    <value>保存所有替换并继续战斗。</value>
+  </data>
+  <data name="UR_TT_Cancel" xml:space="preserve">
+    <value>放弃所有替换并关闭此窗口。</value>
+  </data>
+  <data name="UR_TT_SearchBox" xml:space="preserve">
+    <value>在此输入内容以搜索下方列表中的单位。按 Enter 键搜索。</value>
+  </data>
+  <data name="UR_TT_Prev" xml:space="preserve">
+    <value>转到上一个搜索结果。</value>
+  </data>
+  <data name="UR_TT_Next" xml:space="preserve">
+    <value>转到下一个搜索结果。</value>
+  </data>
+  <data name="UR_Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="UR_TT_SearchBtn" xml:space="preserve">
+    <value>在列表中搜索单位。</value>
+  </data>
+  <data name="UR_SearchLabel" xml:space="preserve">
+    <value>搜索：</value>
+  </data>
+  <data name="UR_FormTitle" xml:space="preserve">
+    <value>单位替换工具</value>
+  </data>
+  <data name="UR_SelectionRequired" xml:space="preserve">
+    <value>请在「当前战斗」列表中选择一个或多个单位组，并在「可用替换」列表中选择一个单位。</value>
+  </data>
+  <data name="UR_SelectionRequiredTitle" xml:space="preserve">
+    <value>需要选择</value>
+  </data>
+  <data name="UR_InvalidSelection" xml:space="preserve">
+    <value>请选择要替换的具体单位，而不是类别。</value>
+  </data>
+  <data name="UR_InvalidSelectionTitle" xml:space="preserve">
+    <value>选择无效</value>
+  </data>
+  <data name="UR_NoBuggyUnits" xml:space="preserve">
+    <value>在当前战斗中未找到故障单位。</value>
+  </data>
+  <data name="UR_NoBuggyUnitsTitle" xml:space="preserve">
+    <value>没有故障单位</value>
+  </data>
+  <data name="UR_NoReplacementFound" xml:space="preserve">
+    <value>未找到以下项目的替换：</value>
+  </data>
+  <data name="UR_ReplaceAllBuggyTitle" xml:space="preserve">
+    <value>替换全部故障单位</value>
+  </data>
+  <data name="UR_ResetConfirm" xml:space="preserve">
+    <value>确定要重置所有已保存的单位替换吗？此操作无法撤销。</value>
+  </data>
+  <data name="UR_ResetCleared" xml:space="preserve">
+    <value>所有已保存的单位替换均已清除。</value>
+  </data>
+  <data name="UR_ResetCompleteTitle" xml:space="preserve">
+    <value>重置完成</value>
+  </data>
+  <data name="UR_NoSavedReplacements" xml:space="preserve">
+    <value>persistent_settings.json 中当前没有已保存的单位替换。</value>
+  </data>
+  <data name="UR_SavedReplacementsTitle" xml:space="preserve">
+    <value>已保存的替换</value>
+  </data>
+  <data name="UR_SavedReplacementsReportTitle" xml:space="preserve">
+    <value>已保存的单位替换（persistent_settings.json）</value>
+  </data>
+  <data name="UR_NoMatches" xml:space="preserve">
+    <value>未找到匹配项。</value>
+  </data>
+  <data name="UR_SearchTitle" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="LabelCloseCK3" xml:space="preserve">
+    <value>战斗期间关闭 CK3：</value>
+  </data>
+  <data name="LabelDynamicUnitCardsNames" xml:space="preserve">
+    <value>动态单位卡名称：</value>
+  </data>
+  <data name="LabelBattlesTimeLimit" xml:space="preserve">
+    <value>战斗时限：</value>
+  </data>
+  <data name="LabelUseStartingArmies" xml:space="preserve">
+    <value>使用初始军队：</value>
+  </data>
+  <data name="LabelCloseTotalWarGame" xml:space="preserve">
+    <value>战斗后关闭 Total War 游戏：</value>
+  </data>
+  <data name="LabelBattleMapsSize" xml:space="preserve">
+    <value>战斗地图尺寸：</value>
+  </data>
+  <data name="LabelArmiesControl" xml:space="preserve">
+    <value>军队控制：</value>
+  </data>
+  <data name="LabelSiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>野战中的攻城武器：</value>
+  </data>
+  <data name="LabelShowPostBattleReport" xml:space="preserve">
+    <value>显示战后报告：</value>
+  </data>
+  <data name="LabelSendAnonymousTelemetry" xml:space="preserve">
+    <value>发送匿名遥测数据：</value>
+  </data>
+  <data name="LabelOptInPreReleases" xml:space="preserve">
+    <value>加入预发布版本：</value>
+  </data>
+  <data name="LabelHybridCulturePopup" xml:space="preserve">
+    <value>显示混合文化匹配弹窗：</value>
+  </data>
+  <data name="LabelDefensiveDeployables" xml:space="preserve">
+    <value>防御工事：</value>
+  </data>
+  <data name="TooltipCloseCK3" xml:space="preserve">
+    <value>启用：在 TW:Attila 战斗期间关闭《十字军之王3》
+
+禁用：CK3 保持打开，但在战斗期间暂停</value>
+  </data>
+  <data name="TooltipFullArmies" xml:space="preserve">
+    <value>启用：Attila 战斗中的单位数量等于 CK3 战斗中的初始士兵数量。
+
+禁用：Attila 战斗中的单位数量等于 CK3 战斗中的当前士兵数量。</value>
+  </data>
+  <data name="TooltipCloseTotalWarGame" xml:space="preserve">
+    <value>启用：战斗结束后关闭 Total War 游戏（Attila 或 Rome 2），您将看不到结果画面。
+
+禁用：战斗结束后 Total War 游戏不会关闭——需要您手动关闭。</value>
+  </data>
+  <data name="TooltipBattlesTimeLimit" xml:space="preserve">
+    <value>启用：战斗限时 60 分钟。
+
+禁用：无时间限制。</value>
+  </data>
+  <data name="TooltipBattleMapsSize" xml:space="preserve">
+    <value>设置战斗地图尺寸。动态会根据战斗中的士兵数量调整地图。</value>
+  </data>
+  <data name="TooltipArmiesControl" xml:space="preserve">
+    <value>控制战斗中军队的控制方式。</value>
+  </data>
+  <data name="TooltipDefensiveDeployables" xml:space="preserve">
+    <value>启用：防守方军队获得防御工事。
+
+禁用：没有防御工事。</value>
+  </data>
+  <data name="TooltipDynamicUnitCardsNames" xml:space="preserve">
+    <value>禁用：单位卡名称来自 Attila 模组。
+
+启用：单位卡名称使用 CK3 的名称。</value>
+  </data>
+  <data name="TooltipSiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>启用：攻城武器（如配重投石机、投石机）可以出现在野战中。
+
+禁用：攻城武器不会出现在野战中。不影响攻城战。</value>
+  </data>
+  <data name="TooltipShowPostBattleReport" xml:space="preserve">
+    <value>启用：每场战斗后显示详细的报告画面。
+
+禁用：跳过报告画面，直接返回 CK3。</value>
+  </data>
+  <data name="TooltipSendAnonymousTelemetry" xml:space="preserve">
+    <value>启用：将每场战斗中使用的 Attila 单位键列表（崩溃和成功的战斗）连同您的游戏进程标签发送给 Crusader Conflicts 团队。不发送个人数据。
+
+禁用：不发送战斗数据。</value>
+  </data>
+  <data name="TooltipOptInPreReleases" xml:space="preserve">
+    <value>启用：应用会检查并提供预发布（抢先体验）更新。
+
+禁用：仅提供稳定版本。</value>
+  </data>
+  <data name="TooltipHybridCulturePopup" xml:space="preserve">
+    <value>启用：当 CK3 文化/传承在当前单位映射器中没有匹配时显示弹窗，以便您选择匹配的文化。
+
+禁用：未匹配的文化会静默回退到默认阵营。</value>
+  </data>
+  <data name="UnitTypeLevies" xml:space="preserve">
+    <value>征召兵</value>
+  </data>
+  <data name="UnitTypeRanged" xml:space="preserve">
+    <value>远程单位</value>
+  </data>
+  <data name="UnitTypeInfantry" xml:space="preserve">
+    <value>步兵</value>
+  </data>
+  <data name="UnitTypeCavalry" xml:space="preserve">
+    <value>骑兵</value>
+  </data>
+  <data name="LabelBattleSizeScale" xml:space="preserve">
+    <value>战斗规模重制：</value>
+  </data>
+  <data name="LabelAutoScaleUnitsMax" xml:space="preserve">
+    <value>单位自动缩放上限：</value>
+  </data>
+  <data name="LabelMinimumLevySize" xml:space="preserve">
+    <value>征召兵最小规模：</value>
+  </data>
+  <data name="TooltipLeviesMax" xml:space="preserve">
+    <value>设置 Attila 中单个征召兵单位的最大士兵数量。</value>
+  </data>
+  <data name="TooltipRangedMax" xml:space="preserve">
+    <value>设置 Attila 中单个远程单位的最大士兵数量。</value>
+  </data>
+  <data name="TooltipInfantryMax" xml:space="preserve">
+    <value>设置 Attila 中单个步兵单位的最大士兵数量。</value>
+  </data>
+  <data name="TooltipCavalryMax" xml:space="preserve">
+    <value>设置 Attila 中单个骑兵单位的最大士兵数量。</value>
+  </data>
+  <data name="TooltipBattleSizeScale" xml:space="preserve">
+    <value>将 Attila 战斗缩放到较低数量以提高性能。
+
+Attila 的战斗结果将 100% 缩放至 CK3。</value>
+  </data>
+  <data name="TooltipAutoScaleUnitsMax" xml:space="preserve">
+    <value>启用：CC 将根据超大规模战斗自动调整 Attila 单位的最大士兵数量。（推荐）
+
+禁用：单位最大数量始终使用用户设置的选项。</value>
+  </data>
+  <data name="TooltipMinimumLevySize" xml:space="preserve">
+    <value>设置 Attila 中单个征召兵单位的最小士兵数量。默认为 10。范围：1-10000。</value>
+  </data>
+  <data name="LabelWoundGroup" xml:space="preserve">
+    <value>受伤概率</value>
+  </data>
+  <data name="LabelCommandersHeader" xml:space="preserve">
+    <value>指挥官</value>
+  </data>
+  <data name="LabelKnightsHeader" xml:space="preserve">
+    <value>骑士</value>
+  </data>
+  <data name="LabelWoundedPct" xml:space="preserve">
+    <value>受伤概率</value>
+  </data>
+  <data name="LabelSeverelyInjuredPct" xml:space="preserve">
+    <value>重伤概率</value>
+  </data>
+  <data name="LabelBrutallyMauledPct" xml:space="preserve">
+    <value>重创概率</value>
+  </data>
+  <data name="LabelMaimedPct" xml:space="preserve">
+    <value>致残概率</value>
+  </data>
+  <data name="LabelOneLeggedPct" xml:space="preserve">
+    <value>失去一条腿概率</value>
+  </data>
+  <data name="LabelOneEyedPct" xml:space="preserve">
+    <value>失去一只眼概率</value>
+  </data>
+  <data name="LabelDisfiguredPct" xml:space="preserve">
+    <value>毁容概率</value>
+  </data>
+  <data name="LabelSlainPct" xml:space="preserve">
+    <value>阵亡概率</value>
+  </data>
+  <data name="LabelPrisonerChancePct" xml:space="preserve">
+    <value>被俘概率</value>
+  </data>
+  <data name="LabelKnightSettings" xml:space="preserve">
+    <value>骑士设置</value>
+  </data>
+  <data name="LabelCombineKnights" xml:space="preserve">
+    <value>合并骑士</value>
+  </data>
+  <data name="LabelResetToDefaults" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="TotalPercent" xml:space="preserve">
+    <value>总计：{0}%</value>
+  </data>
+  <data name="TooltipPrisonerChance" xml:space="preserve">
+    <value>指挥官/骑士被俘而非阵亡的概率。</value>
+  </data>
+  <data name="TooltipGroupCommanders" xml:space="preserve">
+    <value>指挥官各项受伤结果的概率。总计必须为 100%。</value>
+  </data>
+  <data name="TooltipGroupKnightsSettings" xml:space="preserve">
+    <value>骑士各项受伤结果的概率。总计必须为 100%。</value>
+  </data>
+  <data name="TooltipCmdrWounded" xml:space="preserve">
+    <value>指挥官受伤概率百分比。</value>
+  </data>
+  <data name="TooltipCmdrSeverelyInjured" xml:space="preserve">
+    <value>指挥官重伤概率百分比。</value>
+  </data>
+  <data name="TooltipCmdrBrutallyMauled" xml:space="preserve">
+    <value>指挥官重创概率百分比。</value>
+  </data>
+  <data name="TooltipCmdrMaimed" xml:space="preserve">
+    <value>指挥官致残概率百分比。</value>
+  </data>
+  <data name="TooltipCmdrOneLegged" xml:space="preserve">
+    <value>指挥官失去一条腿概率百分比。</value>
+  </data>
+  <data name="TooltipCmdrOneEyed" xml:space="preserve">
+    <value>指挥官失去一只眼概率百分比。</value>
+  </data>
+  <data name="TooltipCmdrDisfigured" xml:space="preserve">
+    <value>指挥官毁容概率百分比。</value>
+  </data>
+  <data name="TooltipSlainCommander" xml:space="preserve">
+    <value>指挥官阵亡概率百分比。</value>
+  </data>
+  <data name="TooltipKnightWounded" xml:space="preserve">
+    <value>骑士受伤概率百分比。</value>
+  </data>
+  <data name="TooltipKnightSeverelyInjured" xml:space="preserve">
+    <value>骑士重伤概率百分比。</value>
+  </data>
+  <data name="TooltipKnightBrutallyMauled" xml:space="preserve">
+    <value>骑士重创概率百分比。</value>
+  </data>
+  <data name="TooltipKnightMaimed" xml:space="preserve">
+    <value>骑士致残概率百分比。</value>
+  </data>
+  <data name="TooltipKnightOneLegged" xml:space="preserve">
+    <value>骑士失去一条腿概率百分比。</value>
+  </data>
+  <data name="TooltipKnightOneEyed" xml:space="preserve">
+    <value>骑士失去一只眼概率百分比。</value>
+  </data>
+  <data name="TooltipKnightDisfigured" xml:space="preserve">
+    <value>骑士毁容概率百分比。</value>
+  </data>
+  <data name="TooltipSlainKnight" xml:space="preserve">
+    <value>骑士阵亡概率百分比。</value>
+  </data>
+  <data name="TooltipBtnReset" xml:space="preserve">
+    <value>将所有指挥官和骑士受伤概率重置为默认值。</value>
+  </data>
+  <data name="TooltipCombineKnights" xml:space="preserve">
+    <value>在可能的情况下将多名骑士合并为一个骑士单位。</value>
+  </data>
+  <data name="TooltipGeneralTab" xml:space="preserve">
+    <value>常规游戏和战斗选项。</value>
+  </data>
+  <data name="TooltipUnitsTab" xml:space="preserve">
+    <value>单位规模和战斗规模选项。</value>
+  </data>
+  <data name="TooltipCandKTab" xml:space="preserve">
+    <value>指挥官和骑士受伤与被俘概率选项。</value>
+  </data>
+  <data name="TooltipCK3Tab" xml:space="preserve">
+    <value>标准《十字军之王3》时代，配合 Attila 的 Age of Justinian 555、Anno Domini 919 与 Medieval Kingdoms 1212 AD 模组</value>
+  </data>
+  <data name="TooltipTFETab" xml:space="preserve">
+    <value>CK3 使用 The Fallen Eagle 模组，Attila 使用 FireForged Empire 模组。</value>
+  </data>
+  <data name="TooltipLOTRTab" xml:space="preserve">
+    <value>《魔戒》游戏进程。使用 CK3 模组 LOTR: Realms in Exile 和 Attila 模组 "Dawnless Days"。</value>
+  </data>
+  <data name="TooltipAGOTTab" xml:space="preserve">
+    <value>《权力的游戏》游戏进程，使用 AGOT CK3 模组和 Seven Kingdoms TW:Attila 模组</value>
+  </data>
+  <data name="TooltipBookmarksPlusTab" xml:space="preserve">
+    <value>Bookmarks+ 模组（768 年之前）</value>
+  </data>
+  <data name="TooltipCustomTab" xml:space="preserve">
+    <value>使用自定义单位映射器的自定义游戏进程。</value>
+  </data>
+  <data name="OptionSelection_BattleMapsSize.ToolTip" xml:space="preserve">
+    <value>设置战斗地图尺寸。动态会根据战斗中的士兵数量调整地图。</value>
+  </data>
+  <data name="OptionSelection_SeparateArmies.ToolTip" xml:space="preserve">
+    <value>控制战斗中军队的控制方式。</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>战斗报告</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>继续</value>
+  </data>
+  <data name="ReportBattleResult" xml:space="preserve">
+    <value>战斗结果：</value>
+  </data>
+  <data name="ReportSiegeResult" xml:space="preserve">
+    <value>攻城结果：</value>
+  </data>
+  <data name="ReportWallDamage" xml:space="preserve">
+    <value>城墙损伤：</value>
+  </data>
+  <data name="ReportBattleName" xml:space="preserve">
+    <value>战斗名称：</value>
+  </data>
+  <data name="ReportBattleDate" xml:space="preserve">
+    <value>战斗日期：</value>
+  </data>
+  <data name="ReportLocationDetails" xml:space="preserve">
+    <value>位置详情：</value>
+  </data>
+  <data name="ReportTimeOfDay" xml:space="preserve">
+    <value>一天中的时间：</value>
+  </data>
+  <data name="ReportSeason" xml:space="preserve">
+    <value>季节：</value>
+  </data>
+  <data name="ReportWeather" xml:space="preserve">
+    <value>天气：</value>
+  </data>
+  <data name="ReportProvinceName" xml:space="preserve">
+    <value>省份名称：</value>
+  </data>
+  <data name="ReportTotalDeployed" xml:space="preserve">
+    <value>总部署数：</value>
+  </data>
+  <data name="ReportTotalLosses" xml:space="preserve">
+    <value>总损失：</value>
+  </data>
+  <data name="ReportTotalKills" xml:space="preserve">
+    <value>总击杀数：</value>
+  </data>
+  <data name="ReportTotalRemaining" xml:space="preserve">
+    <value>总剩余数：</value>
+  </data>
+  <data name="ReportWarScoreChange" xml:space="preserve">
+    <value>战争分数变化：</value>
+  </data>
+  <data name="ReportFormTitle" xml:space="preserve">
+    <value>Crusader Conflicts：战斗报告</value>
+  </data>
+  <data name="ReportTerrainPrefix" xml:space="preserve">
+    <value>地形：{0}</value>
+  </data>
+  <data name="ReportProvincePrefix" xml:space="preserve">
+    <value>省份：{0}</value>
+  </data>
+  <data name="ReportWarScorePrefix" xml:space="preserve">
+    <value>战争分数变化：{0}</value>
+  </data>
+  <data name="DZ_AttackerZone" xml:space="preserve">
+    <value>攻方区域</value>
+  </data>
+  <data name="DZ_DefenderZone" xml:space="preserve">
+    <value>守方区域</value>
+  </data>
+  <data name="DZ_Height" xml:space="preserve">
+    <value>高度：</value>
+  </data>
+  <data name="DZ_Width" xml:space="preserve">
+    <value>宽度：</value>
+  </data>
+  <data name="DZ_CenterY" xml:space="preserve">
+    <value>中心 Y：</value>
+  </data>
+  <data name="DZ_CenterX" xml:space="preserve">
+    <value>中心 X：</value>
+  </data>
+  <data name="DZ_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="DZ_Reset" xml:space="preserve">
+    <value>重置</value>
+  </data>
+  <data name="DZ_BattleDate" xml:space="preserve">
+    <value>战斗日期：</value>
+  </data>
+  <data name="DZ_BattleType" xml:space="preserve">
+    <value>战斗类型：</value>
+  </data>
+  <data name="DZ_Location" xml:space="preserve">
+    <value>位置：</value>
+  </data>
+  <data name="DZ_Coords" xml:space="preserve">
+    <value>坐标：</value>
+  </data>
+  <data name="DZ_FormTitle" xml:space="preserve">
+    <value>部署区域编辑器</value>
+  </data>
+  <data name="DZ_PlayerAllianceZone" xml:space="preserve">
+    <value>玩家同盟区域</value>
+  </data>
+  <data name="DZ_EnemyAllianceZone" xml:space="preserve">
+    <value>敌方同盟区域</value>
+  </data>
+  <data name="DZ_ResetConfirm" xml:space="preserve">
+    <value>确定要将部署区域重置为所有未来战斗的默认位置吗？</value>
+  </data>
+  <data name="DZ_ResetDone" xml:space="preserve">
+    <value>部署区域已重置为默认值。点击「保存」使此更改永久生效。</value>
+  </data>
+  <data name="DZ_ResetCompleteTitle" xml:space="preserve">
+    <value>重置完成</value>
+  </data>
+  <data name="LS_GettingData" xml:space="preserve">
+    <value>正在从 CK3 存档文件获取数据...</value>
+  </data>
+  <data name="BetaWarning" xml:space="preserve">
+    <value>中世纪早期映射器暂时禁用</value>
+  </data>
+  <data name="CM_Header" xml:space="preserve">
+    <value>以下 CK3 文化在当前单位映射器中未找到。请为每个文化选择一个匹配的文化：</value>
+  </data>
+  <data name="CM_UnmappedCultures" xml:space="preserve">
+    <value>未映射的文化：</value>
+  </data>
+  <data name="CM_SearchLabel" xml:space="preserve">
+    <value>搜索文化：</value>
+  </data>
+  <data name="CM_AvailableLabel" xml:space="preserve">
+    <value>可用文化（按传承）— '→' 显示 TW 阵营；在搜索中按 Enter = 下一个匹配项：</value>
+  </data>
+  <data name="CM_DontAskThis" xml:space="preserve">
+    <value>不再询问此混合文化</value>
+  </data>
+  <data name="CM_DontAskAny" xml:space="preserve">
+    <value>不再询问任何混合文化</value>
+  </data>
+  <data name="CM_SelectionRequired" xml:space="preserve">
+    <value>请先在左侧选择一个文化，在右侧选择一个替换项。</value>
+  </data>
+  <data name="CM_SelectionRequiredTitle" xml:space="preserve">
+    <value>需要选择</value>
+  </data>
+  <data name="CM_FormTitle" xml:space="preserve">
+    <value>需要混合文化映射</value>
+  </data>
+  <data name="WarnLabel" xml:space="preserve">
+    <value>警告！</value>
+  </data>
+  <data name="Options_TooltipAttilaPath" xml:space="preserve">
+    <value>请从 Total War: Attila 安装文件夹中选择 Attila.exe 文件</value>
+  </data>
+  <data name="Options_TooltipRome2Path" xml:space="preserve">
+    <value>请从 Total War: Rome 2 安装文件夹中选择 Rome2.exe 文件</value>
+  </data>
+  <data name="Options_ModManagerToggleExpanded" xml:space="preserve">
+    <value>模组管理器 [▲]</value>
+  </data>
+  <data name="Options_ModManagerToggleCollapsed" xml:space="preserve">
+    <value>模组管理器 [▼]</value>
+  </data>
+  <data name="YearRange" xml:space="preserve">
+    <value>年份范围</value>
+  </data>
+  <data name="TWGameSelectionDescription" xml:space="preserve">
+    <value>选择此游戏进程在每个时期运行哪个 Total War 游戏。灰色单元格表示该游戏没有对应的映射器。</value>
+  </data>
+  <data name="TWGameSelectionTitle" xml:space="preserve">
+    <value>Total War 游戏选择</value>
+  </data>
+  <data name="SS_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SS_FormTitle" xml:space="preserve">
+    <value>子模组选择</value>
+  </data>
+  <data name="SS_OK" xml:space="preserve">
+    <value>确定</value>
+  </data>
+  <data name="SS_Search" xml:space="preserve">
+    <value>搜索</value>
+  </data>
+  <data name="TWS_Attila" xml:space="preserve">
+    <value>Attila</value>
+  </data>
+  <data name="TWS_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="TWS_EndYear" xml:space="preserve">
+    <value>结束年份</value>
+  </data>
+  <data name="TWS_FormTitle" xml:space="preserve">
+    <value>Total War 游戏选择</value>
+  </data>
+  <data name="TWS_Game" xml:space="preserve">
+    <value>游戏</value>
+  </data>
+  <data name="TWS_Header" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="TWS_None" xml:space="preserve">
+    <value>无</value>
+  </data>
+  <data name="TWS_Rome2" xml:space="preserve">
+    <value>Rome 2</value>
+  </data>
+  <data name="TWS_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="TWS_StartYear" xml:space="preserve">
+    <value>开始年份</value>
+  </data>
+  <data name="UM_ColFound" xml:space="preserve">
+    <value>已找到</value>
+  </data>
+  <data name="UM_ColMissing" xml:space="preserve">
+    <value>缺失</value>
+  </data>
+  <data name="UM_ColModName" xml:space="preserve">
+    <value>模组名称</value>
+  </data>
+  <data name="UM_ColStatus" xml:space="preserve">
+    <value>状态</value>
+  </data>
+  <data name="UM_ModsHeader" xml:space="preserve">
+    <value>模组</value>
+  </data>
+  <data name="UM_RequiredMods" xml:space="preserve">
+    <value>必需模组</value>
+  </data>
+  <data name="UM_SteamLink" xml:space="preserve">
+    <value>Steam 链接</value>
+  </data>
+  <data name="UM_Submods" xml:space="preserve">
+    <value>子模组</value>
+  </data>
+  <data name="UM_VerifyModsTooltip" xml:space="preserve">
+    <value>检查必需模组是否已安装</value>
+  </data>
+  <data name="UM_ToggleTooltip" xml:space="preserve">
+    <value>启用或禁用此游戏进程。同一时间只能激活一个游戏进程。</value>
+  </data>
+  <data name="UM_SubmodsTooltip" xml:space="preserve">
+    <value>选择 Total War: Attila 支持的可选子模组，以添加额外的阵营和单位。</value>
+  </data>
+  <data name="UM_TwGameTooltip" xml:space="preserve">
+    <value>选择每个时期运行此游戏进程的 Total War 游戏。仅当 Attila 和 Rome 2 都有此游戏进程的映射器时显示。</value>
+  </data>
+  <data name="UM_SelectMapper" xml:space="preserve">
+    <value>选择映射器：</value>
+  </data>
+  <data name="UM_TwGameButton" xml:space="preserve">
+    <value>TW 游戏选择</value>
+  </data>
+  <data name="UM_SubmodsButton" xml:space="preserve">
+    <value>可选子模组</value>
+  </data>
+  <data name="UM_RequiredModsButton" xml:space="preserve">
+    <value>必需模组</value>
+  </data>
+  <data name="SS_Description" xml:space="preserve">
+    <value>选择要启用的子模组：</value>
+  </data>
+  <data name="SS_Title" xml:space="preserve">
+    <value>游戏进程可选子模组选择</value>
+  </data>
+  <data name="UM_NoMapperFolders" xml:space="preserve">
+    <value>未找到此游戏进程的映射器文件夹。</value>
+  </data>
+  <data name="UM_SelectCustomMapperFirst" xml:space="preserve">
+    <value>启用前请先从下拉菜单中选择自定义映射器。</value>
+  </data>
+  <data name="UM_ValidatingMods" xml:space="preserve">
+    <value>正在验证 TW:Attila 模组文件...</value>
+  </data>
+  <data name="UM_ModVerificationComplete" xml:space="preserve">
+    <value>Crusader Conflicts：模组验证完成</value>
+  </data>
+  <data name="UM_SubmodsUpdated" xml:space="preserve">
+    <value>可选子模组选择已成功更新。</value>
+  </data>
+  <data name="UM_ModsUpdated" xml:space="preserve">
+    <value>可选模组选择已成功更新。</value>
+  </data>
+  <data name="UM_CustomMapperTooltip" xml:space="preserve">
+    <value>选择自定义映射器。值来自每个自定义映射器文件夹内的 'tag.txt' 文件，文件夹名称必须以 'Custom' 为前缀。</value>
+  </data>
+  <data name="UM_NoMapperSelected" xml:space="preserve">
+    <value>未选择映射器</value>
+  </data>
+  <data name="UM_LinkError" xml:space="preserve">
+    <value>链接错误</value>
+  </data>
+  <data name="UM_AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="UM_CouldNotOpenLink" xml:space="preserve">
+    <value>无法打开链接：{0}
+
+错误：{1}</value>
+  </data>
+  <data name="UM_NoInternetBeta" xml:space="preserve">
+    <value>无网络连接。您的 CK3 模组版本适用于新的 Beta 版本。如果不从网站下载新的 CC 启动器，可能会导致崩溃！</value>
+  </data>
+  <data name="UM_UnexpectedError" xml:space="preserve">
+    <value>发生意外错误。请重试。</value>
+  </data>
+  <data name="UM_NoPlayerArmy" xml:space="preserve">
+    <value>您的军队均未出现在此战斗中！（如果此错误出乎意料，请确认模组设置中「军队控制」的选择）</value>
+  </data>
+  <data name="UM_NoPlayerArmyTitle" xml:space="preserve">
+    <value>Crusader Conflicts：无玩家军队</value>
+  </data>
+  <data name="UM_UserScriptConflict" xml:space="preserve">
+    <value>Crusader Conflicts：用户脚本模组冲突</value>
+  </data>
+  <data name="UM_ActionRequired" xml:space="preserve">
+    <value>Crusader Conflicts：需要操作</value>
+  </data>
+  <data name="UM_XmlError" xml:space="preserve">
+    <value>Crusader Conflicts：XML 错误</value>
+  </data>
+  <data name="UM_DefaultActiveSubmodsInvalid" xml:space="preserve">
+    <value>默认的 ActiveSubmods.xml 文件也无效。应用程序现在将退出。</value>
+  </data>
+  <data name="UM_DefaultMapperSelectionsInvalid" xml:space="preserve">
+    <value>默认的 MapperSelections.xml 文件也无效。应用程序现在将退出。</value>
+  </data>
+  <data name="UM_Swap" xml:space="preserve">
+    <value>↔ 交换</value>
+  </data>
+  <data name="UM_OptionsTitle" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="UM_NotFound" xml:space="preserve">
+    <value>未找到</value>
   </data>
 </root>

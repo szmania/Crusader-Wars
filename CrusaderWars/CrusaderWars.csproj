@@ -21,6 +21,7 @@
   <ItemGroup>
     <Compile Remove="tests\**" />
     <Compile Remove="unit_mapper\schemas\**" />
+    <Compile Remove="obj\**" />
   </ItemGroup>
 
     <ItemGroup>
@@ -201,6 +202,7 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Remove="unit_mapper\schemas\**" />
+    <EmbeddedResource Remove="obj\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -209,6 +211,7 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <None Remove="unit_mapper\schemas\**" />
+    <None Remove="obj\**" />
   </ItemGroup>
 
   <ItemGroup>

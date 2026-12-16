@@ -12,160 +12,158 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-
-  <!-- Japanese translations - placeholder values (English) pending translation -->
   <data name="ReadyToStart" xml:space="preserve">
-    <value>Ready to Start!</value>
+    <value>開始準備完了！</value>
   </data>
   <data name="GamesPathsMissing" xml:space="preserve">
-    <value>Games Paths Missing! Select your game paths on the Mod Settings screen.</value>
+    <value>ゲームパスが見つかりません！Mod設定画面でゲームパスを選択してください。</value>
   </data>
   <data name="NoUnitMappersEnabled" xml:space="preserve">
-    <value>No Unit Mappers Enabled! Select a Playthrough on the Mod Settings screen.</value>
+    <value>ユニットマッパーが有効になっていません！Mod設定画面でプレイスルーを選択してください。</value>
   </data>
   <data name="ActivePlaythrough" xml:space="preserve">
-    <value>Active Playthrough:</value>
+    <value>アクティブなプレイスルー：</value>
   </data>
   <data name="OptionalSubMods" xml:space="preserve">
-    <value>Optional Sub-Mods:</value>
+    <value>オプションのサブMod：</value>
   </data>
   <data name="TotalWarGameByEra" xml:space="preserve">
-    <value>Total War Game by Era:</value>
+    <value>時代ごとのTotal Warゲーム：</value>
   </data>
   <data name="NoneSelected" xml:space="preserve">
-    <value>None Selected - Go to Mod Settings</value>
+    <value>未選択 - Mod設定に移動してください</value>
   </data>
   <data name="WaitingForCK3Battle" xml:space="preserve">
-    <value>Waiting for CK3 battle...</value>
+    <value>CK3の戦闘を待機中...</value>
   </data>
   <data name="ReadingCK3BattleData" xml:space="preserve">
-    <value>Reading CK3 battle data...</value>
+    <value>CK3の戦闘データを読み込み中...</value>
   </data>
   <data name="BattleCompleteLoadResults" xml:space="preserve">
-    <value>Battle complete! Loading 'battle_results.ck3' into CK3...</value>
+    <value>戦闘完了！'battle_results.ck3'をCK3に読み込んでいます...</value>
   </data>
   <data name="BattleCompleteContinue" xml:space="preserve">
-    <value>Battle complete! In CK3, use 'Continue' or load 'battle_results.ck3' save.</value>
+    <value>戦闘完了！CK3で「続行」を使用するか、'battle_results.ck3'のセーブを読み込んでください。</value>
   </data>
   <data name="BattleInProgress" xml:space="preserve">
-    <value>A battle is in progress!</value>
+    <value>戦闘が進行中です！</value>
   </data>
   <data name="StartCK3" xml:space="preserve">
-    <value>Start CK3</value>
+    <value>CK3を開始</value>
   </data>
   <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
+    <value>戦闘を続行</value>
   </data>
   <data name="BattleTools" xml:space="preserve">
-    <value>Battle Tools</value>
+    <value>バトルツール</value>
   </data>
   <data name="ViewLogs" xml:space="preserve">
-    <value>View Logs</value>
+    <value>ログを表示</value>
   </data>
   <data name="Discord" xml:space="preserve">
     <value>Discord</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>ウェブサイト</value>
   </data>
   <data name="Steam" xml:space="preserve">
     <value>Steam</value>
   </data>
   <data name="Settings" xml:space="preserve">
-    <value>Settings</value>
+    <value>設定</value>
   </data>
   <data name="Close" xml:space="preserve">
-    <value>Close</value>
+    <value>閉じる</value>
   </data>
   <data name="Playthrough" xml:space="preserve">
-    <value>Playthrough</value>
+    <value>プレイスルー</value>
   </data>
   <data name="ModManager" xml:space="preserve">
-    <value>Mod Manager</value>
+    <value>Modマネージャー</value>
   </data>
   <data name="GamePaths" xml:space="preserve">
-    <value>Game Paths</value>
+    <value>ゲームパス</value>
   </data>
   <data name="OperatingSystem" xml:space="preserve">
-    <value>Operating System</value>
+    <value>オペレーティングシステム</value>
   </data>
   <data name="LinuxSetup" xml:space="preserve">
-    <value>Linux Setup</value>
+    <value>Linuxセットアップ</value>
   </data>
   <data name="ModOptions" xml:space="preserve">
-    <value>Mod Options</value>
+    <value>Modオプション</value>
   </data>
   <data name="General" xml:space="preserve">
-    <value>General</value>
+    <value>一般</value>
   </data>
   <data name="UnitScaleMax" xml:space="preserve">
-    <value>Unit Scale/Max</value>
+    <value>ユニット規模/最大</value>
   </data>
   <data name="CmdrKnights" xml:space="preserve">
-    <value>Cmdr/Knights</value>
+    <value>指揮官/騎士</value>
   </data>
   <data name="AttilaModManager" xml:space="preserve">
-    <value>Attila Mod Manager</value>
+    <value>Attila Modマネージャー</value>
   </data>
   <data name="Rome2ModManager" xml:space="preserve">
-    <value>Rome 2 Mod Manager</value>
+    <value>Rome 2 Modマネージャー</value>
   </data>
   <data name="SelectCK3Exe" xml:space="preserve">
-    <value>Select 'ck3.exe' from the installation folder</value>
+    <value>インストールフォルダから'ck3.exe'を選択してください</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Select 'Attila.exe' from the installation folder</value>
+    <value>インストールフォルダから'Attila.exe'を選択してください</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
-    <value>Select 'Rome2.exe' from the installation folder</value>
+    <value>インストールフォルダから'Rome2.exe'を選択してください</value>
   </data>
   <data name="IncompatibleModVersion" xml:space="preserve">
-    <value>It appears you have the Paradox Plaza version of the 'Crusader Conflicts' mod enabled in your Paradox Launcher playset.
+    <value>Paradox Launcherのプレイセットで'Crusader Conflicts' modのParadox Plaza版が有効になっているようです。
 
-This version is incompatible with the Crusader Conflicts application.
+このバージョンはCrusader Conflictsアプリケーションと互換性がありません。
 
-Please unsubscribe from the Paradox Plaza version and enable the local 'crusader_conflicts.mod' provided with this application instead.</value>
+Paradox Plaza版の登録を解除し、このアプリケーションに同梱されているローカルの'crusader_conflicts.mod'を有効にしてください。</value>
   </data>
   <data name="ModNotEnabled" xml:space="preserve">
-    <value>It appears the Crusader Conflicts CK3 mod is not enabled in your Paradox Launcher playset. Be sure to enable the mod and run the playset at least once in CK3 before starting Crusader Conflicts. Do you still want to continue?</value>
+    <value>CK3のCrusader Conflicts modがParadox Launcherのプレイセットで有効になっていないようです。Crusader Conflictsを開始する前に、modを有効にし、CK3でプレイセットを少なくとも1回実行してください。それでも続行しますか？</value>
   </data>
   <data name="AGOTPatchNotEnabled" xml:space="preserve">
-    <value>You have the '{0}' playthrough selected, but the required compatibility patch is not enabled in your Paradox Launcher playset.
+    <value>プレイスルー'{0}'が選択されていますが、必要な互換性パッチがParadox Launcherのプレイセットで有効になっていません。
 
-Required patch: {1} (or its Steam Workshop version)
+必要なパッチ：{1}（またはそのSteam Workshop版）
 
-Do you still want to continue?</value>
+それでも続行しますか？</value>
   </data>
   <data name="IncorrectCompatPatch" xml:space="preserve">
-    <value>You have the '{0}' playthrough selected, but a compatibility patch for another major mod is also enabled.
+    <value>プレイスルー'{0}'が選択されていますが、別の主要modの互換性パッチも有効になっています。
 
-This can cause issues. Please disable the other compatibility patches before continuing.</value>
+これは問題を引き起こす可能性があります。続行する前に他の互換性パッチを無効にしてください。</value>
   </data>
   <data name="LoadOrderWarning" xml:space="preserve">
     <value>{0}
 
-Your current load order might cause issues.
+現在のロード順序は問題を引き起こす可能性があります。
 
-Do you still want to continue?</value>
+それでも続行しますか？</value>
   </data>
   <data name="CK3ModsNotEnabled" xml:space="preserve">
-    <value>The following CK3 mods required by the active playthrough are not enabled in your Paradox Launcher playset:
+    <value>アクティブなプレイスルーに必要な以下のCK3 modが、Paradox Launcherのプレイセットで有効になっていません：
 
 {0}
 
-Do you still want to continue?</value>
+それでも続行しますか？</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
-    <value>Starting a new battle will discard your progress from the current one in TW:Attila. Are you sure you want to continue?</value>
+    <value>新しい戦闘を開始すると、TW:Attilaでの現在の戦闘の進行状況が破棄されます。続行してもよろしいですか？</value>
   </data>
   <data name="TotalWarRunning" xml:space="preserve">
-    <value>{0} is already running.
+    <value>{0}はすでに実行中です。
 
-Do you want to restart it to ensure the latest battle data is loaded?
+最新の戦闘データが読み込まれるように、再起動しますか？
 
-• Yes: Restart {0}. (Recommended to retry the battle)
-• No: Continue with the current session. (If the CC launcher closed unexpectedly)
-• Cancel: Do nothing.</value>
+• はい：{0}を再起動する。（戦闘を再試行する場合に推奨）
+• いいえ：現在のセッションを続行する。（CCランチャーが予期せず終了した場合）
+• キャンセル：何もしない。</value>
   </data>
   <data name="TWProcessName" xml:space="preserve">
     <value>Total War: {0}</value>
@@ -177,321 +175,318 @@ Do you want to restart it to ensure the latest battle data is loaded?
     <value>Rome 2</value>
   </data>
   <data name="UnitMapperValidationFailed" xml:space="preserve">
-    <value>The selected unit mapper has validation errors and cannot be used.
-Please fix the following issues or select a different playthrough:</value>
+    <value>選択されたユニットマッパーに検証エラーがあり、使用できません。
+以下の問題を修正するか、別のプレイスルーを選択してください：</value>
   </data>
   <data name="PlaythroughValidationFailed" xml:space="preserve">
-    <value>Your active playthrough '{0}' is no longer valid after the Unit Mapper update and has been disabled.
-Please resolve the following issues and then re-enable it in the Mod Settings:</value>
+    <value>アクティブなプレイスルー'{0}'は、ユニットマッパーの更新後は無効になり、無効化されました。
+以下の問題を解決し、Mod設定で再度有効にしてください：</value>
   </data>
   <data name="RevalidationSuccessful" xml:space="preserve">
-    <value>Your active playthrough '{0}' was successfully re-validated against the new Unit Mapper files.</value>
+    <value>アクティブなプレイスルー'{0}'は、新しいユニットマッパーファイルに対して正常に再検証されました。</value>
   </data>
   <data name="UnitMappersUpdated" xml:space="preserve">
-    <value>The Unit Mappers have been updated to {0}.
+    <value>ユニットマッパーは{0}に更新されました。
 
-The application will now re-validate your currently selected playthrough ('{1}') to ensure compatibility.</value>
+互換性を確保するため、アプリケーションは現在選択されているプレイスルー（'{1}'）を再検証します。</value>
   </data>
   <data name="FileAccessError" xml:space="preserve">
-    <value>Could not clear temporary battle files. Another process may be locking them. Please restart the application.
+    <value>一時的な戦闘ファイルを削除できませんでした。別のプロセスがロックしている可能性があります。アプリケーションを再起動してください。
 
-Error: {0}</value>
+エラー：{0}</value>
   </data>
   <data name="PathError" xml:space="preserve">
-    <value>Couldn't find '{0}'. Change the {1} path.</value>
+    <value>'{0}'が見つかりません。{1}のパスを変更してください。</value>
   </data>
   <data name="ShortcutMissing" xml:space="preserve">
-    <value>The required launcher shortcut was not found at '{0}'.
+    <value>必要なランチャーショートカットが'{0}'に見つかりませんでした。
 {1}</value>
   </data>
   <data name="ShortcutMissingLinux" xml:space="preserve">
-    <value>Please run the Linux Setup wizard from the Mod Settings screen to generate it.</value>
+    <value>生成するには、Mod設定画面からLinuxセットアップウィザードを実行してください。</value>
   </data>
   <data name="ShortcutMissingWindows" xml:space="preserve">
-    <value>Please restart the process. The application should create it automatically.</value>
+    <value>プロセスを再起動してください。アプリケーションが自動的に作成するはずです。</value>
   </data>
   <data name="SaveFileNotFound" xml:space="preserve">
-    <value>No CK3 save file found in the save games directory.</value>
+    <value>セーブゲームディレクトリにCK3のセーブファイルが見つかりません。</value>
   </data>
   <data name="SaveFileTimeout" xml:space="preserve">
-    <value>Timed out waiting for CK3 to finish writing the save file. The file may be locked or corrupted.</value>
+    <value>CK3がセーブファイルの書き込みを完了するのを待っている間にタイムアウトしました。ファイルがロックされているか、破損している可能性があります。</value>
   </data>
   <data name="InvalidSaveFile" xml:space="preserve">
-    <value>Error reading the save file: The file is not a valid save or is corrupted.
+    <value>セーブファイルの読み込みエラー：ファイルは有効なセーブではないか、破損しています。
 
-This often happens with Ironman or Cloud saves, which are not supported.
+これはサポートされていないIronmanモードやクラウドセーブでよく発生します。
 
-Troubleshooting:
-1. Disable Ironman mode.
-2. Use local saves instead of Steam Cloud.
-3. Ensure the game has fully saved before a battle starts.
-4. Verify game files in Steam.</value>
+トラブルシューティング：
+1. Ironmanモードを無効にする。
+2. Steam Cloudの代わりにローカルセーブを使用する。
+3. 戦闘開始前にゲームが完全に保存されていることを確認する。
+4. Steamでゲームファイルを検証する。</value>
   </data>
   <data name="ArmyDataError" xml:space="preserve">
-    <value>Error reading the battle armies.
+    <value>戦闘部隊の読み込みエラー。
 
-Possible causes:
-❌ Playing in Ironman mode
-❌ Using Steam Cloud saves
-❌ Playing in debug mode
-❌ Save file using old format
-❌ Unsupported CK3 mods
-❌ Crusader Conflicts CK3 mod is not at the bottom of your playset
+考えられる原因：
+❌ Ironmanモードでプレイ中
+❌ Steam Cloudセーブの使用
+❌ デバッグモードでプレイ中
+❌ 古い形式のセーブファイル
+❌ サポートされていないCK3 mod
+❌ Crusader Conflicts CK3 modがプレイセットの末尾にない
 
-Troubleshooting:
-1. Disable Ironman mode
-2. Use local saves instead of Steam Cloud
-3. Start a new non-debug game
-4. Verify game files in Steam
-5. Try a different save file
-6. Place Crusader Conflicts at the bottom of your playset</value>
+トラブルシューティング：
+1. Ironmanモードを無効にする
+2. Steam Cloudの代わりにローカルセーブを使用する
+3. デバッグモードなしで新しいゲームを開始する
+4. Steamでゲームファイルを検証する
+5. 別のセーブファイルを試す
+6. Crusader Conflictsをプレイセットの末尾に配置する</value>
   </data>
   <data name="ContinueBattleError" xml:space="preserve">
-    <value>Could not continue the battle. {0}</value>
+    <value>戦闘を続行できませんでした。{0}</value>
   </data>
   <data name="BattleContextMissing" xml:space="preserve">
-    <value>Could not find saved battle information (log snippet). The tools cannot be used until a battle has been started and saved.</value>
+    <value>保存された戦闘情報（ログスニペット）が見つかりませんでした。戦闘が開始・保存されるまでツールは使用できません。</value>
   </data>
   <data name="BattleNotFound" xml:space="preserve">
-    <value>Battle Not Found</value>
+    <value>戦闘が見つかりません</value>
   </data>
   <data name="SelectTool" xml:space="preserve">
-    <value>Select a tool to fix the battle...</value>
+    <value>戦闘を修正するツールを選択してください...</value>
   </data>
   <data name="SettingsSaved" xml:space="preserve">
-    <value>Battle settings saved. Click 'Continue Battle' to apply them.</value>
+    <value>戦闘設定が保存されました。「戦闘を続行」をクリックして適用してください。</value>
   </data>
   <data name="DefaultZonesRestored" xml:space="preserve">
-    <value>Default deployment zones have been restored and saved.</value>
+    <value>デフォルトの展開ゾーンが復元・保存されました。</value>
   </data>
   <data name="DeploymentZonesSaved" xml:space="preserve">
-    <value>Deployment zones have been saved. They will be applied when you click 'Continue Battle'.</value>
+    <value>展開ゾーンが保存されました。「戦闘を続行」をクリックすると適用されます。</value>
   </data>
   <data name="AutoFixerError" xml:space="preserve">
-    <value>An unexpected error occurred: {0}</value>
+    <value>予期しないエラーが発生しました：{0}</value>
   </data>
   <data name="ArmyDataReadError" xml:space="preserve">
-    <value>Could not read army data. Ensure a battle is properly saved and ready to continue.</value>
+    <value>部隊データを読み取れませんでした。戦闘が正しく保存され、続行できる状態であることを確認してください。</value>
   </data>
   <data name="UnitNamesLoadError" xml:space="preserve">
-    <value>Could not load unit names required for the manual replacer. The process cannot continue.</value>
+    <value>手動置換に必要なユニット名を読み込めませんでした。プロセスを続行できません。</value>
   </data>
   <data name="AvailableUnitsLoadError" xml:space="preserve">
-    <value>Could not load the list of available units. The process cannot continue.</value>
+    <value>利用可能なユニットのリストを読み込めませんでした。プロセスを続行できません。</value>
   </data>
   <data name="MapperLoadError" xml:space="preserve">
-    <value>Could not load the unit mapper for the selected playthrough '{0}'. It might not be compatible with the current game year.</value>
+    <value>選択されたプレイスルー'{0}'のユニットマッパーを読み込めませんでした。現在のゲーム年と互換性がない可能性があります。</value>
   </data>
   <data name="NoPlaythroughSelected" xml:space="preserve">
-    <value>No playthrough is selected. The tool cannot run without knowing which unit mapper to use.</value>
+    <value>プレイスルーが選択されていません。どのユニットマッパーを使用するかがわからないため、ツールを実行できません。</value>
   </data>
   <data name="CK3MustBeClosed" xml:space="preserve">
-    <value>Crusader Kings III must be closed to perform this update.</value>
+    <value>この更新を実行するには、Crusader Kings IIIを閉じる必要があります。</value>
   </data>
   <data name="CloseCK3Prompt" xml:space="preserve">
-    <value>Crusader Kings III is currently running. It must be closed to update the mods.
+    <value>Crusader Kings IIIが実行中です。modを更新するには終了する必要があります。
 
-Do you want to close it now?</value>
+今すぐ閉じますか？</value>
   </data>
   <data name="ModUpdateCancelled" xml:space="preserve">
-    <value>Mod update cancelled because Crusader Kings III was not closed.</value>
+    <value>Crusader Kings IIIが終了されなかったため、modの更新がキャンセルされました。</value>
   </data>
   <data name="ModUpdateFailed" xml:space="preserve">
-    <value>Failed to update the mod '{0}'.
+    <value>mod'{0}'の更新に失敗しました。
 
-Please ensure you have the correct permissions for the CK3 mod directory and that no other programs (like antivirus) are blocking access.
+CK3のmodディレクトリに対する正しい権限があり、他のプログラム（ウイルス対策ソフトなど）がアクセスをブロックしていないことを確認してください。
 
-Error: {1}</value>
+エラー：{1}</value>
   </data>
   <data name="ModsUpdated" xml:space="preserve">
-    <value>The selected CK3 mods have been successfully updated.</value>
+    <value>選択されたCK3 modは正常に更新されました。</value>
   </data>
   <data name="UpdateComplete" xml:space="preserve">
-    <value>Update Complete</value>
+    <value>更新完了</value>
   </data>
   <data name="CK3ModUpdatesSkipped" xml:space="preserve">
-    <value>All available mod updates have been skipped because you have the Steam Workshop versions installed:
+    <value>Steam Workshop版がインストールされているため、利用可能なすべてのmod更新がスキップされました：
 
 {0}
 
-No local mod updates will be performed.</value>
+ローカルmodの更新は実行されません。</value>
   </data>
   <data name="CK3ModUpdatesAvailable" xml:space="preserve">
-    <value>Updates are available for your Crusader Kings III mods managed by this app.
+    <value>このアプリケーションで管理されているCrusader Kings III modの更新が利用可能です。
 
-The following mods will be updated:
+以下のmodが更新されます：
 {0}
 
-Mods will be updated in the following directory:
+modは次のディレクトリで更新されます：
 {1}
 
 {2}
 
-Crusader Kings III must be closed to perform this update.
+この更新を実行するには、Crusader Kings IIIを閉じる必要があります。
 
-Do you want to update these mods now?</value>
+今すぐこれらのmodを更新しますか？</value>
   </data>
   <data name="CK3ModUpdatesSkippedSimple" xml:space="preserve">
-    <value>The following mods will NOT be updated because you have the Steam Workshop version installed:
+    <value>Steam Workshop版がインストールされているため、以下のmodは更新されません：
 {0}</value>
   </data>
   <data name="AppUpdateAvailable" xml:space="preserve">
-    <value>A new version of Crusader Conflicts has been installed. See the release notes online for details.</value>
+    <value>Crusader Conflictsの新しいバージョンがインストールされました。詳細についてはオンラインのリリースノートを参照してください。</value>
   </data>
   <data name="MappersUpdateAvailable" xml:space="preserve">
-    <value>A new version of the Unit Mappers has been installed. See the release notes online for details.</value>
+    <value>ユニットマッパーの新しいバージョンがインストールされました。詳細についてはオンラインのリリースノートを参照してください。</value>
   </data>
   <data name="LatestUpdates" xml:space="preserve">
-    <value>Crusader Conflicts: Latest Updates</value>
+    <value>Crusader Conflicts：最新の更新</value>
   </data>
   <data name="ViewAppReleaseNotes" xml:space="preserve">
-    <value>View App Release Notes</value>
+    <value>アプリのリリースノートを表示</value>
   </data>
   <data name="ViewMappersReleaseNotes" xml:space="preserve">
-    <value>View Mappers Release Notes</value>
+    <value>マッパーのリリースノートを表示</value>
   </data>
   <data name="PlaythroughChangedDuringBattle" xml:space="preserve">
-    <value>The active playthrough was changed while a battle was in progress. The previous battle has been discarded to prevent conflicts.</value>
+    <value>戦闘が進行中にアクティブなプレイスルーが変更されました。競合を防ぐため、以前の戦闘は破棄されました。</value>
   </data>
   <data name="BattleDiscarded" xml:space="preserve">
-    <value>Battle Discarded</value>
+    <value>戦闘破棄</value>
   </data>
   <data name="WoundChanceValidation" xml:space="preserve">
-    <value>Wound chance percentages must total 100% for both Commanders and Knights.
+    <value>負傷確率の割合は、指揮官と騎士の両方で合計100％になる必要があります。
 
-Commander Total: {0}%
-Knight Total: {1}%
+指揮官合計：{0}%
+騎士合計：{1}%
 
-Please adjust the values in the 'Cmdr/Knights' tab.</value>
+「指揮官/騎士」タブで値を調整してください。</value>
   </data>
   <data name="ConfigurationError" xml:space="preserve">
-    <value>Crusader Conflicts: Configuration Error</value>
+    <value>Crusader Conflicts：設定エラー</value>
   </data>
   <data name="DataError" xml:space="preserve">
-    <value>Crusader Conflicts: Data Error</value>
+    <value>Crusader Conflicts：データエラー</value>
   </data>
   <data name="FileError" xml:space="preserve">
-    <value>Crusader Conflicts: File Error</value>
+    <value>Crusader Conflicts：ファイルエラー</value>
   </data>
   <data name="SaveError" xml:space="preserve">
-    <value>Crusader Conflicts: Save Error</value>
+    <value>Crusader Conflicts：保存エラー</value>
   </data>
   <data name="CriticalError" xml:space="preserve">
-    <value>Crusader Conflicts: Critical Error</value>
+    <value>Crusader Conflicts：重大なエラー</value>
   </data>
   <data name="UIError" xml:space="preserve">
-    <value>Crusader Conflicts: UI Error</value>
+    <value>Crusader Conflicts：UIエラー</value>
   </data>
   <data name="InvalidSaveFileTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Invalid Save File</value>
+    <value>Crusader Conflicts：無効なセーブファイル</value>
   </data>
   <data name="ArmyDataErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Army Data Error</value>
+    <value>Crusader Conflicts：部隊データエラー</value>
   </data>
   <data name="ContinueBattleErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Continue Battle Error</value>
+    <value>Crusader Conflicts：戦闘続行エラー</value>
   </data>
   <data name="ModUpdateFailedTitle" xml:space="preserve">
-    <value>Mod Update Failed</value>
+    <value>mod更新失敗</value>
   </data>
   <data name="IncompatibleModVersionTitle" xml:space="preserve">
-    <value>Incompatible Mod Version Detected</value>
+    <value>互換性のないmodバージョンを検出</value>
   </data>
   <data name="ModNotEnabledTitle" xml:space="preserve">
-    <value>Crusader Conflicts Mod Not Enabled</value>
+    <value>Crusader Conflicts modが有効ではありません</value>
   </data>
   <data name="CompatibilityPatchNotEnabledTitle" xml:space="preserve">
-    <value>Compatibility Patch Not Enabled</value>
+    <value>互換性パッチが有効ではありません</value>
   </data>
   <data name="IncorrectCompatPatchTitle" xml:space="preserve">
-    <value>Incorrect Compatibility Patch Enabled</value>
+    <value>誤った互換性パッチが有効です</value>
   </data>
   <data name="ModLoadOrderWarningTitle" xml:space="preserve">
-    <value>Mod Load Order Warning</value>
+    <value>modロード順序の警告</value>
   </data>
   <data name="CK3ModsNotEnabledTitle" xml:space="preserve">
-    <value>CK3 Mods Not Enabled</value>
+    <value>CK3 modが有効ではありません</value>
   </data>
   <data name="PathErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Path Error</value>
+    <value>Crusader Conflicts：パスエラー</value>
   </data>
   <data name="ShortcutMissingTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Shortcut Missing</value>
+    <value>Crusader Conflicts：ショートカットが見つかりません</value>
   </data>
   <data name="UnitMapperValidationFailedTitle" xml:space="preserve">
-    <value>Unit Mapper Validation Failed</value>
+    <value>ユニットマッパー検証失敗</value>
   </data>
   <data name="PlaythroughValidationFailedTitle" xml:space="preserve">
-    <value>Playthrough Validation Failed</value>
+    <value>プレイスルー検証失敗</value>
   </data>
   <data name="UnitMappersUpdatedTitle" xml:space="preserve">
-    <value>Unit Mappers Updated</value>
+    <value>ユニットマッパー更新済み</value>
   </data>
   <data name="FileLockErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: File Lock Error</value>
+    <value>Crusader Conflicts：ファイルロックエラー</value>
   </data>
   <data name="UpdateCancelledTitle" xml:space="preserve">
-    <value>Update Cancelled</value>
+    <value>更新キャンセル</value>
   </data>
   <data name="CK3ModUpdatesSkippedTitle" xml:space="preserve">
-    <value>CK3 Mod Updates Skipped</value>
+    <value>CK3 mod更新スキップ</value>
   </data>
   <data name="CK3ModUpdatesAvailableTitle" xml:space="preserve">
-    <value>CK3 Mod Updates Available</value>
-  </data>
-  <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
+    <value>CK3 mod更新あり</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
+    <value>キャンセル</value>
   </data>
   <data name="Yes" xml:space="preserve">
-    <value>Yes</value>
+    <value>はい</value>
   </data>
   <data name="No" xml:space="preserve">
-    <value>No</value>
+    <value>いいえ</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="Warning" xml:space="preserve">
-    <value>Warning</value>
+    <value>警告</value>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>Error</value>
+    <value>エラー</value>
   </data>
   <data name="Information" xml:space="preserve">
-    <value>Information</value>
+    <value>情報</value>
   </data>
   <data name="Question" xml:space="preserve">
-    <value>Question</value>
+    <value>質問</value>
   </data>
   <data name="AnyYear" xml:space="preserve">
-    <value>Any Year</value>
+    <value>任意の年</value>
   </data>
   <data name="SiegeBattle" xml:space="preserve">
-    <value>Siege Battle</value>
+    <value>包囲戦</value>
   </data>
   <data name="RiverStraitBattle" xml:space="preserve">
-    <value>River/Strait Battle</value>
+    <value>川/海峡の戦い</value>
   </data>
   <data name="CoastalBattle" xml:space="preserve">
-    <value>Coastal Battle</value>
+    <value>沿岸の戦い</value>
   </data>
   <data name="FieldBattle" xml:space="preserve">
-    <value>Field Battle</value>
+    <value>野戦</value>
   </data>
   <data name="UnknownProvince" xml:space="preserve">
-    <value>Unknown</value>
+    <value>不明</value>
   </data>
   <data name="Enabled" xml:space="preserve">
-    <value>Enabled</value>
+    <value>有効</value>
   </data>
   <data name="Disabled" xml:space="preserve">
-    <value>Disabled</value>
+    <value>無効</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>カスタム</value>
   </data>
   <data name="CK3" xml:space="preserve">
     <value>CK3</value>
@@ -506,13 +501,13 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
     <value>A Game of Thrones (AGOT)</value>
   </data>
   <data name="BookmarksPlus" xml:space="preserve">
-    <value>Bookmarks+ (pre-768)</value>
+    <value>Bookmarks+ (768年以前)</value>
   </data>
   <data name="Medieval" xml:space="preserve">
-    <value>Medieval</value>
+    <value>中世</value>
   </data>
   <data name="LateAntiquity" xml:space="preserve">
-    <value>Late Antiquity</value>
+    <value>古代末期</value>
   </data>
   <data name="Lotr" xml:space="preserve">
     <value>LOTR</value>
@@ -524,168 +519,1344 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
     <value>Rome 2</value>
   </data>
   <data name="Active" xml:space="preserve">
-    <value>Active</value>
+    <value>アクティブ</value>
   </data>
   <data name="Image" xml:space="preserve">
-    <value>Image</value>
+    <value>画像</value>
   </data>
   <data name="ModName" xml:space="preserve">
-    <value>Mod Name</value>
+    <value>Mod名</value>
   </data>
   <data name="Status" xml:space="preserve">
-    <value>Status</value>
+    <value>状態</value>
   </data>
   <data name="CloseCK3" xml:space="preserve">
-    <value>Close CK3</value>
+    <value>CK3を終了</value>
   </data>
   <data name="CloseAttila" xml:space="preserve">
-    <value>Close Attila</value>
+    <value>Attilaを終了</value>
   </data>
   <data name="CloseTotalWarGame" xml:space="preserve">
-    <value>Close Total War Game After Battle</value>
+    <value>戦闘後にTotal Warゲームを終了</value>
   </data>
   <data name="FullArmies" xml:space="preserve">
-    <value>Full Armies</value>
+    <value>完全な部隊</value>
   </data>
   <data name="TimeLimit" xml:space="preserve">
-    <value>Time Limit</value>
+    <value>時間制限</value>
   </data>
   <data name="BattleMapsSize" xml:space="preserve">
-    <value>Battle Maps Size</value>
+    <value>戦闘マップサイズ</value>
   </data>
   <data name="DefensiveDeployables" xml:space="preserve">
-    <value>Defensive Deployables</value>
+    <value>防御設置物</value>
   </data>
   <data name="UnitCards" xml:space="preserve">
-    <value>Unit Cards</value>
+    <value>ユニットカード</value>
   </data>
   <data name="SeparateArmies" xml:space="preserve">
-    <value>Separate Armies</value>
+    <value>部隊の分離</value>
   </data>
   <data name="SiegeEnginesInFieldBattles" xml:space="preserve">
-    <value>Siege Engines in Field Battles</value>
+    <value>野戦での攻城兵器</value>
   </data>
   <data name="ShowPostBattleReport" xml:space="preserve">
-    <value>Show Post Battle Report</value>
+    <value>戦闘後レポートを表示</value>
   </data>
   <data name="SendAnonymousTelemetry" xml:space="preserve">
-    <value>Send Anonymous Telemetry</value>
+    <value>匿名テレメトリーを送信</value>
   </data>
   <data name="OptInPreReleases" xml:space="preserve">
-    <value>Opt In Pre-Releases</value>
+    <value>プレリリースに参加</value>
   </data>
   <data name="HybridCulturePopup" xml:space="preserve">
-    <value>Hybrid Culture Popup</value>
+    <value>ハイブリッド文化ポップアップ</value>
   </data>
   <data name="LeviesMax" xml:space="preserve">
-    <value>Levies Max</value>
+    <value>徴集兵の最大値</value>
   </data>
   <data name="RangedMax" xml:space="preserve">
-    <value>Ranged Max</value>
+    <value>遠隔部隊の最大値</value>
   </data>
   <data name="InfantryMax" xml:space="preserve">
-    <value>Infantry Max</value>
+    <value>歩兵の最大値</value>
   </data>
   <data name="CavalryMax" xml:space="preserve">
-    <value>Cavalry Max</value>
+    <value>騎兵の最大値</value>
   </data>
   <data name="BattleScale" xml:space="preserve">
-    <value>Battle Scale</value>
+    <value>戦闘規模</value>
   </data>
   <data name="AutoScaleUnits" xml:space="preserve">
-    <value>Auto Scale Units</value>
+    <value>ユニットの自動スケーリング</value>
   </data>
   <data name="LevyMinSize" xml:space="preserve">
-    <value>Levy Min Size</value>
+    <value>徴集兵の最小サイズ</value>
   </data>
   <data name="CombineKnights" xml:space="preserve">
-    <value>Combine Knights</value>
+    <value>騎士を統合</value>
   </data>
   <data name="CommanderWoundedChance" xml:space="preserve">
-    <value>Commander Wounded Chance</value>
+    <value>指揮官の負傷確率</value>
   </data>
   <data name="CommanderSeverelyInjuredChance" xml:space="preserve">
-    <value>Commander Severely Injured Chance</value>
+    <value>指揮官の重傷確率</value>
   </data>
   <data name="CommanderBrutallyMauledChance" xml:space="preserve">
-    <value>Commander Brutally Mauled Chance</value>
+    <value>指揮官の重体確率</value>
   </data>
   <data name="CommanderMaimedChance" xml:space="preserve">
-    <value>Commander Maimed Chance</value>
+    <value>指揮官の身体障害確率</value>
   </data>
   <data name="CommanderOneLeggedChance" xml:space="preserve">
-    <value>Commander One Legged Chance</value>
+    <value>指揮官の片脚喪失確率</value>
   </data>
   <data name="CommanderOneEyedChance" xml:space="preserve">
-    <value>Commander One Eyed Chance</value>
+    <value>指揮官の片目喪失確率</value>
   </data>
   <data name="CommanderDisfiguredChance" xml:space="preserve">
-    <value>Commander Disfigured Chance</value>
+    <value>指揮官の顔面損傷確率</value>
   </data>
   <data name="CommanderSlainChance" xml:space="preserve">
-    <value>Commander Slain Chance</value>
+    <value>指揮官の戦死確率</value>
   </data>
   <data name="CommanderPrisonerChance" xml:space="preserve">
-    <value>Commander Prisoner Chance</value>
+    <value>指揮官の捕虜確率</value>
   </data>
   <data name="KnightWoundedChance" xml:space="preserve">
-    <value>Knight Wounded Chance</value>
+    <value>騎士の負傷確率</value>
   </data>
   <data name="KnightSeverelyInjuredChance" xml:space="preserve">
-    <value>Knight Severely Injured Chance</value>
+    <value>騎士の重傷確率</value>
   </data>
   <data name="KnightBrutallyMauledChance" xml:space="preserve">
-    <value>Knight Brutally Mauled Chance</value>
+    <value>騎士の重体確率</value>
   </data>
   <data name="KnightMaimedChance" xml:space="preserve">
-    <value>Knight Maimed Chance</value>
+    <value>騎士の身体障害確率</value>
   </data>
   <data name="KnightOneLeggedChance" xml:space="preserve">
-    <value>Knight One Legged Chance</value>
+    <value>騎士の片脚喪失確率</value>
   </data>
   <data name="KnightOneEyedChance" xml:space="preserve">
-    <value>Knight One Eyed Chance</value>
+    <value>騎士の片目喪失確率</value>
   </data>
   <data name="KnightDisfiguredChance" xml:space="preserve">
-    <value>Knight Disfigured Chance</value>
+    <value>騎士の顔面損傷確率</value>
   </data>
   <data name="KnightSlainChance" xml:space="preserve">
-    <value>Knight Slain Chance</value>
+    <value>騎士の戦死確率</value>
   </data>
   <data name="KnightPrisonerChance" xml:space="preserve">
-    <value>Knight Prisoner Chance</value>
+    <value>騎士の捕虜確率</value>
   </data>
   <data name="AllControlled" xml:space="preserve">
-    <value>All Controlled</value>
+    <value>全て操作</value>
   </data>
   <data name="FriendlyOnly" xml:space="preserve">
-    <value>Friendly Only</value>
+    <value>味方のみ</value>
   </data>
   <data name="AllSeparate" xml:space="preserve">
-    <value>All Separate</value>
+    <value>全て分離</value>
   </data>
   <data name="Dynamic" xml:space="preserve">
-    <value>Dynamic</value>
+    <value>動的</value>
   </data>
   <data name="ModRequirements" xml:space="preserve">
-    <value>Mod Requirements</value>
+    <value>mod要件</value>
   </data>
   <data name="Playthroughs" xml:space="preserve">
-    <value>Playthroughs</value>
+    <value>プレイスルー</value>
   </data>
   <data name="Selected" xml:space="preserve">
-    <value>Selected</value>
+    <value>選択済み</value>
   </data>
   <data name="CrusaderKings" xml:space="preserve">
     <value>Crusader Kings</value>
   </data>
   <data name="RequiresAttila" xml:space="preserve">
-    <value>This playthrough requires Total War: Attila. Set the Attila path in Mod Settings to enable it. (requires Total War: Attila)</value>
+    <value>このプレイスルーにはTotal War: Attilaが必要です。有効にするにはMod設定でAttilaのパスを設定してください。（Total War: Attilaが必要）</value>
   </data>
   <data name="RequiresRome2" xml:space="preserve">
-    <value>This playthrough requires Total War: Rome 2. Set the Rome 2 path in Mod Settings to enable it. (requires Total War: Rome 2)</value>
+    <value>このプレイスルーにはTotal War: Rome 2が必要です。有効にするにはMod設定でRome 2のパスを設定してください。（Total War: Rome 2が必要）</value>
   </data>
   <data name="RequiresEitherGame" xml:space="preserve">
-    <value>This playthrough requires Total War: Attila or Total War: Rome 2. Set at least one game path in Mod Settings to enable it. (requires Total War: Attila or Rome 2)</value>
+    <value>このプレイスルーにはTotal War: AttilaまたはTotal War: Rome 2が必要です。有効にするにはMod設定で少なくとも1つのゲームパスを設定してください。（Total War: AttilaまたはRome 2が必要）</value>
+  </data>
+  <data name="TooltipExecuteButton" xml:space="preserve">
+    <value>Crusader Kings 3を起動して、Crusader Conflictsキャンペーンを開始または続行します。</value>
+  </data>
+  <data name="TooltipContinueBattle" xml:space="preserve">
+    <value>Crusader Kings 3を再読み込みせずに現在のTotal Warの戦闘を再起動します。戦闘がクラッシュした場合や再試行したい場合に使用してください。</value>
+  </data>
+  <data name="TooltipSettings" xml:space="preserve">
+    <value>ゲームパス、戦闘オプション、ユニットマッパーを設定します。</value>
+  </data>
+  <data name="TooltipWebsite" xml:space="preserve">
+    <value>ニュースとアップデートについては、Crusader Conflictsの公式ウェブサイトにアクセスしてください。</value>
+  </data>
+  <data name="TooltipSteam" xml:space="preserve">
+    <value>Steam WorkshopでCrusader Conflicts modを表示します。</value>
+  </data>
+  <data name="TooltipViewLogs" xml:space="preserve">
+    <value>クリックしてdebug.logファイルを見つけます。トラブルシューティングのヘルプについては、このファイルをDiscordで共有してください。</value>
+  </data>
+  <data name="TooltipDiscord" xml:space="preserve">
+    <value>ヘルプとアップデートについては、Discordコミュニティに参加してください。</value>
+  </data>
+  <data name="TooltipAppVersion" xml:space="preserve">
+    <value>Crusader Conflictsアプリケーションのバージョン。</value>
+  </data>
+  <data name="TooltipMappersVersion" xml:space="preserve">
+    <value>インストールされているユニットマッパーのバージョン。</value>
+  </data>
+  <data name="TooltipLanguage" xml:space="preserve">
+    <value>言語を選択</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="AppTitleWaitingBattle" xml:space="preserve">
+    <value>Crusader Conflicts（CK3の戦闘を待機中...）</value>
+  </data>
+  <data name="AppTitleReadingBattle" xml:space="preserve">
+    <value>Crusader Conflicts（CK3の戦闘データを読み込み中...）</value>
+  </data>
+  <data name="CustomMapperNotSelected" xml:space="preserve">
+    <value>「カスタム」プレイスルーがアクティブですが、Mod設定のドロップダウンでカスタムユニットマッパーが選択されていません。</value>
+  </data>
+  <data name="CustomMapperNotSelectedTitle" xml:space="preserve">
+    <value>カスタムマッパー未選択</value>
+  </data>
+  <data name="UnexpectedErrorClearingLogs" xml:space="preserve">
+    <value>ログファイルの削除中に予期しないエラーが発生しました！</value>
+  </data>
+  <data name="ErrorCreatingShortcut" xml:space="preserve">
+    <value>Attilaショートカットの作成中にエラーが発生しました！</value>
+  </data>
+  <data name="ConfirmStartCK3Title" xml:space="preserve">
+    <value>CK3開始の確認</value>
+  </data>
+  <data name="PreparingBattle" xml:space="preserve">
+    <value>{0}の戦闘を準備中...</value>
+  </data>
+  <data name="CloseCK3Title" xml:space="preserve">
+    <value>Crusader Kings IIIを閉じますか？</value>
+  </data>
+  <data name="ModUpdateFailedDetail" xml:space="preserve">
+    <value>mod'{0}'の更新に失敗しました。
+
+CK3のmodディレクトリに対する正しい権限があり、他のプログラム（ウイルス対策ソフトなど）がアクセスをブロックしていないことを確認してください。
+
+エラー：{1}</value>
+  </data>
+  <data name="SettingsSavedTitle" xml:space="preserve">
+    <value>設定を保存しました</value>
+  </data>
+  <data name="TotalWarRunningTitle" xml:space="preserve">
+    <value>{0}は実行中</value>
+  </data>
+  <data name="DirectoryCreationError" xml:space="preserve">
+    <value>必要なアプリケーションディレクトリを作成できませんでした。権限を確認してください。
+
+エラー：{0}</value>
+  </data>
+  <data name="DirectoryErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：ディレクトリエラー</value>
+  </data>
+  <data name="UnitMapperVersionFileError" xml:space="preserve">
+    <value>マッパーのバージョンファイルへのアクセスエラー。アプリケーションに設定フォルダへの書き込み権限があることを確認してください。
+
+エラー：{0}</value>
+  </data>
+  <data name="FileAccessErrorTitle" xml:space="preserve">
+    <value>ファイルアクセスエラー</value>
+  </data>
+  <data name="UnexpectedErrorCheckingUpdates" xml:space="preserve">
+    <value>マッパーの更新を確認中に予期しないエラーが発生しました：{0}</value>
+  </data>
+  <data name="RevalidationSuccessfulTitle" xml:space="preserve">
+    <value>再検証に成功</value>
+  </data>
+  <data name="IncorrectCompatPatchSpecific" xml:space="preserve">
+    <value>プレイスルー'{0}'が選択されていますが、'{1}'の互換性パッチがParadox Launcherのプレイセットで有効になっています。
+
+これは問題を引き起こす可能性があります。続行する前にそのパッチを無効にしてください。</value>
+  </data>
+  <data name="ErrorReadingBattleData" xml:space="preserve">
+    <value>TW:Attilaの戦闘データの読み込みエラー：{0}</value>
+  </data>
+  <data name="ErrorReadingSaveFile" xml:space="preserve">
+    <value>セーブファイルの読み込みエラー：{0}</value>
+  </data>
+  <data name="SaveFileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：セーブファイルエラー</value>
+  </data>
+  <data name="ArmyDataLoadFailed" xml:space="preserve">
+    <value>部隊データの読み込みに失敗しました。
+
+エラー：{0}</value>
+  </data>
+  <data name="UnitReplacerLaunchError" xml:space="preserve">
+    <value>ユニット置換ツールの起動中に予期しないエラーが発生しました：{0}</value>
+  </data>
+  <data name="BattleDiscardedDetail" xml:space="preserve">
+    <value>競合を防ぐため、以前の戦闘は破棄されました。</value>
+  </data>
+  <data name="NoPlaythroughSelectedTitle" xml:space="preserve">
+    <value>プレイスルー未選択</value>
+  </data>
+  <data name="LinuxSetupPrompt" xml:space="preserve">
+    <value>Linuxで実行しているようです。Proton用にゲームを構成するため、Linuxセットアップウィザードを実行しますか？</value>
+  </data>
+  <data name="LinuxEnvironmentDetected" xml:space="preserve">
+    <value>Linux環境を検出</value>
+  </data>
+  <data name="SelectLanguage" xml:space="preserve">
+    <value>言語を選択</value>
+  </data>
+  <data name="MappersVersionUnknown" xml:space="preserve">
+    <value>（マッパーのバージョン不明）</value>
+  </data>
+  <data name="ErrorSearchingBattle" xml:space="preserve">
+    <value>戦闘の検索中にエラーが発生しました。</value>
+  </data>
+  <data name="LoadingBattleTools" xml:space="preserve">
+    <value>バトルツールを読み込み中...</value>
+  </data>
+  <data name="BattleSettingsSaved" xml:space="preserve">
+    <value>戦闘設定が保存されました。「戦闘を続行」をクリックして適用してください。</value>
+  </data>
+  <data name="AutoFixerContextMissing" xml:space="preserve">
+    <value>保存された戦闘情報（ログスニペット）が見つかりませんでした。AutoFixerはそれなしでは実行できません。</value>
+  </data>
+  <data name="AutoFixerNoPlaythrough" xml:space="preserve">
+    <value>プレイスルーが選択されていません。どのユニットマッパーを使用するかがわからないため、AutoFixerを実行できません。</value>
+  </data>
+  <data name="AutoFixerArmyReadError" xml:space="preserve">
+    <value>部隊データを読み取れませんでした。戦闘が正しく保存され、続行できる状態であることを確認してください。</value>
+  </data>
+  <data name="ToolContextMissing" xml:space="preserve">
+    <value>保存された戦闘情報（ログスニペット）が見つかりませんでした。ツールはそれなしでは実行できません。</value>
+  </data>
+  <data name="ToolNoPlaythrough" xml:space="preserve">
+    <value>プレイスルーが選択されていません。どのユニットマッパーを使用するかがわからないため、ツールを実行できません。</value>
+  </data>
+  <data name="ToolArmyReadError" xml:space="preserve">
+    <value>部隊データを読み取れませんでした。</value>
+  </data>
+  <data name="LogFolderNotFound" xml:space="preserve">
+    <value>ログフォルダが見つかりません！開発者に報告してください。</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：エラー</value>
+  </data>
+  <data name="WarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts：警告</value>
+  </data>
+  <data name="InformationTitle" xml:space="preserve">
+    <value>Crusader Conflicts：情報</value>
+  </data>
+  <data name="QuestionTitle" xml:space="preserve">
+    <value>Crusader Conflicts：質問</value>
+  </data>
+  <data name="DataErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：データエラー</value>
+  </data>
+  <data name="FileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：ファイルエラー</value>
+  </data>
+  <data name="CriticalErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：重大なエラー</value>
+  </data>
+  <data name="SaveErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：保存エラー</value>
+  </data>
+  <data name="UIErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：UIエラー</value>
+  </data>
+  <data name="ConfigurationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：設定エラー</value>
+  </data>
+  <data name="BattleContextFileMissing" xml:space="preserve">
+    <value>戦闘コンテキストファイルが見つかりません。</value>
+  </data>
+  <data name="LogLocationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：ログの場所エラー</value>
+  </data>
+  <data name="AppTitlePreparingBattle" xml:space="preserve">
+    <value>Crusader Conflicts（{0}の戦闘を準備中...）</value>
+  </data>
+  <data name="DefaultOptionsFileInvalid" xml:space="preserve">
+    <value>デフォルトのOptions.xmlファイルも無効です。アプリケーションを終了します。</value>
+  </data>
+  <data name="ErrorReadingGameOptions" xml:space="preserve">
+    <value>ゲームオプションの読み込みエラー。modを再起動してもう一度お試しください</value>
+  </data>
+  <data name="ErrorCreatingDefaultOptions" xml:space="preserve">
+    <value>デフォルトのオプションファイルの作成中にエラーが発生しました。アプリケーションが正しく機能しない可能性があります。</value>
+  </data>
+  <data name="ErrorCreatingDefaultPaths" xml:space="preserve">
+    <value>デフォルトのパスファイルの作成中にエラーが発生しました。アプリケーションが正しく機能しない可能性があります。</value>
+  </data>
+  <data name="ErrorSettingOptionsUI" xml:space="preserve">
+    <value>オプションUIの設定中にエラーが発生しました。一部のオプションが正しく表示されない可能性があります。</value>
+  </data>
+  <data name="OptionsValidationWarning" xml:space="preserve">
+    <value>警告：保存後のオプションファイルの検証に失敗しました。破損している可能性があります。</value>
+  </data>
+  <data name="ErrorSavingOptions" xml:space="preserve">
+    <value>ゲームオプションの保存中にエラーが発生しました。変更が保存されない可能性があります。</value>
+  </data>
+  <data name="Rome2Path" xml:space="preserve">
+    <value>Rome 2のパス</value>
+  </data>
+  <data name="AttilaPath" xml:space="preserve">
+    <value>Attilaのパス</value>
+  </data>
+  <data name="CK3Path" xml:space="preserve">
+    <value>Crusader Kings 3のパス</value>
+  </data>
+  <data name="TooltipCollapseModManager" xml:space="preserve">
+    <value>クリックするとModマネージャーを折りたたみます。このセクションにはオプションのmodが表示されます。</value>
+  </data>
+  <data name="TooltipExpandModManager" xml:space="preserve">
+    <value>クリックするとModマネージャーを展開します。このセクションにはオプションのmodが表示されます。</value>
+  </data>
+  <data name="TooltipLinuxSetup" xml:space="preserve">
+    <value>セットアップウィザードを実行して、Linux/Proton用にゲームを構成します。</value>
+  </data>
+  <data name="FatalErrorTitle" xml:space="preserve">
+    <value>致命的なエラー</value>
+  </data>
+  <data name="SaveWarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts：保存の警告</value>
+  </data>
+  <data name="DefaultPathsFileInvalid" xml:space="preserve">
+    <value>デフォルトのPaths.xmlファイルも無効です。アプリケーションを終了します。</value>
+  </data>
+  <data name="ErrorCreatingUnitMappersFile" xml:space="preserve">
+    <value>デフォルトのユニットマッパーファイル（UnitMappers.xml）の作成中にエラーが発生しました。</value>
+  </data>
+  <data name="BattleDiscardedTitle" xml:space="preserve">
+    <value>戦闘破棄</value>
+  </data>
+  <data name="BattleSideError" xml:space="preserve">
+    <value>戦闘のプレイヤー側と敵側を判別できなかったか、どちらかの側に軍勢がありません。戦闘を続行できません。</value>
+  </data>
+  <data name="BattleSideErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：戦闘エラー</value>
+  </data>
+  <data name="BattleCreateError" xml:space="preserve">
+    <value>戦闘の作成中にエラーが発生しました：{0}</value>
+  </data>
+  <data name="ApplicationError" xml:space="preserve">
+    <value>エラー：{0}</value>
+  </data>
+  <data name="ApplicationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：アプリケーションエラー</value>
+  </data>
+  <data name="AppTitleProcessingResults" xml:space="preserve">
+    <value>Crusader Conflicts（結果を処理中）</value>
+  </data>
+  <data name="ProcessingBattleResults" xml:space="preserve">
+    <value>{0} の戦闘結果を処理中...</value>
+  </data>
+  <data name="BattleResultsError" xml:space="preserve">
+    <value>{0} の戦闘結果の取得中にエラーが発生しました：{1}</value>
+  </data>
+  <data name="BattleResultsErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts：{0} の戦闘結果エラー</value>
+  </data>
+  <data name="CrashReportPrompt" xml:space="preserve">
+    <value>{0} は戦闘の読み込み中（メインメニューの後）にクラッシュしましたか？</value>
+  </data>
+  <data name="CrashReportTitle" xml:space="preserve">
+    <value>Crusader Conflicts：クラッシュレポート</value>
+  </data>
+  <data name="BackendUnreachable" xml:space="preserve">
+    <value>Crusader Conflicts のバックエンドに接続できませんでした（インターネット接続を確認してください）。
+
+既知の不良ユニットのデータは利用できません。自動修復ツールは標準の容疑者リストを使用します。</value>
+  </data>
+  <data name="BackendUnreachableTitle" xml:space="preserve">
+    <value>Crusader Conflicts：バックエンドに接続できません</value>
+  </data>
+  <data name="AutofixNoUnits" xml:space="preserve">
+    <value>自動修復プロセスは軍勢内に置き換え可能なカスタムユニットを見つけられませんでした。
+
+クラッシュの原因は別のもの（例：ゲームのバグ、古いドライバー、破損したインストール）である可能性があります。
+
+戦闘は中止されます。</value>
+  </data>
+  <data name="AutofixExhausted" xml:space="preserve">
+    <value>自動修復に失敗しました。利用可能なすべての戦略を試しましたが、ゲームはまだクラッシュします。
+
+戦闘は中止されます。</value>
+  </data>
+  <data name="AutofixFailedTitle" xml:space="preserve">
+    <value>Crusader Conflicts：自動修復に失敗しました</value>
+  </data>
+  <data name="ProcessingAnalyzingUnits" xml:space="preserve">
+    <value>処理中：置換するユニットを分析中...</value>
+  </data>
+  <data name="ProcessingChangingMapSize" xml:space="preserve">
+    <value>処理中：マップサイズを変更中...</value>
+  </data>
+  <data name="ProcessingChangingDeployment" xml:space="preserve">
+    <value>処理中：配置を変更中...</value>
+  </data>
+  <data name="ProcessingChangingMapVariant" xml:space="preserve">
+    <value>処理中：マップバリアントを変更中...</value>
+  </data>
+  <data name="LoadingUnitReplacer" xml:space="preserve">
+    <value>手動ユニット置換ツールを読み込み中...</value>
+  </data>
+  <data name="LoadingDeploymentEditor" xml:space="preserve">
+    <value>配置ゾーンエディタを読み込み中...</value>
+  </data>
+  <data name="LinkOpenError" xml:space="preserve">
+    <value>リンクを開けませんでした：{0}</value>
+  </data>
+  <data name="ReportCopied" xml:space="preserve">
+    <value>戦闘レポートをクリップボードにコピーしました！</value>
+  </data>
+  <data name="ReportCopiedTitle" xml:space="preserve">
+    <value>成功</value>
+  </data>
+  <data name="ReportCopyFailed" xml:space="preserve">
+    <value>クリップボードへのコピーに失敗しました：{0}</value>
+  </data>
+  <data name="AutofixerTools" xml:space="preserve">
+    <value>自動修復ツール</value>
+  </data>
+  <data name="FixUnits" xml:space="preserve">
+    <value>ユニットを変更（問題のあるカスタムユニットを自動で置換）</value>
+  </data>
+  <data name="FixMapSize" xml:space="preserve">
+    <value>マップサイズを変更（より大きな戦場を試す）</value>
+  </data>
+  <data name="FixDeployment" xml:space="preserve">
+    <value>配置を変更（軍勢の位置を回転）</value>
+  </data>
+  <data name="FixMapVariant" xml:space="preserve">
+    <value>マップバリアントを変更（別の戦場レイアウトを試す）</value>
+  </data>
+  <data name="ManualTools" xml:space="preserve">
+    <value>手動ツール</value>
+  </data>
+  <data name="ToolUnitReplacement" xml:space="preserve">
+    <value>手動ユニット置換（置換する特定のユニットを選択）</value>
+  </data>
+  <data name="ToolDeploymentZone" xml:space="preserve">
+    <value>配置ゾーンエディタ（軍勢を手動で配置）</value>
+  </data>
+  <data name="AutofixWarning" xml:space="preserve">
+    <value>注：一部の戦略はすぐに効果を発揮しますが、手動での設定が必要なものもあります。</value>
+  </data>
+  <data name="ApplyFix" xml:space="preserve">
+    <value>修正を適用</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="NoSelectionTitle" xml:space="preserve">
+    <value>選択なし</value>
+  </data>
+  <data name="SelectStrategyPrompt" xml:space="preserve">
+    <value>戦略を選択してください。</value>
+  </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>クリップボードにコピー</value>
+  </data>
+  <data name="AutofixCrashHeader" xml:space="preserve">
+    <value>戦闘がクラッシュしました。自動修復の戦略を選択してください：</value>
+  </data>
+  <data name="AutofixOptionsTitle" xml:space="preserve">
+    <value>Crusader Conflicts：自動修復オプション</value>
+  </data>
+  <data name="BattleToolsTitle" xml:space="preserve">
+    <value>Crusader Conflicts：バトルツール</value>
+  </data>
+  <data name="ReplaceButton" xml:space="preserve">
+    <value>&lt;-&gt; 置換 &lt;-&gt;</value>
+  </data>
+  <data name="UR_CurrentUnits" xml:space="preserve">
+    <value>現在の戦闘ユニット</value>
+  </data>
+  <data name="UR_AvailableUnits" xml:space="preserve">
+    <value>利用可能な置換ユニット</value>
+  </data>
+  <data name="UR_Instructions" xml:space="preserve">
+    <value>手順</value>
+  </data>
+  <data name="UR_InstructionsText" xml:space="preserve">
+    <value>ユニットの置き換え方法：
+
+1. 左側の「現在の戦闘ユニット」リストから1つ以上のユニットグループを選択します。
+
+   （Ctrl+クリックで複数のグループを選択できます）。
+
+2. 右側の「利用可能な置換ユニット」リストから置き換え先のユニットを1つ選択します。
+
+3. 「置換」ボタンをクリックして、グループを置き換え対象としてマークします。
+
+4. 別の置き換えが必要な場合は、他のユニットグループに対して繰り返します。
+
+
+
+- グループ内のすべてのユニット（例：すべての徴集兵、すべての長弓兵）が置き換えられます。
+
+- 「元に戻す」ボタンで未適用の置換をすべてクリアできます。
+
+- すべての置換を設定し終えたら「OK」をクリックしてください。</value>
+  </data>
+  <data name="UR_Undo" xml:space="preserve">
+    <value>元に戻す</value>
+  </data>
+  <data name="UR_ReplaceAllBuggy" xml:space="preserve">
+    <value>すべての不良ユニットを置換</value>
+  </data>
+  <data name="UR_TT_ReplaceAllBuggy" xml:space="preserve">
+    <value>戦闘内の既知の不良ユニットをすべて、類似タイプの正常なユニットに置き換えます（同じ陣営を優先、次に同一文化の関連ユニット、最後にデフォルト）。クリアするには「元に戻す」をクリックしてください。</value>
+  </data>
+  <data name="UR_ResetAll" xml:space="preserve">
+    <value>すべてリセット</value>
+  </data>
+  <data name="UR_ApplyAllFactions" xml:space="preserve">
+    <value>すべての陣営に適用</value>
+  </data>
+  <data name="UR_TT_ApplyAllFactions" xml:space="preserve">
+    <value>チェックすると、選択した陣営だけでなく同じ側のすべての陣営のこのユニットタイプに置換が適用されます。</value>
+  </data>
+  <data name="UR_ViewSaved" xml:space="preserve">
+    <value>保存済みを表示</value>
+  </data>
+  <data name="UR_TT_ViewSaved" xml:space="preserve">
+    <value>persistent_settings.json に保存されているユニット置換を表示します（プレイスルーごとにグループ化）。</value>
+  </data>
+  <data name="UR_LoadingUnitData" xml:space="preserve">
+    <value>ユニットデータを読み込み中…</value>
+  </data>
+  <data name="UR_TT_TreeCurrent" xml:space="preserve">
+    <value>現在戦闘にいるユニットの一覧です。Ctrl+クリックまたは Shift+クリックで複数の置換対象ユニットを選択できます。</value>
+  </data>
+  <data name="UR_TT_TreeAvailable" xml:space="preserve">
+    <value>置換に使用できるすべてのユニットの一覧です。このリストから1つのユニットを選択してください。</value>
+  </data>
+  <data name="UR_TT_Replace" xml:space="preserve">
+    <value>選択した置換を左側で選択したユニットに適用します。</value>
+  </data>
+  <data name="UR_TT_Undo" xml:space="preserve">
+    <value>このウィンドウで行った未適用の置換をすべてクリアします。</value>
+  </data>
+  <data name="UR_TT_Reset" xml:space="preserve">
+    <value>保存されたすべての置換をクリアし、今後のすべての戦闘でデフォルトに戻します。</value>
+  </data>
+  <data name="UR_TT_OK" xml:space="preserve">
+    <value>すべての置換を保存して戦闘を続行します。</value>
+  </data>
+  <data name="UR_TT_Cancel" xml:space="preserve">
+    <value>すべての置換を破棄してこのウィンドウを閉じます。</value>
+  </data>
+  <data name="UR_TT_SearchBox" xml:space="preserve">
+    <value>下のリスト内のユニットを検索するには、ここに入力してください。Enterキーで検索します。</value>
+  </data>
+  <data name="UR_TT_Prev" xml:space="preserve">
+    <value>前の検索結果に移動します。</value>
+  </data>
+  <data name="UR_TT_Next" xml:space="preserve">
+    <value>次の検索結果に移動します。</value>
+  </data>
+  <data name="UR_Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="UR_TT_SearchBtn" xml:space="preserve">
+    <value>リスト内のユニットを検索します。</value>
+  </data>
+  <data name="UR_SearchLabel" xml:space="preserve">
+    <value>検索：</value>
+  </data>
+  <data name="UR_FormTitle" xml:space="preserve">
+    <value>ユニット置換ツール</value>
+  </data>
+  <data name="UR_SelectionRequired" xml:space="preserve">
+    <value>「現在の戦闘」リストから1つ以上のユニットグループを、「利用可能な置換」リストから1つのユニットを選択してください。</value>
+  </data>
+  <data name="UR_SelectionRequiredTitle" xml:space="preserve">
+    <value>選択が必要です</value>
+  </data>
+  <data name="UR_InvalidSelection" xml:space="preserve">
+    <value>カテゴリではなく、置き換え先の具体的なユニットを選択してください。</value>
+  </data>
+  <data name="UR_InvalidSelectionTitle" xml:space="preserve">
+    <value>無効な選択</value>
+  </data>
+  <data name="UR_NoBuggyUnits" xml:space="preserve">
+    <value>現在の戦闘で不良ユニットは見つかりませんでした。</value>
+  </data>
+  <data name="UR_NoBuggyUnitsTitle" xml:space="preserve">
+    <value>不良ユニットなし</value>
+  </data>
+  <data name="UR_NoReplacementFound" xml:space="preserve">
+    <value>次の置換先が見つかりません：</value>
+  </data>
+  <data name="UR_ReplaceAllBuggyTitle" xml:space="preserve">
+    <value>すべての不良ユニットを置換</value>
+  </data>
+  <data name="UR_ResetConfirm" xml:space="preserve">
+    <value>保存されたすべてのユニット置換をリセットしてもよろしいですか？この操作は元に戻せません。</value>
+  </data>
+  <data name="UR_ResetCleared" xml:space="preserve">
+    <value>保存されたすべてのユニット置換がクリアされました。</value>
+  </data>
+  <data name="UR_ResetCompleteTitle" xml:space="preserve">
+    <value>リセット完了</value>
+  </data>
+  <data name="UR_NoSavedReplacements" xml:space="preserve">
+    <value>persistent_settings.json には現在保存されたユニット置換がありません。</value>
+  </data>
+  <data name="UR_SavedReplacementsTitle" xml:space="preserve">
+    <value>保存済みの置換</value>
+  </data>
+  <data name="UR_SavedReplacementsReportTitle" xml:space="preserve">
+    <value>保存済みユニット置換（persistent_settings.json）</value>
+  </data>
+  <data name="UR_NoMatches" xml:space="preserve">
+    <value>一致する項目が見つかりません。</value>
+  </data>
+  <data name="UR_SearchTitle" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="LabelCloseCK3" xml:space="preserve">
+    <value>戦闘中にCK3を閉じる：</value>
+  </data>
+  <data name="LabelDynamicUnitCardsNames" xml:space="preserve">
+    <value>動的ユニットカード名：</value>
+  </data>
+  <data name="LabelBattlesTimeLimit" xml:space="preserve">
+    <value>戦闘の制限時間：</value>
+  </data>
+  <data name="LabelUseStartingArmies" xml:space="preserve">
+    <value>開始時の軍勢を使用：</value>
+  </data>
+  <data name="LabelCloseTotalWarGame" xml:space="preserve">
+    <value>戦闘後にTotal Warゲームを閉じる：</value>
+  </data>
+  <data name="LabelBattleMapsSize" xml:space="preserve">
+    <value>戦闘マップサイズ：</value>
+  </data>
+  <data name="LabelArmiesControl" xml:space="preserve">
+    <value>軍勢のコントロール：</value>
+  </data>
+  <data name="LabelSiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>野戦での攻城兵器：</value>
+  </data>
+  <data name="LabelShowPostBattleReport" xml:space="preserve">
+    <value>戦後レポートを表示：</value>
+  </data>
+  <data name="LabelSendAnonymousTelemetry" xml:space="preserve">
+    <value>匿名テレメトリーを送信：</value>
+  </data>
+  <data name="LabelOptInPreReleases" xml:space="preserve">
+    <value>プレリリースに参加：</value>
+  </data>
+  <data name="LabelHybridCulturePopup" xml:space="preserve">
+    <value>ハイブリッド文化マッチのポップアップを表示：</value>
+  </data>
+  <data name="LabelDefensiveDeployables" xml:space="preserve">
+    <value>防御設置物：</value>
+  </data>
+  <data name="TooltipCloseCK3" xml:space="preserve">
+    <value>有効：TW:Attilaの戦闘中にCrusader Kings 3を閉じます
+
+無効：CK3は開いたままですが、戦闘中は一時停止されます</value>
+  </data>
+  <data name="TooltipFullArmies" xml:space="preserve">
+    <value>有効：Attilaの戦闘のユニット数はCK3の戦闘の開始時の兵士数になります。
+
+無効：Attilaの戦闘のユニット数はCK3の戦闘の現在の兵士数になります。</value>
+  </data>
+  <data name="TooltipCloseTotalWarGame" xml:space="preserve">
+    <value>有効：Total Warゲーム（AttilaまたはRome 2）は戦闘後に終了するため、結果画面は表示されません。
+
+無効：Total Warゲームは戦闘後も終了せず、手動で閉じる必要があります。</value>
+  </data>
+  <data name="TooltipBattlesTimeLimit" xml:space="preserve">
+    <value>有効：戦闘の制限時間は60分です。
+
+無効：制限時間なし。</value>
+  </data>
+  <data name="TooltipBattleMapsSize" xml:space="preserve">
+    <value>戦闘マップのサイズを設定します。動的にすると、戦闘の兵士数に応じてマップが調整されます。</value>
+  </data>
+  <data name="TooltipArmiesControl" xml:space="preserve">
+    <value>戦闘で軍勢がどのように制御されるかを制御します。</value>
+  </data>
+  <data name="TooltipDefensiveDeployables" xml:space="preserve">
+    <value>有効：防御側の軍勢に防御設置物が与えられます。
+
+無効：防御設置物なし。</value>
+  </data>
+  <data name="TooltipDynamicUnitCardsNames" xml:space="preserve">
+    <value>無効：ユニットカードの名前はAttilaのMODから取得されます。
+
+有効：ユニットカードの名前にCK3の名前が使用されます。</value>
+  </data>
+  <data name="TooltipSiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>有効：攻城兵器（例：トレブシェ、マンゴネル）が野戦に出現できます。
+
+無効：攻城兵器は野戦から除外されます。攻城戦には影響しません。</value>
+  </data>
+  <data name="TooltipShowPostBattleReport" xml:space="preserve">
+    <value>有効：各戦闘後に詳細なレポート画面を表示します。
+
+無効：レポート画面をスキップして直接CK3に戻ります。</value>
+  </data>
+  <data name="TooltipSendAnonymousTelemetry" xml:space="preserve">
+    <value>有効：各戦闘で使用されたAttilaユニットキーのリスト（クラッシュと成功した戦闘）をプレイスルーのタグとともにCrusader Conflictsチームに送信します。個人データは送信されません。
+
+無効：戦闘データは送信されません。</value>
+  </data>
+  <data name="TooltipOptInPreReleases" xml:space="preserve">
+    <value>有効：アプリがプレリリース（早期アクセス）の更新を確認して提供します。
+
+無効：安定版のみが提供されます。</value>
+  </data>
+  <data name="TooltipHybridCulturePopup" xml:space="preserve">
+    <value>有効：アクティブなユニットマッパーにCK3の文化/遺産のマッピングがない場合にポップアップを表示し、一致する文化を選択できます。
+
+無効：マッピングされていない文化はデフォルトの派閥に暗黙的にフォールバックします。</value>
+  </data>
+  <data name="UnitTypeLevies" xml:space="preserve">
+    <value>徴集兵</value>
+  </data>
+  <data name="UnitTypeRanged" xml:space="preserve">
+    <value>遠隔</value>
+  </data>
+  <data name="UnitTypeInfantry" xml:space="preserve">
+    <value>歩兵</value>
+  </data>
+  <data name="UnitTypeCavalry" xml:space="preserve">
+    <value>騎兵</value>
+  </data>
+  <data name="LabelBattleSizeScale" xml:space="preserve">
+    <value>戦闘サイズスケールの見直し：</value>
+  </data>
+  <data name="LabelAutoScaleUnitsMax" xml:space="preserve">
+    <value>ユニットの自動スケール（最大）：</value>
+  </data>
+  <data name="LabelMinimumLevySize" xml:space="preserve">
+    <value>徴集兵の最小サイズ：</value>
+  </data>
+  <data name="TooltipLeviesMax" xml:space="preserve">
+    <value>Attilaで単一の徴集兵ユニットが持てる最大兵士数を設定します。</value>
+  </data>
+  <data name="TooltipRangedMax" xml:space="preserve">
+    <value>Attilaで単一の遠隔ユニットが持てる最大兵士数を設定します。</value>
+  </data>
+  <data name="TooltipInfantryMax" xml:space="preserve">
+    <value>Attilaで単一の歩兵ユニットが持てる最大兵士数を設定します。</value>
+  </data>
+  <data name="TooltipCavalryMax" xml:space="preserve">
+    <value>Attilaで単一の騎兵ユニットが持てる最大兵士数を設定します。</value>
+  </data>
+  <data name="TooltipBattleSizeScale" xml:space="preserve">
+    <value>パフォーマンス向上のため、Attilaの戦闘をより少ない数にスケールします。
+
+Attilaからの戦闘結果はCK3に100%スケールされます。</value>
+  </data>
+  <data name="TooltipAutoScaleUnitsMax" xml:space="preserve">
+    <value>有効：CCが巨大なスケールの戦闘に応じてAttilaが持てる最大兵士数を自動調整します。（推奨）
+
+無効：ユニットの最大サイズは常にユーザー設定のオプションから取得されます。</value>
+  </data>
+  <data name="TooltipMinimumLevySize" xml:space="preserve">
+    <value>Attilaで単一の徴集兵ユニットの最小兵士数を設定します。デフォルトは10です。範囲：1-10000。</value>
+  </data>
+  <data name="LabelWoundGroup" xml:space="preserve">
+    <value>負傷確率</value>
+  </data>
+  <data name="LabelCommandersHeader" xml:space="preserve">
+    <value>指揮官</value>
+  </data>
+  <data name="LabelKnightsHeader" xml:space="preserve">
+    <value>騎士</value>
+  </data>
+  <data name="LabelWoundedPct" xml:space="preserve">
+    <value>負傷確率</value>
+  </data>
+  <data name="LabelSeverelyInjuredPct" xml:space="preserve">
+    <value>重傷確率</value>
+  </data>
+  <data name="LabelBrutallyMauledPct" xml:space="preserve">
+    <value>重体確率</value>
+  </data>
+  <data name="LabelMaimedPct" xml:space="preserve">
+    <value>身体障害確率</value>
+  </data>
+  <data name="LabelOneLeggedPct" xml:space="preserve">
+    <value>片脚喪失確率</value>
+  </data>
+  <data name="LabelOneEyedPct" xml:space="preserve">
+    <value>片目喪失確率</value>
+  </data>
+  <data name="LabelDisfiguredPct" xml:space="preserve">
+    <value>顔面損傷確率</value>
+  </data>
+  <data name="LabelSlainPct" xml:space="preserve">
+    <value>戦死確率</value>
+  </data>
+  <data name="LabelPrisonerChancePct" xml:space="preserve">
+    <value>捕虜確率</value>
+  </data>
+  <data name="LabelKnightSettings" xml:space="preserve">
+    <value>騎士設定</value>
+  </data>
+  <data name="LabelCombineKnights" xml:space="preserve">
+    <value>騎士を統合</value>
+  </data>
+  <data name="LabelResetToDefaults" xml:space="preserve">
+    <value>デフォルトにリセット</value>
+  </data>
+  <data name="TotalPercent" xml:space="preserve">
+    <value>合計：{0}%</value>
+  </data>
+  <data name="TooltipPrisonerChance" xml:space="preserve">
+    <value>指揮官/騎士が殺される代わりに捕虜になる確率。</value>
+  </data>
+  <data name="TooltipGroupCommanders" xml:space="preserve">
+    <value>指揮官の各負傷結果の確率。合計100%になる必要があります。</value>
+  </data>
+  <data name="TooltipGroupKnightsSettings" xml:space="preserve">
+    <value>騎士の各負傷結果の確率。合計100%になる必要があります。</value>
+  </data>
+  <data name="TooltipCmdrWounded" xml:space="preserve">
+    <value>指揮官の負傷確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipCmdrSeverelyInjured" xml:space="preserve">
+    <value>指揮官の重傷確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipCmdrBrutallyMauled" xml:space="preserve">
+    <value>指揮官の重体確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipCmdrMaimed" xml:space="preserve">
+    <value>指揮官の身体障害確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipCmdrOneLegged" xml:space="preserve">
+    <value>指揮官の片脚喪失確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipCmdrOneEyed" xml:space="preserve">
+    <value>指揮官の片目喪失確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipCmdrDisfigured" xml:space="preserve">
+    <value>指揮官の顔面損傷確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipSlainCommander" xml:space="preserve">
+    <value>指揮官の戦死確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipKnightWounded" xml:space="preserve">
+    <value>騎士の負傷確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipKnightSeverelyInjured" xml:space="preserve">
+    <value>騎士の重傷確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipKnightBrutallyMauled" xml:space="preserve">
+    <value>騎士の重体確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipKnightMaimed" xml:space="preserve">
+    <value>騎士の身体障害確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipKnightOneLegged" xml:space="preserve">
+    <value>騎士の片脚喪失確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipKnightOneEyed" xml:space="preserve">
+    <value>騎士の片目喪失確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipKnightDisfigured" xml:space="preserve">
+    <value>騎士の顔面損傷確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipSlainKnight" xml:space="preserve">
+    <value>騎士の戦死確率のパーセンテージ。</value>
+  </data>
+  <data name="TooltipBtnReset" xml:space="preserve">
+    <value>すべての指揮官と騎士の負傷確率をデフォルト値にリセットします。</value>
+  </data>
+  <data name="TooltipCombineKnights" xml:space="preserve">
+    <value>可能な場合、複数の騎士を1つの騎士ユニットに統合します。</value>
+  </data>
+  <data name="TooltipGeneralTab" xml:space="preserve">
+    <value>ゲームと戦闘の一般的なオプション。</value>
+  </data>
+  <data name="TooltipUnitsTab" xml:space="preserve">
+    <value>ユニットサイズと戦闘スケールのオプション。</value>
+  </data>
+  <data name="TooltipCandKTab" xml:space="preserve">
+    <value>指揮官と騎士の負傷・捕虜確率のオプション。</value>
+  </data>
+  <data name="TooltipCK3Tab" xml:space="preserve">
+    <value>Attila向けAge of Justinian 555、Anno Domini 919、Medieval Kingdoms 1212 AD MODを含む標準的なCrusader Kings 3期間</value>
+  </data>
+  <data name="TooltipTFETab" xml:space="preserve">
+    <value>CK3にはThe Fallen Eagle MOD、AttilaにはFireForged Empire MODを使用します。</value>
+  </data>
+  <data name="TooltipLOTRTab" xml:space="preserve">
+    <value>ロード・オブ・ザ・リングのプレイスルー。CK3 MODのLOTR: Realms in ExileとAttila MOD「Dawnless Days」を使用します。</value>
+  </data>
+  <data name="TooltipAGOTTab" xml:space="preserve">
+    <value>AGOT CK3 MODとSeven Kingdoms TW:Attila MODを使用したA Game of Thronesプレイスルー</value>
+  </data>
+  <data name="TooltipBookmarksPlusTab" xml:space="preserve">
+    <value>Bookmarks+ MOD（768年以前）</value>
+  </data>
+  <data name="TooltipCustomTab" xml:space="preserve">
+    <value>カスタムユニットマッパーを使用するカスタムプレイスルー。</value>
+  </data>
+  <data name="OptionSelection_BattleMapsSize.ToolTip" xml:space="preserve">
+    <value>戦闘マップのサイズを設定します。動的にすると、戦闘の兵士数に応じてマップが調整されます。</value>
+  </data>
+  <data name="OptionSelection_SeparateArmies.ToolTip" xml:space="preserve">
+    <value>戦闘で軍勢がどのように制御されるかを制御します。</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>戦闘報告書</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>続行</value>
+  </data>
+  <data name="ReportBattleResult" xml:space="preserve">
+    <value>戦闘結果：</value>
+  </data>
+  <data name="ReportSiegeResult" xml:space="preserve">
+    <value>包囲結果：</value>
+  </data>
+  <data name="ReportWallDamage" xml:space="preserve">
+    <value>城壁ダメージ：</value>
+  </data>
+  <data name="ReportBattleName" xml:space="preserve">
+    <value>戦闘名：</value>
+  </data>
+  <data name="ReportBattleDate" xml:space="preserve">
+    <value>戦闘日付：</value>
+  </data>
+  <data name="ReportLocationDetails" xml:space="preserve">
+    <value>場所の詳細：</value>
+  </data>
+  <data name="ReportTimeOfDay" xml:space="preserve">
+    <value>時刻：</value>
+  </data>
+  <data name="ReportSeason" xml:space="preserve">
+    <value>季節：</value>
+  </data>
+  <data name="ReportWeather" xml:space="preserve">
+    <value>天気：</value>
+  </data>
+  <data name="ReportProvinceName" xml:space="preserve">
+    <value>州名：</value>
+  </data>
+  <data name="ReportTotalDeployed" xml:space="preserve">
+    <value>総出撃数：</value>
+  </data>
+  <data name="ReportTotalLosses" xml:space="preserve">
+    <value>総損失：</value>
+  </data>
+  <data name="ReportTotalKills" xml:space="preserve">
+    <value>総撃破数：</value>
+  </data>
+  <data name="ReportTotalRemaining" xml:space="preserve">
+    <value>総残存数：</value>
+  </data>
+  <data name="ReportWarScoreChange" xml:space="preserve">
+    <value>戦争スコア変化：</value>
+  </data>
+  <data name="ReportFormTitle" xml:space="preserve">
+    <value>Crusader Conflicts：戦闘報告書</value>
+  </data>
+  <data name="ReportTerrainPrefix" xml:space="preserve">
+    <value>地形：{0}</value>
+  </data>
+  <data name="ReportProvincePrefix" xml:space="preserve">
+    <value>州：{0}</value>
+  </data>
+  <data name="ReportWarScorePrefix" xml:space="preserve">
+    <value>戦争スコア変化：{0}</value>
+  </data>
+  <data name="DZ_AttackerZone" xml:space="preserve">
+    <value>攻撃側ゾーン</value>
+  </data>
+  <data name="DZ_DefenderZone" xml:space="preserve">
+    <value>防御側ゾーン</value>
+  </data>
+  <data name="DZ_Height" xml:space="preserve">
+    <value>高さ：</value>
+  </data>
+  <data name="DZ_Width" xml:space="preserve">
+    <value>幅：</value>
+  </data>
+  <data name="DZ_CenterY" xml:space="preserve">
+    <value>中心Y：</value>
+  </data>
+  <data name="DZ_CenterX" xml:space="preserve">
+    <value>中心X：</value>
+  </data>
+  <data name="DZ_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="DZ_Reset" xml:space="preserve">
+    <value>リセット</value>
+  </data>
+  <data name="DZ_BattleDate" xml:space="preserve">
+    <value>戦闘日付：</value>
+  </data>
+  <data name="DZ_BattleType" xml:space="preserve">
+    <value>戦闘タイプ：</value>
+  </data>
+  <data name="DZ_Location" xml:space="preserve">
+    <value>場所：</value>
+  </data>
+  <data name="DZ_Coords" xml:space="preserve">
+    <value>座標：</value>
+  </data>
+  <data name="DZ_FormTitle" xml:space="preserve">
+    <value>配置ゾーンエディタ</value>
+  </data>
+  <data name="DZ_PlayerAllianceZone" xml:space="preserve">
+    <value>プレイヤー連合ゾーン</value>
+  </data>
+  <data name="DZ_EnemyAllianceZone" xml:space="preserve">
+    <value>敵連合ゾーン</value>
+  </data>
+  <data name="DZ_ResetConfirm" xml:space="preserve">
+    <value>今後のすべての戦闘について、配置ゾーンをデフォルトの位置にリセットしてもよろしいですか？</value>
+  </data>
+  <data name="DZ_ResetDone" xml:space="preserve">
+    <value>配置ゾーンはデフォルトにリセットされました。この変更を確定するには「保存」をクリックしてください。</value>
+  </data>
+  <data name="DZ_ResetCompleteTitle" xml:space="preserve">
+    <value>リセット完了</value>
+  </data>
+  <data name="LS_GettingData" xml:space="preserve">
+    <value>CK3のセーブファイルからデータを取得中...</value>
+  </data>
+  <data name="BetaWarning" xml:space="preserve">
+    <value>初期中世マッパーは一時的に無効になっています</value>
+  </data>
+  <data name="CM_Header" xml:space="preserve">
+    <value>以下のCK3文化がアクティブなユニットマッパーに見つかりませんでした。それぞれに一致する文化を選択してください：</value>
+  </data>
+  <data name="CM_UnmappedCultures" xml:space="preserve">
+    <value>未割り当ての文化：</value>
+  </data>
+  <data name="CM_SearchLabel" xml:space="preserve">
+    <value>文化を検索：</value>
+  </data>
+  <data name="CM_AvailableLabel" xml:space="preserve">
+    <value>利用可能な文化（継承別）— '→' はTW陣営を表示；検索でEnter = 次の一致：</value>
+  </data>
+  <data name="CM_DontAskThis" xml:space="preserve">
+    <value>このハイブリッド文化について再度尋ねない</value>
+  </data>
+  <data name="CM_DontAskAny" xml:space="preserve">
+    <value>ハイブリッド文化について一切尋ねない</value>
+  </data>
+  <data name="CM_SelectionRequired" xml:space="preserve">
+    <value>まず左側で文化を選択し、右側で置換先を選択してください。</value>
+  </data>
+  <data name="CM_SelectionRequiredTitle" xml:space="preserve">
+    <value>選択が必要です</value>
+  </data>
+  <data name="CM_FormTitle" xml:space="preserve">
+    <value>ハイブリッド文化のマッピングが必要です</value>
+  </data>
+  <data name="WarnLabel" xml:space="preserve">
+    <value>警告！</value>
+  </data>
+  <data name="Options_TooltipAttilaPath" xml:space="preserve">
+    <value>Total War: Attila のインストールフォルダから Attila.exe を選択してください</value>
+  </data>
+  <data name="Options_TooltipRome2Path" xml:space="preserve">
+    <value>Total War: Rome 2 のインストールフォルダから Rome2.exe を選択してください</value>
+  </data>
+  <data name="Options_ModManagerToggleExpanded" xml:space="preserve">
+    <value>MODマネージャー [▲]</value>
+  </data>
+  <data name="Options_ModManagerToggleCollapsed" xml:space="preserve">
+    <value>MODマネージャー [▼]</value>
+  </data>
+  <data name="YearRange" xml:space="preserve">
+    <value>年份範囲</value>
+  </data>
+  <data name="TWGameSelectionDescription" xml:space="preserve">
+    <value>各時代でどのTotal Warゲームを実行するかを選択してください。灰色のセルにはそのゲームのマッパーがありません。</value>
+  </data>
+  <data name="TWGameSelectionTitle" xml:space="preserve">
+    <value>Total War ゲーム選択</value>
+  </data>
+  <data name="SS_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="SS_FormTitle" xml:space="preserve">
+    <value>サブモッド選択</value>
+  </data>
+  <data name="SS_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="SS_Search" xml:space="preserve">
+    <value>検索</value>
+  </data>
+  <data name="TWS_Attila" xml:space="preserve">
+    <value>Attila</value>
+  </data>
+  <data name="TWS_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="TWS_EndYear" xml:space="preserve">
+    <value>終了年</value>
+  </data>
+  <data name="TWS_FormTitle" xml:space="preserve">
+    <value>Total War ゲーム選択</value>
+  </data>
+  <data name="TWS_Game" xml:space="preserve">
+    <value>ゲーム</value>
+  </data>
+  <data name="TWS_Header" xml:space="preserve">
+    <value>ヘッダー</value>
+  </data>
+  <data name="TWS_None" xml:space="preserve">
+    <value>なし</value>
+  </data>
+  <data name="TWS_Rome2" xml:space="preserve">
+    <value>Rome 2</value>
+  </data>
+  <data name="TWS_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="TWS_StartYear" xml:space="preserve">
+    <value>開始年</value>
+  </data>
+  <data name="UM_ColFound" xml:space="preserve">
+    <value>発見済み</value>
+  </data>
+  <data name="UM_ColMissing" xml:space="preserve">
+    <value>不足</value>
+  </data>
+  <data name="UM_ColModName" xml:space="preserve">
+    <value>Mod名</value>
+  </data>
+  <data name="UM_ColStatus" xml:space="preserve">
+    <value>状態</value>
+  </data>
+  <data name="UM_ModsHeader" xml:space="preserve">
+    <value>Mod</value>
+  </data>
+  <data name="UM_RequiredMods" xml:space="preserve">
+    <value>必要なMod</value>
+  </data>
+  <data name="UM_SteamLink" xml:space="preserve">
+    <value>Steamリンク</value>
+  </data>
+  <data name="UM_Submods" xml:space="preserve">
+    <value>サブMod</value>
+  </data>
+  <data name="UM_VerifyModsTooltip" xml:space="preserve">
+    <value>必要なModがインストールされているか確認します</value>
+  </data>
+  <data name="UM_ToggleTooltip" xml:space="preserve">
+    <value>このプレイスルーを有効/無効にします。同時にアクティブにできるプレイスルーは1つだけです。</value>
+  </data>
+  <data name="UM_SubmodsTooltip" xml:space="preserve">
+    <value>追加の陣営とユニットを追加する、Total War: Attila 用のサポート対象オプション サブModを選択してください。</value>
+  </data>
+  <data name="UM_TwGameTooltip" xml:space="preserve">
+    <value>各期間でこのプレイスルーを実行する Total War ゲームを選択します。Attila と Rome 2 の両方にこのプレイスルーのマッパーがある場合にのみ表示されます。</value>
+  </data>
+  <data name="UM_SelectMapper" xml:space="preserve">
+    <value>マッパーを選択：</value>
+  </data>
+  <data name="UM_TwGameButton" xml:space="preserve">
+    <value>TW ゲーム選択</value>
+  </data>
+  <data name="UM_SubmodsButton" xml:space="preserve">
+    <value>オプションのサブMod</value>
+  </data>
+  <data name="UM_RequiredModsButton" xml:space="preserve">
+    <value>必要なMod</value>
+  </data>
+  <data name="SS_Description" xml:space="preserve">
+    <value>有効にするサブModを選択してください：</value>
+  </data>
+  <data name="SS_Title" xml:space="preserve">
+    <value>プレイスルーのオプション サブMod選択</value>
+  </data>
+  <data name="UM_NoMapperFolders" xml:space="preserve">
+    <value>このプレイスルーのマッパー フォルダが見つかりませんでした。</value>
+  </data>
+  <data name="UM_SelectCustomMapperFirst" xml:space="preserve">
+    <value>有効にする前に、ドロップダウンからカスタム マッパーを選択してください。</value>
+  </data>
+  <data name="UM_ValidatingMods" xml:space="preserve">
+    <value>TW:Attila のModファイルを検証中...</value>
+  </data>
+  <data name="UM_ModVerificationComplete" xml:space="preserve">
+    <value>Crusader Conflicts：Mod検証完了</value>
+  </data>
+  <data name="UM_SubmodsUpdated" xml:space="preserve">
+    <value>オプション サブModの選択が正常に更新されました。</value>
+  </data>
+  <data name="UM_ModsUpdated" xml:space="preserve">
+    <value>オプションModの選択が正常に更新されました。</value>
+  </data>
+  <data name="UM_CustomMapperTooltip" xml:space="preserve">
+    <value>カスタム マッパーを選択します。値は各カスタム マッパー フォルダー内の 'tag.txt' ファイルから取得されます。フォルダー名には 'Custom' という接頭辞が必要です。</value>
+  </data>
+  <data name="UM_NoMapperSelected" xml:space="preserve">
+    <value>マッパーが未選択</value>
+  </data>
+  <data name="UM_LinkError" xml:space="preserve">
+    <value>リンクエラー</value>
+  </data>
+  <data name="UM_AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="UM_CouldNotOpenLink" xml:space="preserve">
+    <value>リンクを開けませんでした：{0}
+
+エラー：{1}</value>
+  </data>
+  <data name="UM_NoInternetBeta" xml:space="preserve">
+    <value>インターネットに接続されていません。お使いの CK3 Mod のバージョンは新しいベータリリース用です。ウェブサイトから新しい CC ランチャーをダウンロードしないと、クラッシュが発生する可能性があります！</value>
+  </data>
+  <data name="UM_UnexpectedError" xml:space="preserve">
+    <value>予期しないエラーが発生しました。もう一度お試しください。</value>
+  </data>
+  <data name="UM_NoPlayerArmy" xml:space="preserve">
+    <value>あなたの軍勢はこの戦闘に存在しません！（このエラーが予期しないものである場合は、Mod設定の「軍勢のコントロール」の選択を確認してください）</value>
+  </data>
+  <data name="UM_NoPlayerArmyTitle" xml:space="preserve">
+    <value>Crusader Conflicts：プレイヤー軍勢なし</value>
+  </data>
+  <data name="UM_UserScriptConflict" xml:space="preserve">
+    <value>Crusader Conflicts：ユーザー スクリプトModの競合</value>
+  </data>
+  <data name="UM_ActionRequired" xml:space="preserve">
+    <value>Crusader Conflicts：対応が必要です</value>
+  </data>
+  <data name="UM_XmlError" xml:space="preserve">
+    <value>Crusader Conflicts：XMLエラー</value>
+  </data>
+  <data name="UM_DefaultActiveSubmodsInvalid" xml:space="preserve">
+    <value>デフォルトの ActiveSubmods.xml ファイルも無効です。アプリケーションを終了します。</value>
+  </data>
+  <data name="UM_DefaultMapperSelectionsInvalid" xml:space="preserve">
+    <value>デフォルトの MapperSelections.xml ファイルも無効です。アプリケーションを終了します。</value>
+  </data>
+  <data name="UM_Swap" xml:space="preserve">
+    <value>↔ 入れ替え</value>
+  </data>
+  <data name="UM_OptionsTitle" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="UM_NotFound" xml:space="preserve">
+    <value>見つかりません</value>
   </data>
 </root>

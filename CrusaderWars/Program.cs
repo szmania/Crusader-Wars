@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -49,7 +49,7 @@ namespace CrusaderWars
         {
             // Handle the exception
             Logger.Debug($"Global thread exception caught: {e.Exception.Message}");
-            MessageBox.Show("An unexpected error occurred. Please try again.", "Crusader Conflicts: Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_UnexpectedError"), CrusaderWars.client.LocalizationService.GetString("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             // Log the exception for troubleshooting
             Logger.Log(e.Exception);
         }
@@ -59,7 +59,7 @@ namespace CrusaderWars
         {
             // Handle the exception
             Logger.Debug($"Unhandled domain exception caught: {((Exception)e.ExceptionObject).Message}");
-            MessageBox.Show("An unexpected error occurred. Please try again.", "Crusader Conflicts: Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_UnexpectedError"), CrusaderWars.client.LocalizationService.GetString("ErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
             // Log the exception for troubleshooting
             Logger.Log((Exception)e.ExceptionObject);
         }

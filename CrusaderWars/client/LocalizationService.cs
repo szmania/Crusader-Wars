@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -15,7 +15,7 @@ namespace CrusaderWars.client
         private static ResourceManager _resourceManager;
         private static CultureInfo _currentCulture = CultureInfo.GetCultureInfo("en");
         private static readonly string _settingsFile = @".\settings\Language.xml";
-        
+
         // Supported languages with their culture codes and display names
         public static readonly Dictionary<string, LanguageInfo> SupportedLanguages = new Dictionary<string, LanguageInfo>(StringComparer.OrdinalIgnoreCase)
         {
@@ -113,6 +113,7 @@ namespace CrusaderWars.client
             _currentCulture = culture;
             ApplyCulture(culture);
             SaveLanguagePreference(languageCode);
+
             return true;
         }
 
@@ -213,9 +214,9 @@ namespace CrusaderWars.client
     }
 
     /// <summary>
-    /// Implemented by forms that support runtime language switching. When the user
-    /// changes the language, ApplyLocalization is called on every registered form so
-    /// visible text updates without an application restart.
+    /// Implemented by forms that support runtime language switching. The language
+    /// selector on HomePage calls ApplyLocalization() directly on the open form after
+    /// LocalizationService.SetLanguage succeeds, so visible text updates without a restart.
     /// </summary>
     public interface ILocalizableForm
     {

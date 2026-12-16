@@ -12,160 +12,158 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-
-  <!-- Polish translations - placeholder values (English) pending translation -->
   <data name="ReadyToStart" xml:space="preserve">
-    <value>Ready to Start!</value>
+    <value>Gotowy do startu!</value>
   </data>
   <data name="GamesPathsMissing" xml:space="preserve">
-    <value>Games Paths Missing! Select your game paths on the Mod Settings screen.</value>
+    <value>Brak ścieżek do gier! Wybierz ścieżki do gier na ekranie ustawień modów.</value>
   </data>
   <data name="NoUnitMappersEnabled" xml:space="preserve">
-    <value>No Unit Mappers Enabled! Select a Playthrough on the Mod Settings screen.</value>
+    <value>Brak włączonych maperów jednostek! Wybierz playthrough na ekranie ustawień modów.</value>
   </data>
   <data name="ActivePlaythrough" xml:space="preserve">
-    <value>Active Playthrough:</value>
+    <value>Aktywny playthrough:</value>
   </data>
   <data name="OptionalSubMods" xml:space="preserve">
-    <value>Optional Sub-Mods:</value>
+    <value>Opcjonalne sub-mody:</value>
   </data>
   <data name="TotalWarGameByEra" xml:space="preserve">
-    <value>Total War Game by Era:</value>
+    <value>Gra Total War według epoki:</value>
   </data>
   <data name="NoneSelected" xml:space="preserve">
-    <value>None Selected - Go to Mod Settings</value>
+    <value>Nic nie wybrano — przejdź do ustawień modów</value>
   </data>
   <data name="WaitingForCK3Battle" xml:space="preserve">
-    <value>Waiting for CK3 battle...</value>
+    <value>Oczekiwanie na bitwę CK3...</value>
   </data>
   <data name="ReadingCK3BattleData" xml:space="preserve">
-    <value>Reading CK3 battle data...</value>
+    <value>Odczytywanie danych bitwy CK3...</value>
   </data>
   <data name="BattleCompleteLoadResults" xml:space="preserve">
-    <value>Battle complete! Loading 'battle_results.ck3' into CK3...</value>
+    <value>Bitwa zakończona! Wczytywanie 'battle_results.ck3' do CK3...</value>
   </data>
   <data name="BattleCompleteContinue" xml:space="preserve">
-    <value>Battle complete! In CK3, use 'Continue' or load 'battle_results.ck3' save.</value>
+    <value>Bitwa zakończona! W CK3 użyj opcji 'Kontynuuj' lub wczytaj zapis 'battle_results.ck3'.</value>
   </data>
   <data name="BattleInProgress" xml:space="preserve">
-    <value>A battle is in progress!</value>
+    <value>Bitwa trwa!</value>
   </data>
   <data name="StartCK3" xml:space="preserve">
-    <value>Start CK3</value>
+    <value>Uruchom CK3</value>
   </data>
   <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
+    <value>Kontynuuj bitwę</value>
   </data>
   <data name="BattleTools" xml:space="preserve">
-    <value>Battle Tools</value>
+    <value>Narzędzia bitwy</value>
   </data>
   <data name="ViewLogs" xml:space="preserve">
-    <value>View Logs</value>
+    <value>Wyświetl dzienniki</value>
   </data>
   <data name="Discord" xml:space="preserve">
     <value>Discord</value>
   </data>
   <data name="Website" xml:space="preserve">
-    <value>Website</value>
+    <value>Strona internetowa</value>
   </data>
   <data name="Steam" xml:space="preserve">
     <value>Steam</value>
   </data>
   <data name="Settings" xml:space="preserve">
-    <value>Settings</value>
+    <value>Ustawienia</value>
   </data>
   <data name="Close" xml:space="preserve">
-    <value>Close</value>
+    <value>Zamknij</value>
   </data>
   <data name="Playthrough" xml:space="preserve">
     <value>Playthrough</value>
   </data>
   <data name="ModManager" xml:space="preserve">
-    <value>Mod Manager</value>
+    <value>Menedżer modów</value>
   </data>
   <data name="GamePaths" xml:space="preserve">
-    <value>Game Paths</value>
+    <value>Ścieżki gier</value>
   </data>
   <data name="OperatingSystem" xml:space="preserve">
-    <value>Operating System</value>
+    <value>System operacyjny</value>
   </data>
   <data name="LinuxSetup" xml:space="preserve">
-    <value>Linux Setup</value>
+    <value>Konfiguracja Linux</value>
   </data>
   <data name="ModOptions" xml:space="preserve">
-    <value>Mod Options</value>
+    <value>Opcje modów</value>
   </data>
   <data name="General" xml:space="preserve">
-    <value>General</value>
+    <value>Ogólne</value>
   </data>
   <data name="UnitScaleMax" xml:space="preserve">
-    <value>Unit Scale/Max</value>
+    <value>Skala/maks. jednostek</value>
   </data>
   <data name="CmdrKnights" xml:space="preserve">
-    <value>Cmdr/Knights</value>
+    <value>Dow./Rycerze</value>
   </data>
   <data name="AttilaModManager" xml:space="preserve">
-    <value>Attila Mod Manager</value>
+    <value>Menedżer modów Attila</value>
   </data>
   <data name="Rome2ModManager" xml:space="preserve">
-    <value>Rome 2 Mod Manager</value>
+    <value>Menedżer modów Rome 2</value>
   </data>
   <data name="SelectCK3Exe" xml:space="preserve">
-    <value>Select 'ck3.exe' from the installation folder</value>
+    <value>Wybierz 'ck3.exe' z folderu instalacyjnego</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Select 'Attila.exe' from the installation folder</value>
+    <value>Wybierz 'Attila.exe' z folderu instalacyjnego</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
-    <value>Select 'Rome2.exe' from the installation folder</value>
+    <value>Wybierz 'Rome2.exe' z folderu instalacyjnego</value>
   </data>
   <data name="IncompatibleModVersion" xml:space="preserve">
-    <value>It appears you have the Paradox Plaza version of the 'Crusader Conflicts' mod enabled in your Paradox Launcher playset.
+    <value>Wygląda na to, że w Twoim playsecie Paradox Launcher włączona jest wersja Paradox Plaza moda 'Crusader Conflicts'.
 
-This version is incompatible with the Crusader Conflicts application.
+Ta wersja jest niezgodna z aplikacją Crusader Conflicts.
 
-Please unsubscribe from the Paradox Plaza version and enable the local 'crusader_conflicts.mod' provided with this application instead.</value>
+Anuluj subskrypcję wersji Paradox Plaza i zamiast tego włącz lokalny plik 'crusader_conflicts.mod' dostarczany z tą aplikacją.</value>
   </data>
   <data name="ModNotEnabled" xml:space="preserve">
-    <value>It appears the Crusader Conflicts CK3 mod is not enabled in your Paradox Launcher playset. Be sure to enable the mod and run the playset at least once in CK3 before starting Crusader Conflicts. Do you still want to continue?</value>
+    <value>Wygląda na to, że mod CK3 Crusader Conflicts nie jest włączony w Twoim playsecie Paradox Launcher. Upewnij się, że mod jest włączony i że playset był uruchamiany w CK3 co najmniej raz przed uruchomieniem Crusader Conflicts. Czy mimo to chcesz kontynuować?</value>
   </data>
   <data name="AGOTPatchNotEnabled" xml:space="preserve">
-    <value>You have the '{0}' playthrough selected, but the required compatibility patch is not enabled in your Paradox Launcher playset.
+    <value>Wybrano playthrough '{0}', ale wymagany patch zgodności nie jest włączony w Twoim playsecie Paradox Launcher.
 
-Required patch: {1} (or its Steam Workshop version)
+Wymagany patch: {1} (lub jego wersja ze Steam Workshop)
 
-Do you still want to continue?</value>
+Czy mimo to chcesz kontynuować?</value>
   </data>
   <data name="IncorrectCompatPatch" xml:space="preserve">
-    <value>You have the '{0}' playthrough selected, but a compatibility patch for another major mod is also enabled.
+    <value>Wybrano playthrough '{0}', ale włączony jest również patch zgodności dla innego dużego moda.
 
-This can cause issues. Please disable the other compatibility patches before continuing.</value>
+Może to powodować problemy. Przed kontynuowaniem wyłącz pozostałe patche zgodności.</value>
   </data>
   <data name="LoadOrderWarning" xml:space="preserve">
     <value>{0}
 
-Your current load order might cause issues.
+Obecna kolejność ładowania może powodować problemy.
 
-Do you still want to continue?</value>
+Czy mimo to chcesz kontynuować?</value>
   </data>
   <data name="CK3ModsNotEnabled" xml:space="preserve">
-    <value>The following CK3 mods required by the active playthrough are not enabled in your Paradox Launcher playset:
+    <value>Następujące mody CK3 wymagane przez aktywny playthrough nie są włączone w Twoim playsecie Paradox Launcher:
 
 {0}
 
-Do you still want to continue?</value>
+Czy mimo to chcesz kontynuować?</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
-    <value>Starting a new battle will discard your progress from the current one in TW:Attila. Are you sure you want to continue?</value>
+    <value>Rozpoczęcie nowej bitwy odrzuci Twój postęp w bieżącej bitwie TW:Attila. Czy na pewno chcesz kontynuować?</value>
   </data>
   <data name="TotalWarRunning" xml:space="preserve">
-    <value>{0} is already running.
+    <value>{0} jest już uruchomiony.
 
-Do you want to restart it to ensure the latest battle data is loaded?
+Czy uruchomić go ponownie, aby upewnić się, że najnowsze dane bitwy zostały wczytane?
 
-• Yes: Restart {0}. (Recommended to retry the battle)
-• No: Continue with the current session. (If the CC launcher closed unexpectedly)
-• Cancel: Do nothing.</value>
+• Tak: Uruchom {0} ponownie. (Zalecane, aby ponowić bitwę)
+• Nie: Kontynuuj bieżącą sesję. (Jeśli launcher CC zamknął się nieoczekiwanie)
+• Anuluj: Nie rób nic.</value>
   </data>
   <data name="TWProcessName" xml:space="preserve">
     <value>Total War: {0}</value>
@@ -177,321 +175,318 @@ Do you want to restart it to ensure the latest battle data is loaded?
     <value>Rome 2</value>
   </data>
   <data name="UnitMapperValidationFailed" xml:space="preserve">
-    <value>The selected unit mapper has validation errors and cannot be used.
-Please fix the following issues or select a different playthrough:</value>
+    <value>Wybrany mapper jednostek zawiera błędy walidacji i nie może być używany.
+Napraw następujące problemy lub wybierz inny playthrough:</value>
   </data>
   <data name="PlaythroughValidationFailed" xml:space="preserve">
-    <value>Your active playthrough '{0}' is no longer valid after the Unit Mapper update and has been disabled.
-Please resolve the following issues and then re-enable it in the Mod Settings:</value>
+    <value>Aktywny playthrough '{0}' po aktualizacji maperów jednostek nie jest już prawidłowy i został wyłączony.
+Rozwiąż następujące problemy, a następnie włącz go ponownie w ustawieniach modów:</value>
   </data>
   <data name="RevalidationSuccessful" xml:space="preserve">
-    <value>Your active playthrough '{0}' was successfully re-validated against the new Unit Mapper files.</value>
+    <value>Aktywny playthrough '{0}' został pomyślnie ponownie zwalidowany względem nowych plików maperów jednostek.</value>
   </data>
   <data name="UnitMappersUpdated" xml:space="preserve">
-    <value>The Unit Mappers have been updated to {0}.
+    <value>Mapery jednostek zostały zaktualizowane do wersji {0}.
 
-The application will now re-validate your currently selected playthrough ('{1}') to ensure compatibility.</value>
+Aplikacja ponownie zwaliduje obecnie wybrany playthrough ('{1}'), aby zapewnić zgodność.</value>
   </data>
   <data name="FileAccessError" xml:space="preserve">
-    <value>Could not clear temporary battle files. Another process may be locking them. Please restart the application.
+    <value>Nie można wyczyścić tymczasowych plików bitwy. Mogą być zablokowane przez inny proces. Uruchom aplikację ponownie.
 
-Error: {0}</value>
+Błąd: {0}</value>
   </data>
   <data name="PathError" xml:space="preserve">
-    <value>Couldn't find '{0}'. Change the {1} path.</value>
+    <value>Nie można znaleźć '{0}'. Zmień ścieżkę: {1}.</value>
   </data>
   <data name="ShortcutMissing" xml:space="preserve">
-    <value>The required launcher shortcut was not found at '{0}'.
+    <value>Nie znaleziono wymaganego skrótu uruchamiania w lokalizacji '{0}'.
 {1}</value>
   </data>
   <data name="ShortcutMissingLinux" xml:space="preserve">
-    <value>Please run the Linux Setup wizard from the Mod Settings screen to generate it.</value>
+    <value>Aby go wygenerować, uruchom kreatora konfiguracji Linuksa z ekranu ustawień modów.</value>
   </data>
   <data name="ShortcutMissingWindows" xml:space="preserve">
-    <value>Please restart the process. The application should create it automatically.</value>
+    <value>Uruchom proces ponownie. Aplikacja powinna utworzyć go automatycznie.</value>
   </data>
   <data name="SaveFileNotFound" xml:space="preserve">
-    <value>No CK3 save file found in the save games directory.</value>
+    <value>Nie znaleziono pliku zapisu CK3 w katalogu zapisów gry.</value>
   </data>
   <data name="SaveFileTimeout" xml:space="preserve">
-    <value>Timed out waiting for CK3 to finish writing the save file. The file may be locked or corrupted.</value>
+    <value>Upłynął limit czasu oczekiwania na zakończenie zapisu pliku przez CK3. Plik może być zablokowany lub uszkodzony.</value>
   </data>
   <data name="InvalidSaveFile" xml:space="preserve">
-    <value>Error reading the save file: The file is not a valid save or is corrupted.
+    <value>Błąd odczytu pliku zapisu: plik nie jest prawidłowym zapisem lub jest uszkodzony.
 
-This often happens with Ironman or Cloud saves, which are not supported.
+Często zdarza się to przy zapisach Ironman lub chmurowych, które nie są obsługiwane.
 
-Troubleshooting:
-1. Disable Ironman mode.
-2. Use local saves instead of Steam Cloud.
-3. Ensure the game has fully saved before a battle starts.
-4. Verify game files in Steam.</value>
+Rozwiązywanie problemów:
+1. Wyłącz tryb Ironman.
+2. Używaj zapisów lokalnych zamiast Steam Cloud.
+3. Upewnij się, że gra w pełni zapisała stan przed rozpoczęciem bitwy.
+4. Zweryfikuj pliki gry w Steam.</value>
   </data>
   <data name="ArmyDataError" xml:space="preserve">
-    <value>Error reading the battle armies.
+    <value>Błąd odczytu armii w bitwie.
 
-Possible causes:
-❌ Playing in Ironman mode
-❌ Using Steam Cloud saves
-❌ Playing in debug mode
-❌ Save file using old format
-❌ Unsupported CK3 mods
-❌ Crusader Conflicts CK3 mod is not at the bottom of your playset
+Możliwe przyczyny:
+❌ Tryb Ironman
+❌ Zapisy w Steam Cloud
+❌ Tryb debugowania
+❌ Plik zapisu w starym formacie
+❌ Niewspierane mody CK3
+❌ Mod CK3 Crusader Conflicts nie jest na końcu Twojego playsetu
 
-Troubleshooting:
-1. Disable Ironman mode
-2. Use local saves instead of Steam Cloud
-3. Start a new non-debug game
-4. Verify game files in Steam
-5. Try a different save file
-6. Place Crusader Conflicts at the bottom of your playset</value>
+Rozwiązywanie problemów:
+1. Wyłącz tryb Ironman
+2. Używaj zapisów lokalnych zamiast Steam Cloud
+3. Rozpocznij nową grę bez trybu debugowania
+4. Zweryfikuj pliki gry w Steam
+5. Spróbuj innego pliku zapisu
+6. Umieść Crusader Conflicts na końcu playsetu</value>
   </data>
   <data name="ContinueBattleError" xml:space="preserve">
-    <value>Could not continue the battle. {0}</value>
+    <value>Nie można kontynuować bitwy. {0}</value>
   </data>
   <data name="BattleContextMissing" xml:space="preserve">
-    <value>Could not find saved battle information (log snippet). The tools cannot be used until a battle has been started and saved.</value>
+    <value>Nie można odnaleźć zapisanych informacji o bitwie (fragmentu dziennika). Narzędzia można używać dopiero po rozpoczęciu i zapisaniu bitwy.</value>
   </data>
   <data name="BattleNotFound" xml:space="preserve">
-    <value>Battle Not Found</value>
+    <value>Nie znaleziono bitwy</value>
   </data>
   <data name="SelectTool" xml:space="preserve">
-    <value>Select a tool to fix the battle...</value>
+    <value>Wybierz narzędzie do naprawy bitwy...</value>
   </data>
   <data name="SettingsSaved" xml:space="preserve">
-    <value>Battle settings saved. Click 'Continue Battle' to apply them.</value>
+    <value>Ustawienia bitwy zapisane. Kliknij 'Kontynuuj bitwę', aby je zastosować.</value>
   </data>
   <data name="DefaultZonesRestored" xml:space="preserve">
-    <value>Default deployment zones have been restored and saved.</value>
+    <value>Domyślne strefy rozmieszczenia zostały przywrócone i zapisane.</value>
   </data>
   <data name="DeploymentZonesSaved" xml:space="preserve">
-    <value>Deployment zones have been saved. They will be applied when you click 'Continue Battle'.</value>
+    <value>Strefy rozmieszczenia zostały zapisane. Zostaną zastosowane po kliknięciu 'Kontynuuj bitwę'.</value>
   </data>
   <data name="AutoFixerError" xml:space="preserve">
-    <value>An unexpected error occurred: {0}</value>
+    <value>Wystąpił nieoczekiwany błąd: {0}</value>
   </data>
   <data name="ArmyDataReadError" xml:space="preserve">
-    <value>Could not read army data. Ensure a battle is properly saved and ready to continue.</value>
+    <value>Nie można odczytać danych armii. Upewnij się, że bitwa została poprawnie zapisana i można ją kontynuować.</value>
   </data>
   <data name="UnitNamesLoadError" xml:space="preserve">
-    <value>Could not load unit names required for the manual replacer. The process cannot continue.</value>
+    <value>Nie można wczytać nazw jednostek wymaganych do ręcznego zastępowania. Nie można kontynuować.</value>
   </data>
   <data name="AvailableUnitsLoadError" xml:space="preserve">
-    <value>Could not load the list of available units. The process cannot continue.</value>
+    <value>Nie można wczytać listy dostępnych jednostek. Nie można kontynuować.</value>
   </data>
   <data name="MapperLoadError" xml:space="preserve">
-    <value>Could not load the unit mapper for the selected playthrough '{0}'. It might not be compatible with the current game year.</value>
+    <value>Nie można wczytać mapera jednostek dla wybranego playthrough '{0}'. Może być niezgodny z bieżącym rokiem gry.</value>
   </data>
   <data name="NoPlaythroughSelected" xml:space="preserve">
-    <value>No playthrough is selected. The tool cannot run without knowing which unit mapper to use.</value>
+    <value>Nie wybrano playthrough. Narzędzie nie może działać bez znajomości mapera jednostek.</value>
   </data>
   <data name="CK3MustBeClosed" xml:space="preserve">
-    <value>Crusader Kings III must be closed to perform this update.</value>
+    <value>Aby przeprowadzić tę aktualizację, Crusader Kings III musi być zamknięty.</value>
   </data>
   <data name="CloseCK3Prompt" xml:space="preserve">
-    <value>Crusader Kings III is currently running. It must be closed to update the mods.
+    <value>Crusader Kings III jest obecnie uruchomiony. Musi zostać zamknięty, aby zaktualizować mody.
 
-Do you want to close it now?</value>
+Czy zamknąć go teraz?</value>
   </data>
   <data name="ModUpdateCancelled" xml:space="preserve">
-    <value>Mod update cancelled because Crusader Kings III was not closed.</value>
+    <value>Aktualizacja modów została anulowana, ponieważ Crusader Kings III nie został zamknięty.</value>
   </data>
   <data name="ModUpdateFailed" xml:space="preserve">
-    <value>Failed to update the mod '{0}'.
+    <value>Nie udało się zaktualizować moda '{0}'.
 
-Please ensure you have the correct permissions for the CK3 mod directory and that no other programs (like antivirus) are blocking access.
+Upewnij się, że masz odpowiednie uprawnienia do katalogu modów CK3 i że żaden inny program (np. antywirus) nie blokuje dostępu.
 
-Error: {1}</value>
+Błąd: {1}</value>
   </data>
   <data name="ModsUpdated" xml:space="preserve">
-    <value>The selected CK3 mods have been successfully updated.</value>
+    <value>Wybrane mody CK3 zostały pomyślnie zaktualizowane.</value>
   </data>
   <data name="UpdateComplete" xml:space="preserve">
-    <value>Update Complete</value>
+    <value>Aktualizacja zakończona</value>
   </data>
   <data name="CK3ModUpdatesSkipped" xml:space="preserve">
-    <value>All available mod updates have been skipped because you have the Steam Workshop versions installed:
+    <value>Wszystkie dostępne aktualizacje modów zostały pominięte, ponieważ masz zainstalowane wersje ze Steam Workshop:
 
 {0}
 
-No local mod updates will be performed.</value>
+Żadne lokalne aktualizacje modów nie zostaną wykonane.</value>
   </data>
   <data name="CK3ModUpdatesAvailable" xml:space="preserve">
-    <value>Updates are available for your Crusader Kings III mods managed by this app.
+    <value>Dostępne są aktualizacje modów Crusader Kings III zarządzanych przez tę aplikację.
 
-The following mods will be updated:
+Następujące mody zostaną zaktualizowane:
 {0}
 
-Mods will be updated in the following directory:
+Mody zostaną zaktualizowane w następującym katalogu:
 {1}
 
 {2}
 
-Crusader Kings III must be closed to perform this update.
+Aby przeprowadzić tę aktualizację, Crusader Kings III musi być zamknięty.
 
-Do you want to update these mods now?</value>
+Czy chcesz teraz zaktualizować te mody?</value>
   </data>
   <data name="CK3ModUpdatesSkippedSimple" xml:space="preserve">
-    <value>The following mods will NOT be updated because you have the Steam Workshop version installed:
+    <value>Następujące mody NIE zostaną zaktualizowane, ponieważ masz zainstalowaną wersję ze Steam Workshop:
 {0}</value>
   </data>
   <data name="AppUpdateAvailable" xml:space="preserve">
-    <value>A new version of Crusader Conflicts has been installed. See the release notes online for details.</value>
+    <value>Zainstalowano nową wersję aplikacji Crusader Conflicts. Szczegóły znajdują się w internetowych informacjach o wydaniu.</value>
   </data>
   <data name="MappersUpdateAvailable" xml:space="preserve">
-    <value>A new version of the Unit Mappers has been installed. See the release notes online for details.</value>
+    <value>Zainstalowano nową wersję maperów jednostek. Szczegóły znajdują się w internetowych informacjach o wydaniu.</value>
   </data>
   <data name="LatestUpdates" xml:space="preserve">
-    <value>Crusader Conflicts: Latest Updates</value>
+    <value>Crusader Conflicts: Najnowsze aktualizacje</value>
   </data>
   <data name="ViewAppReleaseNotes" xml:space="preserve">
-    <value>View App Release Notes</value>
+    <value>Wyświetl informacje o wydaniu aplikacji</value>
   </data>
   <data name="ViewMappersReleaseNotes" xml:space="preserve">
-    <value>View Mappers Release Notes</value>
+    <value>Wyświetl informacje o wydaniu maperów</value>
   </data>
   <data name="PlaythroughChangedDuringBattle" xml:space="preserve">
-    <value>The active playthrough was changed while a battle was in progress. The previous battle has been discarded to prevent conflicts.</value>
+    <value>Aktywny playthrough został zmieniony w trakcie trwającej bitwy. Poprzednia bitwa została odrzucona, aby zapobiec konfliktom.</value>
   </data>
   <data name="BattleDiscarded" xml:space="preserve">
-    <value>Battle Discarded</value>
+    <value>Bitwa odrzucona</value>
   </data>
   <data name="WoundChanceValidation" xml:space="preserve">
-    <value>Wound chance percentages must total 100% for both Commanders and Knights.
+    <value>Procentowe szanse ran muszą sumować się do 100% zarówno dla dowódców, jak i rycerzy.
 
-Commander Total: {0}%
-Knight Total: {1}%
+Suma dowódców: {0}%
+Suma rycerzy: {1}%
 
-Please adjust the values in the 'Cmdr/Knights' tab.</value>
+Dostosuj wartości w zakładce 'Dow./Rycerze'.</value>
   </data>
   <data name="ConfigurationError" xml:space="preserve">
-    <value>Crusader Conflicts: Configuration Error</value>
+    <value>Crusader Conflicts: Błąd konfiguracji</value>
   </data>
   <data name="DataError" xml:space="preserve">
-    <value>Crusader Conflicts: Data Error</value>
+    <value>Crusader Conflicts: Błąd danych</value>
   </data>
   <data name="FileError" xml:space="preserve">
-    <value>Crusader Conflicts: File Error</value>
+    <value>Crusader Conflicts: Błąd pliku</value>
   </data>
   <data name="SaveError" xml:space="preserve">
-    <value>Crusader Conflicts: Save Error</value>
+    <value>Crusader Conflicts: Błąd zapisu</value>
   </data>
   <data name="CriticalError" xml:space="preserve">
-    <value>Crusader Conflicts: Critical Error</value>
+    <value>Crusader Conflicts: Błąd krytyczny</value>
   </data>
   <data name="UIError" xml:space="preserve">
-    <value>Crusader Conflicts: UI Error</value>
+    <value>Crusader Conflicts: Błąd interfejsu</value>
   </data>
   <data name="InvalidSaveFileTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Invalid Save File</value>
+    <value>Crusader Conflicts: Nieprawidłowy plik zapisu</value>
   </data>
   <data name="ArmyDataErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Army Data Error</value>
+    <value>Crusader Conflicts: Błąd danych armii</value>
   </data>
   <data name="ContinueBattleErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Continue Battle Error</value>
+    <value>Crusader Conflicts: Błąd kontynuacji bitwy</value>
   </data>
   <data name="ModUpdateFailedTitle" xml:space="preserve">
-    <value>Mod Update Failed</value>
+    <value>Aktualizacja moda nieudana</value>
   </data>
   <data name="IncompatibleModVersionTitle" xml:space="preserve">
-    <value>Incompatible Mod Version Detected</value>
+    <value>Wykryto niezgodną wersję moda</value>
   </data>
   <data name="ModNotEnabledTitle" xml:space="preserve">
-    <value>Crusader Conflicts Mod Not Enabled</value>
+    <value>Mod Crusader Conflicts nie jest włączony</value>
   </data>
   <data name="CompatibilityPatchNotEnabledTitle" xml:space="preserve">
-    <value>Compatibility Patch Not Enabled</value>
+    <value>Patch zgodności nie jest włączony</value>
   </data>
   <data name="IncorrectCompatPatchTitle" xml:space="preserve">
-    <value>Incorrect Compatibility Patch Enabled</value>
+    <value>Włączono niewłaściwy patch zgodności</value>
   </data>
   <data name="ModLoadOrderWarningTitle" xml:space="preserve">
-    <value>Mod Load Order Warning</value>
+    <value>Ostrzeżenie o kolejności ładowania modów</value>
   </data>
   <data name="CK3ModsNotEnabledTitle" xml:space="preserve">
-    <value>CK3 Mods Not Enabled</value>
+    <value>Mody CK3 nie są włączone</value>
   </data>
   <data name="PathErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Path Error</value>
+    <value>Crusader Conflicts: Błąd ścieżki</value>
   </data>
   <data name="ShortcutMissingTitle" xml:space="preserve">
-    <value>Crusader Conflicts: Shortcut Missing</value>
+    <value>Crusader Conflicts: Brak skrótu</value>
   </data>
   <data name="UnitMapperValidationFailedTitle" xml:space="preserve">
-    <value>Unit Mapper Validation Failed</value>
+    <value>Walidacja mapera jednostek nieudana</value>
   </data>
   <data name="PlaythroughValidationFailedTitle" xml:space="preserve">
-    <value>Playthrough Validation Failed</value>
+    <value>Walidacja playthrough nieudana</value>
   </data>
   <data name="UnitMappersUpdatedTitle" xml:space="preserve">
-    <value>Unit Mappers Updated</value>
+    <value>Mapery jednostek zaktualizowane</value>
   </data>
   <data name="FileLockErrorTitle" xml:space="preserve">
-    <value>Crusader Conflicts: File Lock Error</value>
+    <value>Crusader Conflicts: Błąd blokady pliku</value>
   </data>
   <data name="UpdateCancelledTitle" xml:space="preserve">
-    <value>Update Cancelled</value>
+    <value>Aktualizacja anulowana</value>
   </data>
   <data name="CK3ModUpdatesSkippedTitle" xml:space="preserve">
-    <value>CK3 Mod Updates Skipped</value>
+    <value>Pominięto aktualizacje modów CK3</value>
   </data>
   <data name="CK3ModUpdatesAvailableTitle" xml:space="preserve">
-    <value>CK3 Mod Updates Available</value>
-  </data>
-  <data name="ContinueBattle" xml:space="preserve">
-    <value>Continue Battle</value>
+    <value>Dostępne aktualizacje modów CK3</value>
   </data>
   <data name="Cancel" xml:space="preserve">
-    <value>Cancel</value>
+    <value>Anuluj</value>
   </data>
   <data name="Yes" xml:space="preserve">
-    <value>Yes</value>
+    <value>Tak</value>
   </data>
   <data name="No" xml:space="preserve">
-    <value>No</value>
+    <value>Nie</value>
   </data>
   <data name="OK" xml:space="preserve">
     <value>OK</value>
   </data>
   <data name="Warning" xml:space="preserve">
-    <value>Warning</value>
+    <value>Ostrzeżenie</value>
   </data>
   <data name="Error" xml:space="preserve">
-    <value>Error</value>
+    <value>Błąd</value>
   </data>
   <data name="Information" xml:space="preserve">
-    <value>Information</value>
+    <value>Informacja</value>
   </data>
   <data name="Question" xml:space="preserve">
-    <value>Question</value>
+    <value>Pytanie</value>
   </data>
   <data name="AnyYear" xml:space="preserve">
-    <value>Any Year</value>
+    <value>Dowolny rok</value>
   </data>
   <data name="SiegeBattle" xml:space="preserve">
-    <value>Siege Battle</value>
+    <value>Bitwa oblężnicza</value>
   </data>
   <data name="RiverStraitBattle" xml:space="preserve">
-    <value>River/Strait Battle</value>
+    <value>Bitwa na rzece/cieśninie</value>
   </data>
   <data name="CoastalBattle" xml:space="preserve">
-    <value>Coastal Battle</value>
+    <value>Bitwa nadbrzeżna</value>
   </data>
   <data name="FieldBattle" xml:space="preserve">
-    <value>Field Battle</value>
+    <value>Bitwa polowa</value>
   </data>
   <data name="UnknownProvince" xml:space="preserve">
-    <value>Unknown</value>
+    <value>Nieznany</value>
   </data>
   <data name="Enabled" xml:space="preserve">
-    <value>Enabled</value>
+    <value>Włączone</value>
   </data>
   <data name="Disabled" xml:space="preserve">
-    <value>Disabled</value>
+    <value>Wyłączone</value>
   </data>
   <data name="Custom" xml:space="preserve">
-    <value>Custom</value>
+    <value>Niestandardowy</value>
   </data>
   <data name="CK3" xml:space="preserve">
     <value>CK3</value>
@@ -506,13 +501,13 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
     <value>A Game of Thrones (AGOT)</value>
   </data>
   <data name="BookmarksPlus" xml:space="preserve">
-    <value>Bookmarks+ (pre-768)</value>
+    <value>Bookmarks+ (przed 768)</value>
   </data>
   <data name="Medieval" xml:space="preserve">
-    <value>Medieval</value>
+    <value>Średniowiecze</value>
   </data>
   <data name="LateAntiquity" xml:space="preserve">
-    <value>Late Antiquity</value>
+    <value>Późna starożytność</value>
   </data>
   <data name="Lotr" xml:space="preserve">
     <value>LOTR</value>
@@ -524,168 +519,1344 @@ Please adjust the values in the 'Cmdr/Knights' tab.</value>
     <value>Rome 2</value>
   </data>
   <data name="Active" xml:space="preserve">
-    <value>Active</value>
+    <value>Aktywny</value>
   </data>
   <data name="Image" xml:space="preserve">
-    <value>Image</value>
+    <value>Obraz</value>
   </data>
   <data name="ModName" xml:space="preserve">
-    <value>Mod Name</value>
+    <value>Nazwa moda</value>
   </data>
   <data name="Status" xml:space="preserve">
-    <value>Status</value>
+    <value>Stan</value>
   </data>
   <data name="CloseCK3" xml:space="preserve">
-    <value>Close CK3</value>
+    <value>Zamknij CK3</value>
   </data>
   <data name="CloseAttila" xml:space="preserve">
-    <value>Close Attila</value>
+    <value>Zamknij Attilę</value>
   </data>
   <data name="CloseTotalWarGame" xml:space="preserve">
-    <value>Close Total War Game After Battle</value>
+    <value>Zamykaj grę Total War po bitwie</value>
   </data>
   <data name="FullArmies" xml:space="preserve">
-    <value>Full Armies</value>
+    <value>Pełne armie</value>
   </data>
   <data name="TimeLimit" xml:space="preserve">
-    <value>Time Limit</value>
+    <value>Limit czasu</value>
   </data>
   <data name="BattleMapsSize" xml:space="preserve">
-    <value>Battle Maps Size</value>
+    <value>Rozmiar map bitewnych</value>
   </data>
   <data name="DefensiveDeployables" xml:space="preserve">
-    <value>Defensive Deployables</value>
+    <value>Umocnienia obronne</value>
   </data>
   <data name="UnitCards" xml:space="preserve">
-    <value>Unit Cards</value>
+    <value>Karty jednostek</value>
   </data>
   <data name="SeparateArmies" xml:space="preserve">
-    <value>Separate Armies</value>
+    <value>Oddzielne armie</value>
   </data>
   <data name="SiegeEnginesInFieldBattles" xml:space="preserve">
-    <value>Siege Engines in Field Battles</value>
+    <value>Machiny oblężnicze w bitwach polowych</value>
   </data>
   <data name="ShowPostBattleReport" xml:space="preserve">
-    <value>Show Post Battle Report</value>
+    <value>Pokaż raport po bitwie</value>
   </data>
   <data name="SendAnonymousTelemetry" xml:space="preserve">
-    <value>Send Anonymous Telemetry</value>
+    <value>Wysyłaj anonimową telemetrię</value>
   </data>
   <data name="OptInPreReleases" xml:space="preserve">
-    <value>Opt In Pre-Releases</value>
+    <value>Udział w wersjach wstępnych</value>
   </data>
   <data name="HybridCulturePopup" xml:space="preserve">
-    <value>Hybrid Culture Popup</value>
+    <value>Okno kultury hybrydowej</value>
   </data>
   <data name="LeviesMax" xml:space="preserve">
-    <value>Levies Max</value>
+    <value>Maks. pospolite ruszenie</value>
   </data>
   <data name="RangedMax" xml:space="preserve">
-    <value>Ranged Max</value>
+    <value>Maks. jednostki dystansowe</value>
   </data>
   <data name="InfantryMax" xml:space="preserve">
-    <value>Infantry Max</value>
+    <value>Maks. piechota</value>
   </data>
   <data name="CavalryMax" xml:space="preserve">
-    <value>Cavalry Max</value>
+    <value>Maks. kawaleria</value>
   </data>
   <data name="BattleScale" xml:space="preserve">
-    <value>Battle Scale</value>
+    <value>Skala bitwy</value>
   </data>
   <data name="AutoScaleUnits" xml:space="preserve">
-    <value>Auto Scale Units</value>
+    <value>Automatyczne skalowanie jednostek</value>
   </data>
   <data name="LevyMinSize" xml:space="preserve">
-    <value>Levy Min Size</value>
+    <value>Min. rozmiar pospolitego ruszenia</value>
   </data>
   <data name="CombineKnights" xml:space="preserve">
-    <value>Combine Knights</value>
+    <value>Łącz rycerzy</value>
   </data>
   <data name="CommanderWoundedChance" xml:space="preserve">
-    <value>Commander Wounded Chance</value>
+    <value>Szansa: dowódca ranny</value>
   </data>
   <data name="CommanderSeverelyInjuredChance" xml:space="preserve">
-    <value>Commander Severely Injured Chance</value>
+    <value>Szansa: dowódca ciężko ranny</value>
   </data>
   <data name="CommanderBrutallyMauledChance" xml:space="preserve">
-    <value>Commander Brutally Mauled Chance</value>
+    <value>Szansa: dowódca ciężko poturbowany</value>
   </data>
   <data name="CommanderMaimedChance" xml:space="preserve">
-    <value>Commander Maimed Chance</value>
+    <value>Szansa: dowódca okaleczony</value>
   </data>
   <data name="CommanderOneLeggedChance" xml:space="preserve">
-    <value>Commander One Legged Chance</value>
+    <value>Szansa: dowódca bez nogi</value>
   </data>
   <data name="CommanderOneEyedChance" xml:space="preserve">
-    <value>Commander One Eyed Chance</value>
+    <value>Szansa: dowódca jednooki</value>
   </data>
   <data name="CommanderDisfiguredChance" xml:space="preserve">
-    <value>Commander Disfigured Chance</value>
+    <value>Szansa: dowódca oszpecony</value>
   </data>
   <data name="CommanderSlainChance" xml:space="preserve">
-    <value>Commander Slain Chance</value>
+    <value>Szansa: dowódca zabity</value>
   </data>
   <data name="CommanderPrisonerChance" xml:space="preserve">
-    <value>Commander Prisoner Chance</value>
+    <value>Szansa: dowódca w niewoli</value>
   </data>
   <data name="KnightWoundedChance" xml:space="preserve">
-    <value>Knight Wounded Chance</value>
+    <value>Szansa: rycerz ranny</value>
   </data>
   <data name="KnightSeverelyInjuredChance" xml:space="preserve">
-    <value>Knight Severely Injured Chance</value>
+    <value>Szansa: rycerz ciężko ranny</value>
   </data>
   <data name="KnightBrutallyMauledChance" xml:space="preserve">
-    <value>Knight Brutally Mauled Chance</value>
+    <value>Szansa: rycerz ciężko poturbowany</value>
   </data>
   <data name="KnightMaimedChance" xml:space="preserve">
-    <value>Knight Maimed Chance</value>
+    <value>Szansa: rycerz okaleczony</value>
   </data>
   <data name="KnightOneLeggedChance" xml:space="preserve">
-    <value>Knight One Legged Chance</value>
+    <value>Szansa: rycerz bez nogi</value>
   </data>
   <data name="KnightOneEyedChance" xml:space="preserve">
-    <value>Knight One Eyed Chance</value>
+    <value>Szansa: rycerz jednooki</value>
   </data>
   <data name="KnightDisfiguredChance" xml:space="preserve">
-    <value>Knight Disfigured Chance</value>
+    <value>Szansa: rycerz oszpecony</value>
   </data>
   <data name="KnightSlainChance" xml:space="preserve">
-    <value>Knight Slain Chance</value>
+    <value>Szansa: rycerz zabity</value>
   </data>
   <data name="KnightPrisonerChance" xml:space="preserve">
-    <value>Knight Prisoner Chance</value>
+    <value>Szansa: rycerz w niewoli</value>
   </data>
   <data name="AllControlled" xml:space="preserve">
-    <value>All Controlled</value>
+    <value>Wszystkie sterowane</value>
   </data>
   <data name="FriendlyOnly" xml:space="preserve">
-    <value>Friendly Only</value>
+    <value>Tylko sojusznicy</value>
   </data>
   <data name="AllSeparate" xml:space="preserve">
-    <value>All Separate</value>
+    <value>Wszystkie oddzielne</value>
   </data>
   <data name="Dynamic" xml:space="preserve">
-    <value>Dynamic</value>
+    <value>Dynamiczny</value>
   </data>
   <data name="ModRequirements" xml:space="preserve">
-    <value>Mod Requirements</value>
+    <value>Wymagania modów</value>
   </data>
   <data name="Playthroughs" xml:space="preserve">
     <value>Playthroughs</value>
   </data>
   <data name="Selected" xml:space="preserve">
-    <value>Selected</value>
+    <value>Wybrany</value>
   </data>
   <data name="CrusaderKings" xml:space="preserve">
     <value>Crusader Kings</value>
   </data>
   <data name="RequiresAttila" xml:space="preserve">
-    <value>This playthrough requires Total War: Attila. Set the Attila path in Mod Settings to enable it. (requires Total War: Attila)</value>
+    <value>Ten playthrough wymaga Total War: Attila. Aby go włączyć, ustaw ścieżkę do Attili w ustawieniach modów. (wymaga Total War: Attila)</value>
   </data>
   <data name="RequiresRome2" xml:space="preserve">
-    <value>This playthrough requires Total War: Rome 2. Set the Rome 2 path in Mod Settings to enable it. (requires Total War: Rome 2)</value>
+    <value>Ten playthrough wymaga Total War: Rome 2. Aby go włączyć, ustaw ścieżkę do Rome 2 w ustawieniach modów. (wymaga Total War: Rome 2)</value>
   </data>
   <data name="RequiresEitherGame" xml:space="preserve">
-    <value>This playthrough requires Total War: Attila or Total War: Rome 2. Set at least one game path in Mod Settings to enable it. (requires Total War: Attila or Rome 2)</value>
+    <value>Ten playthrough wymaga Total War: Attila lub Total War: Rome 2. Aby go włączyć, ustaw co najmniej jedną ścieżkę do gry w ustawieniach modów. (wymaga Total War: Attila lub Rome 2)</value>
+  </data>
+  <data name="TooltipExecuteButton" xml:space="preserve">
+    <value>Uruchom lub kontynuuj kampanię Crusader Conflicts, uruchamiając Crusader Kings 3.</value>
+  </data>
+  <data name="TooltipContinueBattle" xml:space="preserve">
+    <value>Uruchom ponownie bieżącą bitwę Total War: Attila bez ponownego ładowania Crusader Kings 3. Użyj tego, jeśli bitwa się zawiesiła lub chcesz spróbować ponownie.</value>
+  </data>
+  <data name="TooltipSettings" xml:space="preserve">
+    <value>Skonfiguruj ścieżki gier, opcje bitew i mapery jednostek.</value>
+  </data>
+  <data name="TooltipWebsite" xml:space="preserve">
+    <value>Odwiedź oficjalną stronę Crusader Conflicts, aby zobaczyć wiadomości i aktualizacje.</value>
+  </data>
+  <data name="TooltipSteam" xml:space="preserve">
+    <value>Zobacz mod Crusader Conflicts w Steam Workshop.</value>
+  </data>
+  <data name="TooltipViewLogs" xml:space="preserve">
+    <value>Kliknij, aby znaleźć plik debug.log. Udostępnij ten plik na naszym Discordzie, aby uzyskać pomoc w rozwiązywaniu problemów.</value>
+  </data>
+  <data name="TooltipDiscord" xml:space="preserve">
+    <value>Dołącz do naszej społeczności Discord, aby uzyskać pomoc i aktualizacje.</value>
+  </data>
+  <data name="TooltipAppVersion" xml:space="preserve">
+    <value>Wersja aplikacji Crusader Conflicts.</value>
+  </data>
+  <data name="TooltipMappersVersion" xml:space="preserve">
+    <value>Wersja zainstalowanych maperów jednostek.</value>
+  </data>
+  <data name="TooltipLanguage" xml:space="preserve">
+    <value>Wybierz język</value>
+  </data>
+  <data name="AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="AppTitleWaitingBattle" xml:space="preserve">
+    <value>Crusader Conflicts (oczekiwanie na bitwę CK3...)</value>
+  </data>
+  <data name="AppTitleReadingBattle" xml:space="preserve">
+    <value>Crusader Conflicts (odczytywanie danych bitwy CK3...)</value>
+  </data>
+  <data name="CustomMapperNotSelected" xml:space="preserve">
+    <value>Playthrough 'Niestandardowy' jest aktywny, ale nie wybrano niestandardowego mapera jednostek z listy rozwijanej w Ustawieniach moda.</value>
+  </data>
+  <data name="CustomMapperNotSelectedTitle" xml:space="preserve">
+    <value>Nie wybrano niestandardowego mapera</value>
+  </data>
+  <data name="UnexpectedErrorClearingLogs" xml:space="preserve">
+    <value>Wystąpił nieoczekiwany błąd podczas czyszczenia plików dziennika!</value>
+  </data>
+  <data name="ErrorCreatingShortcut" xml:space="preserve">
+    <value>Błąd podczas tworzenia skrótu Attila!</value>
+  </data>
+  <data name="ConfirmStartCK3Title" xml:space="preserve">
+    <value>Potwierdź uruchomienie CK3</value>
+  </data>
+  <data name="PreparingBattle" xml:space="preserve">
+    <value>Przygotowywanie bitwy {0}...</value>
+  </data>
+  <data name="CloseCK3Title" xml:space="preserve">
+    <value>Zamknąć Crusader Kings III?</value>
+  </data>
+  <data name="ModUpdateFailedDetail" xml:space="preserve">
+    <value>Nie udało się zaktualizować moda '{0}'.
+
+Upewnij się, że masz odpowiednie uprawnienia do katalogu modów CK3 i że żaden inny program (np. antywirus) nie blokuje dostępu.
+
+Błąd: {1}</value>
+  </data>
+  <data name="SettingsSavedTitle" xml:space="preserve">
+    <value>Ustawienia zapisane</value>
+  </data>
+  <data name="TotalWarRunningTitle" xml:space="preserve">
+    <value>{0} jest uruchomiony</value>
+  </data>
+  <data name="DirectoryCreationError" xml:space="preserve">
+    <value>Nie można utworzyć wymaganych katalogów aplikacji. Sprawdź uprawnienia.
+
+Błąd: {0}</value>
+  </data>
+  <data name="DirectoryErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd katalogu</value>
+  </data>
+  <data name="UnitMapperVersionFileError" xml:space="preserve">
+    <value>Błąd dostępu do pliku wersji maperów. Upewnij się, że aplikacja ma uprawnienia do zapisu w folderze ustawień.
+
+Błąd: {0}</value>
+  </data>
+  <data name="FileAccessErrorTitle" xml:space="preserve">
+    <value>Błąd dostępu do pliku</value>
+  </data>
+  <data name="UnexpectedErrorCheckingUpdates" xml:space="preserve">
+    <value>Wystąpił nieoczekiwany błąd podczas sprawdzania aktualizacji maperów: {0}</value>
+  </data>
+  <data name="RevalidationSuccessfulTitle" xml:space="preserve">
+    <value>Ponowna walidacja zakończona pomyślnie</value>
+  </data>
+  <data name="IncorrectCompatPatchSpecific" xml:space="preserve">
+    <value>Wybrano playthrough '{0}', ale patch zgodności dla '{1}' jest włączony w Twoim playsecie Paradox Launcher.
+
+Może to powodować problemy. Wyłącz patch '{1}' przed kontynuowaniem.</value>
+  </data>
+  <data name="ErrorReadingBattleData" xml:space="preserve">
+    <value>Błąd odczytu danych bitwy TW:Attila: {0}</value>
+  </data>
+  <data name="ErrorReadingSaveFile" xml:space="preserve">
+    <value>Błąd odczytu pliku zapisu: {0}</value>
+  </data>
+  <data name="SaveFileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd pliku zapisu</value>
+  </data>
+  <data name="ArmyDataLoadFailed" xml:space="preserve">
+    <value>Nie udało się wczytać danych armii.
+
+Błąd: {0}</value>
+  </data>
+  <data name="UnitReplacerLaunchError" xml:space="preserve">
+    <value>Wystąpił nieoczekiwany błąd podczas uruchamiania zamiennika jednostek: {0}</value>
+  </data>
+  <data name="BattleDiscardedDetail" xml:space="preserve">
+    <value>Poprzednia bitwa została odrzucona, aby zapobiec konfliktom.</value>
+  </data>
+  <data name="BattleDiscardedTitle" xml:space="preserve">
+    <value>Bitwa odrzucona</value>
+  </data>
+  <data name="NoPlaythroughSelectedTitle" xml:space="preserve">
+    <value>Nie wybrano playthrough</value>
+  </data>
+  <data name="LinuxSetupPrompt" xml:space="preserve">
+    <value>Wygląda na to, że działasz w systemie Linux. Czy chcesz uruchomić kreatora konfiguracji Linux, aby skonfigurować grę dla Proton?</value>
+  </data>
+  <data name="LinuxEnvironmentDetected" xml:space="preserve">
+    <value>Wykryto środowisko Linux</value>
+  </data>
+  <data name="SelectLanguage" xml:space="preserve">
+    <value>Wybierz język</value>
+  </data>
+  <data name="MappersVersionUnknown" xml:space="preserve">
+    <value>(nieznana wersja maperów)</value>
+  </data>
+  <data name="ErrorSearchingBattle" xml:space="preserve">
+    <value>Błąd podczas wyszukiwania bitwy.</value>
+  </data>
+  <data name="LoadingBattleTools" xml:space="preserve">
+    <value>Wczytywanie narzędzi bitewnych...</value>
+  </data>
+  <data name="BattleSettingsSaved" xml:space="preserve">
+    <value>Ustawienia bitwy zapisane. Kliknij 'Kontynuuj bitwę', aby je zastosować.</value>
+  </data>
+  <data name="AutoFixerContextMissing" xml:space="preserve">
+    <value>Nie można znaleźć zapisanych informacji o bitwie (fragment dziennika). AutoFixer nie może działać bez nich.</value>
+  </data>
+  <data name="AutoFixerNoPlaythrough" xml:space="preserve">
+    <value>Nie wybrano playthrough. AutoFixer nie może działać bez znajomości mapera jednostek.</value>
+  </data>
+  <data name="AutoFixerArmyReadError" xml:space="preserve">
+    <value>Nie można odczytać danych armii. Upewnij się, że bitwa została poprawnie zapisana i można ją kontynuować.</value>
+  </data>
+  <data name="ToolContextMissing" xml:space="preserve">
+    <value>Nie można znaleźć zapisanych informacji o bitwie (fragment dziennika). Narzędzie nie może działać bez nich.</value>
+  </data>
+  <data name="ToolNoPlaythrough" xml:space="preserve">
+    <value>Nie wybrano playthrough. Narzędzie nie może działać bez znajomości mapera jednostek.</value>
+  </data>
+  <data name="ToolArmyReadError" xml:space="preserve">
+    <value>Nie można odczytać danych armii.</value>
+  </data>
+  <data name="LogFolderNotFound" xml:space="preserve">
+    <value>Nie znaleziono folderu dzienników! Zgłoś to deweloperom.</value>
+  </data>
+  <data name="ErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd</value>
+  </data>
+  <data name="WarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Ostrzeżenie</value>
+  </data>
+  <data name="InformationTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Informacja</value>
+  </data>
+  <data name="QuestionTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Pytanie</value>
+  </data>
+  <data name="DataErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd danych</value>
+  </data>
+  <data name="FileErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd pliku</value>
+  </data>
+  <data name="CriticalErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd krytyczny</value>
+  </data>
+  <data name="SaveErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd zapisu</value>
+  </data>
+  <data name="UIErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd interfejsu</value>
+  </data>
+  <data name="ConfigurationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd konfiguracji</value>
+  </data>
+  <data name="BattleContextFileMissing" xml:space="preserve">
+    <value>Brak pliku kontekstu bitwy.</value>
+  </data>
+  <data name="LogLocationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd lokalizacji dzienników</value>
+  </data>
+  <data name="AppTitlePreparingBattle" xml:space="preserve">
+    <value>Crusader Conflicts (przygotowywanie bitwy {0}...)</value>
+  </data>
+  <data name="DefaultOptionsFileInvalid" xml:space="preserve">
+    <value>Domyślny plik Options.xml jest również nieprawidłowy. Aplikacja zostanie teraz zamknięta.</value>
+  </data>
+  <data name="ErrorReadingGameOptions" xml:space="preserve">
+    <value>Błąd odczytu opcji gry. Uruchom ponownie mod i spróbuj ponownie</value>
+  </data>
+  <data name="ErrorCreatingDefaultOptions" xml:space="preserve">
+    <value>Błąd podczas tworzenia domyślnego pliku opcji. Aplikacja może nie działać poprawnie.</value>
+  </data>
+  <data name="ErrorCreatingDefaultPaths" xml:space="preserve">
+    <value>Błąd podczas tworzenia domyślnego pliku ścieżek. Aplikacja może nie działać poprawnie.</value>
+  </data>
+  <data name="ErrorSettingOptionsUI" xml:space="preserve">
+    <value>Błąd podczas konfigurowania interfejsu opcji. Niektóre opcje mogą nie wyświetlać się poprawnie.</value>
+  </data>
+  <data name="OptionsValidationWarning" xml:space="preserve">
+    <value>Ostrzeżenie: plik opcji nie przeszedł walidacji po zapisaniu. Może być uszkodzony.</value>
+  </data>
+  <data name="ErrorSavingOptions" xml:space="preserve">
+    <value>Błąd podczas zapisywania opcji gry. Zmiany mogą nie zostać zapisane.</value>
+  </data>
+  <data name="Rome2Path" xml:space="preserve">
+    <value>Ścieżka Rome 2</value>
+  </data>
+  <data name="AttilaPath" xml:space="preserve">
+    <value>Ścieżka Attila</value>
+  </data>
+  <data name="CK3Path" xml:space="preserve">
+    <value>Ścieżka Crusader Kings 3</value>
+  </data>
+  <data name="TooltipCollapseModManager" xml:space="preserve">
+    <value>Kliknij, aby zwinąć menedżera modów. Ta sekcja pokazuje opcjonalne mody.</value>
+  </data>
+  <data name="TooltipExpandModManager" xml:space="preserve">
+    <value>Kliknij, aby rozwinąć menedżera modów. Ta sekcja pokazuje opcjonalne mody.</value>
+  </data>
+  <data name="TooltipLinuxSetup" xml:space="preserve">
+    <value>Uruchom kreatora konfiguracji, aby przygotować grę dla Linux/Proton.</value>
+  </data>
+  <data name="FatalErrorTitle" xml:space="preserve">
+    <value>Błąd krytyczny</value>
+  </data>
+  <data name="SaveWarningTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Ostrzeżenie o zapisie</value>
+  </data>
+  <data name="DefaultPathsFileInvalid" xml:space="preserve">
+    <value>Domyślny plik Paths.xml jest również nieprawidłowy. Aplikacja zostanie teraz zamknięta.</value>
+  </data>
+  <data name="ErrorCreatingUnitMappersFile" xml:space="preserve">
+    <value>Błąd podczas tworzenia domyślnego pliku maperów jednostek (UnitMappers.xml).</value>
+  </data>
+  <data name="BattleSideError" xml:space="preserve">
+    <value>Nie można określić stron gracza i przeciwnika w bitwie lub jedna ze stron nie ma armii. Nie można kontynuować bitwy.</value>
+  </data>
+  <data name="BattleSideErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd bitwy</value>
+  </data>
+  <data name="BattleCreateError" xml:space="preserve">
+    <value>Błąd podczas tworzenia bitwy: {0}</value>
+  </data>
+  <data name="ApplicationError" xml:space="preserve">
+    <value>Błąd: {0}</value>
+  </data>
+  <data name="ApplicationErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd aplikacji</value>
+  </data>
+  <data name="AppTitleProcessingResults" xml:space="preserve">
+    <value>Crusader Conflicts (przetwarzanie wyników)</value>
+  </data>
+  <data name="ProcessingBattleResults" xml:space="preserve">
+    <value>Przetwarzanie wyników bitwy {0}...</value>
+  </data>
+  <data name="BattleResultsError" xml:space="preserve">
+    <value>Błąd podczas pobierania wyników bitwy {0}: {1}</value>
+  </data>
+  <data name="BattleResultsErrorTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd wyników bitwy {0}</value>
+  </data>
+  <data name="CrashReportPrompt" xml:space="preserve">
+    <value>Czy {0} uległ awarii podczas ładowania bitwy (po menu głównym)?</value>
+  </data>
+  <data name="CrashReportTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Raport o awarii</value>
+  </data>
+  <data name="BackendUnreachable" xml:space="preserve">
+    <value>Nie można połączyć się z serwerem Crusader Conflicts (sprawdź połączenie internetowe).
+
+Dane o wadliwych jednostkach są niedostępne; automatyczny naprawiacz użyje standardowej listy podejrzanych.</value>
+  </data>
+  <data name="BackendUnreachableTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Brak połączenia z serwerem</value>
+  </data>
+  <data name="AutofixNoUnits" xml:space="preserve">
+    <value>Proces automatycznej naprawy nie znalazł żadnych wymienialnych jednostek niestandardowych w armiach.
+
+Awaria może być spowodowana czymś innym (np. błędem gry, nieaktualnymi sterownikami lub uszkodzoną instalacją).
+
+Bitwa zostanie przerwana.</value>
+  </data>
+  <data name="AutofixExhausted" xml:space="preserve">
+    <value>Automatyczna naprawa nie powiodła się. Wypróbowano wszystkie dostępne strategie, ale gra nadal ulega awarii.
+
+Bitwa zostanie przerwana.</value>
+  </data>
+  <data name="AutofixFailedTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Automatyczna naprawa nie powiodła się</value>
+  </data>
+  <data name="ProcessingAnalyzingUnits" xml:space="preserve">
+    <value>Przetwarzanie: analiza jednostek do wymiany...</value>
+  </data>
+  <data name="ProcessingChangingMapSize" xml:space="preserve">
+    <value>Przetwarzanie: zmiana rozmiaru mapy...</value>
+  </data>
+  <data name="ProcessingChangingDeployment" xml:space="preserve">
+    <value>Przetwarzanie: zmiana rozmieszczenia...</value>
+  </data>
+  <data name="ProcessingChangingMapVariant" xml:space="preserve">
+    <value>Przetwarzanie: zmiana wariantu mapy...</value>
+  </data>
+  <data name="LoadingUnitReplacer" xml:space="preserve">
+    <value>Wczytywanie ręcznego zamiennika jednostek...</value>
+  </data>
+  <data name="LoadingDeploymentEditor" xml:space="preserve">
+    <value>Wczytywanie edytora stref rozmieszczenia...</value>
+  </data>
+  <data name="LinkOpenError" xml:space="preserve">
+    <value>Nie można otworzyć linku: {0}</value>
+  </data>
+  <data name="ReportCopied" xml:space="preserve">
+    <value>Raport z bitwy skopiowany do schowka!</value>
+  </data>
+  <data name="ReportCopiedTitle" xml:space="preserve">
+    <value>Sukces</value>
+  </data>
+  <data name="ReportCopyFailed" xml:space="preserve">
+    <value>Nie udało się skopiować do schowka: {0}</value>
+  </data>
+  <data name="AutofixerTools" xml:space="preserve">
+    <value>Narzędzia automatycznej naprawy</value>
+  </data>
+  <data name="FixUnits" xml:space="preserve">
+    <value>Zmień jednostki (automatycznie zamień problematyczne jednostki niestandardowe)</value>
+  </data>
+  <data name="FixMapSize" xml:space="preserve">
+    <value>Zmień rozmiar mapy (spróbuj większego pola bitwy)</value>
+  </data>
+  <data name="FixDeployment" xml:space="preserve">
+    <value>Zmień rozmieszczenie (obróć pozycje armii)</value>
+  </data>
+  <data name="FixMapVariant" xml:space="preserve">
+    <value>Zmień wariant mapy (spróbuj innego układu pola bitwy)</value>
+  </data>
+  <data name="ManualTools" xml:space="preserve">
+    <value>Narzędzia ręczne</value>
+  </data>
+  <data name="ToolUnitReplacement" xml:space="preserve">
+    <value>Ręczna wymiana jednostek (wybierz konkretne jednostki do wymiany)</value>
+  </data>
+  <data name="ToolDeploymentZone" xml:space="preserve">
+    <value>Edytor stref rozmieszczenia (ręcznie ustaw armie)</value>
+  </data>
+  <data name="AutofixWarning" xml:space="preserve">
+    <value>Uwaga: niektóre strategie mogą zacząć działać natychmiast, inne będą wymagały ręcznej konfiguracji.</value>
+  </data>
+  <data name="ApplyFix" xml:space="preserve">
+    <value>Zastosuj poprawkę</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>Dalej</value>
+  </data>
+  <data name="NoSelectionTitle" xml:space="preserve">
+    <value>Brak wyboru</value>
+  </data>
+  <data name="SelectStrategyPrompt" xml:space="preserve">
+    <value>Wybierz strategię.</value>
+  </data>
+  <data name="CopyToClipboard" xml:space="preserve">
+    <value>Kopiuj do schowka</value>
+  </data>
+  <data name="AutofixCrashHeader" xml:space="preserve">
+    <value>Bitwa uległa awarii. Wybierz strategię automatycznej naprawy:</value>
+  </data>
+  <data name="AutofixOptionsTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Opcje automatycznej naprawy</value>
+  </data>
+  <data name="BattleToolsTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Narzędzia bitwy</value>
+  </data>
+  <data name="ReplaceButton" xml:space="preserve">
+    <value>&lt;-&gt; Zamień &lt;-&gt;</value>
+  </data>
+  <data name="UR_CurrentUnits" xml:space="preserve">
+    <value>Aktualne jednostki bitwy</value>
+  </data>
+  <data name="UR_AvailableUnits" xml:space="preserve">
+    <value>Dostępne jednostki zastępcze</value>
+  </data>
+  <data name="UR_Instructions" xml:space="preserve">
+    <value>Instrukcje</value>
+  </data>
+  <data name="UR_InstructionsText" xml:space="preserve">
+    <value>Jak wymieniać jednostki:
+
+1. Wybierz jedną lub więcej grup jednostek z listy 'Aktualne jednostki bitwy' po lewej.
+
+   (Użyj Ctrl+Klik, aby wybrać wiele grup).
+
+2. Wybierz pojedynczą jednostkę zastępującą z listy 'Dostępne jednostki zastępcze' po prawej.
+
+3. Kliknij przycisk Zastąp, aby oznaczyć grupę(y) do wymiany.
+
+4. Powtórz dla innych grup jednostek, jeśli chcesz inne zamienniki.
+
+
+
+- Wszystkie jednostki w grupie (np. wszystkie pospolite ruszenia, wszystkie łucznicy dalekiego zasięgu) zostaną wymienione.
+
+- Przycisk 'Cofnij' wyczyści wszystkie oczekujące zamiany.
+
+- Kliknij 'OK', gdy skończysz ustawiać wszystkie zamiany.</value>
+  </data>
+  <data name="UR_Undo" xml:space="preserve">
+    <value>Cofnij</value>
+  </data>
+  <data name="UR_ReplaceAllBuggy" xml:space="preserve">
+    <value>Zastąp wszystkie wadliwe</value>
+  </data>
+  <data name="UR_TT_ReplaceAllBuggy" xml:space="preserve">
+    <value>Zastępuje każdą znaną wadliwą jednostkę w bitwie jednostką sprawną podobnego typu (najpierw ta sama frakcja, potem rodzeństwo dziedzictwa, potem domyślna). Kliknij 'Cofnij', aby wyczyścić.</value>
+  </data>
+  <data name="UR_ResetAll" xml:space="preserve">
+    <value>Resetuj wszystko</value>
+  </data>
+  <data name="UR_ApplyAllFactions" xml:space="preserve">
+    <value>Zastosuj do wszystkich frakcji</value>
+  </data>
+  <data name="UR_TT_ApplyAllFactions" xml:space="preserve">
+    <value>Gdy zaznaczone, zamiana dotyczy tego typu jednostki we WSZYSTKICH frakcjach po tej samej stronie, a nie tylko wybranej frakcji.</value>
+  </data>
+  <data name="UR_ViewSaved" xml:space="preserve">
+    <value>Pokaż zapisane</value>
+  </data>
+  <data name="UR_TT_ViewSaved" xml:space="preserve">
+    <value>Pokazuje zamiany jednostek aktualnie zapisane w persistent_settings.json (pogrupowane według playthrough).</value>
+  </data>
+  <data name="UR_LoadingUnitData" xml:space="preserve">
+    <value>Wczytywanie danych jednostek…</value>
+  </data>
+  <data name="UR_TT_TreeCurrent" xml:space="preserve">
+    <value>Lista jednostek aktualnie w bitwie. Użyj Ctrl+Klik lub Shift+Klik, aby wybrać wiele jednostek do wymiany.</value>
+  </data>
+  <data name="UR_TT_TreeAvailable" xml:space="preserve">
+    <value>Lista wszystkich możliwych jednostek, których możesz użyć jako zamienników. Wybierz jedną jednostkę z tej listy.</value>
+  </data>
+  <data name="UR_TT_Replace" xml:space="preserve">
+    <value>Stosuje wybrany zamiennik do jednostki(ek) wybranej po lewej.</value>
+  </data>
+  <data name="UR_TT_Undo" xml:space="preserve">
+    <value>Czyści wszystkie oczekujące zamiany wprowadzone w tym oknie.</value>
+  </data>
+  <data name="UR_TT_Reset" xml:space="preserve">
+    <value>Czyści wszystkie zapisane zamiany i przywraca domyślne dla wszystkich przyszłych bitew.</value>
+  </data>
+  <data name="UR_TT_OK" xml:space="preserve">
+    <value>Zapisuje wszystkie zamiany i kontynuuje bitwę.</value>
+  </data>
+  <data name="UR_TT_Cancel" xml:space="preserve">
+    <value>Odrzuca wszystkie zamiany i zamyka to okno.</value>
+  </data>
+  <data name="UR_TT_SearchBox" xml:space="preserve">
+    <value>Wpisz tutaj, aby wyszukać jednostki na poniższej liście. Naciśnij Enter, aby wyszukać.</value>
+  </data>
+  <data name="UR_TT_Prev" xml:space="preserve">
+    <value>Przejdź do poprzedniego wyniku wyszukiwania.</value>
+  </data>
+  <data name="UR_TT_Next" xml:space="preserve">
+    <value>Przejdź do następnego wyniku wyszukiwania.</value>
+  </data>
+  <data name="UR_Search" xml:space="preserve">
+    <value>Szukaj</value>
+  </data>
+  <data name="UR_TT_SearchBtn" xml:space="preserve">
+    <value>Wyszukaj jednostki na liście.</value>
+  </data>
+  <data name="UR_SearchLabel" xml:space="preserve">
+    <value>Szukaj:</value>
+  </data>
+  <data name="UR_FormTitle" xml:space="preserve">
+    <value>Narzędzie wymiany jednostek</value>
+  </data>
+  <data name="UR_SelectionRequired" xml:space="preserve">
+    <value>Wybierz jedną lub więcej grup jednostek z listy 'Aktualna bitwa' i jedną jednostkę z listy 'Dostępne zamienniki'.</value>
+  </data>
+  <data name="UR_SelectionRequiredTitle" xml:space="preserve">
+    <value>Wymagany wybór</value>
+  </data>
+  <data name="UR_InvalidSelection" xml:space="preserve">
+    <value>Wybierz konkretną jednostkę do zastąpienia, a nie kategorię.</value>
+  </data>
+  <data name="UR_InvalidSelectionTitle" xml:space="preserve">
+    <value>Nieprawidłowy wybór</value>
+  </data>
+  <data name="UR_NoBuggyUnits" xml:space="preserve">
+    <value>W bieżącej bitwie nie znaleziono żadnych wadliwych jednostek.</value>
+  </data>
+  <data name="UR_NoBuggyUnitsTitle" xml:space="preserve">
+    <value>Brak wadliwych jednostek</value>
+  </data>
+  <data name="UR_NoReplacementFound" xml:space="preserve">
+    <value>Nie można znaleźć zamiennika dla:</value>
+  </data>
+  <data name="UR_ReplaceAllBuggyTitle" xml:space="preserve">
+    <value>Zastąp wszystkie wadliwe jednostki</value>
+  </data>
+  <data name="UR_ResetConfirm" xml:space="preserve">
+    <value>Czy na pewno chcesz zresetować wszystkie zapisane zamiany jednostek? Tego nie można cofnąć.</value>
+  </data>
+  <data name="UR_ResetCleared" xml:space="preserve">
+    <value>Wszystkie zapisane zamiany jednostek zostały wyczyszczone.</value>
+  </data>
+  <data name="UR_ResetCompleteTitle" xml:space="preserve">
+    <value>Reset zakończony</value>
+  </data>
+  <data name="UR_NoSavedReplacements" xml:space="preserve">
+    <value>W persistent_settings.json nie ma obecnie zapisanych zamian jednostek.</value>
+  </data>
+  <data name="UR_SavedReplacementsTitle" xml:space="preserve">
+    <value>Zapisane zamiany</value>
+  </data>
+  <data name="UR_SavedReplacementsReportTitle" xml:space="preserve">
+    <value>Zapisane zamiany jednostek (persistent_settings.json)</value>
+  </data>
+  <data name="UR_NoMatches" xml:space="preserve">
+    <value>Nie znaleziono wyników.</value>
+  </data>
+  <data name="UR_SearchTitle" xml:space="preserve">
+    <value>Wyszukiwanie</value>
+  </data>
+  <data name="LabelCloseCK3" xml:space="preserve">
+    <value>Zamykaj CK3 podczas bitwy:</value>
+  </data>
+  <data name="LabelDynamicUnitCardsNames" xml:space="preserve">
+    <value>Dynamiczne nazwy kart jednostek:</value>
+  </data>
+  <data name="LabelBattlesTimeLimit" xml:space="preserve">
+    <value>Limit czasu bitew:</value>
+  </data>
+  <data name="LabelUseStartingArmies" xml:space="preserve">
+    <value>Używaj armii początkowych:</value>
+  </data>
+  <data name="LabelCloseTotalWarGame" xml:space="preserve">
+    <value>Zamykaj grę Total War po bitwie:</value>
+  </data>
+  <data name="LabelBattleMapsSize" xml:space="preserve">
+    <value>Rozmiar map bitewnych:</value>
+  </data>
+  <data name="LabelArmiesControl" xml:space="preserve">
+    <value>Kontrola armii:</value>
+  </data>
+  <data name="LabelSiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>Machiny oblężnicze w bitwach polowych:</value>
+  </data>
+  <data name="LabelShowPostBattleReport" xml:space="preserve">
+    <value>Pokaż raport po bitwie:</value>
+  </data>
+  <data name="LabelSendAnonymousTelemetry" xml:space="preserve">
+    <value>Wysyłaj anonimową telemetrię:</value>
+  </data>
+  <data name="LabelOptInPreReleases" xml:space="preserve">
+    <value>Udział w wersjach wstępnych:</value>
+  </data>
+  <data name="LabelHybridCulturePopup" xml:space="preserve">
+    <value>Pokaż okno dopasowania kultury hybrydowej:</value>
+  </data>
+  <data name="LabelDefensiveDeployables" xml:space="preserve">
+    <value>Umocnienia obronne:</value>
+  </data>
+  <data name="TooltipCloseCK3" xml:space="preserve">
+    <value>Włączone: Crusader Kings 3 zostanie zamknięty podczas bitew TW:Attila
+
+Wyłączone: CK3 pozostanie otwarty, ale zawieszony podczas bitew</value>
+  </data>
+  <data name="TooltipFullArmies" xml:space="preserve">
+    <value>Włączone: liczba jednostek w bitwach Attila będzie równa początkowej liczbie żołnierzy z bitew CK3.
+
+Wyłączone: liczba jednostek w bitwach Attila będzie równa bieżącej liczbie żołnierzy z bitew CK3.</value>
+  </data>
+  <data name="TooltipCloseTotalWarGame" xml:space="preserve">
+    <value>Włączone: gra Total War (Attila lub Rome 2) zostanie zamknięta po bitwach, więc nie zobaczysz ekranu wyników.
+
+Wyłączone: gra Total War nie zostanie zamknięta po bitwach — musisz zamknąć ją ręcznie.</value>
+  </data>
+  <data name="TooltipBattlesTimeLimit" xml:space="preserve">
+    <value>Włączone: limit czasu bitew 60 minut.
+
+Wyłączone: brak limitu czasu.</value>
+  </data>
+  <data name="TooltipBattleMapsSize" xml:space="preserve">
+    <value>Ustawia rozmiar mapy bitwy. Dynamiczny dopasowuje mapę do liczby żołnierzy w bitwie.</value>
+  </data>
+  <data name="TooltipArmiesControl" xml:space="preserve">
+    <value>Kontroluje sposób sterowania armią w bitwie.</value>
+  </data>
+  <data name="TooltipDefensiveDeployables" xml:space="preserve">
+    <value>Włączone: armie obrony otrzymują umocnienia obronne.
+
+Wyłączone: brak umocnień obronnych.</value>
+  </data>
+  <data name="TooltipDynamicUnitCardsNames" xml:space="preserve">
+    <value>Wyłączone: nazwy kart jednostek będą pochodzić z modów Attila.
+
+Włączone: nazwy kart jednostek będą używane z CK3.</value>
+  </data>
+  <data name="TooltipSiegeEnginesInFieldBattles" xml:space="preserve">
+    <value>Włączone: machiny oblężnicze (np. trebusy, mangonele) mogą pojawiać się w bitwach polowych.
+
+Wyłączone: machiny oblężnicze będą wykluczone z bitew polowych. Nie wpływa na oblężenia.</value>
+  </data>
+  <data name="TooltipShowPostBattleReport" xml:space="preserve">
+    <value>Włączone: pokazuje szczegółowy ekran raportu po każdej bitwie.
+
+Wyłączone: pomija ekran raportu i wraca bezpośrednio do CK3.</value>
+  </data>
+  <data name="TooltipSendAnonymousTelemetry" xml:space="preserve">
+    <value>Włączone: wysyła listę kluczy jednostek Attila użytych w każdej bitwie (awarie i udane bitwy) do zespołu Crusader Conflicts wraz z tagiem playthrough. Nie wysyłano danych osobowych.
+
+Wyłączone: nie wysyłano danych bitwy.</value>
+  </data>
+  <data name="TooltipOptInPreReleases" xml:space="preserve">
+    <value>Włączone: aplikacja sprawdza i oferuje aktualizacje wstępne (wczesny dostęp).
+
+Wyłączone: oferowane są tylko wersje stabilne.</value>
+  </data>
+  <data name="TooltipHybridCulturePopup" xml:space="preserve">
+    <value>Włączone: pokazuje okno, gdy kultura/dziedzictwo CK3 nie ma mapowania w aktywnym mapperze jednostek, aby można było wybrać pasującą kulturę.
+
+Wyłączone: niemapowane kultury domyślnie przechodzą do frakcji domyślnej.</value>
+  </data>
+  <data name="UnitTypeLevies" xml:space="preserve">
+    <value>Pospolite ruszenie</value>
+  </data>
+  <data name="UnitTypeRanged" xml:space="preserve">
+    <value>Dystansowe</value>
+  </data>
+  <data name="UnitTypeInfantry" xml:space="preserve">
+    <value>piechota</value>
+  </data>
+  <data name="UnitTypeCavalry" xml:space="preserve">
+    <value>kawaleria</value>
+  </data>
+  <data name="LabelBattleSizeScale" xml:space="preserve">
+    <value>Przeprojektowanie skali rozmiaru bitwy:</value>
+  </data>
+  <data name="LabelAutoScaleUnitsMax" xml:space="preserve">
+    <value>Automatyczne skalowanie maks. jednostek:</value>
+  </data>
+  <data name="LabelMinimumLevySize" xml:space="preserve">
+    <value>Min. rozmiar pospolitego ruszenia:</value>
+  </data>
+  <data name="TooltipLeviesMax" xml:space="preserve">
+    <value>Ustawia maksymalną liczbę żołnierzy dla pojedynczej jednostki pospolitego ruszenia w Attila.</value>
+  </data>
+  <data name="TooltipRangedMax" xml:space="preserve">
+    <value>Ustawia maksymalną liczbę żołnierzy dla pojedynczej jednostki dystansowej w Attila.</value>
+  </data>
+  <data name="TooltipInfantryMax" xml:space="preserve">
+    <value>Ustawia maksymalną liczbę żołnierzy dla pojedynczej jednostki piechoty w Attila.</value>
+  </data>
+  <data name="TooltipCavalryMax" xml:space="preserve">
+    <value>Ustawia maksymalną liczbę żołnierzy dla pojedynczej jednostki kawalerii w Attila.</value>
+  </data>
+  <data name="TooltipBattleSizeScale" xml:space="preserve">
+    <value>Skaluje bitwy Attila do mniejszych liczb, aby poprawić wydajność.
+
+Wyniki bitwy z Attila będą skalowane 100% do CK3.</value>
+  </data>
+  <data name="TooltipAutoScaleUnitsMax" xml:space="preserve">
+    <value>Włączone: CC automatycznie dopasuje maksymalną liczbę żołnierzy, jaką może mieć Attila, do dużych bitew. (Zalecane)
+
+Wyłączone: maksymalny rozmiar jednostek zawsze pochodzi z ustawień użytkownika.</value>
+  </data>
+  <data name="TooltipMinimumLevySize" xml:space="preserve">
+    <value>Ustawia minimalną liczbę żołnierzy dla pojedynczej jednostki pospolitego ruszenia w Attila. Domyślnie 10. Zakres: 1-10000.</value>
+  </data>
+  <data name="LabelWoundGroup" xml:space="preserve">
+    <value>Szanse ran</value>
+  </data>
+  <data name="LabelCommandersHeader" xml:space="preserve">
+    <value>Dowódcy</value>
+  </data>
+  <data name="LabelKnightsHeader" xml:space="preserve">
+    <value>Rycerze</value>
+  </data>
+  <data name="LabelWoundedPct" xml:space="preserve">
+    <value>Szansa ranienia</value>
+  </data>
+  <data name="LabelSeverelyInjuredPct" xml:space="preserve">
+    <value>Szansa ciężkiego zranienia</value>
+  </data>
+  <data name="LabelBrutallyMauledPct" xml:space="preserve">
+    <value>Szansa brutalnego poturbowania</value>
+  </data>
+  <data name="LabelMaimedPct" xml:space="preserve">
+    <value>Szansa okaleczenia</value>
+  </data>
+  <data name="LabelOneLeggedPct" xml:space="preserve">
+    <value>Szansa utraty nogi</value>
+  </data>
+  <data name="LabelOneEyedPct" xml:space="preserve">
+    <value>Szansa utraty oka</value>
+  </data>
+  <data name="LabelDisfiguredPct" xml:space="preserve">
+    <value>Szansa oszpeconia</value>
+  </data>
+  <data name="LabelSlainPct" xml:space="preserve">
+    <value>Szansa zabicia</value>
+  </data>
+  <data name="LabelPrisonerChancePct" xml:space="preserve">
+    <value>Szansa wzięcia do niewoli</value>
+  </data>
+  <data name="LabelKnightSettings" xml:space="preserve">
+    <value>Ustawienia rycerzy</value>
+  </data>
+  <data name="LabelCombineKnights" xml:space="preserve">
+    <value>Łącz rycerzy</value>
+  </data>
+  <data name="LabelResetToDefaults" xml:space="preserve">
+    <value>Przywróć domyślne</value>
+  </data>
+  <data name="TotalPercent" xml:space="preserve">
+    <value>Suma: {0}%</value>
+  </data>
+  <data name="TooltipPrisonerChance" xml:space="preserve">
+    <value>Szansa, że dowódca/rycerz zostanie wzięty do niewoli zamiast zabity.</value>
+  </data>
+  <data name="TooltipGroupCommanders" xml:space="preserve">
+    <value>Szanse dla każdego wyniku zranienia dowódcy. Musi sumować 100%.</value>
+  </data>
+  <data name="TooltipGroupKnightsSettings" xml:space="preserve">
+    <value>Szanse dla każdego wyniku zranienia rycerza. Musi sumować 100%.</value>
+  </data>
+  <data name="TooltipCmdrWounded" xml:space="preserve">
+    <value>Procentowa szansa ranienia dowódcy.</value>
+  </data>
+  <data name="TooltipCmdrSeverelyInjured" xml:space="preserve">
+    <value>Procentowa szansa ciężkiego zranienia dowódcy.</value>
+  </data>
+  <data name="TooltipCmdrBrutallyMauled" xml:space="preserve">
+    <value>Procentowa szansa brutalnego poturbowania dowódcy.</value>
+  </data>
+  <data name="TooltipCmdrMaimed" xml:space="preserve">
+    <value>Procentowa szansa okaleczenia dowódcy.</value>
+  </data>
+  <data name="TooltipCmdrOneLegged" xml:space="preserve">
+    <value>Procentowa szansa utraty nogi przez dowódcę.</value>
+  </data>
+  <data name="TooltipCmdrOneEyed" xml:space="preserve">
+    <value>Procentowa szansa utraty oka przez dowódcę.</value>
+  </data>
+  <data name="TooltipCmdrDisfigured" xml:space="preserve">
+    <value>Procentowa szansa oszpeconia dowódcy.</value>
+  </data>
+  <data name="TooltipSlainCommander" xml:space="preserve">
+    <value>Procentowa szansa zabicia dowódcy.</value>
+  </data>
+  <data name="TooltipKnightWounded" xml:space="preserve">
+    <value>Procentowa szansa ranienia rycerza.</value>
+  </data>
+  <data name="TooltipKnightSeverelyInjured" xml:space="preserve">
+    <value>Procentowa szansa ciężkiego zranienia rycerza.</value>
+  </data>
+  <data name="TooltipKnightBrutallyMauled" xml:space="preserve">
+    <value>Procentowa szansa brutalnego poturbowania rycerza.</value>
+  </data>
+  <data name="TooltipKnightMaimed" xml:space="preserve">
+    <value>Procentowa szansa okaleczenia rycerza.</value>
+  </data>
+  <data name="TooltipKnightOneLegged" xml:space="preserve">
+    <value>Procentowa szansa utraty nogi przez rycerza.</value>
+  </data>
+  <data name="TooltipKnightOneEyed" xml:space="preserve">
+    <value>Procentowa szansa utraty oka przez rycerza.</value>
+  </data>
+  <data name="TooltipKnightDisfigured" xml:space="preserve">
+    <value>Procentowa szansa oszpeconia rycerza.</value>
+  </data>
+  <data name="TooltipSlainKnight" xml:space="preserve">
+    <value>Procentowa szansa zabicia rycerza.</value>
+  </data>
+  <data name="TooltipBtnReset" xml:space="preserve">
+    <value>Przywróć domyślne szanse ran dla dowódców i rycerzy.</value>
+  </data>
+  <data name="TooltipCombineKnights" xml:space="preserve">
+    <value>Łącz wielu rycerzy w jedną jednostkę rycerzy, gdy to możliwe.</value>
+  </data>
+  <data name="TooltipGeneralTab" xml:space="preserve">
+    <value>Ogólne opcje gry i bitew.</value>
+  </data>
+  <data name="TooltipUnitsTab" xml:space="preserve">
+    <value>Opcje rozmiaru jednostek i skali bitwy.</value>
+  </data>
+  <data name="TooltipCandKTab" xml:space="preserve">
+    <value>Opcje szans ran i schwytania dowódców i rycerzy.</value>
+  </data>
+  <data name="TooltipCK3Tab" xml:space="preserve">
+    <value>Standardowy okres CK3 z modami Age of Justinian 555, Anno Domini 919 i Medieval Kingdoms 1212 AD dla Attila</value>
+  </data>
+  <data name="TooltipTFETab" xml:space="preserve">
+    <value>Używa modu The Fallen Eagle dla CK3 z modu FireForged Empire dla Attila.</value>
+  </data>
+  <data name="TooltipLOTRTab" xml:space="preserve">
+    <value>Playthrough Władca Pierścieni. Używa modu CK3 LOTR: Realms in Exile i modu Attila "Dawnless Days".</value>
+  </data>
+  <data name="TooltipAGOTTab" xml:space="preserve">
+    <value>Playthrough Gra o Tron z modem AGOT CK3 i modem Seven Kingdoms TW:Attila</value>
+  </data>
+  <data name="TooltipBookmarksPlusTab" xml:space="preserve">
+    <value>Mod Bookmarks+ (przed 768)</value>
+  </data>
+  <data name="TooltipCustomTab" xml:space="preserve">
+    <value>Niestandardowy playthrough z niestandardowym mapperem jednostek.</value>
+  </data>
+  <data name="OptionSelection_BattleMapsSize.ToolTip" xml:space="preserve">
+    <value>Ustawia rozmiar mapy bitwy. Dynamiczny dopasowuje mapę do liczby żołnierzy w bitwie.</value>
+  </data>
+  <data name="OptionSelection_SeparateArmies.ToolTip" xml:space="preserve">
+    <value>Kontroluje sposób sterowania armią w bitwie.</value>
+  </data>
+  <data name="ReportTitle" xml:space="preserve">
+    <value>Raport z bitwy</value>
+  </data>
+  <data name="Continue" xml:space="preserve">
+    <value>Kontynuuj</value>
+  </data>
+  <data name="ReportBattleResult" xml:space="preserve">
+    <value>Wynik bitwy: </value>
+  </data>
+  <data name="ReportSiegeResult" xml:space="preserve">
+    <value>Wynik oblężenia: </value>
+  </data>
+  <data name="ReportWallDamage" xml:space="preserve">
+    <value>Uszkodzenie murów: </value>
+  </data>
+  <data name="ReportBattleName" xml:space="preserve">
+    <value>Nazwa bitwy: </value>
+  </data>
+  <data name="ReportBattleDate" xml:space="preserve">
+    <value>Data bitwy: </value>
+  </data>
+  <data name="ReportLocationDetails" xml:space="preserve">
+    <value>Szczegóły lokalizacji:</value>
+  </data>
+  <data name="ReportTimeOfDay" xml:space="preserve">
+    <value>Pora dnia: </value>
+  </data>
+  <data name="ReportSeason" xml:space="preserve">
+    <value>Pora roku: </value>
+  </data>
+  <data name="ReportWeather" xml:space="preserve">
+    <value>Pogoda: </value>
+  </data>
+  <data name="ReportProvinceName" xml:space="preserve">
+    <value>Nazwa prowincji:</value>
+  </data>
+  <data name="ReportTotalDeployed" xml:space="preserve">
+    <value>Łącznie rozmieszczono:</value>
+  </data>
+  <data name="ReportTotalLosses" xml:space="preserve">
+    <value>Łączne straty:</value>
+  </data>
+  <data name="ReportTotalKills" xml:space="preserve">
+    <value>Łącznie zabici:</value>
+  </data>
+  <data name="ReportTotalRemaining" xml:space="preserve">
+    <value>Łącznie pozostało:</value>
+  </data>
+  <data name="ReportWarScoreChange" xml:space="preserve">
+    <value>Zmiana punktów wojny: </value>
+  </data>
+  <data name="ReportFormTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Raport z bitwy</value>
+  </data>
+  <data name="ReportTerrainPrefix" xml:space="preserve">
+    <value>Teren: {0}</value>
+  </data>
+  <data name="ReportProvincePrefix" xml:space="preserve">
+    <value>Prowincja: {0}</value>
+  </data>
+  <data name="ReportWarScorePrefix" xml:space="preserve">
+    <value>Zmiana punktów wojny: {0}</value>
+  </data>
+  <data name="DZ_AttackerZone" xml:space="preserve">
+    <value>Strefa atakującego</value>
+  </data>
+  <data name="DZ_DefenderZone" xml:space="preserve">
+    <value>Strefa obrońcy</value>
+  </data>
+  <data name="DZ_Height" xml:space="preserve">
+    <value>Wysokość:</value>
+  </data>
+  <data name="DZ_Width" xml:space="preserve">
+    <value>Szerokość:</value>
+  </data>
+  <data name="DZ_CenterY" xml:space="preserve">
+    <value>Środek Y:</value>
+  </data>
+  <data name="DZ_CenterX" xml:space="preserve">
+    <value>Środek X:</value>
+  </data>
+  <data name="DZ_Save" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="DZ_Reset" xml:space="preserve">
+    <value>Resetuj</value>
+  </data>
+  <data name="DZ_BattleDate" xml:space="preserve">
+    <value>Data bitwy:</value>
+  </data>
+  <data name="DZ_BattleType" xml:space="preserve">
+    <value>Typ bitwy:</value>
+  </data>
+  <data name="DZ_Location" xml:space="preserve">
+    <value>Lokalizacja:</value>
+  </data>
+  <data name="DZ_Coords" xml:space="preserve">
+    <value>Współrzędne:</value>
+  </data>
+  <data name="DZ_FormTitle" xml:space="preserve">
+    <value>Edytor stref rozmieszczenia</value>
+  </data>
+  <data name="DZ_PlayerAllianceZone" xml:space="preserve">
+    <value>Strefa sojuszu gracza</value>
+  </data>
+  <data name="DZ_EnemyAllianceZone" xml:space="preserve">
+    <value>Strefa sojuszu wroga</value>
+  </data>
+  <data name="DZ_ResetConfirm" xml:space="preserve">
+    <value>Czy na pewno chcesz zresetować strefy rozmieszczenia do ich domyślnych pozycji dla wszystkich przyszłych bitew?</value>
+  </data>
+  <data name="DZ_ResetDone" xml:space="preserve">
+    <value>Strefy rozmieszczenia zostały przywrócone do domyślnych. Kliknij 'Zapisz', aby ta zmiana stała się trwała.</value>
+  </data>
+  <data name="DZ_ResetCompleteTitle" xml:space="preserve">
+    <value>Reset zakończony</value>
+  </data>
+  <data name="LS_GettingData" xml:space="preserve">
+    <value>Pobieranie danych z pliku zapisu CK3...</value>
+  </data>
+  <data name="BetaWarning" xml:space="preserve">
+    <value>Mapper wczesnego średniowiecza jest tymczasowo wyłączony</value>
+  </data>
+  <data name="CM_Header" xml:space="preserve">
+    <value>Następujących kultur CK3 nie znaleziono w aktywnym mapperze jednostek. Wybierz pasującą kulturę dla każdej:</value>
+  </data>
+  <data name="CM_UnmappedCultures" xml:space="preserve">
+    <value>Nieprzypisane kultury:</value>
+  </data>
+  <data name="CM_SearchLabel" xml:space="preserve">
+    <value>Szukaj kultur:</value>
+  </data>
+  <data name="CM_AvailableLabel" xml:space="preserve">
+    <value>Dostępne kultury (wg dziedzictwa) — '→' pokazuje frakcję TW; Enter w wyszukiwaniu = nastąpne dopasowanie:</value>
+  </data>
+  <data name="CM_DontAskThis" xml:space="preserve">
+    <value>Nie pytaj ponownie o tę hybrydową kulturę</value>
+  </data>
+  <data name="CM_DontAskAny" xml:space="preserve">
+    <value>Nie pytaj ponownie o żadną kulturę hybrydową</value>
+  </data>
+  <data name="CM_SelectionRequired" xml:space="preserve">
+    <value>Najpierw wybierz kulturę po lewej, a zamiennik po prawej.</value>
+  </data>
+  <data name="CM_SelectionRequiredTitle" xml:space="preserve">
+    <value>Wymagany wybór</value>
+  </data>
+  <data name="CM_FormTitle" xml:space="preserve">
+    <value>Wymagane mapowanie kultury hybrydowej</value>
+  </data>
+  <data name="WarnLabel" xml:space="preserve">
+    <value>Ostrzeżenie!</value>
+  </data>
+  <data name="Options_TooltipAttilaPath" xml:space="preserve">
+    <value>Wybierz plik Attila.exe z folderu instalacyjnego Total War: Attila</value>
+  </data>
+  <data name="Options_TooltipRome2Path" xml:space="preserve">
+    <value>Wybierz plik Rome2.exe z folderu instalacyjnego Total War: Rome 2</value>
+  </data>
+  <data name="Options_ModManagerToggleExpanded" xml:space="preserve">
+    <value>Menedżer modów [▲]</value>
+  </data>
+  <data name="Options_ModManagerToggleCollapsed" xml:space="preserve">
+    <value>Menedżer modów [▼]</value>
+  </data>
+  <data name="YearRange" xml:space="preserve">
+    <value>Zakres lat</value>
+  </data>
+  <data name="TWGameSelectionDescription" xml:space="preserve">
+    <value>Wybierz, która gra Total War ma być uruchamiana w tym odcinku dla każdego okresu. Szare pola nie mają mapera dla tej gry.</value>
+  </data>
+  <data name="TWGameSelectionTitle" xml:space="preserve">
+    <value>Wybór gry Total War</value>
+  </data>
+  <data name="SS_Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="SS_FormTitle" xml:space="preserve">
+    <value>Wybór submoda</value>
+  </data>
+  <data name="SS_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="SS_Search" xml:space="preserve">
+    <value>Szukaj</value>
+  </data>
+  <data name="TWS_Attila" xml:space="preserve">
+    <value>Attila</value>
+  </data>
+  <data name="TWS_Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="TWS_EndYear" xml:space="preserve">
+    <value>Rok końcowy</value>
+  </data>
+  <data name="TWS_FormTitle" xml:space="preserve">
+    <value>Wybór gry Total War</value>
+  </data>
+  <data name="TWS_Game" xml:space="preserve">
+    <value>Gra</value>
+  </data>
+  <data name="TWS_Header" xml:space="preserve">
+    <value>Nagłówek</value>
+  </data>
+  <data name="TWS_None" xml:space="preserve">
+    <value>Brak</value>
+  </data>
+  <data name="TWS_Rome2" xml:space="preserve">
+    <value>Rome 2</value>
+  </data>
+  <data name="TWS_Save" xml:space="preserve">
+    <value>Zapisz</value>
+  </data>
+  <data name="TWS_StartYear" xml:space="preserve">
+    <value>Rok początkowy</value>
+  </data>
+  <data name="UM_ColFound" xml:space="preserve">
+    <value>Znaleziono</value>
+  </data>
+  <data name="UM_ColMissing" xml:space="preserve">
+    <value>Brakujące</value>
+  </data>
+  <data name="UM_ColModName" xml:space="preserve">
+    <value>Nazwa moda</value>
+  </data>
+  <data name="UM_ColStatus" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="UM_ModsHeader" xml:space="preserve">
+    <value>Mody</value>
+  </data>
+  <data name="UM_RequiredMods" xml:space="preserve">
+    <value>Wymagane mody</value>
+  </data>
+  <data name="UM_SteamLink" xml:space="preserve">
+    <value>Link Steam</value>
+  </data>
+  <data name="UM_Submods" xml:space="preserve">
+    <value>Submody</value>
+  </data>
+  <data name="UM_VerifyModsTooltip" xml:space="preserve">
+    <value>Sprawdź, czy wymagane mody są zainstalowane</value>
+  </data>
+  <data name="UM_ToggleTooltip" xml:space="preserve">
+    <value>Włącz lub wyłącz ten playthrough. Tylko jeden playthrough może być aktywny jednocześnie.</value>
+  </data>
+  <data name="UM_SubmodsTooltip" xml:space="preserve">
+    <value>Wybierz obsługiwane opcjonalne sub-mody dla Total War: Attila, które dodają dodatkowe frakcje i jednostki.</value>
+  </data>
+  <data name="UM_TwGameTooltip" xml:space="preserve">
+    <value>Wybierz, która gra Total War uruchamia ten playthrough dla każdego okresu. Widoczne tylko wtedy, gdy zarówno Attila, jak i Rome 2 mają mapery dla tego playthrough.</value>
+  </data>
+  <data name="UM_SelectMapper" xml:space="preserve">
+    <value>Wybierz mapera:</value>
+  </data>
+  <data name="UM_TwGameButton" xml:space="preserve">
+    <value>WYBÓR GRY TW</value>
+  </data>
+  <data name="UM_SubmodsButton" xml:space="preserve">
+    <value>OPCJONALNE SUB-MODY</value>
+  </data>
+  <data name="UM_RequiredModsButton" xml:space="preserve">
+    <value>Wymagane mody</value>
+  </data>
+  <data name="SS_Description" xml:space="preserve">
+    <value>Wybierz sub-mody, które chcesz włączyć:</value>
+  </data>
+  <data name="SS_Title" xml:space="preserve">
+    <value>Wybór opcjonalnych sub-modów playthrough</value>
+  </data>
+  <data name="UM_NoMapperFolders" xml:space="preserve">
+    <value>Nie znaleziono folderów mapera dla tego playthrough.</value>
+  </data>
+  <data name="UM_SelectCustomMapperFirst" xml:space="preserve">
+    <value>Przed włączeniem wybierz niestandardowego mapera z listy rozwijanej.</value>
+  </data>
+  <data name="UM_ValidatingMods" xml:space="preserve">
+    <value>Sprawdzanie plików modów TW:Attila...</value>
+  </data>
+  <data name="UM_ModVerificationComplete" xml:space="preserve">
+    <value>Crusader Conflicts: Weryfikacja modów zakończona</value>
+  </data>
+  <data name="UM_SubmodsUpdated" xml:space="preserve">
+    <value>Wybór opcjonalnych sub-modów został pomyślnie zaktualizowany.</value>
+  </data>
+  <data name="UM_ModsUpdated" xml:space="preserve">
+    <value>Wybór opcjonalnych modów został pomyślnie zaktualizowany.</value>
+  </data>
+  <data name="UM_CustomMapperTooltip" xml:space="preserve">
+    <value>Wybierz niestandardowego mapera. Wartości pochodzą z pliku 'tag.txt' w każdym folderze niestandardowego mapera, który musi mieć prefiks 'Custom'.</value>
+  </data>
+  <data name="UM_NoMapperSelected" xml:space="preserve">
+    <value>Nie wybrano mapera</value>
+  </data>
+  <data name="UM_LinkError" xml:space="preserve">
+    <value>Błąd linku</value>
+  </data>
+  <data name="UM_AppTitle" xml:space="preserve">
+    <value>Crusader Conflicts</value>
+  </data>
+  <data name="UM_CouldNotOpenLink" xml:space="preserve">
+    <value>Nie można otworzyć linku: {0}
+
+Błąd: {1}</value>
+  </data>
+  <data name="UM_NoInternetBeta" xml:space="preserve">
+    <value>Brak połączenia z internetem. Twoja wersja moda CK3 jest przeznaczona dla nowej wersji beta. Jeśli nie pobierzesz nowego launchera CC ze strony internetowej, mogą wystąpić awarie!</value>
+  </data>
+  <data name="UM_UnexpectedError" xml:space="preserve">
+    <value>Wystąpił nieoczekiwany błąd. Spróbuj ponownie.</value>
+  </data>
+  <data name="UM_NoPlayerArmy" xml:space="preserve">
+    <value>Żadna z Twoich armii nie jest obecna w tej bitwie! (Jeśli ten błąd jest nieoczekiwany, sprawdź wybór „Kontrola armii" w ustawieniach moda)</value>
+  </data>
+  <data name="UM_NoPlayerArmyTitle" xml:space="preserve">
+    <value>Crusader Conflicts: Brak armii gracza</value>
+  </data>
+  <data name="UM_UserScriptConflict" xml:space="preserve">
+    <value>Crusader Conflicts: Konflikt modów skryptowych użytkownika</value>
+  </data>
+  <data name="UM_ActionRequired" xml:space="preserve">
+    <value>Crusader Conflicts: Wymagane działanie</value>
+  </data>
+  <data name="UM_XmlError" xml:space="preserve">
+    <value>Crusader Conflicts: Błąd XML</value>
+  </data>
+  <data name="UM_DefaultActiveSubmodsInvalid" xml:space="preserve">
+    <value>Domyślny plik ActiveSubmods.xml jest również nieprawidłowy. Aplikacja zostanie teraz zamknięta.</value>
+  </data>
+  <data name="UM_DefaultMapperSelectionsInvalid" xml:space="preserve">
+    <value>Domyślny plik MapperSelections.xml jest również nieprawidłowy. Aplikacja zostanie teraz zamknięta.</value>
+  </data>
+  <data name="UM_Swap" xml:space="preserve">
+    <value>↔ Zamień</value>
+  </data>
+  <data name="UM_OptionsTitle" xml:space="preserve">
+    <value>Opcje</value>
+  </data>
+  <data name="UM_NotFound" xml:space="preserve">
+    <value>Nie znaleziono</value>
   </data>
 </root>

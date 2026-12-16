@@ -88,7 +88,7 @@ namespace CrusaderWars.client
             this.btnReplace.Name = "btnReplace";
             this.btnReplace.Size = new System.Drawing.Size(100, 23);
             this.btnReplace.TabIndex = 2;
-            this.btnReplace.Text = "<-> Replace <->";
+            this.btnReplace.Text = LocalizationService.GetString("ReplaceButton");
             this.btnReplace.UseVisualStyleBackColor = true;
             this.btnReplace.Click += new System.EventHandler(this.btnReplace_Click);
             // 
@@ -99,7 +99,7 @@ namespace CrusaderWars.client
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(75, 23);
             this.btnOK.TabIndex = 3;
-            this.btnOK.Text = "OK";
+            this.btnOK.Text = LocalizationService.GetString("OK");
             this.btnOK.UseVisualStyleBackColor = true;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -111,7 +111,7 @@ namespace CrusaderWars.client
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.TabIndex = 4;
-            this.btnCancel.Text = "Cancel";
+            this.btnCancel.Text = LocalizationService.GetString("Cancel");
             this.btnCancel.UseVisualStyleBackColor = true;
             this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
@@ -123,7 +123,7 @@ namespace CrusaderWars.client
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(118, 13);
             this.label1.TabIndex = 5;
-            this.label1.Text = "Current Battle Units";
+            this.label1.Text = LocalizationService.GetString("UR_CurrentUnits");
             // 
             // label2
             // 
@@ -134,7 +134,7 @@ namespace CrusaderWars.client
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(177, 13);
             this.label2.TabIndex = 6;
-            this.label2.Text = "Available Replacement Units";
+            this.label2.Text = LocalizationService.GetString("UR_AvailableUnits");
             // 
             // InstructionsBox
             // 
@@ -147,7 +147,7 @@ namespace CrusaderWars.client
             this.InstructionsBox.Size = new System.Drawing.Size(1060, 130);
             this.InstructionsBox.TabIndex = 7;
             this.InstructionsBox.TabStop = false;
-            this.InstructionsBox.Text = "Instructions";
+            this.InstructionsBox.Text = LocalizationService.GetString("UR_Instructions");
             // 
             // textBoxInstructions
             // 
@@ -161,7 +161,7 @@ namespace CrusaderWars.client
             this.textBoxInstructions.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
             this.textBoxInstructions.Size = new System.Drawing.Size(1054, 111);
             this.textBoxInstructions.TabIndex = 0;
-            this.textBoxInstructions.Text = "How to Replace Units:\r\n1. Select one or more unit groups from the 'Current Battle Units' list on the left.\r\n   (Use Ctrl+Click to select multiple groups).\r\n2. Select a single unit to replace them with from the 'Available...' list on the right.\r\n3. Click '-> Replace ->' to mark the group(s) for replacement.\r\n4. Repeat for other groups of units if you want different replacements.\r\n\r\n- All units within a group (e.g., all Levies, all Longbowmen) will be replaced.\r\n- The 'Undo' button will clear all pending replacements.\r\n- Click 'OK' when you have finished setting all replacements.";
+            this.textBoxInstructions.Text = LocalizationService.GetString("UR_InstructionsText");
             // 
             // btnUndo
             // 
@@ -170,7 +170,7 @@ namespace CrusaderWars.client
             this.btnUndo.Name = "btnUndo";
             this.btnUndo.Size = new System.Drawing.Size(100, 23);
             this.btnUndo.TabIndex = 8;
-            this.btnUndo.Text = "Undo";
+            this.btnUndo.Text = LocalizationService.GetString("UR_Undo");
             this.btnUndo.UseVisualStyleBackColor = true;
             this.btnUndo.Click += new System.EventHandler(this.btnUndo_Click);
             // 
@@ -181,8 +181,8 @@ namespace CrusaderWars.client
             this.btnReplaceAllBuggy.Name = "btnReplaceAllBuggy";
             this.btnReplaceAllBuggy.Size = new System.Drawing.Size(100, 23);
             this.btnReplaceAllBuggy.TabIndex = 21;
-            this.btnReplaceAllBuggy.Text = "Replace All Buggy";
-            this.UnitReplacerToolTip.SetToolTip(this.btnReplaceAllBuggy, "Replaces every known-buggy unit in the battle with a non-buggy unit of a similar type (same faction first, then heritage siblings, then Default). Click 'Undo' to clear.");
+            this.btnReplaceAllBuggy.Text = LocalizationService.GetString("UR_ReplaceAllBuggy");
+            this.UnitReplacerToolTip.SetToolTip(this.btnReplaceAllBuggy, LocalizationService.GetString("UR_TT_ReplaceAllBuggy"));
             this.btnReplaceAllBuggy.UseVisualStyleBackColor = true;
             this.btnReplaceAllBuggy.Click += new System.EventHandler(this.btnReplaceAllBuggy_Click);
             // 
@@ -193,7 +193,7 @@ namespace CrusaderWars.client
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(100, 23);
             this.btnReset.TabIndex = 19;
-            this.btnReset.Text = "Reset All";
+            this.btnReset.Text = LocalizationService.GetString("UR_ResetAll");
             this.btnReset.UseVisualStyleBackColor = true;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
@@ -205,8 +205,8 @@ namespace CrusaderWars.client
             this.chkApplyAllFactions.Name = "chkApplyAllFactions";
             this.chkApplyAllFactions.Size = new System.Drawing.Size(150, 17);
             this.chkApplyAllFactions.TabIndex = 23;
-            this.chkApplyAllFactions.Text = "Apply to all factions";
-            this.UnitReplacerToolTip.SetToolTip(this.chkApplyAllFactions, "When checked, the replacement is applied to this unit type in EVERY faction on the same side, not just the selected faction.");
+            this.chkApplyAllFactions.Text = LocalizationService.GetString("UR_ApplyAllFactions");
+            this.UnitReplacerToolTip.SetToolTip(this.chkApplyAllFactions, LocalizationService.GetString("UR_TT_ApplyAllFactions"));
             this.chkApplyAllFactions.UseVisualStyleBackColor = true;
             // 
             // btnViewReplacements
@@ -216,8 +216,8 @@ namespace CrusaderWars.client
             this.btnViewReplacements.Name = "btnViewReplacements";
             this.btnViewReplacements.Size = new System.Drawing.Size(100, 23);
             this.btnViewReplacements.TabIndex = 24;
-            this.btnViewReplacements.Text = "View Saved";
-            this.UnitReplacerToolTip.SetToolTip(this.btnViewReplacements, "Shows the unit replacements currently saved in persistent_settings.json (grouped by playthrough).");
+            this.btnViewReplacements.Text = LocalizationService.GetString("UR_ViewSaved");
+            this.UnitReplacerToolTip.SetToolTip(this.btnViewReplacements, LocalizationService.GetString("UR_TT_ViewSaved"));
             this.btnViewReplacements.UseVisualStyleBackColor = true;
             this.btnViewReplacements.Click += new System.EventHandler(this.btnViewReplacements_Click);
             // 
@@ -241,7 +241,7 @@ namespace CrusaderWars.client
             this.loadingOverlayLabel.Name = "loadingOverlayLabel";
             this.loadingOverlayLabel.Size = new System.Drawing.Size(240, 20);
             this.loadingOverlayLabel.TabIndex = 0;
-            this.loadingOverlayLabel.Text = "Loading unit data…";
+            this.loadingOverlayLabel.Text = LocalizationService.GetString("UR_LoadingUnitData");
             this.loadingOverlayLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // loadingSpinnerTimer
@@ -251,15 +251,13 @@ namespace CrusaderWars.client
             // 
             // UnitReplacerToolTip
             // 
-            this.UnitReplacerToolTip.SetToolTip(this.tvCurrentUnits, "List of units currently in the battle. Use Ctrl+Click or Shift+Click to select m" +
-        "ultiple units to replace.");
-            this.UnitReplacerToolTip.SetToolTip(this.tvAvailableUnits, "List of all possible units you can use as replacements. Select one unit from this" +
-        " list.");
-            this.UnitReplacerToolTip.SetToolTip(this.btnReplace, "Applies the selected replacement to the unit(s) chosen on the left.");
-            this.UnitReplacerToolTip.SetToolTip(this.btnUndo, "Clears all pending replacements you have made in this window.");
-            this.UnitReplacerToolTip.SetToolTip(this.btnReset, "Clears all saved replacements and resets them to default for all future battles.");
-            this.UnitReplacerToolTip.SetToolTip(this.btnOK, "Saves all replacements and continues with the battle.");
-            this.UnitReplacerToolTip.SetToolTip(this.btnCancel, "Discards all replacements and closes this window.");
+            this.UnitReplacerToolTip.SetToolTip(this.tvCurrentUnits, LocalizationService.GetString("UR_TT_TreeCurrent"));
+            this.UnitReplacerToolTip.SetToolTip(this.tvAvailableUnits, LocalizationService.GetString("UR_TT_TreeAvailable"));
+            this.UnitReplacerToolTip.SetToolTip(this.btnReplace, LocalizationService.GetString("UR_TT_Replace"));
+            this.UnitReplacerToolTip.SetToolTip(this.btnUndo, LocalizationService.GetString("UR_TT_Undo"));
+            this.UnitReplacerToolTip.SetToolTip(this.btnReset, LocalizationService.GetString("UR_TT_Reset"));
+            this.UnitReplacerToolTip.SetToolTip(this.btnOK, LocalizationService.GetString("UR_TT_OK"));
+            this.UnitReplacerToolTip.SetToolTip(this.btnCancel, LocalizationService.GetString("UR_TT_Cancel"));
             // 
             // txtSearchCurrent
             // 
@@ -267,7 +265,7 @@ namespace CrusaderWars.client
             this.txtSearchCurrent.Name = "txtSearchCurrent";
             this.txtSearchCurrent.Size = new System.Drawing.Size(200, 20);
             this.txtSearchCurrent.TabIndex = 10;
-            this.UnitReplacerToolTip.SetToolTip(this.txtSearchCurrent, "Type here to search for units in the list below. Press Enter to search.");
+            this.UnitReplacerToolTip.SetToolTip(this.txtSearchCurrent, LocalizationService.GetString("UR_TT_SearchBox"));
             // 
             // btnPrevCurrent
             // 
@@ -276,7 +274,7 @@ namespace CrusaderWars.client
             this.btnPrevCurrent.Size = new System.Drawing.Size(44, 23);
             this.btnPrevCurrent.TabIndex = 11;
             this.btnPrevCurrent.Text = "▲";
-            this.UnitReplacerToolTip.SetToolTip(this.btnPrevCurrent, "Go to the previous search result.");
+            this.UnitReplacerToolTip.SetToolTip(this.btnPrevCurrent, LocalizationService.GetString("UR_TT_Prev"));
             this.btnPrevCurrent.UseVisualStyleBackColor = true;
             this.btnPrevCurrent.Visible = false;
             this.btnPrevCurrent.Click += new System.EventHandler(this.btnPrevCurrent_Click);
@@ -288,7 +286,7 @@ namespace CrusaderWars.client
             this.btnNextCurrent.Size = new System.Drawing.Size(44, 23);
             this.btnNextCurrent.TabIndex = 12;
             this.btnNextCurrent.Text = "▼";
-            this.UnitReplacerToolTip.SetToolTip(this.btnNextCurrent, "Go to the next search result.");
+            this.UnitReplacerToolTip.SetToolTip(this.btnNextCurrent, LocalizationService.GetString("UR_TT_Next"));
             this.btnNextCurrent.UseVisualStyleBackColor = true;
             this.btnNextCurrent.Visible = false;
             this.btnNextCurrent.Click += new System.EventHandler(this.btnNextCurrent_Click);
@@ -300,7 +298,7 @@ namespace CrusaderWars.client
             this.txtSearchAvailable.Name = "txtSearchAvailable";
             this.txtSearchAvailable.Size = new System.Drawing.Size(200, 20);
             this.txtSearchAvailable.TabIndex = 14;
-            this.UnitReplacerToolTip.SetToolTip(this.txtSearchAvailable, "Type here to search for units in the list below. Press Enter to search.");
+            this.UnitReplacerToolTip.SetToolTip(this.txtSearchAvailable, LocalizationService.GetString("UR_TT_SearchBox"));
             // 
             // btnPrevAvailable
             // 
@@ -310,7 +308,7 @@ namespace CrusaderWars.client
             this.btnPrevAvailable.Size = new System.Drawing.Size(44, 23);
             this.btnPrevAvailable.TabIndex = 15;
             this.btnPrevAvailable.Text = "▲";
-            this.UnitReplacerToolTip.SetToolTip(this.btnPrevAvailable, "Go to the previous search result.");
+            this.UnitReplacerToolTip.SetToolTip(this.btnPrevAvailable, LocalizationService.GetString("UR_TT_Prev"));
             this.btnPrevAvailable.UseVisualStyleBackColor = true;
             this.btnPrevAvailable.Visible = false;
             this.btnPrevAvailable.Click += new System.EventHandler(this.btnPrevAvailable_Click);
@@ -323,7 +321,7 @@ namespace CrusaderWars.client
             this.btnNextAvailable.Size = new System.Drawing.Size(44, 23);
             this.btnNextAvailable.TabIndex = 16;
             this.btnNextAvailable.Text = "▼";
-            this.UnitReplacerToolTip.SetToolTip(this.btnNextAvailable, "Go to the next search result.");
+            this.UnitReplacerToolTip.SetToolTip(this.btnNextAvailable, LocalizationService.GetString("UR_TT_Next"));
             this.btnNextAvailable.UseVisualStyleBackColor = true;
             this.btnNextAvailable.Visible = false;
             this.btnNextAvailable.Click += new System.EventHandler(this.btnNextAvailable_Click);
@@ -334,8 +332,8 @@ namespace CrusaderWars.client
             this.btnSearchCurrent.Name = "btnSearchCurrent";
             this.btnSearchCurrent.Size = new System.Drawing.Size(94, 23);
             this.btnSearchCurrent.TabIndex = 17;
-            this.btnSearchCurrent.Text = "Search";
-            this.UnitReplacerToolTip.SetToolTip(this.btnSearchCurrent, "Search for units in the list.");
+            this.btnSearchCurrent.Text = LocalizationService.GetString("UR_Search");
+            this.UnitReplacerToolTip.SetToolTip(this.btnSearchCurrent, LocalizationService.GetString("UR_TT_SearchBtn"));
             this.btnSearchCurrent.UseVisualStyleBackColor = true;
             this.btnSearchCurrent.Click += new System.EventHandler(this.btnSearchCurrent_Click);
             // 
@@ -346,8 +344,8 @@ namespace CrusaderWars.client
             this.btnSearchAvailable.Name = "btnSearchAvailable";
             this.btnSearchAvailable.Size = new System.Drawing.Size(94, 23);
             this.btnSearchAvailable.TabIndex = 18;
-            this.btnSearchAvailable.Text = "Search";
-            this.UnitReplacerToolTip.SetToolTip(this.btnSearchAvailable, "Search for units in the list.");
+            this.btnSearchAvailable.Text = LocalizationService.GetString("UR_Search");
+            this.UnitReplacerToolTip.SetToolTip(this.btnSearchAvailable, LocalizationService.GetString("UR_TT_SearchBtn"));
             this.btnSearchAvailable.UseVisualStyleBackColor = true;
             this.btnSearchAvailable.Click += new System.EventHandler(this.btnSearchAvailable_Click);
             // 
@@ -358,7 +356,7 @@ namespace CrusaderWars.client
             this.lblCurrentSearch.Name = "lblCurrentSearch";
             this.lblCurrentSearch.Size = new System.Drawing.Size(44, 13);
             this.lblCurrentSearch.TabIndex = 9;
-            this.lblCurrentSearch.Text = "Search:";
+            this.lblCurrentSearch.Text = LocalizationService.GetString("UR_SearchLabel");
             // 
             // lblAvailableSearch
             // 
@@ -368,7 +366,7 @@ namespace CrusaderWars.client
             this.lblAvailableSearch.Name = "lblAvailableSearch";
             this.lblAvailableSearch.Size = new System.Drawing.Size(44, 13);
             this.lblAvailableSearch.TabIndex = 13;
-            this.lblAvailableSearch.Text = "Search:";
+            this.lblAvailableSearch.Text = LocalizationService.GetString("UR_SearchLabel");
             // 
             // UnitReplacerForm
             // 
@@ -406,7 +404,7 @@ namespace CrusaderWars.client
             this.MinimizeBox = true;
             this.Name = "UnitReplacerForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Unit Replacer";
+            this.Text = LocalizationService.GetString("UR_FormTitle");
             this.Load += new System.EventHandler(this.UnitReplacerForm_Load);
             this.Resize += new System.EventHandler(this.UnitReplacerForm_Resize);
             this.InstructionsBox.ResumeLayout(false);

@@ -8,7 +8,7 @@ using System.Windows.Forms;
 namespace CrusaderWars.client.Options
 {
     [SupportedOSPlatform("windows")]
-    public partial class UC_CommandersAndKnightsOptions : UserControl
+    public partial class UC_CommandersAndKnightsOptions : UserControl, ILocalizableForm
     {
         private List<NumericUpDown> commanderControls;
         private List<NumericUpDown> knightControls;
@@ -16,6 +16,7 @@ namespace CrusaderWars.client.Options
         public UC_CommandersAndKnightsOptions()
         {
             InitializeComponent();
+
 
             // Set Prisoner Chance labels/controls to a distinct color since they are
             // a separate roll (not part of the 100% wound/death total)
@@ -132,14 +133,14 @@ namespace CrusaderWars.client.Options
         public void UpdateCommanderTotal()
         {
             int total = commanderControls.Sum(c => (int)c.Value);
-            lblCommanderTotal.Text = $"Total: {total}%";
+            lblCommanderTotal.Text = LocalizationService.GetString("TotalPercent", total);
             lblCommanderTotal.ForeColor = total == 100 ? Color.White : Color.Red;
         }
 
         public void UpdateKnightTotal()
         {
             int total = knightControls.Sum(c => (int)c.Value);
-            lblKnightTotal.Text = $"Total: {total}%";
+            lblKnightTotal.Text = LocalizationService.GetString("TotalPercent", total);
             lblKnightTotal.ForeColor = total == 100 ? Color.White : Color.Red;
         }
 
@@ -174,6 +175,76 @@ namespace CrusaderWars.client.Options
             UpdateKnightTotal();
         }
 
+        // Re-applies localized labels and tooltips after a language switch (ILocalizableControl).
+        // Totals are refreshed through Update*Total so the "Total: N%" caption re-localizes too.
+        public void ApplyLocalization()
+        {
+            groupCommanders.Text = LocalizationService.GetString("LabelWoundGroup");
+            lblCommanderHeader.Text = LocalizationService.GetString("LabelCommandersHeader");
+            lblKnightHeader.Text = LocalizationService.GetString("LabelKnightsHeader");
+
+            lblCommanderWounded.Text = LocalizationService.GetString("LabelWoundedPct");
+            lblCommanderSeverelyInjured.Text = LocalizationService.GetString("LabelSeverelyInjuredPct");
+            lblCommanderBrutallyMauled.Text = LocalizationService.GetString("LabelBrutallyMauledPct");
+            lblCommanderMaimed.Text = LocalizationService.GetString("LabelMaimedPct");
+            lblCommanderOneLegged.Text = LocalizationService.GetString("LabelOneLeggedPct");
+            lblCommanderOneEyed.Text = LocalizationService.GetString("LabelOneEyedPct");
+            lblCommanderDisfigured.Text = LocalizationService.GetString("LabelDisfiguredPct");
+            lblCommanderSlain.Text = LocalizationService.GetString("LabelSlainPct");
+            lblCommanderPrisoner.Text = LocalizationService.GetString("LabelPrisonerChancePct");
+
+            lblKnightWounded.Text = LocalizationService.GetString("LabelWoundedPct");
+            lblKnightSeverelyInjured.Text = LocalizationService.GetString("LabelSeverelyInjuredPct");
+            lblKnightBrutallyMauled.Text = LocalizationService.GetString("LabelBrutallyMauledPct");
+            lblKnightMaimed.Text = LocalizationService.GetString("LabelMaimedPct");
+            lblKnightOneLegged.Text = LocalizationService.GetString("LabelOneLeggedPct");
+            lblKnightOneEyed.Text = LocalizationService.GetString("LabelOneEyedPct");
+            lblKnightDisfigured.Text = LocalizationService.GetString("LabelDisfiguredPct");
+            lblKnightSlain.Text = LocalizationService.GetString("LabelSlainPct");
+            lblKnightPrisoner.Text = LocalizationService.GetString("LabelPrisonerChancePct");
+
+            groupKnightsSettings.Text = LocalizationService.GetString("LabelKnightSettings");
+            lblCombineKnights.Text = LocalizationService.GetString("LabelCombineKnights");
+            btnReset.Text = LocalizationService.GetString("LabelResetToDefaults");
+
+            ApplyLocalizedTooltips();
+            UpdateCommanderTotal();
+            UpdateKnightTotal();
+        }
+
+        // Centralized tooltip texts so they can be re-applied on language change.
+        [SupportedOSPlatform("windows")]
+        private void ApplyLocalizedTooltips()
+        {
+            string prisonerTip = LocalizationService.GetString("TooltipPrisonerChance");
+            toolTip1.SetToolTip(groupCommanders, LocalizationService.GetString("TooltipGroupCommanders"));
+            toolTip1.SetToolTip(groupKnightsSettings, LocalizationService.GetString("TooltipGroupKnightsSettings"));
+
+            toolTip1.SetToolTip(lblCommanderWounded, LocalizationService.GetString("TooltipCmdrWounded"));
+            toolTip1.SetToolTip(lblCommanderSeverelyInjured, LocalizationService.GetString("TooltipCmdrSeverelyInjured"));
+            toolTip1.SetToolTip(lblCommanderBrutallyMauled, LocalizationService.GetString("TooltipCmdrBrutallyMauled"));
+            toolTip1.SetToolTip(lblCommanderMaimed, LocalizationService.GetString("TooltipCmdrMaimed"));
+            toolTip1.SetToolTip(lblCommanderOneLegged, LocalizationService.GetString("TooltipCmdrOneLegged"));
+            toolTip1.SetToolTip(lblCommanderOneEyed, LocalizationService.GetString("TooltipCmdrOneEyed"));
+            toolTip1.SetToolTip(lblCommanderDisfigured, LocalizationService.GetString("TooltipCmdrDisfigured"));
+
+            toolTip1.SetToolTip(lblKnightWounded, LocalizationService.GetString("TooltipKnightWounded"));
+            toolTip1.SetToolTip(lblKnightSeverelyInjured, LocalizationService.GetString("TooltipKnightSeverelyInjured"));
+            toolTip1.SetToolTip(lblKnightBrutallyMauled, LocalizationService.GetString("TooltipKnightBrutallyMauled"));
+            toolTip1.SetToolTip(lblKnightMaimed, LocalizationService.GetString("TooltipKnightMaimed"));
+            toolTip1.SetToolTip(lblKnightOneLegged, LocalizationService.GetString("TooltipKnightOneLegged"));
+            toolTip1.SetToolTip(lblKnightOneEyed, LocalizationService.GetString("TooltipKnightOneEyed"));
+            toolTip1.SetToolTip(lblKnightDisfigured, LocalizationService.GetString("TooltipKnightDisfigured"));
+            toolTip1.SetToolTip(numCommanderSlain, LocalizationService.GetString("TooltipSlainCommander"));
+            toolTip1.SetToolTip(numKnightSlain, LocalizationService.GetString("TooltipSlainKnight"));
+            toolTip1.SetToolTip(lblCommanderPrisoner, prisonerTip);
+            toolTip1.SetToolTip(numCommanderPrisoner, prisonerTip);
+            toolTip1.SetToolTip(lblKnightPrisoner, prisonerTip);
+            toolTip1.SetToolTip(numKnightPrisoner, prisonerTip);
+            toolTip1.SetToolTip(lblCombineKnights, LocalizationService.GetString("TooltipCombineKnights"));
+            toolTip1.SetToolTip(btnReset, LocalizationService.GetString("TooltipBtnReset"));
+        }
+
         private void btnReset_Click(object sender, EventArgs e)
         {
             UnsubscribeEventHandlers(); // Temporarily disable event handlers
@@ -188,36 +259,9 @@ namespace CrusaderWars.client.Options
         [SupportedOSPlatform("windows")]
         private void AdjustTableLayouts()
         {
-            // Add tooltips to group boxes
-            toolTip1.SetToolTip(groupCommanders, "Configure the wound chances for commanders and knights when they fall in battle"); // Updated tooltip
-            toolTip1.SetToolTip(groupKnightsSettings, "Configure how knights are represented on the battlefield.");
+            // Tooltips are centralized in ApplyLocalizedTooltips so a language switch can re-apply them.
+            ApplyLocalizedTooltips();
 
-            // Add tooltips to labels
-            toolTip1.SetToolTip(lblCommanderWounded, "Chance for commander to be wounded when fallen in battle");
-            toolTip1.SetToolTip(lblCommanderSeverelyInjured, "Chance for commander to be severely injured when fallen in battle");
-            toolTip1.SetToolTip(lblCommanderBrutallyMauled, "Chance for commander to be brutally mauled when fallen in battle");
-            toolTip1.SetToolTip(lblCommanderMaimed, "Chance for commander to be maimed when fallen in battle");
-            toolTip1.SetToolTip(lblCommanderOneLegged, "Chance for commander to lose a leg when fallen in battle");
-            toolTip1.SetToolTip(lblCommanderOneEyed, "Chance for commander to lose an eye when fallen in battle");
-            toolTip1.SetToolTip(lblCommanderDisfigured, "Chance for commander to be disfigured when fallen in battle");
-
-            toolTip1.SetToolTip(lblKnightWounded, "Chance for knight to be wounded when fallen in battle");
-            toolTip1.SetToolTip(lblKnightSeverelyInjured, "Chance for knight to be severely injured when fallen in battle");
-            toolTip1.SetToolTip(lblKnightBrutallyMauled, "Chance for knight to be brutally mauled when fallen in battle");
-            toolTip1.SetToolTip(lblKnightMaimed, "Chance for knight to be maimed when fallen in battle");
-            toolTip1.SetToolTip(lblKnightOneLegged, "Chance for knight to lose a leg when fallen in battle");
-            toolTip1.SetToolTip(lblKnightOneEyed, "Chance for knight to lose an eye when fallen in battle");
-            toolTip1.SetToolTip(lblKnightDisfigured, "Chance for knight to be disfigured when fallen in battle");
-            toolTip1.SetToolTip(numCommanderSlain, "Chance for a commander to be slain when they fall in battle. This is included in the 100% total chance.");
-            toolTip1.SetToolTip(numKnightSlain, "Chance for a knight to be slain when they fall in battle. This is included in the 100% total chance.");
-            toolTip1.SetToolTip(lblCommanderPrisoner, "Chance for a character to be taken prisoner if they fall and survive the battle. This is a separate roll and is NOT part of the 100% total for wounds/death.\nCharacters on the losing side have the full chance shown here.\nCharacters on the winning side have a reduced chance (25% of this value).");
-            toolTip1.SetToolTip(numCommanderPrisoner, "Chance for a character to be taken prisoner if they fall and survive the battle. This is a separate roll and is NOT part of the 100% total for wounds/death.\nCharacters on the losing side have the full chance shown here.\nCharacters on the winning side have a reduced chance (25% of this value).");
-            toolTip1.SetToolTip(lblKnightPrisoner, "Chance for a character to be taken prisoner if they fall and survive the battle. This is a separate roll and is NOT part of the 100% total for wounds/death.\nCharacters on the losing side have the full chance shown here.\nCharacters on the winning side have a reduced chance (25% of this value).");
-            toolTip1.SetToolTip(numKnightPrisoner, "Chance for a character to be taken prisoner if they fall and survive the battle. This is a separate roll and is NOT part of the 100% total for wounds/death.\nCharacters on the losing side have the full chance shown here.\nCharacters on the winning side have a reduced chance (25% of this value).");
-            toolTip1.SetToolTip(lblCombineKnights, "Determines how knights are represented.\n- Disabled (Default): High-prowess knights lead their own units or MAA squads. Other knights are grouped.\n- Enabled: All knights are combined into a single unit (classic behavior).");
-
-            // Add tooltip to reset button
-            toolTip1.SetToolTip(btnReset, "Reset all wound chance values to their default settings");
 
             // Add padding for better vertical alignment
             tableCommanders.Padding = new Padding(0, 5, 0, 0);

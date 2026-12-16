@@ -518,7 +518,7 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.tabPageAttila.Padding = new System.Windows.Forms.Padding(6);
             this.tabPageAttila.Size = new System.Drawing.Size(850, 270);
             this.tabPageAttila.TabIndex = 0;
-this.tabPageAttila.Text = LocalizationService.GetString("AttilaModManager");
+            this.tabPageAttila.Text = LocalizationService.GetString("AttilaModManager");
             // UseVisualStyleBackColor must be false, otherwise WinForms paints the light
             // visual-style page background and ignores BackColor.
             this.tabPageAttila.UseVisualStyleBackColor = false;
@@ -532,7 +532,7 @@ this.tabPageAttila.Text = LocalizationService.GetString("AttilaModManager");
             this.tabPageRome2.Padding = new System.Windows.Forms.Padding(6);
             this.tabPageRome2.Size = new System.Drawing.Size(850, 270);
             this.tabPageRome2.TabIndex = 1;
-this.tabPageRome2.Text = LocalizationService.GetString("Rome2ModManager");
+            this.tabPageRome2.Text = LocalizationService.GetString("Rome2ModManager");
             this.tabPageRome2.UseVisualStyleBackColor = false;
             this.tabPageRome2.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             //
