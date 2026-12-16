@@ -773,6 +773,13 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             // Initialize Language Selector Dropdown
             InitializeLanguageSelector();
 
+            // Localized text overlays for the neutral button images (CC-328 extension).
+            // Text is drawn in the Paint event instead of child Label controls so it
+            // never intercepts mouse input (hover/click image swaps and tooltips keep working).
+            SettingsBtn.Paint += LocalizedButtonPaint;
+            SteamBTN.Paint += LocalizedButtonPaint;
+            WebsiteBTN.Paint += LocalizedButtonPaint;
+
             // Options.ReadOptionsFile(); // REMOVED: Moved to constructor
             // Removed the block:
             // if (Options.optionsValuesCollection != null)
@@ -1242,9 +1249,88 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             if (playthroughSubmodsTitleLabel != null) playthroughSubmodsTitleLabel.Text = LocalizationService.GetString("OptionalSubMods");
             if (playthroughGameMappingTitleLabel != null) playthroughGameMappingTitleLabel.Text = LocalizationService.GetString("TotalWarGameByEra");
 
+            // Localized button labels are drawn in the Paint event; force a repaint
+            // so the new language is visible immediately.
+            SettingsBtn?.Invalidate();
+            SteamBTN?.Invalidate();
+            WebsiteBTN?.Invalidate();
+
             // Battle-state dependent texts.
             UpdateUIForBattleState();
             UpdatePlaythroughDisplay();
+        }
+
+        // Main-menu buttons whose neutral background images get a localized label
+        // painted on top (resx keys already exist in all 11 culture files).
+        private static readonly Dictionary<string, string> ButtonLabelKeys = new(StringComparer.Ordinal)
+        {
+            ["SettingsBtn"] = "Settings",
+            ["SteamBTN"] = "Steam",
+            ["WebsiteBTN"] = "Website",
+        };
+
+        private Font? _buttonLabelFont;
+        private string? _buttonLabelFontLang;
+
+        /// <summary>
+        /// Button label font: Paradox King Script matches the app's decorative style for
+        /// Latin-script languages; Microsoft Sans Serif for CJK/Cyrillic, which the custom
+        /// font does not cover (ru, ja, ko, zh-CN).
+        /// </summary>
+        private Font GetButtonLabelFont()
+        {
+            string lang = LocalizationService.CurrentCulture.Name;
+            if (_buttonLabelFont == null || !string.Equals(_buttonLabelFontLang, lang, StringComparison.OrdinalIgnoreCase))
+            {
+                _buttonLabelFont?.Dispose();
+                bool cjkCyrillic = lang.StartsWith("ru", StringComparison.OrdinalIgnoreCase)
+                    || lang.StartsWith("zh", StringComparison.OrdinalIgnoreCase)
+                    || lang.StartsWith("ko", StringComparison.OrdinalIgnoreCase)
+                    || lang.StartsWith("ja", StringComparison.OrdinalIgnoreCase);
+                _buttonLabelFont = cjkCyrillic
+                    ? new Font("Microsoft Sans Serif", 12F, FontStyle.Bold)
+                    : new Font("Paradox King Script", 12F, FontStyle.Bold);
+                _buttonLabelFontLang = lang;
+            }
+            return _buttonLabelFont;
+        }
+
+        /// <summary>White text on the brown normal and near-black click plates;
+        /// dark text on the tan/light hover plates (the baked art used the same scheme).</summary>
+        private static Color ButtonLabelColor(Button btn)
+        {
+            var img = btn.BackgroundImage;
+            if (ReferenceEquals(img, Properties.Resources.steam_btn_neutral_hover1)
+                || ReferenceEquals(img, Properties.Resources.website_btn_neutral_hover1)
+                || ReferenceEquals(img, Properties.Resources.options_btn_neutral_hover))
+            {
+                return Color.FromArgb(32, 32, 32);
+            }
+            return Color.White;
+        }
+
+        /// <summary>
+        /// Paints the localized label onto a main-menu button (CC-328 extension).
+        /// Centered text maps to the image center (y≈68 of 136) under Zoom layout —
+        /// above the old baked Steam text center (~y104), fulfilling the move-up request.
+        /// A 1px dark drop-shadow keeps white text readable over the brown plate.
+        /// </summary>
+        private void LocalizedButtonPaint(object? sender, PaintEventArgs e)
+        {
+            if (sender is not Button btn || !ButtonLabelKeys.TryGetValue(btn.Name, out var key)) return;
+            string text = LocalizationService.GetString(key);
+            if (string.IsNullOrEmpty(text)) return;
+
+            var flags = TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine;
+            var rect = btn.ClientRectangle;
+            // NOTE: no `using` here — GetButtonLabelFont returns the CACHED font;
+            // disposing it would crash the next Paint with a use-after-dispose.
+            var font = GetButtonLabelFont();
+            // Shadow pass (offset +1,+1), then the main pass.
+            TextRenderer.DrawText(e.Graphics, text, font,
+                new Rectangle(rect.X + 1, rect.Y + 1, rect.Width, rect.Height),
+                Color.FromArgb(160, 0, 0, 0), flags);
+            TextRenderer.DrawText(e.Graphics, text, font, rect, ButtonLabelColor(btn), flags);
         }
 
         private void InitializePlaythroughDisplay()
@@ -3634,7 +3720,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         private void SettingsBtn_Click(object sender, EventArgs e)
         {
             Program.Logger.Debug("Settings button clicked.");
-            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_new_click;
+            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_neutral_click;
             PlaySound(@".\data\sounds\metal-dagger-hit-185444.wav");
 
             // Capture state before settings change
@@ -3732,7 +3818,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         private void WebsiteBTN_Click(object sender, EventArgs e)
         {
             Program.Logger.Debug("Website button clicked.");
-            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_new_click;
+            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_neutral_click;
             PlaySound(@"..\data\sounds\metal-dagger-hit-185444.wav");
             Process.Start(new ProcessStartInfo("https://crusader-conflicts.vercel.app/") { UseShellExecute = true });
 
@@ -3741,7 +3827,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         private void SteamBTN_Click(object sender, EventArgs e)
         {
             Program.Logger.Debug("Steam button clicked.");
-            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_new_click;
+            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_neutral_click;
             PlaySound(@".\data\sounds\metal-dagger-hit-185444.wav");
             Process.Start(new ProcessStartInfo("https://steamcommunity.com/sharedfiles/filedetails/?id=3612451961") { UseShellExecute = true });
         }
@@ -3766,47 +3852,47 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
         private void SettingsBtn_MouseHover(object sender, EventArgs e)
         {
-            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_new_hover;
+            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_neutral_hover;
         }
 
         private void SettingsBtn_MouseLeave(object sender, EventArgs e)
         {
-            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_new;
+            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_neutral;
         }
 
         private void SettingsBtn_MouseEnter(object sender, EventArgs e)
         {
-            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_new_hover;
+            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_neutral_hover;
         }
 
         private void WebsiteBTN_MouseEnter(object sender, EventArgs e)
         {
-            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_new_hover1;
+            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_neutral_hover1;
         }
 
         private void WebsiteBTN_MouseHover(object sender, EventArgs e)
         {
-            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_new_hover1;
+            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_neutral_hover1;
         }
 
         private void WebsiteBTN_MouseLeave(object sender, EventArgs e)
         {
-            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_new;
+            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_neutral;
         }
 
         private void SteamBTN_MouseEnter(object sender, EventArgs e)
         {
-            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_new_hover1;
+            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_neutral_hover1;
         }
 
         private void SteamBTN_MouseHover(object sender, EventArgs e)
         {
-            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_new_hover1;
+            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_neutral_hover1;
         }
 
         private void SteamBTN_MouseLeave(object sender, EventArgs e)
         {
-            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_new;
+            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_neutral;
         }
 
         private async void labelVersion_Click(object sender, EventArgs e)

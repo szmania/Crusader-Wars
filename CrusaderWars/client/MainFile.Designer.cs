@@ -103,7 +103,7 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             // 
             resources.ApplyResources(this.SettingsBtn, "SettingsBtn");
             this.SettingsBtn.BackColor = System.Drawing.Color.Transparent;
-            this.SettingsBtn.BackgroundImage = global::CrusaderWars.Properties.Resources.options_btn_new;
+            this.SettingsBtn.BackgroundImage = global::CrusaderWars.Properties.Resources.options_btn_neutral;
             this.SettingsBtn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SettingsBtn.FlatAppearance.BorderSize = 0;
             this.SettingsBtn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -116,6 +116,7 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.SettingsBtn.MouseEnter += new System.EventHandler(this.SettingsBtn_MouseEnter);
             this.SettingsBtn.MouseLeave += new System.EventHandler(this.SettingsBtn_MouseLeave);
             this.SettingsBtn.MouseHover += new System.EventHandler(this.SettingsBtn_MouseHover);
+            // 
             // 
             // InformationToolTip
             // 
@@ -340,7 +341,7 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             // 
             resources.ApplyResources(this.WebsiteBTN, "WebsiteBTN");
             this.WebsiteBTN.BackColor = System.Drawing.Color.Transparent;
-            this.WebsiteBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.website_btn_new;
+            this.WebsiteBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.website_btn_neutral;
             this.WebsiteBTN.Cursor = System.Windows.Forms.Cursors.Hand;
             this.WebsiteBTN.FlatAppearance.BorderSize = 0;
             this.WebsiteBTN.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -357,7 +358,7 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             // 
             resources.ApplyResources(this.SteamBTN, "SteamBTN");
             this.SteamBTN.BackColor = System.Drawing.Color.Transparent;
-            this.SteamBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.steam_btn_new;
+            this.SteamBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.steam_btn_neutral;
             this.SteamBTN.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SteamBTN.FlatAppearance.BorderSize = 0;
             this.SteamBTN.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -369,6 +370,7 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.SteamBTN.MouseEnter += new System.EventHandler(this.SteamBTN_MouseEnter);
             this.SteamBTN.MouseLeave += new System.EventHandler(this.SteamBTN_MouseLeave);
             this.SteamBTN.MouseHover += new System.EventHandler(this.SteamBTN_MouseHover);
+            // 
             // 
             // tableLayoutPanel1
             // 
