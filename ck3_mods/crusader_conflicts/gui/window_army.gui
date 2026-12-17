@@ -1404,12 +1404,12 @@
 
 				button_checkbox_label = {
 					name = "toggle_ambush_stance"
-					onclick = "[GetVariableSystem.Toggle( 'cc_ambush_stance' )]"
+					onclick = "[GetVariableSystem.Toggle( Concatenate('cc_ambush_stance_', Army.ID) )]"
 					tooltip = "cc_ambush_stance_tooltip"
 
 					blockoverride "checkbox"
 					{
-						checked = "[GetVariableSystem.Exists( 'cc_ambush_stance' )]"
+						checked = "[GetVariableSystem.Exists( Concatenate('cc_ambush_stance_', Army.ID) )]"
 					}
 
 					blockoverride "text"
