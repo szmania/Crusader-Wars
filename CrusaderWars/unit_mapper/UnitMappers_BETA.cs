@@ -29,6 +29,8 @@ namespace CrusaderWars.unit_mapper
         public string ScreenName { get; set; } = string.Empty;
         public List<ModFile> Mods { get; set; } = new List<ModFile>();
         public List<string> Replaces { get; set; } = new List<string>();
+    }
+
     internal class LandBridgeMap
     {
         public string Name { get; set; } = string.Empty;
@@ -36,11 +38,6 @@ namespace CrusaderWars.unit_mapper
         public string ProvinceTo { get; set; } = string.Empty;
         public string CK3Type { get; set; } = string.Empty;
         public string BattleType { get; set; } = string.Empty; // Battle type from Land_Bridge tag (e.g., land_bridge, coastal_battle, river_crossing_battle)
-    }
-        public string ProvinceFrom { get; set; } = string.Empty;
-        public string ProvinceTo { get; set; } = string.Empty;
-        public string CK3Type { get; set; } = string.Empty;
-        public string BattleType { get; set; } = string.Empty;
         public List<SettlementVariant> Variants { get; private set; } = new List<SettlementVariant>();
     }
 
