@@ -1299,13 +1299,9 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
         /// dark text on the tan/light hover plates (the baked art used the same scheme).</summary>
         private static Color ButtonLabelColor(Button btn)
         {
-            var img = btn.BackgroundImage;
-            if (ReferenceEquals(img, Properties.Resources.steam_btn_neutral_hover1)
-                || ReferenceEquals(img, Properties.Resources.website_btn_neutral_hover1)
-                || ReferenceEquals(img, Properties.Resources.options_btn_neutral_hover))
-            {
-                return Color.FromArgb(32, 32, 32);
-            }
+            // User request: label text is WHITE in ALL button states. The tan hover1
+            // plates previously used dark text; white + the 1px drop-shadow below reads
+            // correctly on every plate color (brown, tan, near-black).
             return Color.White;
         }
 
