@@ -47,14 +47,14 @@ namespace CrusaderWars.client
             this.labelHeader.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold);
             this.labelHeader.Location = new System.Drawing.Point(12, 9);
             this.labelHeader.Size = new System.Drawing.Size(856, 40);
-            this.labelHeader.Text = "The following CK3 cultures were not found in the active unit mapper. Select a matching culture for each:";
+            this.labelHeader.Text = LocalizationService.GetString("CM_Header");
             //
             // labelFailures
             //
             this.labelFailures.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelFailures.AutoSize = true;
             this.labelFailures.Location = new System.Drawing.Point(12, 55);
-            this.labelFailures.Text = "Unmapped cultures:";
+            this.labelFailures.Text = LocalizationService.GetString("CM_UnmappedCultures");
             //
             // listBoxFailures
             //
@@ -72,7 +72,7 @@ namespace CrusaderWars.client
             this.labelSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelSearch.AutoSize = true;
             this.labelSearch.Location = new System.Drawing.Point(480, 55);
-            this.labelSearch.Text = "Search cultures:";
+            this.labelSearch.Text = LocalizationService.GetString("CM_SearchLabel");
             //
             // textBoxSearch
             //
@@ -86,7 +86,7 @@ namespace CrusaderWars.client
             this.labelCultures.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.labelCultures.AutoSize = true;
             this.labelCultures.Location = new System.Drawing.Point(480, 105);
-            this.labelCultures.Text = "Available cultures (by heritage) — '->' shows the TW faction; Enter in search = next match:";
+            this.labelCultures.Text = LocalizationService.GetString("CM_AvailableLabel");
             //
             // listBoxCultures
             //
@@ -103,7 +103,7 @@ namespace CrusaderWars.client
             this.checkBoxDontAskThisCulture.AutoSize = true;
             this.checkBoxDontAskThisCulture.Location = new System.Drawing.Point(12, 470);
             this.checkBoxDontAskThisCulture.Size = new System.Drawing.Size(260, 20);
-            this.checkBoxDontAskThisCulture.Text = "Don't ask again for this hybrid culture";
+            this.checkBoxDontAskThisCulture.Text = LocalizationService.GetString("CM_DontAskThis");
             //
             // checkBoxDontAskAny
             //
@@ -111,14 +111,14 @@ namespace CrusaderWars.client
             this.checkBoxDontAskAny.AutoSize = true;
             this.checkBoxDontAskAny.Location = new System.Drawing.Point(12, 496);
             this.checkBoxDontAskAny.Size = new System.Drawing.Size(260, 20);
-            this.checkBoxDontAskAny.Text = "Don't ask again for any hybrid culture";
+            this.checkBoxDontAskAny.Text = LocalizationService.GetString("CM_DontAskAny");
             //
             // buttonOK
             //
             this.buttonOK.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonOK.Location = new System.Drawing.Point(710, 540);
             this.buttonOK.Size = new System.Drawing.Size(75, 28);
-            this.buttonOK.Text = "OK";
+            this.buttonOK.Text = LocalizationService.GetString("OK");
             this.buttonOK.Click += new System.EventHandler(this.buttonOK_Click);
             //
             // buttonCancel
@@ -126,7 +126,7 @@ namespace CrusaderWars.client
             this.buttonCancel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.buttonCancel.Location = new System.Drawing.Point(793, 540);
             this.buttonCancel.Size = new System.Drawing.Size(75, 28);
-            this.buttonCancel.Text = "Cancel";
+            this.buttonCancel.Text = LocalizationService.GetString("Cancel");
             this.buttonCancel.Click += new System.EventHandler(this.buttonCancel_Click);
             // 
             // buttonSwap
@@ -134,7 +134,7 @@ namespace CrusaderWars.client
             this.buttonSwap.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)));
             this.buttonSwap.Location = new System.Drawing.Point(376, 265);
             this.buttonSwap.Size = new System.Drawing.Size(92, 28);
-            this.buttonSwap.Text = "↔ Swap";
+            this.buttonSwap.Text = LocalizationService.GetString("UM_Swap");
             this.buttonSwap.UseVisualStyleBackColor = true;
             this.buttonSwap.Click += new System.EventHandler(this.buttonSwap_Click);
             //
@@ -158,7 +158,7 @@ namespace CrusaderWars.client
             this.MinimizeBox = false;
             this.MinimumSize = new System.Drawing.Size(608, 380);
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Hybrid Culture Mapping Required";
+            this.Text = LocalizationService.GetString("CM_FormTitle");
             this.CancelButton = this.buttonCancel;
             this.ResumeLayout(false);
             this.PerformLayout();

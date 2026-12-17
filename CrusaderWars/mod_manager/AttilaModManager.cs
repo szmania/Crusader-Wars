@@ -153,7 +153,7 @@ namespace CrusaderWars.mod_manager
                         {
                             string errorMessage = $"Error parsing XML file: {file}\n\nThis file is likely corrupted or has a syntax error. Please check the file and correct it.\n\nDetails: {ex.Message}";
                             Program.Logger.Debug($"[XML PARSE ERROR] {errorMessage}");
-                            MessageBox.Show(errorMessage, "Crusader Conflicts: XML Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+MessageBox.Show(errorMessage, CrusaderWars.client.LocalizationService.GetString("UM_XmlError"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                     }
                 }

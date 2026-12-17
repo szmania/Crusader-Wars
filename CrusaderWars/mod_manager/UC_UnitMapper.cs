@@ -92,7 +92,7 @@ namespace CrusaderWars.mod_manager
                 BtnVerifyMods.Visible = false; // "Verify Mods" button
                 PopulateCustomMappers();
                 customMapperComboBox.SelectedIndexChanged += CustomMapperComboBox_SelectedIndexChanged;
-                toolTip2.SetToolTip(customMapperComboBox, "Select a custom unit mapper. The values are from the 'tag.txt' file within each custom mapper folder, which must be prefixed with 'Custom'.");
+                toolTip2.SetToolTip(customMapperComboBox, LocalizationService.GetString("UM_CustomMapperTooltip"));
             }
 
             InitializeGameSelection();
@@ -142,7 +142,7 @@ namespace CrusaderWars.mod_manager
             var rows = TwGameSelectionForm.BuildRows(_playthroughTag);
             if (!rows.Any())
             {
-                MessageBox.Show("No mapper folders were found for this playthrough.", "Crusader Conflicts",
+                MessageBox.Show(LocalizationService.GetString("UM_NoMapperFolders"), LocalizationService.GetString("UM_AppTitle"),
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
@@ -466,7 +466,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
         {
             if (uC_Toggle1.State && _playthroughTag == "Custom" && customMapperComboBox.SelectedItem == null)
             {
-                MessageBox.Show("Please select a custom unit mapper from the dropdown before enabling.", "No Mapper Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(LocalizationService.GetString("UM_SelectCustomMapperFirst"), LocalizationService.GetString("UM_NoMapperSelected"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 uC_Toggle1.SetState(false); // Revert the toggle state
                 return;
             }
@@ -597,7 +597,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                 }
 
 
-                statusLabel.Text = "Validating TW:Attila mod files...";
+                statusLabel.Text = LocalizationService.GetString("UM_ValidatingMods");
                 var progress = new Progress<string>(update =>
                 {
                     statusLabel.Text = update;
@@ -969,7 +969,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                         string message = verificationResult.MismatchedFiles.Any()
                             ? "All required mods are installed.\n(Note: Version mismatches were detected, see previous message)."
                             : "Successfully validated TW:Attila mod files.";
-                        MessageBox.Show(message, "Crusader Conflicts: Mod Verification Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(message, LocalizationService.GetString("UM_ModVerificationComplete"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                     }
                 }
                 finally
@@ -1036,7 +1036,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                     if (!modsToValidate.Any())
                     {
                         SubmodManager.SetActiveSubmodsForPlaythrough(_playthroughTag, selectedSubmodTags);
-                        MessageBox.Show("Optional sub-mod selection updated successfully.", "Crusader Conflicts", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(LocalizationService.GetString("UM_SubmodsUpdated"), LocalizationService.GetString("UM_AppTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                         activatePlaythroughIfNeeded();
                         return;
                     }
@@ -1114,7 +1114,7 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                         }
 
                         SubmodManager.SetActiveSubmodsForPlaythrough(_playthroughTag, selectedSubmodTags);
-                        MessageBox.Show("Optional mod selection updated successfully.", "Crusader Conflicts", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        MessageBox.Show(LocalizationService.GetString("UM_ModsUpdated"), LocalizationService.GetString("UM_AppTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                         activatePlaythroughIfNeeded();
                     }
                     finally

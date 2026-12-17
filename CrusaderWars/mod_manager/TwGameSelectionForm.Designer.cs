@@ -1,3 +1,5 @@
+using CrusaderWars.client;
+
 namespace CrusaderWars.mod_manager
 {
     partial class TwGameSelectionForm
@@ -64,20 +66,20 @@ namespace CrusaderWars.mod_manager
             // 
             // colYearRange
             // 
-            this.colYearRange.HeaderText = "Year Range";
+            this.colYearRange.HeaderText = LocalizationService.GetString("YearRange");
             this.colYearRange.Name = "colYearRange";
             this.colYearRange.ReadOnly = true;
             this.colYearRange.Width = 180;
             // 
             // colAttila
             // 
-            this.colAttila.HeaderText = "TW: Attila";
+            this.colAttila.HeaderText = LocalizationService.GetString("TWAttila");
             this.colAttila.Name = "colAttila";
             this.colAttila.Width = 130;
             // 
             // colRome2
             // 
-            this.colRome2.HeaderText = "TW: Rome 2";
+            this.colRome2.HeaderText = LocalizationService.GetString("TWRome2");
             this.colRome2.Name = "colRome2";
             this.colRome2.Width = 130;
             // 
@@ -88,7 +90,7 @@ namespace CrusaderWars.mod_manager
             this.labelDescription.Name = "labelDescription";
             this.labelDescription.Size = new System.Drawing.Size(460, 26);
             this.labelDescription.TabIndex = 3;
-            this.labelDescription.Text = "Choose which Total War game runs this playthrough for each time period. Greyed cells have no mapper for that game.";
+            this.labelDescription.Text = LocalizationService.GetString("TWGameSelectionDescription");
             // 
             // btnOk
             // 
@@ -98,7 +100,7 @@ namespace CrusaderWars.mod_manager
             this.btnOk.Name = "btnOk";
             this.btnOk.Size = new System.Drawing.Size(75, 23);
             this.btnOk.TabIndex = 1;
-            this.btnOk.Text = "OK";
+            this.btnOk.Text = LocalizationService.GetString("OK");
             this.btnOk.UseVisualStyleBackColor = true;
             this.btnOk.Click += new System.EventHandler(this.btnOk_Click);
             // 
@@ -110,7 +112,7 @@ namespace CrusaderWars.mod_manager
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.TabIndex = 2;
-            this.btnCancel.Text = "Cancel";
+            this.btnCancel.Text = LocalizationService.GetString("Cancel");
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // TwGameSelectionForm
@@ -132,7 +134,7 @@ namespace CrusaderWars.mod_manager
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Total War Game Selection";
+            this.Text = LocalizationService.GetString("TWGameSelectionTitle");
             this.Load += new System.EventHandler(this.TwGameSelectionForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewGames)).EndInit();
             this.ResumeLayout(false);

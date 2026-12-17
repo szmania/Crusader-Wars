@@ -1,4 +1,4 @@
-﻿namespace CrusaderWars.client.WarningMessage
+namespace CrusaderWars.client.WarningMessage
 {
     partial class WarningMessage
     {
@@ -51,7 +51,7 @@
             this.btnOK.Name = "btnOK";
             this.btnOK.Size = new System.Drawing.Size(75, 38);
             this.btnOK.TabIndex = 6;
-            this.btnOK.Text = "OK";
+            this.btnOK.Text = LocalizationService.GetString("OK");
             this.btnOK.UseVisualStyleBackColor = false;
             this.btnOK.Click += new System.EventHandler(this.btnOK_Click);
             // 
@@ -97,7 +97,7 @@
             this.label1.RightToLeft = System.Windows.Forms.RightToLeft.No;
             this.label1.Size = new System.Drawing.Size(539, 57);
             this.label1.TabIndex = 4;
-            this.label1.Text = "Warning!";
+            this.label1.Text = LocalizationService.GetString("WarnLabel");
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // WarningMessage

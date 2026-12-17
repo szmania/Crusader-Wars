@@ -37,12 +37,12 @@ namespace CrusaderWars.client
             treeViewReport.Nodes.Clear();
 
             // Add Battle Header Details
-            lblBattleName.Text = $"Battle Name: {_report.BattleName}";
-            lblBattleDate.Text = $"Battle Date: {_report.BattleDate}";
-            lblLocationDetails.Text = $"Terrain: {_report.LocationDetails}";
-            lblProvinceName.Text = $"Province: {_report.ProvinceName}";
-            lblTimeOfDay.Text = $"Time of Day: {_report.TimeOfDay}";
-            lblSeason.Text = $"Season: {_report.Season}";
+            lblBattleName.Text = LocalizationService.GetString("ReportBattleName") + _report.BattleName;
+            lblBattleDate.Text = LocalizationService.GetString("ReportBattleDate") + _report.BattleDate;
+            lblLocationDetails.Text = LocalizationService.GetString("ReportTerrainPrefix", _report.LocationDetails);
+            lblProvinceName.Text = LocalizationService.GetString("ReportProvincePrefix", _report.ProvinceName);
+            lblTimeOfDay.Text = LocalizationService.GetString("ReportTimeOfDay") + _report.TimeOfDay;
+            lblSeason.Text = LocalizationService.GetString("ReportSeason") + _report.Season;
             // lblWeather.Text = $"Weather: {_report.Weather}"; // Removed weather display
 
             // Add Header for units
@@ -70,7 +70,7 @@ namespace CrusaderWars.client
             treeViewReport.EndUpdate();
 
             // Populate summary
-            lblBattleResult.Text = $"Battle Result: {_report.BattleResult}";
+            lblBattleResult.Text = LocalizationService.GetString("ReportBattleResult") + _report.BattleResult;
             if (_report.BattleResult == "Victory")
             {
                 lblBattleResult.ForeColor = Color.LightGreen;
@@ -82,8 +82,8 @@ namespace CrusaderWars.client
 
             if (_report.SiegeResult != "N/A")
             {
-                lblSiegeResult.Text = $"Siege Result: {_report.SiegeResult}";
-                lblWallDamage.Text = $"Wall Damage: {_report.WallDamage}";
+                lblSiegeResult.Text = LocalizationService.GetString("ReportSiegeResult") + _report.SiegeResult;
+                lblWallDamage.Text = LocalizationService.GetString("ReportWallDamage") + _report.WallDamage;
                 lblSiegeResult.Visible = true;
                 lblWallDamage.Visible = true;
             }
@@ -115,7 +115,7 @@ namespace CrusaderWars.client
                     lblWarScoreChange.ForeColor = Color.OrangeRed;
                 }
 
-                lblWarScoreChange.Text = $"War Score Change: {warScoreString}";
+                lblWarScoreChange.Text = LocalizationService.GetString("ReportWarScorePrefix", warScoreString);
                 lblWarScoreChange.Visible = true;
             }
             else
@@ -136,10 +136,10 @@ namespace CrusaderWars.client
             }
 
             // Update the labels that are now part of the form design
-            lblTotalDeployed.Text = $"Total Deployed: {totalDeployed}";
-            lblTotalLosses.Text = $"Total Losses: {totalLosses}";
-            lblTotalRemaining.Text = $"Total Remaining: {totalRemaining}";
-            lblTotalKills.Text = $"Total Kills: {totalKills}";
+            lblTotalDeployed.Text = LocalizationService.GetString("ReportTotalDeployed") + totalDeployed.ToString();
+            lblTotalLosses.Text = LocalizationService.GetString("ReportTotalLosses") + totalLosses.ToString();
+            lblTotalRemaining.Text = LocalizationService.GetString("ReportTotalRemaining") + totalRemaining.ToString();
+            lblTotalKills.Text = LocalizationService.GetString("ReportTotalKills") + totalKills.ToString();
 
             // Make the labels visible
             lblTotalDeployed.Visible = true;
@@ -476,7 +476,7 @@ namespace CrusaderWars.client
             {
                 string clipboardContent = GenerateClipboardContent();
                 Clipboard.SetText(clipboardContent);
-                MessageBox.Show("Battle report copied to clipboard!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(LocalizationService.GetString("ReportCopied"), LocalizationService.GetString("ReportCopiedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

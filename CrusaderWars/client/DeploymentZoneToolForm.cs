@@ -42,10 +42,10 @@ namespace CrusaderWars.client
             _isSiegeBattle = isSiegeBattle;
 
             // Set battle details
-            lblBattleDate.Text = $"Date: {battleDate}";
-            lblBattleType.Text = $"Type: {battleType}";
-            lblProvinceName.Text = $"Location: {provinceName}";
-            lblCoordinates.Text = $"Coords: ({mapX}, {mapY})";
+            lblBattleDate.Text = LocalizationService.GetString("DZ_BattleDate") + battleDate;
+            lblBattleType.Text = LocalizationService.GetString("DZ_BattleType") + battleType;
+            lblProvinceName.Text = LocalizationService.GetString("DZ_Location") + provinceName;
+            lblCoordinates.Text = LocalizationService.GetString("DZ_Coords") + $"({mapX}, {mapY})";
 
             // Calculate scale to fit map into panel
             _scale = (float)mapPanel.ClientRectangle.Width / _mapDimension;
@@ -53,13 +53,13 @@ namespace CrusaderWars.client
             // Set labels based on player side
             if (_isAttackerPlayer)
             {
-                attackerGroupBox.Text = "Player Alliance Zone";
-                defenderGroupBox.Text = "Enemy Alliance Zone";
+                attackerGroupBox.Text = LocalizationService.GetString("DZ_PlayerAllianceZone");
+                defenderGroupBox.Text = LocalizationService.GetString("DZ_EnemyAllianceZone");
             }
             else
             {
-                attackerGroupBox.Text = "Enemy Alliance Zone";
-                defenderGroupBox.Text = "Player Alliance Zone";
+                attackerGroupBox.Text = LocalizationService.GetString("DZ_EnemyAllianceZone");
+                defenderGroupBox.Text = LocalizationService.GetString("DZ_PlayerAllianceZone");
             }
 
 
@@ -465,7 +465,7 @@ namespace CrusaderWars.client
 
         private void btnReset_Click(object sender, EventArgs e)
         {
-            var confirmResult = MessageBox.Show("Are you sure you want to reset deployment zones to their default positions for all future battles?",
+            var confirmResult = MessageBox.Show(LocalizationService.GetString("DZ_ResetConfirm"),
                                                  "Confirm Reset",
                                                  MessageBoxButtons.YesNo,
                                                  MessageBoxIcon.Warning);
@@ -479,7 +479,7 @@ namespace CrusaderWars.client
                 UpdateZonesAndRedraw();
                 IsReset = true;
 
-                MessageBox.Show("Deployment zones have been reset to default. Click 'Save' to make this change permanent.", "Reset Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(LocalizationService.GetString("DZ_ResetDone"), LocalizationService.GetString("DZ_ResetCompleteTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 

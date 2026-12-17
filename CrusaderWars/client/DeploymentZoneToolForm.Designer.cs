@@ -90,7 +90,7 @@ namespace CrusaderWars.client
             this.attackerGroupBox.Size = new System.Drawing.Size(260, 150);
             this.attackerGroupBox.TabIndex = 1;
             this.attackerGroupBox.TabStop = false;
-            this.attackerGroupBox.Text = "Attacker Zone";
+            this.attackerGroupBox.Text = LocalizationService.GetString("DZ_AttackerZone");
             // 
             // nudAttackerHeight
             // 
@@ -122,7 +122,7 @@ namespace CrusaderWars.client
             this.lblAttackerHeight.Name = "lblAttackerHeight";
             this.lblAttackerHeight.Size = new System.Drawing.Size(41, 13);
             this.lblAttackerHeight.TabIndex = 6;
-            this.lblAttackerHeight.Text = "Height:";
+            this.lblAttackerHeight.Text = LocalizationService.GetString("DZ_Height");
             // 
             // nudAttackerWidth
             // 
@@ -154,7 +154,7 @@ namespace CrusaderWars.client
             this.lblAttackerWidth.Name = "lblAttackerWidth";
             this.lblAttackerWidth.Size = new System.Drawing.Size(38, 13);
             this.lblAttackerWidth.TabIndex = 4;
-            this.lblAttackerWidth.Text = "Width:";
+            this.lblAttackerWidth.Text = LocalizationService.GetString("DZ_Width");
             // 
             // nudAttackerY
             // 
@@ -186,7 +186,7 @@ namespace CrusaderWars.client
             this.lblAttackerY.Name = "lblAttackerY";
             this.lblAttackerY.Size = new System.Drawing.Size(57, 13);
             this.lblAttackerY.TabIndex = 2;
-            this.lblAttackerY.Text = "Center Y:";
+            this.lblAttackerY.Text = LocalizationService.GetString("DZ_CenterY");
             // 
             // nudAttackerX
             // 
@@ -218,7 +218,7 @@ namespace CrusaderWars.client
             this.lblAttackerX.Name = "lblAttackerX";
             this.lblAttackerX.Size = new System.Drawing.Size(57, 13);
             this.lblAttackerX.TabIndex = 0;
-            this.lblAttackerX.Text = "Center X:";
+            this.lblAttackerX.Text = LocalizationService.GetString("DZ_CenterX");
             // 
             // defenderGroupBox
             // 
@@ -235,7 +235,7 @@ namespace CrusaderWars.client
             this.defenderGroupBox.Size = new System.Drawing.Size(260, 150);
             this.defenderGroupBox.TabIndex = 2;
             this.defenderGroupBox.TabStop = false;
-            this.defenderGroupBox.Text = "Defender Zone";
+            this.defenderGroupBox.Text = LocalizationService.GetString("DZ_DefenderZone");
             // 
             // nudDefenderHeight
             // 
@@ -267,7 +267,7 @@ namespace CrusaderWars.client
             this.lblDefenderHeight.Name = "lblDefenderHeight";
             this.lblDefenderHeight.Size = new System.Drawing.Size(41, 13);
             this.lblDefenderHeight.TabIndex = 6;
-            this.lblDefenderHeight.Text = "Height:";
+            this.lblDefenderHeight.Text = LocalizationService.GetString("DZ_Height");
             // 
             // nudDefenderWidth
             // 
@@ -299,7 +299,7 @@ namespace CrusaderWars.client
             this.lblDefenderWidth.Name = "lblDefenderWidth";
             this.lblDefenderWidth.Size = new System.Drawing.Size(38, 13);
             this.lblDefenderWidth.TabIndex = 4;
-            this.lblDefenderWidth.Text = "Width:";
+            this.lblDefenderWidth.Text = LocalizationService.GetString("DZ_Width");
             // 
             // nudDefenderY
             // 
@@ -331,7 +331,7 @@ namespace CrusaderWars.client
             this.lblDefenderY.Name = "lblDefenderY";
             this.lblDefenderY.Size = new System.Drawing.Size(57, 13);
             this.lblDefenderY.TabIndex = 2;
-            this.lblDefenderY.Text = "Center Y:";
+            this.lblDefenderY.Text = LocalizationService.GetString("DZ_CenterY");
             // 
             // nudDefenderX
             // 
@@ -363,7 +363,7 @@ namespace CrusaderWars.client
             this.lblDefenderX.Name = "lblDefenderX";
             this.lblDefenderX.Size = new System.Drawing.Size(57, 13);
             this.lblDefenderX.TabIndex = 0;
-            this.lblDefenderX.Text = "Center X:";
+            this.lblDefenderX.Text = LocalizationService.GetString("DZ_CenterX");
             // 
             // btnSave
             // 
@@ -371,7 +371,7 @@ namespace CrusaderWars.client
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(75, 23);
             this.btnSave.TabIndex = 3;
-            this.btnSave.Text = "Save";
+            this.btnSave.Text = LocalizationService.GetString("DZ_Save");
             this.btnSave.UseVisualStyleBackColor = true;
             // 
             // btnCancel
@@ -380,7 +380,7 @@ namespace CrusaderWars.client
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.TabIndex = 4;
-            this.btnCancel.Text = "Cancel";
+            this.btnCancel.Text = LocalizationService.GetString("Cancel");
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // btnReset
@@ -389,7 +389,7 @@ namespace CrusaderWars.client
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(75, 23);
             this.btnReset.TabIndex = 9;
-            this.btnReset.Text = "Reset";
+            this.btnReset.Text = LocalizationService.GetString("DZ_Reset");
             this.btnReset.UseVisualStyleBackColor = true;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
@@ -399,7 +399,7 @@ namespace CrusaderWars.client
             this.lblBattleDate.Name = "lblBattleDate";
             this.lblBattleDate.Size = new System.Drawing.Size(260, 13);
             this.lblBattleDate.TabIndex = 5;
-            this.lblBattleDate.Text = "Battle Date:";
+            this.lblBattleDate.Text = LocalizationService.GetString("DZ_BattleDate");
             // 
             // lblBattleType
             // 
@@ -407,7 +407,7 @@ namespace CrusaderWars.client
             this.lblBattleType.Name = "lblBattleType";
             this.lblBattleType.Size = new System.Drawing.Size(260, 13);
             this.lblBattleType.TabIndex = 6;
-            this.lblBattleType.Text = "Battle Type:";
+            this.lblBattleType.Text = LocalizationService.GetString("DZ_BattleType");
             // 
             // lblProvinceName
             // 
@@ -415,7 +415,7 @@ namespace CrusaderWars.client
             this.lblProvinceName.Name = "lblProvinceName";
             this.lblProvinceName.Size = new System.Drawing.Size(260, 13);
             this.lblProvinceName.TabIndex = 7;
-            this.lblProvinceName.Text = "Location:";
+            this.lblProvinceName.Text = LocalizationService.GetString("DZ_Location");
             // 
             // lblCoordinates
             // 
@@ -423,7 +423,7 @@ namespace CrusaderWars.client
             this.lblCoordinates.Name = "lblCoordinates";
             this.lblCoordinates.Size = new System.Drawing.Size(191, 13);
             this.lblCoordinates.TabIndex = 8;
-            this.lblCoordinates.Text = "Coords:";
+            this.lblCoordinates.Text = LocalizationService.GetString("DZ_Coords");
             // 
             // DeploymentZoneToolForm
             // 
@@ -441,7 +441,7 @@ namespace CrusaderWars.client
             this.Controls.Add(this.attackerGroupBox);
             this.Controls.Add(this.mapPanel);
             this.Name = "DeploymentZoneToolForm";
-            this.Text = "Deployment Zone Editor";
+            this.Text = LocalizationService.GetString("DZ_FormTitle");
             this.attackerGroupBox.ResumeLayout(false);
             this.attackerGroupBox.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudAttackerHeight)).EndInit();

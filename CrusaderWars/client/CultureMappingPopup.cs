@@ -345,7 +345,7 @@ namespace CrusaderWars.client
             var choice = listBoxCultures.SelectedItem as CultureChoice;
             if (failure == null || choice == null)
             {
-                MessageBox.Show("Select a culture on the left and a replacement on the right first.", "Selection Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(LocalizationService.GetString("CM_SelectionRequired"), LocalizationService.GetString("CM_SelectionRequiredTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

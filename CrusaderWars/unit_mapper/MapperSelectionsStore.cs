@@ -50,7 +50,7 @@ namespace CrusaderWars.unit_mapper
                     {
                         if (_isRetryingLoad)
                         {
-                            MessageBox.Show("The default MapperSelections.xml file is also invalid. The application will now exit.",
+MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_DefaultMapperSelectionsInvalid"),
                                 "Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             Application.Exit();
                             return;

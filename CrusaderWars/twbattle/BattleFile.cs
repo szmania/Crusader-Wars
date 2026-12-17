@@ -302,7 +302,7 @@ namespace CrusaderWars
                 else // User clicked No
                 {
                     Program.Logger.Debug("User declined to change 'Armies Control' setting. Aborting battle generation.");
-                    MessageBox.Show("None of your armies are present in this battle! (If this error is unexpected, confirm your \"Armies Control\" selection in the mod settings)", "Crusader Conflicts: No Player Army",
+MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerArmy"), CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerArmyTitle"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                     throw new Exception("Battle aborted: Player declined to change 'Armies Control' setting.");
                 }

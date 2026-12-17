@@ -33,7 +33,7 @@ namespace CrusaderWars.mod_manager
                 {
                     if (_isRetryingSubmodsLoad)
                     {
-                        MessageBox.Show("The default ActiveSubmods.xml file is also invalid. The application will now exit.", "Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_DefaultActiveSubmodsInvalid"), CrusaderWars.client.LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                         Application.Exit();
                         return;
                     }
