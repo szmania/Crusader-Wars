@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Xml;
 using CrusaderWars.client;
@@ -44,7 +44,7 @@ namespace CrusaderWars.games
             if (string.IsNullOrEmpty(playthroughTag))
                 return "attila"; // Default
 
-// Fast-path for the known legacy tags (avoids a filesystem scan).
+            // Fast-path for the known legacy tags (avoids a filesystem scan).
             switch (playthroughTag)
             {
                 case "DefaultCK3":

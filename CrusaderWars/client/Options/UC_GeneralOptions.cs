@@ -45,7 +45,7 @@ namespace CrusaderWars.client
         public string GetShowPostBattleReport() => OptionSelection_ShowPostBattleReport.SelectedItem?.ToString() ?? "Enabled";
         [SupportedOSPlatform("windows")]
         public string GetSendAnonymousTelemetry() => OptionSelection_SendTelemetry.SelectedItem?.ToString() ?? "Enabled";
-public string GetHybridCulturePopup() => OptionSelection_HybridCulturePopup.SelectedItem?.ToString() ?? "Disabled";
+        public string GetHybridCulturePopup() => OptionSelection_HybridCulturePopup.SelectedItem?.ToString() ?? "Disabled";
 
         public string GetCoastalBattleFrequency() => OptionSelection_CoastalBattleFrequency.SelectedItem?.ToString() ?? "30";
 

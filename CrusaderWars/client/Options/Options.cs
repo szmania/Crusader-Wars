@@ -1,4 +1,4 @@
-﻿using CrusaderWars.client;
+using CrusaderWars.client;
 using CrusaderWars.client.Options;
 using CrusaderWars.client.WarningMessage;
 using System;
@@ -941,7 +941,7 @@ namespace CrusaderWars
                     ModOptions.optionsValuesCollection["OptInPreReleases"] = optInPreReleasesValue;
 
                     var HybridCulturePopup_Node = xmlDoc.SelectSingleNode("//Option [@name='HybridCulturePopup']");
-if (HybridCulturePopup_Node != null) HybridCulturePopup_Node.InnerText = General_Tab.GetHybridCulturePopup();
+                    if (HybridCulturePopup_Node != null) HybridCulturePopup_Node.InnerText = General_Tab.GetHybridCulturePopup();
 
                     var CoastalBattleFrequency_Node = xmlDoc.SelectSingleNode("//Option [@name='CoastalBattleFrequency']");
                     if (CoastalBattleFrequency_Node != null) CoastalBattleFrequency_Node.InnerText = General_Tab.GetCoastalBattleFrequency();
@@ -1102,7 +1102,7 @@ if (HybridCulturePopup_Node != null) HybridCulturePopup_Node.InnerText = General
          *##############################################
          */
 
-private void Rome2Btn_Click(object sender, EventArgs e)
+        private void Rome2Btn_Click(object sender, EventArgs e)
         {
             string game_node = "TotalWarRome2";
 
@@ -1172,7 +1172,7 @@ private void Rome2Btn_Click(object sender, EventArgs e)
             }
             else
             {
-Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__1_;
+                Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__1_;
             }
 
             //Rome2
@@ -1411,7 +1411,7 @@ Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__
                 if (ck3_node.Attributes?["path"] == null)
                 {
                     Program.Logger.Debug("'path' attribute not found for CrusaderKings. Creating.");
-((XmlElement)ck3_node).SetAttribute("path", "");
+                    ((XmlElement)ck3_node).SetAttribute("path", "");
                     fileModified = true;
                 }
 
@@ -1440,7 +1440,7 @@ Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__
 
                 // 4. Load values into application settings
                 Properties.Settings.Default.VAR_attila_path = attila_node.Attributes?["path"]?.Value ?? string.Empty;
-Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?? string.Empty;
+                Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?? string.Empty;
                 Properties.Settings.Default.VAR_rome2_path = rome2_node.Attributes?["path"]?.Value ?? string.Empty;
                 Properties.Settings.Default.Save();
                 Program.Logger.Debug("Game paths loaded successfully.");
@@ -1597,7 +1597,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
         }
 
-/// <summary>
+        /// <summary>
         /// Forces a full repaint of both mod grids when the user switches tabs. Without
         /// this, fragments of the previously shown page (including its mod images) can
         /// remain visible on the newly selected page — a classic stale-paint artifact of
@@ -1831,7 +1831,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 xmlDoc.Load(file);
                 _unitMappersXmlChanged = false;
 
-// Build the dynamic tab list from mapper folders: CK3/DefaultCK3 first,
+                // Build the dynamic tab list from mapper folders: CK3/DefaultCK3 first,
                 // then playthroughs chronologically by StartYear, then Custom last.
                 // Falls back to the hardcoded legacy tabs when no mapper data is complete.
                 BuildPlaythroughTabs(xmlDoc);
@@ -1895,7 +1895,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
                 "RealmsInExile" => Btn_LOTRTab,
                 "AGOT" => Btn_AGOTTab,
                 "BookmarksPlus" => Btn_BookmarksPlusTab,
-"Custom" => Btn_CustomTab,
+                "Custom" => Btn_CustomTab,
                 _ => null,
             };
         }
@@ -2134,7 +2134,7 @@ Properties.Settings.Default.VAR_ck3_path = ck3_node.Attributes?["path"]?.Value ?
             // Enforce a single enabled playthrough at the write layer: keep only the
             // intended tab (the one whose toggle triggered this write, or the first
             // enabled in playset order as a fallback) and force the rest off.
-// Iterate the dynamically generated tabs (CK3 first, chronological, Custom last).
+            // Iterate the dynamically generated tabs (CK3 first, chronological, Custom last).
             // Each tab's playthrough tag is the UnitMappers.xml node name.
             UC_UnitMapper? intended = preferredActive;
             if (intended != null && !intended.GetState()) intended = null; // user toggled it off

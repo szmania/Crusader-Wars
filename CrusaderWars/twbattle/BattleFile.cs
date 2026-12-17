@@ -575,62 +575,22 @@ namespace CrusaderWars
             CloseBattle();
         }
 
-private static void DetermineBattleType()
+        private static void DetermineBattleType()
         {
             string battleType = "land_normal";
 
-            // Check for coastal battle with percentage frequency
+            // Coastal and river crossing battle types are decided solely by the percentage
+            // rolls in TerrainGenerator.CheckForSpecialCrossingBattle (which sets isCoastal /
+            // isRiver). No second roll here: rolling again would double-gate the battle type.
             if (TerrainGenerator.isCoastal)
             {
-                var coastalMap = UnitMappers_BETA.GetCoastalMap(BattleResult.ProvinceName ?? "");
-                if (coastalMap != null && !string.IsNullOrEmpty(coastalMap.BattleType))
-                {
-                    // Check coastal battle frequency percentage
-                    int coastalFrequency = 30; // default
-                    if (int.TryParse(ModOptions.optionsValuesCollection.TryGetValue("CoastalBattleFrequency", out string? coastalFreq) ? coastalFreq : "30", out int parsedCoastal))
-                    {
-                        coastalFrequency = parsedCoastal;
-                    }
-                    
-                    Random random = new Random();
-                    int roll = random.Next(100);
-                    if (roll < coastalFrequency)
-                    {
-                        battleType = coastalMap.BattleType;
-                        Program.Logger.Debug($"Coastal battle detected. Roll {roll} < {coastalFrequency}%. Setting battle type to '{battleType}' from mapper.");
-                    }
-                    else
-                    {
-                        Program.Logger.Debug($"Coastal battle detected but roll {roll} >= {coastalFrequency}%. Using normal land battle.");
-                    }
-                }
+                battleType = "coastal_battle";
+                Program.Logger.Debug($"Coastal battle detected. Setting battle type to '{battleType}'.");
             }
-
-            // Check for river crossing battle with percentage frequency
-            if (TerrainGenerator.isRiver)
+            else if (TerrainGenerator.isRiver)
             {
-                var landBridge = UnitMappers_BETA.GetLandBridgeMap(BattleResult.ProvinceID!);
-                if (landBridge != null && landBridge.CK3Type != "strait")
-                {
-                    // Check river crossing battle frequency percentage
-                    int riverFrequency = 75; // default
-                    if (int.TryParse(ModOptions.optionsValuesCollection.TryGetValue("RiverCrossingBattleFrequency", out string? riverFreq) ? riverFreq : "75", out int parsedRiver))
-                    {
-                        riverFrequency = parsedRiver;
-                    }
-
-                    Random random = new Random();
-                    int roll = random.Next(100);
-                    if (roll < riverFrequency)
-                    {
-                        battleType = "river_crossing_battle";
-                        Program.Logger.Debug($"River crossing battle detected. Roll {roll} < {riverFrequency}%. Setting battle type to '{battleType}'.");
-                    }
-                    else
-                    {
-                        Program.Logger.Debug($"River crossing battle detected but roll {roll} >= {riverFrequency}%. Using normal land battle.");
-                    }
-                }
+                battleType = "river_crossing_battle";
+                Program.Logger.Debug($"River crossing battle detected. Setting battle type to '{battleType}'.");
             }
 
             if (twbattle.BattleState.IsSiegeBattle)

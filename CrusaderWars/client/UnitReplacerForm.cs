@@ -1183,7 +1183,7 @@ namespace CrusaderWars.client
                             if (!node.Text.EndsWith(BuggyMarker, StringComparison.Ordinal)) node.Text += BuggyMarker;
                             node.ForeColor = Color.Red;
                         }
-                        }
+                    }
                     if (node.Nodes != null && node.Nodes.Count > 0)
                     {
                         TraverseNodes(node.Nodes);

@@ -79,8 +79,8 @@ namespace CrusaderWars.data.attila_settings
                 using (FileStream attila_settings_file = File.Open(preferences_file_path, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite))
                 using (StreamReader reader = new StreamReader(attila_settings_file))
                 {
-string line;
-while ((line = reader.ReadLine()!) != null)
+                    string line;
+                    while ((line = reader.ReadLine()!) != null)
                     {
                         if (line.Contains("gfx_unit_size"))
                         {
@@ -109,8 +109,8 @@ while ((line = reader.ReadLine()!) != null)
             using (FileStream attila_settings_file = File.Open(preferences_file_path, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite))
             using (StreamReader reader = new StreamReader(attila_settings_file))
             {
-string line;
-while ((line = reader.ReadLine()!) != null)
+                string line;
+                while ((line = reader.ReadLine()!) != null)
                 {
                     if (line.Contains("gfx_unit_size"))
                     {

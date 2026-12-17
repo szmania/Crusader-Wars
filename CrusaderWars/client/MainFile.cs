@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -264,7 +264,7 @@ namespace CrusaderWars
             string attilaExecutable = Path.GetFileName(Properties.Settings.Default.VAR_attila_path).ToLower();
 
             // Strict matching to make sure the executable is given.
-string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_path).ToLower();
+            string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_path).ToLower();
 
             bool ck3Valid = ck3Executable == "ck3" || ck3Executable == "ck3.exe";
             bool attilaValid = attilaExecutable == "attila" || attilaExecutable == "attila.exe";
@@ -944,13 +944,13 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             {
                 Program.Logger.Debug($"Error accessing last_um_version.txt: {ex.Message}. Cannot check for unit mapper updates.");
                 MessageBox.Show($"Error accessing unit mapper version file. Please ensure the application has write permissions to the settings folder.\n\nError: {ex.Message}", "File Access Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return;
+                return;
             }
             catch (Exception ex)
             {
                 Program.Logger.Debug($"An unexpected error occurred while checking for unit mapper updates: {ex.Message}");
                 MessageBox.Show($"An unexpected error occurred while checking for unit mapper updates: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return;
+                return;
             }
 
             if (_updater.IsNewerVersion(lastKnownVersion, _umVersion ?? "0.0.0"))
@@ -1004,7 +1004,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                     allErrors.AddRange(ValidateUnitMapper(playthroughFolderPath));
 
                     // 2. Mod Validation
-var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(activePlaythroughTag, _gameType);
+                    var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(activePlaythroughTag, _gameType);
                     var modsToVerify = modsCollection.requiredMods.Select(m => (m.FileName, m.Sha256, m.ScreenName, m.Url)).ToList();
 
                     // Create and show a simple status form for mod verification
@@ -1299,7 +1299,7 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
                     // Format name and update label
                     if (activePlaythroughTag == "Custom")
                     {
-userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
+                        userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                     }
                     else
                     {
@@ -1415,7 +1415,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 }
 
                 playthroughPanel.Size = new Size(280, lastBottom + 10);
-                }
+            }
         }
 
         private Version ParseVersionString(string? versionString, string versionType) // Made versionString nullable
@@ -2107,30 +2107,30 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                     bool loadOrderCorrect = true;
                                     string expectedOrderMessage = "";
 
-                                     if (activePlaythrough == "AGOT")
-                                     {
-                                         int agotPatchIndex = enabledModsList.FindLastIndex(m =>
-                                             m.Equals(agotPatchLocal, StringComparison.OrdinalIgnoreCase) ||
-                                             m.Equals(agotPatchSteam, StringComparison.OrdinalIgnoreCase));
-                                         if (mainModIndex == -1 || agotPatchIndex != enabledModsList.Count - 1 ||
-                                             mainModIndex > agotPatchIndex)
-                                         {
-                                             loadOrderCorrect = false;
-                                             expectedOrderMessage =
-                                                 "For the AGOT playthrough, it is recommended to have the 'Crusader Conflicts' mod loaded before the 'AGOT Compatibility Patch', and the patch should be last in your playset.";
-                                         }
-                                     }
-                                     else if (activePlaythrough == "RealmsInExile")
-                                     {
-                                         int lotrPatchIndex = enabledModsList.FindLastIndex(m =>
-                                             m.Equals(lotrPatchLocal, StringComparison.OrdinalIgnoreCase) ||
-                                             m.Equals(lotrPatchSteam, StringComparison.OrdinalIgnoreCase));
-                                         if (mainModIndex == -1 || lotrPatchIndex != enabledModsList.Count - 1 ||
-                                             mainModIndex > lotrPatchIndex)
-                                         {
-                                             loadOrderCorrect = false;
-                                             expectedOrderMessage =
-                                                 "For the Realms in Exile (LOTR) playthrough, it is recommended to have the 'Crusader Conflicts' mod loaded before the 'Realms in Exile Compatibility Patch', and the patch should be last in your playset.";
+                                    if (activePlaythrough == "AGOT")
+                                    {
+                                        int agotPatchIndex = enabledModsList.FindLastIndex(m =>
+                                            m.Equals(agotPatchLocal, StringComparison.OrdinalIgnoreCase) ||
+                                            m.Equals(agotPatchSteam, StringComparison.OrdinalIgnoreCase));
+                                        if (mainModIndex == -1 || agotPatchIndex != enabledModsList.Count - 1 ||
+                                            mainModIndex > agotPatchIndex)
+                                        {
+                                            loadOrderCorrect = false;
+                                            expectedOrderMessage =
+                                                "For the AGOT playthrough, it is recommended to have the 'Crusader Conflicts' mod loaded before the 'AGOT Compatibility Patch', and the patch should be last in your playset.";
+                                        }
+                                    }
+                                    else if (activePlaythrough == "RealmsInExile")
+                                    {
+                                        int lotrPatchIndex = enabledModsList.FindLastIndex(m =>
+                                            m.Equals(lotrPatchLocal, StringComparison.OrdinalIgnoreCase) ||
+                                            m.Equals(lotrPatchSteam, StringComparison.OrdinalIgnoreCase));
+                                        if (mainModIndex == -1 || lotrPatchIndex != enabledModsList.Count - 1 ||
+                                            mainModIndex > lotrPatchIndex)
+                                        {
+                                            loadOrderCorrect = false;
+                                            expectedOrderMessage =
+                                                "For the Realms in Exile (LOTR) playthrough, it is recommended to have the 'Crusader Conflicts' mod loaded before the 'Realms in Exile Compatibility Patch', and the patch should be last in your playset.";
                                         }
                                     }
                                     else if (activePlaythrough == "TheFallenEagle")
@@ -2148,14 +2148,14 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                         }
                                     }
                                     else // Default case
-                                     {
-                                         if (mainModIndex != enabledModsList.Count - 1)
-                                         {
-                                             loadOrderCorrect = false;
-                                             expectedOrderMessage =
-                                                 "For maximum compatibility, it is recommended to place the 'Crusader Conflicts' mod at the very end of your playset's load order.";
-                                         }
-                                     }
+                                    {
+                                        if (mainModIndex != enabledModsList.Count - 1)
+                                        {
+                                            loadOrderCorrect = false;
+                                            expectedOrderMessage =
+                                                "For maximum compatibility, it is recommended to place the 'Crusader Conflicts' mod at the very end of your playset's load order.";
+                                        }
+                                    }
 
                                     if (!loadOrderCorrect)
                                     {
@@ -3239,33 +3239,33 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 }
             }
 
-    public static void StartTotalWarProcess(string gameType)
-        {
-            string gameDisplayName = gameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila";
-            Program.Logger.Debug($"Starting {gameDisplayName} process...");
-            string shortcutPath;
-            bool isLinux = new client.LinuxSetup.Services.LinuxEnvironmentDetector().IsRunningOnLinux();
+            public static void StartTotalWarProcess(string gameType)
+            {
+                string gameDisplayName = gameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila";
+                Program.Logger.Debug($"Starting {gameDisplayName} process...");
+                string shortcutPath;
+                bool isLinux = new client.LinuxSetup.Services.LinuxEnvironmentDetector().IsRunningOnLinux();
 
-            if (isLinux)
-            {
-                shortcutPath = gameType == "rome_2" ? @".\data\attila\Rome2 CC.lnk" : @".\data\attila\Attila CC.lnk";
-                Program.Logger.Debug($"Using Linux shortcut path: {shortcutPath}");
-            }
-            else
-            {
-                // Determine shortcut name based on game type
-                string shortcutName = gameType switch
+                if (isLinux)
                 {
-                    "attila" => "CC Attila.lnk",
-                    "rome_2" => "CC Rome2.lnk",
-                    _ => "CC.lnk"
-                };
-                shortcutPath = @".\" + shortcutName;
-                Program.Logger.Debug($"Using Windows shortcut path: {shortcutPath}");
-                // Ensure the shortcut exists before we try to launch it: it may not have
-                // been created at startup if the game path was configured afterwards.
-                CreateGameShortcut(gameType);
-            }
+                    shortcutPath = gameType == "rome_2" ? @".\data\attila\Rome2 CC.lnk" : @".\data\attila\Attila CC.lnk";
+                    Program.Logger.Debug($"Using Linux shortcut path: {shortcutPath}");
+                }
+                else
+                {
+                    // Determine shortcut name based on game type
+                    string shortcutName = gameType switch
+                    {
+                        "attila" => "CC Attila.lnk",
+                        "rome_2" => "CC Rome2.lnk",
+                        _ => "CC.lnk"
+                    };
+                    shortcutPath = @".\" + shortcutName;
+                    Program.Logger.Debug($"Using Windows shortcut path: {shortcutPath}");
+                    // Ensure the shortcut exists before we try to launch it: it may not have
+                    // been created at startup if the game path was configured afterwards.
+                    CreateGameShortcut(gameType);
+                }
 
                 // Prefer the .lnk shortcut; fall back to the .bat launcher written by
                 // CreateBatchFallback when WSH could not create the .lnk.
@@ -3299,7 +3299,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 Process.Start(new ProcessStartInfo(launchPath) { UseShellExecute = true });
             }
 
-        public async static Task CloseTotalWarProcess()
+            public async static Task CloseTotalWarProcess()
             {
                 // Kill whichever Total War game the current battle resolved to (Attila or Rome 2).
                 string processName = unit_mapper.UnitMappers_BETA.ResolvedBattleGameType == "rome_2" ? "Rome2" : "Attila";

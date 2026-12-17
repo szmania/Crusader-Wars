@@ -450,8 +450,8 @@ namespace CrusaderWars.client
                 Faction = faction;
             }
 
-            public override string ToString() => string.IsNullOrEmpty(Faction) 
-                ? $"    {CultureName}" 
+            public override string ToString() => string.IsNullOrEmpty(Faction)
+                ? $"    {CultureName}"
                 : $"    {CultureName} -> {Faction}";
         }
     }

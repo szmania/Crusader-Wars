@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
@@ -175,7 +175,7 @@ namespace CrusaderWars.unit_mapper
         public static string? ActivePlaythroughTag { get; private set; }
         public const string NOT_FOUND_KEY = "not_found";
         private static readonly Random _random = new Random();
-private static Dictionary<string, (string X, string Y, List<string>? orientations)> _provinceMapCache = new Dictionary<string, (string X, string Y, List<string>? orientations)>();
+        private static Dictionary<string, (string X, string Y, List<string>? orientations)> _provinceMapCache = new Dictionary<string, (string X, string Y, List<string>? orientations)>();
         private static Dictionary<string, string> _playthroughScreenNames = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         private static Dictionary<string, string> _playthroughScreenNamesShort = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
@@ -620,7 +620,7 @@ private static Dictionary<string, (string X, string Y, List<string>? orientation
                 }
             }
 
-return byTag.Values.ToList();
+            return byTag.Values.ToList();
         }
 
         /// <summary>
