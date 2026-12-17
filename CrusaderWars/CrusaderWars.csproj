@@ -217,6 +217,12 @@
     <None Remove="Resources\steam_btn_neutral_hover.png" />
     <None Remove="Resources\steam_btn_neutral_click.png" />
     <None Remove="Resources\steam_btn_neutral.png" />
+    <None Remove="Resources\options_btn_new_no_text.png" />
+    <None Remove="Resources\options_btn_new_hover_no_text.png" />
+    <None Remove="Resources\options_btn_new_click_no_text.png" />
+    <None Remove="Resources\steam_btn_new_no_text.png" />
+    <None Remove="Resources\steam_btn_new_hover_no_text.png" />
+    <None Remove="Resources\steam_btn_new_hover1_no_text.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -331,6 +337,7 @@
 
   <ItemGroup>
     <Content Include="logo.ico" />
+    <Content Include="Resources\steam_btn_new_no_text.png" />
   </ItemGroup>
 
   <ItemGroup>

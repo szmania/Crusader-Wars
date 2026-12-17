@@ -3713,7 +3713,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         private void SettingsBtn_Click(object sender, EventArgs e)
         {
             Program.Logger.Debug("Settings button clicked.");
-            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_neutral_click;
+            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_no_text_click;
             PlaySound(@".\data\sounds\metal-dagger-hit-185444.wav");
 
             // Capture state before settings change
@@ -3811,7 +3811,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         private void WebsiteBTN_Click(object sender, EventArgs e)
         {
             Program.Logger.Debug("Website button clicked.");
-            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_neutral_click;
+            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_no_text_click;
             PlaySound(@"..\data\sounds\metal-dagger-hit-185444.wav");
             Process.Start(new ProcessStartInfo("https://crusader-conflicts.vercel.app/") { UseShellExecute = true });
 
@@ -3820,7 +3820,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
         private void SteamBTN_Click(object sender, EventArgs e)
         {
             Program.Logger.Debug("Steam button clicked.");
-            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_neutral_click;
+            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_no_text_click;
             PlaySound(@".\data\sounds\metal-dagger-hit-185444.wav");
             Process.Start(new ProcessStartInfo("https://steamcommunity.com/sharedfiles/filedetails/?id=3612451961") { UseShellExecute = true });
         }
@@ -3845,47 +3845,47 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
 
         private void SettingsBtn_MouseHover(object sender, EventArgs e)
         {
-            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_neutral_hover;
+            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_no_text_hover;
         }
 
         private void SettingsBtn_MouseLeave(object sender, EventArgs e)
         {
-            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_neutral;
+            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_no_text;
         }
 
         private void SettingsBtn_MouseEnter(object sender, EventArgs e)
         {
-            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_neutral_hover;
+            SettingsBtn.BackgroundImage = Properties.Resources.options_btn_no_text_hover;
         }
 
         private void WebsiteBTN_MouseEnter(object sender, EventArgs e)
         {
-            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_neutral_hover1;
+            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_no_text_hover1;
         }
 
         private void WebsiteBTN_MouseHover(object sender, EventArgs e)
         {
-            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_neutral_hover1;
+            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_no_text_hover1;
         }
 
         private void WebsiteBTN_MouseLeave(object sender, EventArgs e)
         {
-            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_neutral;
+            WebsiteBTN.BackgroundImage = Properties.Resources.website_btn_no_text;
         }
 
         private void SteamBTN_MouseEnter(object sender, EventArgs e)
         {
-            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_neutral_hover1;
+            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_no_text_hover1;
         }
 
         private void SteamBTN_MouseHover(object sender, EventArgs e)
         {
-            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_neutral_hover1;
+            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_no_text_hover1;
         }
 
         private void SteamBTN_MouseLeave(object sender, EventArgs e)
         {
-            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_neutral;
+            SteamBTN.BackgroundImage = Properties.Resources.steam_btn_no_text;
         }
 
         private async void labelVersion_Click(object sender, EventArgs e)
