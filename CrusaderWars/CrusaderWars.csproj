@@ -212,6 +212,11 @@
     </None>
     <None Remove="unit_mapper\schemas\**" />
     <None Remove="obj\**" />
+    <None Remove="Resources\options_btn_new_screenshot.png" />
+    <None Remove="Resources\steam_btn_neutral_hover1.png" />
+    <None Remove="Resources\steam_btn_neutral_hover.png" />
+    <None Remove="Resources\steam_btn_neutral_click.png" />
+    <None Remove="Resources\steam_btn_neutral.png" />
   </ItemGroup>
 
   <ItemGroup>
