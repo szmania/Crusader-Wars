@@ -119,3 +119,4 @@
 	cc_op_ambush_player_desc: "Chance that your army ambushes the AI when your ambush stance is enabled in the army window. The ambusher gains a combat advantage.\n\n#high Default value is 5% #!\n#i Set to 0% to never ambush#!"
 	cc_op_ambush_ai_head: "AI Ambush Chance"
 	cc_op_ambush_ai_desc: "Chance that the AI ambushes your army. Automatically increases to 15% when the AI army is smaller than yours.\n\n#high Default value is 5% #!\n#i Set to 0% to never be ambushed#!"
+cc_ambush_stance_active_tooltip: "Ambush Stance is active. Your army has an increased chance to ambush the enemy."

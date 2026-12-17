@@ -2477,6 +2477,14 @@ window = {
 
 		############################################################
 		############################################################
+button = { name = cc_ambush_icon
+  visible = "[GetVariableSystem.Exists('cc_ambush_stance')]"
+  tooltip = "cc_ambush_stance_active_tooltip"
+  parentanchor = center
+  position = { 10 20 }
+  texture = "gfx/interface/icons/icon_commander_advantage.dds"
+  size = { 32 32 }
+}
 		###   END ALL CRUSADER CONFLICTS EDITS TO window_combat.gui   ###
 		############################################################
 		############################################################		
