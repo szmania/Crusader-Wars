@@ -1,4 +1,6 @@
-﻿namespace CrusaderWars
+using CrusaderWars.client;
+
+namespace CrusaderWars
 {
     partial class LoadingScreen
     {
@@ -58,7 +60,7 @@
             this.Label_Message.Name = "Label_Message";
             this.Label_Message.Size = new System.Drawing.Size(491, 42);
             this.Label_Message.TabIndex = 0;
-            this.Label_Message.Text = "Getting Data from CK3 Save File...";
+            this.Label_Message.Text = LocalizationService.GetString("LS_GettingData");
             this.Label_Message.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // GIF
@@ -182,7 +184,7 @@
             this.Name = "LoadingScreen";
             this.ShowIcon = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Crusader Conflicts";
+            this.Text = LocalizationService.GetString("AppTitle");
             this.TopMost = true;
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
             this.Shown += new System.EventHandler(this.LoadingScreen_Shown);

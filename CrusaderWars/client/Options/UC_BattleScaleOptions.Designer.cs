@@ -77,8 +77,7 @@
             this.OptionSelection_BattleSizeScale.Name = "OptionSelection_BattleSizeScale";
             this.OptionSelection_BattleSizeScale.Size = new System.Drawing.Size(185, 26);
             this.OptionSelection_BattleSizeScale.TabIndex = 5;
-            this.toolTip1.SetToolTip(this.OptionSelection_BattleSizeScale, "Scales the Attila battles to lower numbers to improve performance.\r\nThe battle re" +
-        "sults from Attila will be scaled 100% to CK3.");
+            this.toolTip1.SetToolTip(this.OptionSelection_BattleSizeScale, LocalizationService.GetString("TooltipBattleSizeScale"));
             // 
             // label4
             // 
@@ -90,7 +89,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(215, 19);
             this.label4.TabIndex = 2;
-            this.label4.Text = "Overhaul battle size scale:";
+            this.label4.Text = LocalizationService.GetString("LabelBattleSizeScale");
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // OptionSelection_AutoScale
@@ -107,9 +106,7 @@
             this.OptionSelection_AutoScale.Name = "OptionSelection_AutoScale";
             this.OptionSelection_AutoScale.Size = new System.Drawing.Size(185, 26);
             this.OptionSelection_AutoScale.TabIndex = 8;
-            this.toolTip1.SetToolTip(this.OptionSelection_AutoScale, "Enabled: CC will auto size the maximum number of soldiers an Attila can have acco" +
-        "rding to huge scale battles. (Recommended)\r\nDisabled: Units maximum size will al" +
-        "ways be from user set options.");
+            this.toolTip1.SetToolTip(this.OptionSelection_AutoScale, LocalizationService.GetString("TooltipAutoScaleUnitsMax"));
             // 
             // label2
             // 
@@ -121,7 +118,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(175, 19);
             this.label2.TabIndex = 4;
-            this.label2.Text = "Auto Scale Units Max:";
+            this.label2.Text = LocalizationService.GetString("LabelAutoScaleUnitsMax");
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // toolTip1

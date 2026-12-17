@@ -21,6 +21,7 @@
   <ItemGroup>
     <Compile Remove="tests\**" />
     <Compile Remove="unit_mapper\schemas\**" />
+    <Compile Remove="obj\**" />
   </ItemGroup>
 
     <ItemGroup>
@@ -201,6 +202,7 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <EmbeddedResource Remove="unit_mapper\schemas\**" />
+    <EmbeddedResource Remove="obj\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -209,6 +211,18 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <None Remove="unit_mapper\schemas\**" />
+    <None Remove="obj\**" />
+    <None Remove="Resources\options_btn_new_screenshot.png" />
+    <None Remove="Resources\steam_btn_neutral_hover1.png" />
+    <None Remove="Resources\steam_btn_neutral_hover.png" />
+    <None Remove="Resources\steam_btn_neutral_click.png" />
+    <None Remove="Resources\steam_btn_neutral.png" />
+    <None Remove="Resources\options_btn_new_no_text.png" />
+    <None Remove="Resources\options_btn_new_hover_no_text.png" />
+    <None Remove="Resources\options_btn_new_click_no_text.png" />
+    <None Remove="Resources\steam_btn_new_no_text.png" />
+    <None Remove="Resources\steam_btn_hover_no_text_no_text.png" />
+    <None Remove="Resources\steam_btn_hover1_no_text_no_text.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -250,26 +264,26 @@
     <None Include="Resources\toggle_no.png" />
     <None Include="Resources\default.png" />
     <None Include="Resources\warfare_loadingscreen_smallerlogo.png" />
-    <None Include="Resources\website_btn_new_hover1.png" />
-    <None Include="Resources\steam_btn_new_hover1.png" />
-    <None Include="Resources\website_btn_new_hover.png" />
-    <None Include="Resources\website_btn_new_click.png" />
-    <None Include="Resources\steam_btn_new_hover.png" />
-    <None Include="Resources\steam_btn_new_click.png" />
+    <None Include="Resources\website_btn_hover1_no_text.png" />
+    <None Include="Resources\steam_btn_hover1_no_text.png" />
+    <None Include="Resources\website_btn_hover_no_text.png" />
+    <None Include="Resources\website_btn_click_no_text.png" />
+    <None Include="Resources\steam_btn_hover_no_text.png" />
+    <None Include="Resources\steam_btn_click_no_text.png" />
     <None Include="Resources\modcon_loadingscreen2.png" />
     <None Include="Resources\warfare_loadingscreen.png" />
-    <None Include="Resources\options_btn_new_click.png" />
-    <None Include="Resources\options_btn_new_hover.png" />
+    <None Include="Resources\options_btn_click_no_text.png" />
+    <None Include="Resources\options_btn_hover_no_text.png" />
     <None Include="Resources\start_new_click.png" />
     <None Include="Resources\start_new_disabled.png" />
     <None Include="Resources\start_new_hover.png" />
     <None Include="Resources\patreon_btn_clickpng.png" />
     <None Include="Resources\patreon_btn_hover.png" />
     <None Include="Resources\main_beta1.png" />
-    <None Include="Resources\steam_btn_new.png" />
-    <None Include="Resources\website_btn_new.png" />
+    <None Include="Resources\steam_btn_no_text.png" />
+    <None Include="Resources\website_btn_no_text.png" />
     <None Include="Resources\patreon_btn_new.png" />
-    <None Include="Resources\options_btn_new.png" />
+    <None Include="Resources\options_btn_no_text.png" />
     <None Include="Resources\start_new.png" />
     <None Include="Resources\patreon1.png" />
     <None Include="Resources\patreon.png" />
@@ -323,6 +337,7 @@
 
   <ItemGroup>
     <Content Include="logo.ico" />
+    <Content Include="Resources\steam_btn_new_no_text.png" />
   </ItemGroup>
 
   <ItemGroup>

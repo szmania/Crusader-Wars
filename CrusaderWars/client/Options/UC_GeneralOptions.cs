@@ -12,11 +12,12 @@ using System.Runtime.Versioning;
 namespace CrusaderWars.client
 {
     [SupportedOSPlatform("windows")]
-    public partial class UC_GeneralOptions : UserControl
+    public partial class UC_GeneralOptions : UserControl, ILocalizableForm
     {
         public UC_GeneralOptions()
         {
             InitializeComponent();
+
         }
 
         // Methods to get values from controls
@@ -50,33 +51,53 @@ namespace CrusaderWars.client
         [SupportedOSPlatform("windows")]
         public string GetOptInPreReleases() => OptionSelection_OptInPreReleases.SelectedItem?.ToString() ?? "Enabled";
 
-        // Methods to set values of controls
-        [SupportedOSPlatform("windows")]
-        public void SetCloseCK3(string value) { OptionSelection_CloseCK3.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetCloseAttila(string value) { OptionSelection_CloseAttila.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetCloseTotalWarGame(string value) { SetCloseAttila(value); }
-        [SupportedOSPlatform("windows")]
-        public void SetFullArmies(string value) { OptionSelection_FullArmies.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetTimeLimit(string value) { OptionSelection_TimeLimit.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetBattleMapsSize(string value) { OptionSelection_BattleMapsSize.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetDefensiveDeployables(string value) { OptionSelection_DefensiveDeployables.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetUnitCards(string value) { OptionSelection_UnitCards.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetSeparateArmies(string value) { OptionSelection_SeparateArmies.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetSiegeEnginesInFieldBattles(string value) { OptionSelection_SiegeEngines.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetShowPostBattleReport(string value) { OptionSelection_ShowPostBattleReport.SelectedItem = value; }
-        [SupportedOSPlatform("windows")]
-        public void SetSendAnonymousTelemetry(string value) { OptionSelection_SendTelemetry.SelectedItem = value; if (OptionSelection_SendTelemetry.SelectedItem == null) OptionSelection_SendTelemetry.SelectedIndex = 0; }
+        // Re-applies localized labels and tooltips after a language switch (ILocalizableForm).
+        // Only the text is refreshed — the selected values and their order are untouched.
+        public void ApplyLocalization()
+        {
+            label_CloseCK3.Text = LocalizationService.GetString("LabelCloseCK3");
+            label1.Text = LocalizationService.GetString("LabelDynamicUnitCardsNames");
+            label6.Text = LocalizationService.GetString("LabelBattlesTimeLimit");
+            label5.Text = LocalizationService.GetString("LabelUseStartingArmies");
+            label4.Text = LocalizationService.GetString("LabelCloseTotalWarGame");
+            label7.Text = LocalizationService.GetString("LabelBattleMapsSize");
+            label8.Text = LocalizationService.GetString("LabelDefensiveDeployables");
+            label2.Text = LocalizationService.GetString("LabelArmiesControl");
+            label_SiegeEngines.Text = LocalizationService.GetString("LabelSiegeEnginesInFieldBattles");
+            label_ShowPostBattleReport.Text = LocalizationService.GetString("LabelShowPostBattleReport");
+            label_SendTelemetry.Text = LocalizationService.GetString("LabelSendAnonymousTelemetry");
+            label_OptInPreReleases.Text = LocalizationService.GetString("LabelOptInPreReleases");
+            label_HybridCulturePopup.Text = LocalizationService.GetString("LabelHybridCulturePopup");
 
-        [SupportedOSPlatform("windows")]
+            General_ToopTip.SetToolTip(OptionSelection_CloseCK3, LocalizationService.GetString("TooltipCloseCK3"));
+            General_ToopTip.SetToolTip(OptionSelection_CloseAttila, LocalizationService.GetString("TooltipCloseTotalWarGame"));
+            General_ToopTip.SetToolTip(OptionSelection_FullArmies, LocalizationService.GetString("TooltipFullArmies"));
+            General_ToopTip.SetToolTip(OptionSelection_TimeLimit, LocalizationService.GetString("TooltipBattlesTimeLimit"));
+            General_ToopTip.SetToolTip(OptionSelection_BattleMapsSize, LocalizationService.GetString("TooltipBattleMapsSize"));
+            General_ToopTip.SetToolTip(OptionSelection_DefensiveDeployables, LocalizationService.GetString("TooltipDefensiveDeployables"));
+            General_ToopTip.SetToolTip(OptionSelection_UnitCards, LocalizationService.GetString("TooltipDynamicUnitCardsNames"));
+            General_ToopTip.SetToolTip(OptionSelection_SeparateArmies, LocalizationService.GetString("TooltipArmiesControl"));
+            General_ToopTip.SetToolTip(OptionSelection_SiegeEngines, LocalizationService.GetString("TooltipSiegeEnginesInFieldBattles"));
+            General_ToopTip.SetToolTip(OptionSelection_ShowPostBattleReport, LocalizationService.GetString("TooltipShowPostBattleReport"));
+            General_ToopTip.SetToolTip(OptionSelection_SendTelemetry, LocalizationService.GetString("TooltipSendAnonymousTelemetry"));
+            General_ToopTip.SetToolTip(OptionSelection_OptInPreReleases, LocalizationService.GetString("TooltipOptInPreReleases"));
+            General_ToopTip.SetToolTip(OptionSelection_HybridCulturePopup, LocalizationService.GetString("TooltipHybridCulturePopup"));
+        }
+
+        // Methods to set values of controls
+        public void SetCloseCK3(string value) { OptionSelection_CloseCK3.SelectedItem = value; }
+        public void SetCloseAttila(string value) { OptionSelection_CloseAttila.SelectedItem = value; }
+        // "Close Total War game after battle" shares the same dropdown as the legacy CloseAttila option.
+        public void SetCloseTotalWarGame(string value) { SetCloseAttila(value); }
+        public void SetFullArmies(string value) { OptionSelection_FullArmies.SelectedItem = value; }
+        public void SetTimeLimit(string value) { OptionSelection_TimeLimit.SelectedItem = value; }
+        public void SetBattleMapsSize(string value) { OptionSelection_BattleMapsSize.SelectedItem = value; }
+        public void SetDefensiveDeployables(string value) { OptionSelection_DefensiveDeployables.SelectedItem = value; }
+        public void SetUnitCards(string value) { OptionSelection_UnitCards.SelectedItem = value; }
+        public void SetSeparateArmies(string value) { OptionSelection_SeparateArmies.SelectedItem = value; }
+        public void SetSiegeEnginesInFieldBattles(string value) { OptionSelection_SiegeEngines.SelectedItem = value; }
+        public void SetShowPostBattleReport(string value) { OptionSelection_ShowPostBattleReport.SelectedItem = value; }
+        public void SetSendAnonymousTelemetry(string value) { OptionSelection_SendTelemetry.SelectedItem = value; if (OptionSelection_SendTelemetry.SelectedItem == null) OptionSelection_SendTelemetry.SelectedIndex = 0; }
         public void SetOptInPreReleases(string value) { OptionSelection_OptInPreReleases.SelectedItem = value; if (OptionSelection_OptInPreReleases.SelectedItem == null) OptionSelection_OptInPreReleases.SelectedIndex = 0; }
         public void SetHybridCulturePopup(string value) { OptionSelection_HybridCulturePopup.SelectedItem = value; if (OptionSelection_HybridCulturePopup.SelectedItem == null) OptionSelection_HybridCulturePopup.SelectedIndex = 0; }
     }

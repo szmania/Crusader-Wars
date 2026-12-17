@@ -108,7 +108,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(262, 38);
             this.label4.TabIndex = 11;
-            this.label4.Text = "cavalry";
+            this.label4.Text = LocalizationService.GetString("UnitTypeCavalry");
             this.label4.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label3
@@ -123,7 +123,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(261, 38);
             this.label3.TabIndex = 10;
-            this.label3.Text = "infantry";
+            this.label3.Text = LocalizationService.GetString("UnitTypeInfantry");
             this.label3.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label2
@@ -138,7 +138,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(262, 38);
             this.label2.TabIndex = 9;
-            this.label2.Text = "Ranged";
+            this.label2.Text = LocalizationService.GetString("UnitTypeRanged");
             this.label2.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // pictureBox2
@@ -182,7 +182,7 @@
             this.OptionSelection_InfantryMax.Name = "OptionSelection_InfantryMax";
             this.OptionSelection_InfantryMax.Size = new System.Drawing.Size(121, 24);
             this.OptionSelection_InfantryMax.TabIndex = 4;
-            this.toolTip1.SetToolTip(this.OptionSelection_InfantryMax, "Sets the maximum number of soldiers for a single infantry unit in Attila.");
+            this.toolTip1.SetToolTip(this.OptionSelection_InfantryMax, LocalizationService.GetString("TooltipInfantryMax"));
             // 
             // OptionSelection_CavalryMax
             // 
@@ -201,7 +201,7 @@
             this.OptionSelection_CavalryMax.Name = "OptionSelection_CavalryMax";
             this.OptionSelection_CavalryMax.Size = new System.Drawing.Size(121, 24);
             this.OptionSelection_CavalryMax.TabIndex = 7;
-            this.toolTip1.SetToolTip(this.OptionSelection_CavalryMax, "Sets the maximum number of soldiers for a single cavalry unit in Attila.");
+            this.toolTip1.SetToolTip(this.OptionSelection_CavalryMax, LocalizationService.GetString("TooltipCavalryMax"));
             // 
             // pictureBox3
             // 
@@ -244,7 +244,7 @@
             this.OptionSelection_RangedMax.Name = "OptionSelection_RangedMax";
             this.OptionSelection_RangedMax.Size = new System.Drawing.Size(121, 24);
             this.OptionSelection_RangedMax.TabIndex = 6;
-            this.toolTip1.SetToolTip(this.OptionSelection_RangedMax, "Sets the maximum number of soldiers for a single ranged unit in Attila.");
+            this.toolTip1.SetToolTip(this.OptionSelection_RangedMax, LocalizationService.GetString("TooltipRangedMax"));
             // 
             // OptionSelection_LeviesMax
             // 
@@ -261,7 +261,7 @@
             this.OptionSelection_LeviesMax.Name = "OptionSelection_LeviesMax";
             this.OptionSelection_LeviesMax.Size = new System.Drawing.Size(121, 24);
             this.OptionSelection_LeviesMax.TabIndex = 5;
-            this.toolTip1.SetToolTip(this.OptionSelection_LeviesMax, "Sets the maximum number of soldiers for a single levy unit in Attila.");
+            this.toolTip1.SetToolTip(this.OptionSelection_LeviesMax, LocalizationService.GetString("TooltipLeviesMax"));
             // 
             // label1
             // 
@@ -275,7 +275,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(261, 38);
             this.label1.TabIndex = 8;
-            this.label1.Text = "Levies";
+            this.label1.Text = LocalizationService.GetString("UnitTypeLevies");
             this.label1.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
             // label5
@@ -291,7 +291,7 @@
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(261, 38);
             this.label5.TabIndex = 12;
-            this.label5.Text = "Overhaul battle size scale:";
+            this.label5.Text = LocalizationService.GetString("LabelBattleSizeScale");
             this.label5.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // OptionSelection_BattleSizeScale
@@ -311,8 +311,7 @@
             this.OptionSelection_BattleSizeScale.Name = "OptionSelection_BattleSizeScale";
             this.OptionSelection_BattleSizeScale.Size = new System.Drawing.Size(121, 26);
             this.OptionSelection_BattleSizeScale.TabIndex = 13;
-            this.toolTip1.SetToolTip(this.OptionSelection_BattleSizeScale, "Scales the Attila battles to lower numbers to improve performance.\r\nThe battle re" +
-        "sults from Attila will be scaled 100% to CK3.");
+            this.toolTip1.SetToolTip(this.OptionSelection_BattleSizeScale, LocalizationService.GetString("TooltipBattleSizeScale"));
             // 
             // label7
             // 
@@ -327,7 +326,7 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(261, 38);
             this.label7.TabIndex = 16;
-            this.label7.Text = "Minimum Levy Size:";
+            this.label7.Text = LocalizationService.GetString("LabelMinimumLevySize");
             this.label7.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // OptionSelection_LevyMinSize
@@ -339,7 +338,7 @@
             this.OptionSelection_LevyMinSize.Name = "OptionSelection_LevyMinSize";
             this.OptionSelection_LevyMinSize.Size = new System.Drawing.Size(121, 26);
             this.OptionSelection_LevyMinSize.TabIndex = 17;
-            this.toolTip1.SetToolTip(this.OptionSelection_LevyMinSize, "Sets the minimum number of soldiers for a single levy unit in Attila. Default is 10. Range: 1-10000.");
+            this.toolTip1.SetToolTip(this.OptionSelection_LevyMinSize, LocalizationService.GetString("TooltipMinimumLevySize"));
             // 
             // label6
             // 
@@ -354,7 +353,7 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(261, 38);
             this.label6.TabIndex = 14;
-            this.label6.Text = "Auto Scale Units Max:";
+            this.label6.Text = LocalizationService.GetString("LabelAutoScaleUnitsMax");
             this.label6.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // OptionSelection_AutoScale
@@ -371,9 +370,7 @@
             this.OptionSelection_AutoScale.Name = "OptionSelection_AutoScale";
             this.OptionSelection_AutoScale.Size = new System.Drawing.Size(121, 26);
             this.OptionSelection_AutoScale.TabIndex = 15;
-            this.toolTip1.SetToolTip(this.OptionSelection_AutoScale, "Enabled: CC will auto size the maximum number of soldiers an Attila can have acco" +
-        "rding to huge scale battles. (Recommended)\r\nDisabled: Units maximum size will al" +
-        "ways be from user set options.");
+            this.toolTip1.SetToolTip(this.OptionSelection_AutoScale, LocalizationService.GetString("TooltipAutoScaleUnitsMax"));
             // 
             // toolTip1
             // 

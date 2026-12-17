@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
@@ -124,7 +124,7 @@ namespace CrusaderWars.twbattle
             if (left_side is null || !left_side.Any() || right_side is null || !right_side.Any())
             {
                 Program.Logger.Debug("Could not determine battle sides or one side is empty. Aborting battle processing.");
-                MessageBox.Show(form, "Could not determine player and enemy sides for the battle, or one side has no armies. The battle cannot proceed.", "Crusader Conflicts: Battle Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(form, client.LocalizationService.GetString("BattleSideError"), client.LocalizationService.GetString("BattleSideErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false; // break
             }
 
@@ -572,7 +572,7 @@ namespace CrusaderWars.twbattle
                     Program.Logger.Debug($"Error creating Total War battle: {ex.Message}");
                     form.Show();
                     form.CloseLoadingScreen();
-                    MessageBox.Show(form, $"Error creating the battle: {ex.Message}", "Crusader Conflicts: Data Error",
+                    MessageBox.Show(form, client.LocalizationService.GetString("BattleCreateError", ex.Message), client.LocalizationService.GetString("DataErrorTitle"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                     if (ModOptions.CloseCK3DuringBattle())
                     {
@@ -582,8 +582,8 @@ namespace CrusaderWars.twbattle
                     {
                         ProcessCommands.ResumeProcess();
                     }
-                    form.infoLabel.Text = "Waiting for CK3 battle...";
-                    form.Text = "Crusader Conflicts (Waiting for CK3 battle...)";
+                    form.infoLabel.Text = client.LocalizationService.GetString("WaitingForCK3Battle");
+                    form.Text = client.LocalizationService.GetString("AppTitleWaitingBattle");
 
                     //Data Clear
                     Data.Reset();
@@ -606,8 +606,8 @@ namespace CrusaderWars.twbattle
                         form.Show();
                         form.CloseLoadingScreen();
                         ProcessCommands.ResumeProcess();
-                        form.infoLabel.Text = "Waiting for CK3 battle...";
-                        form.Text = "Crusader Conflicts (Waiting for CK3 battle...)";
+                        form.infoLabel.Text = client.LocalizationService.GetString("WaitingForCK3Battle");
+                        form.Text = client.LocalizationService.GetString("AppTitleWaitingBattle");
                         Data.Reset();
                         return true; // Continue
                     }
@@ -628,9 +628,9 @@ namespace CrusaderWars.twbattle
                     Program.Logger.Debug($"Error starting Attila: {ex.Message}");
                     form.Show();
                     form.CloseLoadingScreen();
-                    MessageBox.Show(form, $"Couldn't find the {CurrentGameDisplayName} executable. Change the {CurrentGameDisplayName} path. ", "Crusader Conflicts: Path Error",
+                    MessageBox.Show(form, client.LocalizationService.GetString("PathError", CurrentGameDisplayName, CurrentGameDisplayName), client.LocalizationService.GetString("PathErrorTitle"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                    form.infoLabel.Text = "Ready to start!";
+                    form.infoLabel.Text = client.LocalizationService.GetString("ReadyToStart");
                     if (ModOptions.CloseCK3DuringBattle())
                     {
                         Games.StartCrusaderKingsProcess();
@@ -640,7 +640,7 @@ namespace CrusaderWars.twbattle
                         ProcessCommands.ResumeProcess();
                     }
                     form.ExecuteButton.Enabled = true;
-                    form.Text = "Crusader Conflicts";
+                    form.Text = client.LocalizationService.GetString("AppTitle");
                     return false; // Break
                 }
             }
@@ -682,7 +682,7 @@ namespace CrusaderWars.twbattle
             catch (Exception ex)
             {
                 Program.Logger.Debug($"Error during cleanup before battle: {ex.Message}");
-                MessageBox.Show(form, $"Error: {ex.Message}", "Crusader Conflicts: Application Error",
+                MessageBox.Show(form, client.LocalizationService.GetString("ApplicationError", ex.Message), client.LocalizationService.GetString("ApplicationErrorTitle"),
                 MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 await Games.CloseTotalWarProcess();
                 if (ModOptions.CloseCK3DuringBattle())
@@ -693,8 +693,8 @@ namespace CrusaderWars.twbattle
                 {
                     ProcessCommands.ResumeProcess();
                 }
-                form.infoLabel.Text = "Waiting for CK3 battle...";
-                form.Text = "Crusader Conflicts (Waiting for CK3 battle...)";
+                form.infoLabel.Text = client.LocalizationService.GetString("WaitingForCK3Battle");
+                form.Text = client.LocalizationService.GetString("AppTitleWaitingBattle");
 
                 //Data Clear
                 Data.Reset();
@@ -768,8 +768,8 @@ namespace CrusaderWars.twbattle
                             form.Invoke((MethodInvoker)delegate
                             {
                                 userConfirmedCrash = MessageBox.Show(form,
-                                    $"Did {CurrentGameDisplayName} crash while loading the battle (after the main menu)?",
-                                    "Crusader Conflicts: Crash Report",
+                                    client.LocalizationService.GetString("CrashReportPrompt", CurrentGameDisplayName),
+                                    client.LocalizationService.GetString("CrashReportTitle"),
                                     MessageBoxButtons.YesNo,
                                     MessageBoxIcon.Question) == DialogResult.Yes;
                             });
@@ -878,8 +878,8 @@ namespace CrusaderWars.twbattle
                             form.Invoke((MethodInvoker)delegate
                             {
                                 MessageBox.Show(form,
-                                    "Could not reach the Crusader Conflicts backend (check your internet connection).\n\nKnown-bad unit data is unavailable; the autofixer will use the standard suspect list.",
-                                    "Crusader Conflicts: Backend Unreachable",
+                                    client.LocalizationService.GetString("BackendUnreachable"),
+                                    client.LocalizationService.GetString("BackendUnreachableTitle"),
                                     MessageBoxButtons.OK,
                                     MessageBoxIcon.Warning);
                             });
@@ -905,8 +905,8 @@ namespace CrusaderWars.twbattle
                                 form.Invoke((MethodInvoker)delegate
                                 {
                                     MessageBox.Show(form,
-                                        "The autofix process could not find any replaceable custom units in the armies.\n\nThe crash may be caused by something else (e.g., a game bug, outdated drivers, or a corrupted installation).\n\nThe battle will be aborted.",
-                                        "Crusader Conflicts: Autofix Failed",
+                                        client.LocalizationService.GetString("AutofixNoUnits"),
+                                        client.LocalizationService.GetString("AutofixFailedTitle"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Information);
                                 });
@@ -957,8 +957,8 @@ namespace CrusaderWars.twbattle
                                 form.Invoke((MethodInvoker)delegate
                                 {
                                     MessageBox.Show(form,
-                                        "The automatic fix failed. All available strategies were tried, but the game still crashed.\n\nThe battle will be aborted.",
-                                        "Crusader Conflicts: Autofix Failed",
+                                        client.LocalizationService.GetString("AutofixExhausted"),
+                                        client.LocalizationService.GetString("AutofixFailedTitle"),
                                         MessageBoxButtons.OK,
                                         MessageBoxIcon.Error);
                                 });
@@ -998,22 +998,22 @@ namespace CrusaderWars.twbattle
                                 switch (autofixState.CurrentStrategy.Value)
                                 {
                                     case AutofixState.AutofixStrategy.Units:
-                                        form.infoLabel.Text = "Processing: Analyzing units for replacement...";
+                                        form.infoLabel.Text = LocalizationService.GetString(client.LocalizationService.GetString("ProcessingAnalyzingUnits"));
                                         break;
                                     case AutofixState.AutofixStrategy.MapSize:
-                                        form.infoLabel.Text = "Processing: Changing map size...";
+                                        form.infoLabel.Text = LocalizationService.GetString(client.LocalizationService.GetString("ProcessingChangingMapSize"));
                                         break;
                                     case AutofixState.AutofixStrategy.Deployment:
-                                        form.infoLabel.Text = "Processing: Changing deployment...";
+                                        form.infoLabel.Text = LocalizationService.GetString(client.LocalizationService.GetString("ProcessingChangingDeployment"));
                                         break;
                                     case AutofixState.AutofixStrategy.MapVariant:
-                                        form.infoLabel.Text = "Processing: Changing map variant...";
+                                        form.infoLabel.Text = LocalizationService.GetString(client.LocalizationService.GetString("ProcessingChangingMapVariant"));
                                         break;
                                     case AutofixState.AutofixStrategy.ManualUnitReplacement:
-                                        form.infoLabel.Text = "Loading manual unit replacer...";
+                                        form.infoLabel.Text = LocalizationService.GetString(client.LocalizationService.GetString("LoadingUnitReplacer"));
                                         break;
                                     case AutofixState.AutofixStrategy.DeploymentZoneEditor:
-                                        form.infoLabel.Text = "Loading deployment zone editor...";
+                                        form.infoLabel.Text = LocalizationService.GetString(client.LocalizationService.GetString("LoadingDeploymentEditor"));
                                         break;
                                 }
                             }
@@ -1187,8 +1187,8 @@ namespace CrusaderWars.twbattle
                     Program.Logger.Debug("Processing TW:Attila battle results.");
                     ModOptions.CloseTotalWarGame();
 
-                    form.infoLabel.Text = $"Processing {CurrentGameDisplayName} battle results...";
-                    form.Text = "Crusader Conflicts (Processing results)";
+                    form.infoLabel.Text = client.LocalizationService.GetString("ProcessingBattleResults", CurrentGameDisplayName);
+                    form.Text = client.LocalizationService.GetString("AppTitleProcessingResults");
 
                     string path_log_attila = CurrentGameLogPath;
 
@@ -1547,7 +1547,7 @@ namespace CrusaderWars.twbattle
             catch (Exception ex)
             {
                 Program.Logger.Debug($"Error retrieving TW:Attila battle results: {ex.Message}");
-                MessageBox.Show(form, $"Error retrieving {CurrentGameDisplayName} battle results: {ex.Message}", $"Crusader Conflicts: {CurrentGameDisplayName} Battle Results Error",
+                MessageBox.Show(form, client.LocalizationService.GetString("BattleResultsError", CurrentGameDisplayName, ex.Message), client.LocalizationService.GetString("BattleResultsErrorTitle", CurrentGameDisplayName),
                 MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 await Games.CloseTotalWarProcess();
                 if (ModOptions.CloseCK3DuringBattle())
@@ -1558,8 +1558,8 @@ namespace CrusaderWars.twbattle
                 {
                     ProcessCommands.ResumeProcess();
                 }
-                form.infoLabel.Text = "Waiting for CK3 battle...";
-                form.Text = "Crusader Conflicts (Waiting for CK3 battle...)";
+                form.infoLabel.Text = client.LocalizationService.GetString("WaitingForCK3Battle");
+                form.Text = client.LocalizationService.GetString("AppTitleWaitingBattle");
 
                 //Data Clearas
                 Data.Reset();
@@ -1786,13 +1786,13 @@ namespace CrusaderWars.twbattle
                     }
                     catch (Exception ex)
                     {
-                        MessageBox.Show($"Could not open link: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(client.LocalizationService.GetString("LinkOpenError", ex.Message), client.LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 };
                 panel.Controls.Add(linkLabel);
 
                 TextBox reportBox = new TextBox();
-                reportBox.Text = reportContent;
+                reportBox.Text = LocalizationService.GetString(reportContent);
                 reportBox.Multiline = true;
                 reportBox.ScrollBars = ScrollBars.Vertical;
                 reportBox.ReadOnly = true;
@@ -1801,7 +1801,7 @@ namespace CrusaderWars.twbattle
                 panel.Controls.Add(reportBox);
 
                 Button okButton = new Button();
-                okButton.Text = "OK";
+                okButton.Text = LocalizationService.GetString("OK");
                 okButton.DialogResult = DialogResult.OK;
                 okButton.Size = new Size(75, 25);
                 okButton.Location = new Point((messageForm.ClientSize.Width - 75) / 2, reportBox.Bottom + 10);
@@ -1811,7 +1811,7 @@ namespace CrusaderWars.twbattle
                 if (showCopyToClipboardButton)
                 {
                     Button copyButton = new Button();
-                    copyButton.Text = "Copy to Clipboard";
+                    copyButton.Text = client.LocalizationService.GetString("CopyToClipboard");
                     copyButton.Size = new Size(120, 25);
                     copyButton.Location = new Point(okButton.Left - copyButton.Width - 5, okButton.Top);
                     copyButton.Anchor = AnchorStyles.Top;
@@ -1820,11 +1820,11 @@ namespace CrusaderWars.twbattle
                         try
                         {
                             Clipboard.SetText(reportContent);
-                            MessageBox.Show("Battle report copied to clipboard!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            MessageBox.Show(client.LocalizationService.GetString("ReportCopied"), client.LocalizationService.GetString("ReportCopiedTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                         }
                         catch (Exception ex)
                         {
-                            MessageBox.Show($"Failed to copy to clipboard: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show(client.LocalizationService.GetString("ReportCopyFailed", ex.Message), client.LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                     };
                     panel.Controls.Add(copyButton);
@@ -1846,7 +1846,7 @@ namespace CrusaderWars.twbattle
             // Create a custom form for strategy selection
             using (Form strategyForm = new Form())
             {
-                strategyForm.Text = isCrash ? "Crusader Conflicts: Autofix Options" : "Crusader Conflicts: Battle Tools";
+                strategyForm.Text = isCrash ? client.LocalizationService.GetString("AutofixOptionsTitle") : client.LocalizationService.GetString("BattleToolsTitle");
                 strategyForm.Width = 500;
                 strategyForm.Height = 400;
                 strategyForm.StartPosition = FormStartPosition.CenterParent;
@@ -1860,7 +1860,7 @@ namespace CrusaderWars.twbattle
                 strategyForm.Controls.Add(panel);
 
                 Label headerLabel = new Label();
-                headerLabel.Text = isCrash ? "The battle crashed. Please select an autofix strategy:" : "Please select a tool:";
+                headerLabel.Text = isCrash ? client.LocalizationService.GetString("AutofixCrashHeader") : client.LocalizationService.GetString("SelectTool");
                 headerLabel.AutoSize = true;
                 headerLabel.Font = new Font(headerLabel.Font, FontStyle.Bold);
                 headerLabel.Location = new Point(10, 10);
@@ -1876,7 +1876,7 @@ namespace CrusaderWars.twbattle
                 if (isCrash && availableStrategies.Any(s => autoFixerStrategies.Contains(s)))
                 {
                     Label autoFixerToolsLabel = new Label();
-                    autoFixerToolsLabel.Text = "Autofixer Tools";
+                    autoFixerToolsLabel.Text = client.LocalizationService.GetString("AutofixerTools");
                     autoFixerToolsLabel.AutoSize = true;
                     autoFixerToolsLabel.Font = new Font(autoFixerToolsLabel.Font, FontStyle.Bold | FontStyle.Underline);
                     autoFixerToolsLabel.Location = new Point(10, lastControl.Bottom + 10);
@@ -1884,7 +1884,7 @@ namespace CrusaderWars.twbattle
                     lastControl = autoFixerToolsLabel;
 
                     RadioButton unitsButton = new RadioButton();
-                    unitsButton.Text = "Change Units (Automatically replace problematic custom units)";
+                    unitsButton.Text = client.LocalizationService.GetString("FixUnits");
                     unitsButton.AutoSize = true;
                     unitsButton.Location = new Point(10, lastControl.Bottom + 5);
                     unitsButton.Enabled = availableStrategies.Contains(AutofixState.AutofixStrategy.Units);
@@ -1894,11 +1894,11 @@ namespace CrusaderWars.twbattle
 
                     unitsButton.CheckedChanged += (s, ev) =>
                     {
-                        if (unitsButton.Checked) okButton.Text = "Apply Fix";
+                        if (unitsButton.Checked) okButton.Text = client.LocalizationService.GetString("ApplyFix");
                     };
 
                     RadioButton mapSizeButton = new RadioButton();
-                    mapSizeButton.Text = "Change Map Size (Try a larger battlefield)";
+                    mapSizeButton.Text = client.LocalizationService.GetString("FixMapSize");
                     mapSizeButton.AutoSize = true;
                     mapSizeButton.Location = new Point(10, lastControl.Bottom + 5);
                     mapSizeButton.Enabled = availableStrategies.Contains(AutofixState.AutofixStrategy.MapSize);
@@ -1908,11 +1908,11 @@ namespace CrusaderWars.twbattle
 
                     mapSizeButton.CheckedChanged += (s, ev) =>
                     {
-                        if (mapSizeButton.Checked) okButton.Text = "Apply Fix";
+                        if (mapSizeButton.Checked) okButton.Text = client.LocalizationService.GetString("ApplyFix");
                     };
 
                     RadioButton deploymentButton = new RadioButton();
-                    deploymentButton.Text = "Change Deployment (Rotate army positions)";
+                    deploymentButton.Text = client.LocalizationService.GetString("FixDeployment");
                     deploymentButton.AutoSize = true;
                     deploymentButton.Location = new Point(10, lastControl.Bottom + 5);
                     deploymentButton.Enabled = availableStrategies.Contains(AutofixState.AutofixStrategy.Deployment);
@@ -1922,11 +1922,11 @@ namespace CrusaderWars.twbattle
 
                     deploymentButton.CheckedChanged += (s, ev) =>
                     {
-                        if (deploymentButton.Checked) okButton.Text = "Apply Fix";
+                        if (deploymentButton.Checked) okButton.Text = client.LocalizationService.GetString("ApplyFix");
                     };
 
                     RadioButton mapVariantButton = new RadioButton();
-                    mapVariantButton.Text = "Change Map Variant (Try a different battlefield layout)";
+                    mapVariantButton.Text = client.LocalizationService.GetString("FixMapVariant");
                     mapVariantButton.AutoSize = true;
                     mapVariantButton.Location = new Point(10, lastControl.Bottom + 5);
                     mapVariantButton.Enabled = availableStrategies.Contains(AutofixState.AutofixStrategy.MapVariant);
@@ -1936,7 +1936,7 @@ namespace CrusaderWars.twbattle
 
                     mapVariantButton.CheckedChanged += (s, ev) =>
                     {
-                        if (mapVariantButton.Checked) okButton.Text = "Apply Fix";
+                        if (mapVariantButton.Checked) okButton.Text = client.LocalizationService.GetString("ApplyFix");
                     };
                 }
 
@@ -1945,7 +1945,7 @@ namespace CrusaderWars.twbattle
                 if (availableStrategies.Any(s => manualStrategies.Contains(s)))
                 {
                     Label manualToolsLabel = new Label();
-                    manualToolsLabel.Text = "Manual Tools";
+                    manualToolsLabel.Text = client.LocalizationService.GetString("ManualTools");
                     manualToolsLabel.AutoSize = true;
                     manualToolsLabel.Font = new Font(manualToolsLabel.Font, FontStyle.Bold | FontStyle.Underline);
                     manualToolsLabel.Location = new Point(10, lastControl.Bottom + 15);
@@ -1953,7 +1953,7 @@ namespace CrusaderWars.twbattle
                     lastControl = manualToolsLabel;
 
                     RadioButton manualUnitButton = new RadioButton();
-                    manualUnitButton.Text = "Manual Unit Replacement (Choose specific units to replace)";
+                    manualUnitButton.Text = client.LocalizationService.GetString("ToolUnitReplacement");
                     manualUnitButton.AutoSize = true;
                     manualUnitButton.Location = new Point(10, lastControl.Bottom + 5);
                     manualUnitButton.Enabled = availableStrategies.Contains(AutofixState.AutofixStrategy.ManualUnitReplacement);
@@ -1963,12 +1963,12 @@ namespace CrusaderWars.twbattle
 
                     manualUnitButton.CheckedChanged += (s, ev) =>
                     {
-                        if (manualUnitButton.Checked) okButton.Text = "Next";
-                        else okButton.Text = "Apply Fix";
+                        if (manualUnitButton.Checked) okButton.Text = client.LocalizationService.GetString("Next");
+                        else okButton.Text = client.LocalizationService.GetString("ApplyFix");
                     };
 
                     RadioButton deploymentZoneButton = new RadioButton();
-                    deploymentZoneButton.Text = "Deployment Zone Editor (Manually position armies)";
+                    deploymentZoneButton.Text = client.LocalizationService.GetString("ToolDeploymentZone");
                     deploymentZoneButton.AutoSize = true;
                     deploymentZoneButton.Location = new Point(10, lastControl.Bottom + 5);
                     deploymentZoneButton.Enabled = availableStrategies.Contains(AutofixState.AutofixStrategy.DeploymentZoneEditor);
@@ -1978,14 +1978,14 @@ namespace CrusaderWars.twbattle
 
                     deploymentZoneButton.CheckedChanged += (s, ev) =>
                     {
-                        if (deploymentZoneButton.Checked) okButton.Text = "Next";
-                        else okButton.Text = "Apply Fix";
+                        if (deploymentZoneButton.Checked) okButton.Text = client.LocalizationService.GetString("Next");
+                        else okButton.Text = client.LocalizationService.GetString("ApplyFix");
                     };
                 }
 
 
                 Label warningLabel = new Label();
-                warningLabel.Text = "Note: Some strategies may take effect immediately, others will require manual configuration.";
+                warningLabel.Text = client.LocalizationService.GetString("AutofixWarning");
                 warningLabel.AutoSize = true;
                 warningLabel.MaximumSize = new Size(460, 0);
                 warningLabel.ForeColor = Color.Gray;
@@ -1994,7 +1994,7 @@ namespace CrusaderWars.twbattle
 
                 // Set initial button text based on whether the first available strategy is a manual tool
                 bool isManualToolFirst = manualStrategies.Contains(firstAvailable);
-                okButton.Text = isManualToolFirst ? "Next" : "Apply Fix";
+                okButton.Text = isManualToolFirst ? client.LocalizationService.GetString("Next") : client.LocalizationService.GetString("ApplyFix");
                 okButton.Size = new Size(75, 25);
                 okButton.Location = new Point(strategyForm.ClientSize.Width - 170, warningLabel.Bottom + 10);
                 okButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -2009,12 +2009,12 @@ namespace CrusaderWars.twbattle
                                         var manualUnitButton = panel.Controls.OfType<RadioButton>().FirstOrDefault(rb => rb.Text.StartsWith("Manual Unit Replacement"));
                                         var deploymentZoneButton = panel.Controls.OfType<RadioButton>().FirstOrDefault(rb => rb.Text.StartsWith("Deployment Zone Editor"));
 
-                                        if (unitsButton != null && unitsButton.Checked) homePage.UpdateInfoLabel("Processing: Analyzing units for replacement...");
-                                        else if (mapSizeButton != null && mapSizeButton.Checked) homePage.UpdateInfoLabel("Processing: Changing map size...");
-                                        else if (deploymentButton != null && deploymentButton.Checked) homePage.UpdateInfoLabel("Processing: Changing deployment...");
-                                        else if (mapVariantButton != null && mapVariantButton.Checked) homePage.UpdateInfoLabel("Processing: Changing map variant...");
-                                        else if (manualUnitButton != null && manualUnitButton.Checked) homePage.UpdateInfoLabel("Loading manual unit replacer...");
-                                        else if (deploymentZoneButton != null && deploymentZoneButton.Checked) homePage.UpdateInfoLabel("Loading deployment zone editor...");
+                                        if (unitsButton != null && unitsButton.Checked) homePage.UpdateInfoLabel(client.LocalizationService.GetString("ProcessingAnalyzingUnits"));
+                                        else if (mapSizeButton != null && mapSizeButton.Checked) homePage.UpdateInfoLabel(client.LocalizationService.GetString("ProcessingChangingMapSize"));
+                                        else if (deploymentButton != null && deploymentButton.Checked) homePage.UpdateInfoLabel(client.LocalizationService.GetString("ProcessingChangingDeployment"));
+                                        else if (mapVariantButton != null && mapVariantButton.Checked) homePage.UpdateInfoLabel(client.LocalizationService.GetString("ProcessingChangingMapVariant"));
+                                        else if (manualUnitButton != null && manualUnitButton.Checked) homePage.UpdateInfoLabel(client.LocalizationService.GetString("LoadingUnitReplacer"));
+                                        else if (deploymentZoneButton != null && deploymentZoneButton.Checked) homePage.UpdateInfoLabel(client.LocalizationService.GetString("LoadingDeploymentEditor"));
                                     }
                                 };
 
@@ -2042,13 +2042,13 @@ namespace CrusaderWars.twbattle
                     }
                     else
                     {
-                        MessageBox.Show("Please select a strategy.", "No Selection", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        MessageBox.Show(client.LocalizationService.GetString("SelectStrategyPrompt"), client.LocalizationService.GetString("NoSelectionTitle"), MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     }
                 };
                 panel.Controls.Add(okButton);
 
                 Button cancelButton = new Button();
-                cancelButton.Text = "Cancel";
+                cancelButton.Text = client.LocalizationService.GetString("Cancel");
                 cancelButton.Size = new Size(75, 25);
                 cancelButton.Location = new Point(strategyForm.ClientSize.Width - 85, warningLabel.Bottom + 10);
                 cancelButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;

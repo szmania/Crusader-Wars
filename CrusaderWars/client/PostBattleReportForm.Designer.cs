@@ -73,7 +73,7 @@ namespace CrusaderWars.client
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(388, 38);
             this.lblTitle.TabIndex = 1;
-            this.lblTitle.Text = "After Action Report";
+            this.lblTitle.Text = LocalizationService.GetString("ReportTitle");
             // 
             // treeViewReport
             // 
@@ -100,7 +100,7 @@ namespace CrusaderWars.client
             this.btnContinue.Name = "btnContinue";
             this.btnContinue.Size = new System.Drawing.Size(120, 40);
             this.btnContinue.TabIndex = 3;
-            this.btnContinue.Text = "Continue";
+            this.btnContinue.Text = LocalizationService.GetString("Continue");
             this.btnContinue.UseVisualStyleBackColor = true;
             this.btnContinue.Click += new System.EventHandler(this.btnContinue_Click);
             // 
@@ -114,7 +114,7 @@ namespace CrusaderWars.client
             this.lblBattleResult.Name = "lblBattleResult";
             this.lblBattleResult.Size = new System.Drawing.Size(151, 23);
             this.lblBattleResult.TabIndex = 4;
-            this.lblBattleResult.Text = "Battle Result: ";
+            this.lblBattleResult.Text = LocalizationService.GetString("ReportBattleResult");
             // 
             // lblSiegeResult
             // 
@@ -126,7 +126,7 @@ namespace CrusaderWars.client
             this.lblSiegeResult.Name = "lblSiegeResult";
             this.lblSiegeResult.Size = new System.Drawing.Size(106, 18);
             this.lblSiegeResult.TabIndex = 5;
-            this.lblSiegeResult.Text = "Siege Result: ";
+            this.lblSiegeResult.Text = LocalizationService.GetString("ReportSiegeResult");
             // 
             // lblWallDamage
             // 
@@ -138,7 +138,7 @@ namespace CrusaderWars.client
             this.lblWallDamage.Name = "lblWallDamage";
             this.lblWallDamage.Size = new System.Drawing.Size(111, 18);
             this.lblWallDamage.TabIndex = 6;
-            this.lblWallDamage.Text = "Wall Damage: ";
+            this.lblWallDamage.Text = LocalizationService.GetString("ReportWallDamage");
             // 
             // lblBattleName
             // 
@@ -149,7 +149,7 @@ namespace CrusaderWars.client
             this.lblBattleName.Name = "lblBattleName";
             this.lblBattleName.Size = new System.Drawing.Size(107, 18);
             this.lblBattleName.TabIndex = 7;
-            this.lblBattleName.Text = "Battle Name: ";
+            this.lblBattleName.Text = LocalizationService.GetString("ReportBattleName");
             // 
             // lblBattleDate
             // 
@@ -160,7 +160,7 @@ namespace CrusaderWars.client
             this.lblBattleDate.Name = "lblBattleDate";
             this.lblBattleDate.Size = new System.Drawing.Size(99, 18);
             this.lblBattleDate.TabIndex = 8;
-            this.lblBattleDate.Text = "Battle Date: ";
+            this.lblBattleDate.Text = LocalizationService.GetString("ReportBattleDate");
             // 
             // lblLocationDetails
             // 
@@ -171,7 +171,7 @@ namespace CrusaderWars.client
             this.lblLocationDetails.Name = "lblLocationDetails";
             this.lblLocationDetails.Size = new System.Drawing.Size(127, 18);
             this.lblLocationDetails.TabIndex = 9;
-            this.lblLocationDetails.Text = "Location Details:";
+            this.lblLocationDetails.Text = LocalizationService.GetString("ReportLocationDetails");
             // 
             // lblTimeOfDay
             // 
@@ -182,7 +182,7 @@ namespace CrusaderWars.client
             this.lblTimeOfDay.Name = "lblTimeOfDay";
             this.lblTimeOfDay.Size = new System.Drawing.Size(109, 18);
             this.lblTimeOfDay.TabIndex = 10;
-            this.lblTimeOfDay.Text = "Time of Day: ";
+            this.lblTimeOfDay.Text = LocalizationService.GetString("ReportTimeOfDay");
             // 
             // lblSeason
             // 
@@ -193,7 +193,7 @@ namespace CrusaderWars.client
             this.lblSeason.Name = "lblSeason";
             this.lblSeason.Size = new System.Drawing.Size(69, 18);
             this.lblSeason.TabIndex = 11;
-            this.lblSeason.Text = "Season: ";
+            this.lblSeason.Text = LocalizationService.GetString("ReportSeason");
             // 
             // lblWeather
             // 
@@ -204,7 +204,7 @@ namespace CrusaderWars.client
             this.lblWeather.Name = "lblWeather";
             this.lblWeather.Size = new System.Drawing.Size(79, 18);
             this.lblWeather.TabIndex = 12;
-            this.lblWeather.Text = "Weather: ";
+            this.lblWeather.Text = LocalizationService.GetString("ReportWeather");
             this.lblWeather.Visible = false;
             // 
             // lblProvinceName
@@ -216,7 +216,7 @@ namespace CrusaderWars.client
             this.lblProvinceName.Name = "lblProvinceName";
             this.lblProvinceName.Size = new System.Drawing.Size(123, 18);
             this.lblProvinceName.TabIndex = 13;
-            this.lblProvinceName.Text = "Province Name:";
+            this.lblProvinceName.Text = LocalizationService.GetString("ReportProvinceName");
             // 
             // lblTotalDeployed
             // 
@@ -228,7 +228,7 @@ namespace CrusaderWars.client
             this.lblTotalDeployed.Name = "lblTotalDeployed";
             this.lblTotalDeployed.Size = new System.Drawing.Size(115, 17);
             this.lblTotalDeployed.TabIndex = 14;
-            this.lblTotalDeployed.Text = "Total Deployed:";
+            this.lblTotalDeployed.Text = LocalizationService.GetString("ReportTotalDeployed");
             this.lblTotalDeployed.Visible = false;
             // 
             // lblTotalLosses
@@ -241,7 +241,7 @@ namespace CrusaderWars.client
             this.lblTotalLosses.Name = "lblTotalLosses";
             this.lblTotalLosses.Size = new System.Drawing.Size(97, 17);
             this.lblTotalLosses.TabIndex = 15;
-            this.lblTotalLosses.Text = "Total Losses:";
+            this.lblTotalLosses.Text = LocalizationService.GetString("ReportTotalLosses");
             this.lblTotalLosses.Visible = false;
             // 
             // lblTotalKills
@@ -254,7 +254,7 @@ namespace CrusaderWars.client
             this.lblTotalKills.Name = "lblTotalKills";
             this.lblTotalKills.Size = new System.Drawing.Size(85, 17);
             this.lblTotalKills.TabIndex = 16;
-            this.lblTotalKills.Text = "Total Kills:";
+            this.lblTotalKills.Text = LocalizationService.GetString("ReportTotalKills");
             this.lblTotalKills.Visible = false;
             // 
             // lblTotalRemaining
@@ -267,7 +267,7 @@ namespace CrusaderWars.client
             this.lblTotalRemaining.Name = "lblTotalRemaining";
             this.lblTotalRemaining.Size = new System.Drawing.Size(119, 17);
             this.lblTotalRemaining.TabIndex = 17;
-            this.lblTotalRemaining.Text = "Total Remaining:";
+            this.lblTotalRemaining.Text = LocalizationService.GetString("ReportTotalRemaining");
             this.lblTotalRemaining.Visible = false;
             // 
             // btnCopyToClipboard
@@ -280,7 +280,7 @@ namespace CrusaderWars.client
             this.btnCopyToClipboard.Name = "btnCopyToClipboard";
             this.btnCopyToClipboard.Size = new System.Drawing.Size(120, 40);
             this.btnCopyToClipboard.TabIndex = 18;
-            this.btnCopyToClipboard.Text = "Copy to Clipboard";
+            this.btnCopyToClipboard.Text = LocalizationService.GetString("CopyToClipboard");
             this.btnCopyToClipboard.UseVisualStyleBackColor = true;
             this.btnCopyToClipboard.Click += new System.EventHandler(this.btnCopyToClipboard_Click);
             // 
@@ -294,7 +294,7 @@ namespace CrusaderWars.client
             this.lblWarScoreChange.Name = "lblWarScoreChange";
             this.lblWarScoreChange.Size = new System.Drawing.Size(218, 23);
             this.lblWarScoreChange.TabIndex = 19;
-            this.lblWarScoreChange.Text = "War Score Change: ";
+            this.lblWarScoreChange.Text = LocalizationService.GetString("ReportWarScoreChange");
             this.lblWarScoreChange.Visible = false;
             // 
             // PostBattleReportForm
@@ -328,7 +328,7 @@ namespace CrusaderWars.client
             this.MinimumSize = new System.Drawing.Size(1000, 600);
             this.Name = "PostBattleReportForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Crusader Conflicts: After Action Report";
+            this.Text = LocalizationService.GetString("ReportFormTitle");
             this.Load += new System.EventHandler(this.PostBattleReportForm_Load);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);

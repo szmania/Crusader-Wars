@@ -1,4 +1,4 @@
-namespace CrusaderWars.client.Options
+﻿namespace CrusaderWars.client.Options
 {
     partial class UC_CommandersAndKnightsOptions
     {
@@ -132,7 +132,7 @@ namespace CrusaderWars.client.Options
             this.groupCommanders.Size = new System.Drawing.Size(455, 321);
             this.groupCommanders.TabIndex = 0;
             this.groupCommanders.TabStop = false;
-            this.groupCommanders.Text = "Commander/Knight Wound Chances When Fallen";
+            this.groupCommanders.Text = LocalizationService.GetString("LabelWoundGroup");
             // 
             // tableCommanders
             // 
@@ -213,7 +213,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderHeader.Name = "lblCommanderHeader";
             this.lblCommanderHeader.Size = new System.Drawing.Size(93, 19);
             this.lblCommanderHeader.TabIndex = 15;
-            this.lblCommanderHeader.Text = "Commanders";
+            this.lblCommanderHeader.Text = LocalizationService.GetString("LabelCommandersHeader");
             this.lblCommanderHeader.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblKnightHeader
@@ -227,7 +227,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightHeader.Name = "lblKnightHeader";
             this.lblKnightHeader.Size = new System.Drawing.Size(61, 19);
             this.lblKnightHeader.TabIndex = 16;
-            this.lblKnightHeader.Text = "Knights";
+            this.lblKnightHeader.Text = LocalizationService.GetString("LabelKnightsHeader");
             this.lblKnightHeader.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // lblCommanderWounded
@@ -238,7 +238,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderWounded.Name = "lblCommanderWounded";
             this.lblCommanderWounded.Size = new System.Drawing.Size(72, 19);
             this.lblCommanderWounded.TabIndex = 0;
-            this.lblCommanderWounded.Text = "Wounded (%):";
+            this.lblCommanderWounded.Text = LocalizationService.GetString("LabelWoundedPct");
             // 
             // numCommanderWounded
             // 
@@ -261,7 +261,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderSeverelyInjured.Name = "lblCommanderSeverelyInjured";
             this.lblCommanderSeverelyInjured.Size = new System.Drawing.Size(117, 19);
             this.lblCommanderSeverelyInjured.TabIndex = 2;
-            this.lblCommanderSeverelyInjured.Text = "Severely Injured (%):";
+            this.lblCommanderSeverelyInjured.Text = LocalizationService.GetString("LabelSeverelyInjuredPct");
             // 
             // numCommanderSeverelyInjured
             // 
@@ -284,7 +284,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderBrutallyMauled.Name = "lblCommanderBrutallyMauled";
             this.lblCommanderBrutallyMauled.Size = new System.Drawing.Size(115, 19);
             this.lblCommanderBrutallyMauled.TabIndex = 4;
-            this.lblCommanderBrutallyMauled.Text = "Brutally Mauled (%):";
+            this.lblCommanderBrutallyMauled.Text = LocalizationService.GetString("LabelBrutallyMauledPct");
             // 
             // numCommanderBrutallyMauled
             // 
@@ -307,7 +307,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderMaimed.Name = "lblCommanderMaimed";
             this.lblCommanderMaimed.Size = new System.Drawing.Size(63, 19);
             this.lblCommanderMaimed.TabIndex = 6;
-            this.lblCommanderMaimed.Text = "Maimed (%):";
+            this.lblCommanderMaimed.Text = LocalizationService.GetString("LabelMaimedPct");
             // 
             // numCommanderMaimed
             // 
@@ -330,7 +330,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderOneLegged.Name = "lblCommanderOneLegged";
             this.lblCommanderOneLegged.Size = new System.Drawing.Size(88, 19);
             this.lblCommanderOneLegged.TabIndex = 8;
-            this.lblCommanderOneLegged.Text = "One-Legged (%):";
+            this.lblCommanderOneLegged.Text = LocalizationService.GetString("LabelOneLeggedPct");
             // 
             // numCommanderOneLegged
             // 
@@ -353,7 +353,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderOneEyed.Name = "lblCommanderOneEyed";
             this.lblCommanderOneEyed.Size = new System.Drawing.Size(77, 19);
             this.lblCommanderOneEyed.TabIndex = 10;
-            this.lblCommanderOneEyed.Text = "One-Eyed (%):";
+            this.lblCommanderOneEyed.Text = LocalizationService.GetString("LabelOneEyedPct");
             // 
             // numCommanderOneEyed
             // 
@@ -376,7 +376,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderDisfigured.Name = "lblCommanderDisfigured";
             this.lblCommanderDisfigured.Size = new System.Drawing.Size(81, 19);
             this.lblCommanderDisfigured.TabIndex = 12;
-            this.lblCommanderDisfigured.Text = "Disfigured (%):";
+            this.lblCommanderDisfigured.Text = LocalizationService.GetString("LabelDisfiguredPct");
             // 
             // numCommanderDisfigured
             // 
@@ -399,7 +399,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderSlain.Name = "lblCommanderSlain";
             this.lblCommanderSlain.Size = new System.Drawing.Size(65, 19);
             this.lblCommanderSlain.TabIndex = 17;
-            this.lblCommanderSlain.Text = "Slain (%):";
+            this.lblCommanderSlain.Text = LocalizationService.GetString("LabelSlainPct");
             // 
             // numCommanderSlain
             // 
@@ -422,7 +422,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderTotal.Name = "lblCommanderTotal";
             this.lblCommanderTotal.Size = new System.Drawing.Size(53, 19);
             this.lblCommanderTotal.TabIndex = 14;
-            this.lblCommanderTotal.Text = "Total: 100%";
+            this.lblCommanderTotal.Text = string.Format(LocalizationService.GetString("TotalPercent"), 100);
             // 
             // lblKnightWounded
             // 
@@ -432,7 +432,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightWounded.Name = "lblKnightWounded";
             this.lblKnightWounded.Size = new System.Drawing.Size(72, 19);
             this.lblKnightWounded.TabIndex = 0;
-            this.lblKnightWounded.Text = "Wounded (%):";
+            this.lblKnightWounded.Text = LocalizationService.GetString("LabelWoundedPct");
             // 
             // numKnightWounded
             // 
@@ -455,7 +455,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightSeverelyInjured.Name = "lblKnightSeverelyInjured";
             this.lblKnightSeverelyInjured.Size = new System.Drawing.Size(117, 19);
             this.lblKnightSeverelyInjured.TabIndex = 2;
-            this.lblKnightSeverelyInjured.Text = "Severely Injured (%):";
+            this.lblKnightSeverelyInjured.Text = LocalizationService.GetString("LabelSeverelyInjuredPct");
             // 
             // numKnightSeverelyInjured
             // 
@@ -478,7 +478,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightBrutallyMauled.Name = "lblKnightBrutallyMauled";
             this.lblKnightBrutallyMauled.Size = new System.Drawing.Size(115, 19);
             this.lblKnightBrutallyMauled.TabIndex = 4;
-            this.lblKnightBrutallyMauled.Text = "Brutally Mauled (%):";
+            this.lblKnightBrutallyMauled.Text = LocalizationService.GetString("LabelBrutallyMauledPct");
             // 
             // numKnightBrutallyMauled
             // 
@@ -501,7 +501,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightMaimed.Name = "lblKnightMaimed";
             this.lblKnightMaimed.Size = new System.Drawing.Size(63, 19);
             this.lblKnightMaimed.TabIndex = 6;
-            this.lblKnightMaimed.Text = "Maimed (%):";
+            this.lblKnightMaimed.Text = LocalizationService.GetString("LabelMaimedPct");
             // 
             // numKnightMaimed
             // 
@@ -524,7 +524,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightOneLegged.Name = "lblKnightOneLegged";
             this.lblKnightOneLegged.Size = new System.Drawing.Size(88, 19);
             this.lblKnightOneLegged.TabIndex = 8;
-            this.lblKnightOneLegged.Text = "One-Legged (%):";
+            this.lblKnightOneLegged.Text = LocalizationService.GetString("LabelOneLeggedPct");
             // 
             // numKnightOneLegged
             // 
@@ -547,7 +547,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightOneEyed.Name = "lblKnightOneEyed";
             this.lblKnightOneEyed.Size = new System.Drawing.Size(77, 19);
             this.lblKnightOneEyed.TabIndex = 10;
-            this.lblKnightOneEyed.Text = "One-Eyed (%):";
+            this.lblKnightOneEyed.Text = LocalizationService.GetString("LabelOneEyedPct");
             // 
             // numKnightOneEyed
             // 
@@ -570,7 +570,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightDisfigured.Name = "lblKnightDisfigured";
             this.lblKnightDisfigured.Size = new System.Drawing.Size(81, 19);
             this.lblKnightDisfigured.TabIndex = 12;
-            this.lblKnightDisfigured.Text = "Disfigured (%):";
+            this.lblKnightDisfigured.Text = LocalizationService.GetString("LabelDisfiguredPct");
             // 
             // numKnightDisfigured
             // 
@@ -593,7 +593,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightSlain.Name = "lblKnightSlain";
             this.lblKnightSlain.Size = new System.Drawing.Size(65, 19);
             this.lblKnightSlain.TabIndex = 19;
-            this.lblKnightSlain.Text = "Slain (%):";
+            this.lblKnightSlain.Text = LocalizationService.GetString("LabelSlainPct");
             // 
             // numKnightSlain
             // 
@@ -616,7 +616,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightTotal.Name = "lblKnightTotal";
             this.lblKnightTotal.Size = new System.Drawing.Size(53, 19);
             this.lblKnightTotal.TabIndex = 14;
-            this.lblKnightTotal.Text = "Total: 100%";
+            this.lblKnightTotal.Text = string.Format(LocalizationService.GetString("TotalPercent"), 100);
             // 
             // btnReset
             // 
@@ -628,7 +628,7 @@ namespace CrusaderWars.client.Options
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(160, 32);
             this.btnReset.TabIndex = 2;
-            this.btnReset.Text = "Reset to Defaults";
+            this.btnReset.Text = LocalizationService.GetString("LabelResetToDefaults");
             this.btnReset.UseVisualStyleBackColor = true;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
@@ -640,7 +640,7 @@ namespace CrusaderWars.client.Options
             this.lblCommanderPrisoner.Name = "lblCommanderPrisoner";
             this.lblCommanderPrisoner.Size = new System.Drawing.Size(123, 19);
             this.lblCommanderPrisoner.TabIndex = 21;
-            this.lblCommanderPrisoner.Text = "Prisoner Chance (%):";
+            this.lblCommanderPrisoner.Text = LocalizationService.GetString("LabelPrisonerChancePct");
             // 
             // numCommanderPrisoner
             // 
@@ -663,7 +663,7 @@ namespace CrusaderWars.client.Options
             this.lblKnightPrisoner.Name = "lblKnightPrisoner";
             this.lblKnightPrisoner.Size = new System.Drawing.Size(123, 19);
             this.lblKnightPrisoner.TabIndex = 23;
-            this.lblKnightPrisoner.Text = "Prisoner Chance (%):";
+            this.lblKnightPrisoner.Text = LocalizationService.GetString("LabelPrisonerChancePct");
             // 
             // numKnightPrisoner
             // 
@@ -689,7 +689,7 @@ namespace CrusaderWars.client.Options
             this.groupKnightsSettings.Size = new System.Drawing.Size(455, 59);
             this.groupKnightsSettings.TabIndex = 1;
             this.groupKnightsSettings.TabStop = false;
-            this.groupKnightsSettings.Text = "Knight Settings";
+            this.groupKnightsSettings.Text = LocalizationService.GetString("LabelKnightSettings");
             // 
             // tableKnightsSettings
             // 
@@ -714,7 +714,7 @@ namespace CrusaderWars.client.Options
             this.lblCombineKnights.Name = "lblCombineKnights";
             this.lblCombineKnights.Size = new System.Drawing.Size(103, 19);
             this.lblCombineKnights.TabIndex = 0;
-            this.lblCombineKnights.Text = "Combine Knights:";
+            this.lblCombineKnights.Text = LocalizationService.GetString("LabelCombineKnights");
             // 
             // comboCombineKnights
             // 

@@ -1,4 +1,4 @@
-﻿namespace CrusaderWars.client.BETAUPDATE_Message
+namespace CrusaderWars.client.BETAUPDATE_Message
 {
     partial class BETAUPDATE_Message
     {
@@ -83,7 +83,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(705, 39);
             this.label1.TabIndex = 4;
-            this.label1.Text = "Early Medieval Mapper is temporarly disabled";
+            this.label1.Text = LocalizationService.GetString("BetaWarning");
             // 
             // pictureBox1
             // 
@@ -113,7 +113,7 @@
             this.BtnCancel.Name = "BtnCancel";
             this.BtnCancel.Size = new System.Drawing.Size(161, 47);
             this.BtnCancel.TabIndex = 8;
-            this.BtnCancel.Text = "Ok";
+            this.BtnCancel.Text = LocalizationService.GetString("OK");
             this.BtnCancel.UseVisualStyleBackColor = false;
             this.BtnCancel.Click += new System.EventHandler(this.BtnCancel_Click);
             // 
