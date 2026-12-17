@@ -579,18 +579,30 @@ namespace CrusaderWars
         {
             string battleType = "land_normal";
 
-            // Coastal and river crossing battle types are decided solely by the percentage
-            // rolls in TerrainGenerator.CheckForSpecialCrossingBattle (which sets isCoastal /
-            // isRiver). No second roll here: rolling again would double-gate the battle type.
-            if (TerrainGenerator.isCoastal)
+            // Try to get battle type from Land_Bridge tag in UnitMappers_BETA
+            // This allows CK3 mods to specify battle_type in their Land_Bridge XML tags
+            // Falls back to TerrainGenerator flags for backward compatibility with existing saves
+            var landBridgeMap = UnitMappers_BETA.GetLandBridgeMap(data.battle_results.BattleResult.ProvinceID);
+            if (landBridgeMap != null && !string.IsNullOrEmpty(landBridgeMap.BattleType))
             {
-                battleType = "coastal_battle";
-                Program.Logger.Debug($"Coastal battle detected. Setting battle type to '{battleType}'.");
+                battleType = landBridgeMap.BattleType;
+                Program.Logger.Debug($"Battle type read from Land_Bridge mapper: '{battleType}'");
             }
-            else if (TerrainGenerator.isRiver)
+            else
             {
-                battleType = "river_crossing_battle";
-                Program.Logger.Debug($"River crossing battle detected. Setting battle type to '{battleType}'.");
+                // Coastal and river crossing battle types are decided solely by the percentage
+                // rolls in TerrainGenerator.CheckForSpecialCrossingBattle (which sets isCoastal /
+                // isRiver). No second roll here: rolling again would double-gate the battle type.
+                if (TerrainGenerator.isCoastal)
+                {
+                    battleType = "coastal_battle";
+                    Program.Logger.Debug($"Coastal battle detected. Setting battle type to '{battleType}'.");
+                }
+                else if (TerrainGenerator.isRiver)
+                {
+                    battleType = "land_bridge";
+                    Program.Logger.Debug($"Land bridge battle detected. Setting battle type to '{battleType}'.");
+                }
             }
 
             if (twbattle.BattleState.IsSiegeBattle)
