@@ -21,8 +21,28 @@ namespace CrusaderWars.twbattle
     /// </summary>
     public static class AmbushResolver
     {
-        public const double DefaultPlayerChance = 0.05;
-        public const double DefaultAiChance = 0.05;
+        // Qualitative ambush chance levels
+        public const double Chance_Never = 0.0;
+        public const double Chance_Unlikely = 0.10;
+        public const double Chance_Moderate = 0.25;
+        public const double Chance_VeryLikely = 0.45;
+
+        // Default is Moderate for both player and AI
+        public const double DefaultPlayerChance = Chance_Moderate;
+        public const double DefaultAiChance = Chance_Moderate;
+
+        // Maximum total ambush chance (including stationary multiplier)
+        public const double MaxTotalChance = 0.50;
+
+        // Army size ratio thresholds for scaling
+        public const double SizeRatio_Significant = 0.5;   // Smaller army < 50% of larger
+        public const double SizeRatio_Moderate = 0.75;     // Smaller army < 75% of larger
+
+        // Chance boosts for army size disadvantage
+        public const double Boost_Significant = 0.15;      // +15% when significantly smaller
+        public const double Boost_Moderate = 0.08;         // +8% when moderately smaller
+
+        public const double StationaryMultiplier = 3.0;
         public const double AiSmallerArmyChance = 0.15;
         public const double StationaryMultiplier = 3.0;
 
@@ -50,15 +70,29 @@ namespace CrusaderWars.twbattle
         }
 
         /// <summary>Player ambush chance after the stationary multiplier (x3 when the AI defender was stationary).</summary>
-        public static double GetEffectivePlayerChance(bool aiSideStationary, double playerChance = DefaultPlayerChance)
+        /// <summary>Player ambush chance: base chance from qualitative setting, boosted by army size disadvantage,
+        /// then multiplied by stationary multiplier. Capped at MaxTotalChance.</summary>
+        public static double GetEffectivePlayerChance(int playerSoldiers, int aiSoldiers, bool aiSideStationary, double playerChance = DefaultPlayerChance)
         {
             double chance = playerChance;
+
+            // Army size scaling: smaller army gets a boost
+            if (playerSoldiers > 0 && aiSoldiers > 0)
+            {
+                double ratio = (double)playerSoldiers / aiSoldiers;
+                if (ratio < SizeRatio_Significant)
+                    chance += Boost_Significant;
+                else if (ratio < SizeRatio_Moderate)
+                    chance += Boost_Moderate;
+            }
+
             if (aiSideStationary) chance *= StationaryMultiplier;
-            return Math.Min(chance, 1.0);
+
+            return Math.Min(chance, MaxTotalChance);
         }
 
-        /// <summary>AI ambush chance: raised to 15% when the AI army is smaller than the player army,
-        /// then multiplied by 3 when the player defender was stationary.</summary>
+        /// <summary>AI ambush chance: base chance from qualitative setting, boosted by army size disadvantage,
+        /// then multiplied by stationary multiplier. Capped at MaxTotalChance.</summary>
         public static double GetEffectiveAiChance(int playerSoldiers, int aiSoldiers, bool playerSideStationary, double aiChance = DefaultAiChance)
         {
             double chance = (aiSoldiers < playerSoldiers) ? AiSmallerArmyChance : aiChance;
