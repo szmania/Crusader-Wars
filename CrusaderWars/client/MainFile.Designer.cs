@@ -1,4 +1,4 @@
-﻿namespace CrusaderWars
+namespace CrusaderWars
 {
     partial class HomePage
     {
@@ -358,7 +358,7 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             // 
             resources.ApplyResources(this.SteamBTN, "SteamBTN");
             this.SteamBTN.BackColor = System.Drawing.Color.Transparent;
-            this.SteamBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.steam_btn_neutral;
+this.SteamBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.steam_btn_neutral;
             this.SteamBTN.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SteamBTN.FlatAppearance.BorderSize = 0;
             this.SteamBTN.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
