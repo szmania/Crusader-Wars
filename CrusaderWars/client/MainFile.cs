@@ -1295,13 +1295,10 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             return _buttonLabelFont;
         }
 
-        /// <summary>White text on the brown normal and near-black click plates;
-        /// dark text on the tan/light hover plates (the baked art used the same scheme).</summary>
+        /// <summary>White text on all button states (normal, hover, click).</summary>
         private static Color ButtonLabelColor(Button btn)
         {
-            // User request: label text is WHITE in ALL button states. The tan hover1
-            // plates previously used dark text; white + the 1px drop-shadow below reads
-            // correctly on every plate color (brown, tan, near-black).
+            // User request: label text is WHITE in ALL button states.
             return Color.White;
         }
 
