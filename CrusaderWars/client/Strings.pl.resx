@@ -69,7 +69,7 @@
   <data name="Steam" xml:space="preserve">
     <value>Steam</value>
   </data>
-  <data name="Settings" xml:space="preserve">
+  <data name="Options" xml:space="preserve">
     <value>Ustawienia</value>
   </data>
   <data name="Close" xml:space="preserve">

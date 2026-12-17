@@ -95,9 +95,9 @@ namespace CrusaderWars
             // infoLabel
             //
             resources.ApplyResources(this.infoLabel, "infoLabel");
-this.infoLabel.AutoSize = true;
-this.infoLabel.MaximumSize = new System.Drawing.Size(1000, 0);
-this.infoLabel.ForeColor = System.Drawing.Color.White;
+            this.infoLabel.AutoSize = true;
+            this.infoLabel.MaximumSize = new System.Drawing.Size(1000, 0);
+            this.infoLabel.ForeColor = System.Drawing.Color.White;
             //
             // SettingsBtn
             //

@@ -340,9 +340,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap options_btn_new {
+        internal static System.Drawing.Bitmap options_btn_no_text {
             get {
-                object obj = ResourceManager.GetObject("options_btn_new", resourceCulture);
+                object obj = ResourceManager.GetObject("options_btn_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -350,9 +350,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap options_btn_new_click {
+        internal static System.Drawing.Bitmap options_btn_no_text_click {
             get {
-                object obj = ResourceManager.GetObject("options_btn_new_click", resourceCulture);
+                object obj = ResourceManager.GetObject("options_btn_no_text_click", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -360,9 +360,20 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap options_btn_new_hover {
+        internal static System.Drawing.Bitmap options_btn_no_text_hover {
             get {
-                object obj = ResourceManager.GetObject("options_btn_new_hover", resourceCulture);
+                object obj = ResourceManager.GetObject("options_btn_no_text_hover", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+
+
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap options_btn_hover_no_text {
+            get {
+                object obj = ResourceManager.GetObject("options_btn_hover_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -370,12 +381,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap options_btn_neutral_no_text {
+        internal static System.Drawing.Bitmap options_btn_click_no_text {
             get {
-                object obj = ResourceManager.GetObject("options_btn_neutral_no_text", resourceCulture);
+                object obj = ResourceManager.GetObject("options_btn_click_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -383,9 +391,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap options_btn_neutral_no_text_hover {
+        internal static System.Drawing.Bitmap steam_btn_hover {
             get {
-                object obj = ResourceManager.GetObject("options_btn_neutral_no_text_hover", resourceCulture);
+                object obj = ResourceManager.GetObject("steam_btn_hover", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -393,9 +401,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap options_btn_neutral_no_text_click {
+        internal static System.Drawing.Bitmap steam_btn_hover1 {
             get {
-                object obj = ResourceManager.GetObject("options_btn_neutral_no_text_click", resourceCulture);
+                object obj = ResourceManager.GetObject("steam_btn_hover1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -403,9 +411,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap steam_btn_neutral_no_text {
+        internal static System.Drawing.Bitmap steam_btn_click {
             get {
-                object obj = ResourceManager.GetObject("steam_btn_neutral_no_text", resourceCulture);
+                object obj = ResourceManager.GetObject("steam_btn_click", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -413,9 +421,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap steam_btn_neutral_no_text_hover {
+        internal static System.Drawing.Bitmap website_btn_no_text {
             get {
-                object obj = ResourceManager.GetObject("steam_btn_neutral_no_text_hover", resourceCulture);
+                object obj = ResourceManager.GetObject("website_btn_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -423,9 +431,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap steam_btn_neutral_no_text_hover1 {
+        internal static System.Drawing.Bitmap website_btn_hover {
             get {
-                object obj = ResourceManager.GetObject("steam_btn_neutral_no_text_hover1", resourceCulture);
+                object obj = ResourceManager.GetObject("website_btn_hover", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -433,9 +441,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap steam_btn_neutral_no_text_click {
+        internal static System.Drawing.Bitmap website_btn_hover1 {
             get {
-                object obj = ResourceManager.GetObject("steam_btn_neutral_no_text_click", resourceCulture);
+                object obj = ResourceManager.GetObject("website_btn_hover1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -443,39 +451,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap website_btn_neutral_no_text {
+        internal static System.Drawing.Bitmap website_btn_click {
             get {
-                object obj = ResourceManager.GetObject("website_btn_neutral_no_text", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap website_btn_neutral_no_text_hover {
-            get {
-                object obj = ResourceManager.GetObject("website_btn_neutral_no_text_hover", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap website_btn_neutral_no_text_hover1 {
-            get {
-                object obj = ResourceManager.GetObject("website_btn_neutral_no_text_hover1", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap website_btn_neutral_no_text_click {
-            get {
-                object obj = ResourceManager.GetObject("website_btn_neutral_no_text_click", resourceCulture);
+                object obj = ResourceManager.GetObject("website_btn_click", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -638,9 +616,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap steam_btn_new {
+        internal static System.Drawing.Bitmap steam_btn_no_text {
             get {
-                object obj = ResourceManager.GetObject("steam_btn_new", resourceCulture);
+                object obj = ResourceManager.GetObject("steam_btn_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -648,9 +626,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap steam_btn_new_click {
+        internal static System.Drawing.Bitmap steam_btn_click_no_text {
             get {
-                object obj = ResourceManager.GetObject("steam_btn_new_click", resourceCulture);
+                object obj = ResourceManager.GetObject("steam_btn_click_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -658,9 +636,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap steam_btn_new_hover {
+        internal static System.Drawing.Bitmap steam_btn_hover_no_text {
             get {
-                object obj = ResourceManager.GetObject("steam_btn_new_hover", resourceCulture);
+                object obj = ResourceManager.GetObject("steam_btn_hover_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -668,9 +646,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap steam_btn_new_hover1 {
+        internal static System.Drawing.Bitmap steam_btn_hover1_no_text {
             get {
-                object obj = ResourceManager.GetObject("steam_btn_new_hover1", resourceCulture);
+                object obj = ResourceManager.GetObject("steam_btn_hover1_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -738,9 +716,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap website_btn_new {
+        internal static System.Drawing.Bitmap website_btn_click_no_text {
             get {
-                object obj = ResourceManager.GetObject("website_btn_new", resourceCulture);
+                object obj = ResourceManager.GetObject("website_btn_click_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -748,9 +726,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap website_btn_new_click {
+        internal static System.Drawing.Bitmap website_btn_hover_no_text {
             get {
-                object obj = ResourceManager.GetObject("website_btn_new_click", resourceCulture);
+                object obj = ResourceManager.GetObject("website_btn_hover_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -758,19 +736,9 @@ namespace CrusaderWars.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap website_btn_new_hover {
+        internal static System.Drawing.Bitmap website_btn_hover1_no_text {
             get {
-                object obj = ResourceManager.GetObject("website_btn_new_hover", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap website_btn_new_hover1 {
-            get {
-                object obj = ResourceManager.GetObject("website_btn_new_hover1", resourceCulture);
+                object obj = ResourceManager.GetObject("website_btn_hover1_no_text", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
