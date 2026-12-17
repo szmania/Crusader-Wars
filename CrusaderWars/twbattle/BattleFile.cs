@@ -600,8 +600,8 @@ MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerAr
                 }
                 else if (TerrainGenerator.isRiver)
                 {
-                    battleType = "land_bridge";
-                    Program.Logger.Debug($"Land bridge battle detected. Setting battle type to '{battleType}'.");
+                    battleType = "river_crossing_battle";
+                    Program.Logger.Debug($"River crossing battle detected. Setting battle type to '{battleType}'.");
                 }
             }
 
