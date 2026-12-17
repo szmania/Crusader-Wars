@@ -169,3 +169,134 @@ After the battle ends, the application parses the Attila log file to determine t
 - **Combat Resolution:** The in-game combat in CK3 is resolved based on the Attila battle's outcome, determining the winner and loser.
 
 Finally, the modified save file data is re-compressed into a new `.ck3` file and placed in your save games folder. The application then seamlessly returns you to Crusader Kings 3 to continue your campaign, with all the consequences of your tactical decisions on the battlefield now permanently reflected in the grand strategy layer.
+
+
+# Localization Support
+
+Crusader Conflicts now supports **11 languages** for a global user experience:
+
+| Language | Code | Native Name | Flag |
+|----------|------|-------------|------|
+| English | `en` | English | 🇬🇧 |
+| French | `fr` | Français | 🇫🇷 |
+| German | `de` | Deutsch | 🇩🇪 |
+| Japanese | `ja` | 日本語 | 🇯🇵 |
+| Korean | `ko` | 한국어 | 🇰🇷 |
+| Polish | `pl` | Polski | 🇵🇱 |
+| Portuguese | `pt` | Português | 🇵🇹 |
+| Russian | `ru` | Русский | 🇷🇺 |
+| Turkish | `tr` | Türkçe | 🇹🇷 |
+| Simplified Chinese | `zh-CN` | 简体中文 | 🇨🇳 |
+| Spanish | `es` | Español | 🇪🇸 |
+
+## How to Switch Languages
+
+1. **Language Selector Dropdown**: On the main screen, locate the **language selector dropdown** in the bottom-right corner (next to the Discord link).
+2. **Select Your Language**: Click the dropdown and choose your preferred language from the list. Each entry shows the flag and the language's native name.
+3. **Instant Update**: The UI will immediately refresh with the selected language — no application restart required.
+
+## Auto-Detection on First Launch
+
+- On the **first launch**, Crusader Conflicts automatically detects your operating system's language.
+- If your OS language is one of the 11 supported languages, it will be selected by default.
+- If your OS language is not supported, English (`en`) is used as the fallback.
+
+## Language Preference Persistence
+
+- Your language selection is saved to `settings/Language.xml` in the application directory.
+- The preference persists across application restarts.
+- To reset to auto-detection, simply delete `settings/Language.xml` and restart the application.
+
+## For Developers: Contributing Translations
+
+### Resource File Structure
+
+All UI strings are stored in `.resx` resource files:
+
+- **Base English**: `CrusaderWars/client/Strings.resx` (278 keys)
+- **Culture-specific**: `CrusaderWars/client/Strings.{culture}.resx` (e.g., `Strings.fr.resx`, `Strings.ja.resx`)
+
+### Adding a New Language
+
+1. Copy `Strings.resx` to `Strings.{new-culture}.resx`
+2. Translate all `<value>` elements while keeping `<data name="...">` keys unchanged
+3. Add the new culture to `LocalizationService.SupportedLanguages` in `CrusaderWars/client/LocalizationService.cs`
+4. Add a flag icon (see below)
+5. Rebuild: `dotnet build -clp:ErrorsOnly`
+
+### Flag Icon Requirements
+
+- **Location**: `CrusaderWars/Resources/flag_{code}.png` (e.g., `flag_fr.png`, `flag_zh-CN.png`)
+- **Dimensions**: 24×16 pixels (3:2 aspect ratio)
+- **Format**: PNG with transparency
+- **Naming Convention**: `flag_{language-code}` matching the `FlagResource` property in `LocalizationService.LanguageInfo`
+- **Build Integration**: Added as `ResXFileRef` in `Properties/Resources.resx` with strongly-typed `Bitmap` properties in `Properties/Resources.Designer.cs`
+
+### Localization Patterns for Code
+
+#### Using Localized Strings
+```csharp
+// Simple string
+label.Text = LocalizationService.GetString("ReadyToStart");
+
+// Formatted string with parameters
+MessageBox.Show(LocalizationService.GetString("PreparingBattle", gameType), 
+                LocalizationService.GetString("AppTitlePreparingBattle", gameType));
+```
+
+#### Implementing ILocalizableForm
+
+For forms/user controls that need live language switching:
+
+```csharp
+public partial class MyForm : Form, ILocalizableForm
+{
+    public void ApplyLocalization()
+    {
+        // Update all labels, buttons, tooltips
+        this.Text = LocalizationService.GetString("MyFormTitle");
+        btnOK.Text = LocalizationService.GetString("OK");
+        toolTip.SetToolTip(btnHelp, LocalizationService.GetString("TooltipHelp"));
+        
+        // Delegate to child controls if they implement ApplyLocalization()
+        childControl?.ApplyLocalization();
+    }
+}
+```
+
+#### Designer-Controlled Controls
+
+For controls initialized in `.Designer.cs`, use `ComponentResourceManager`:
+
+```csharp
+// In InitializeComponent()
+resources.ApplyResources(this.myButton, "myButton");
+// The .resx file must contain entries for myButton.Text, myButton.ToolTip, etc.
+```
+
+#### Main-Menu Button Images
+
+The main-menu buttons (**Settings**, **Steam**, **Website**) use language-neutral images (no embedded English text) with localized text painted at runtime via `LocalizationService.GetString` in `MainFile.cs`. Text is drawn in the button's `Paint` event, so language switching updates button text immediately without a restart. Button images live in `CrusaderWars/Resources/` and are wired into `Properties/Resources.resx` + `Properties/Resources.Designer.cs`.
+
+## Validation
+
+- **Build Check**: `dotnet build -clp:ErrorsOnly` → must pass with 0 errors
+- **Format Check**: `dotnet.exe format CrusaderWars.sln --verify-no-change` → must pass
+- **Visual Verification**: Screenshots captured for all 11 languages across all UI screens (main, options tabs, mod manager, game paths, playthroughs)
+- **Vision Agent Confirmation**: Two independent vision-agent confirmations per language verifying:
+  - `text_correct`: No raw key names visible
+  - `flag_icon`: Real PNG flags rendering (not placeholder chips)
+  - `no_truncation`: Labels fit within bounds
+  - `ui_layout`: No overlap/overcrowding
+
+## Current Status
+
+✅ **All 11 languages fully implemented and validated** (as of 2026-12-14)
+✅ **278/278 keys** populated in all culture files
+✅ **Build verified**: 0 errors, format pass
+✅ **Screenshot matrix**: Complete for all languages and screens
+✅ **Vision verification**: Double-confirmed per language
+
+---
+
+*For questions or translation contributions, join our [Discord](https://discord.gg/X64pMysa) or visit the [GitHub repository](https://github.com/szmania/Crusader-Wars).*

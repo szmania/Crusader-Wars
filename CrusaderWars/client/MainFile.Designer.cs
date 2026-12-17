@@ -1,4 +1,4 @@
-﻿namespace CrusaderWars
+namespace CrusaderWars
 {
     partial class HomePage
     {
@@ -63,9 +63,9 @@
             this.BottomRightFlowPanel.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
-            // 
+            //
             // ExecuteButton
-            // 
+            //
             resources.ApplyResources(this.ExecuteButton, "ExecuteButton");
             this.ExecuteButton.BackColor = System.Drawing.Color.Transparent;
             this.ExecuteButton.BackgroundImage = global::CrusaderWars.Properties.Resources.start_new;
@@ -83,27 +83,27 @@
             this.ExecuteButton.MouseEnter += new System.EventHandler(this.ExecuteButton_MouseEnter);
             this.ExecuteButton.MouseLeave += new System.EventHandler(this.ExecuteButton_MouseLeave);
             this.ExecuteButton.MouseHover += new System.EventHandler(this.ExecuteButton_MouseHover);
-            // 
+            //
             // btt_debug
-            // 
+            //
             resources.ApplyResources(this.btt_debug, "btt_debug");
             this.btt_debug.BackColor = System.Drawing.Color.DarkSeaGreen;
             this.btt_debug.Name = "btt_debug";
             this.btt_debug.UseVisualStyleBackColor = false;
             this.btt_debug.Click += new System.EventHandler(this.btt_debug_Click);
-            // 
+            //
             // infoLabel
-            // 
+            //
             resources.ApplyResources(this.infoLabel, "infoLabel");
-this.infoLabel.AutoSize = true;
-this.infoLabel.MaximumSize = new System.Drawing.Size(1000, 0);
-this.infoLabel.ForeColor = System.Drawing.Color.White;
-            // 
+            this.infoLabel.AutoSize = true;
+            this.infoLabel.MaximumSize = new System.Drawing.Size(1000, 0);
+            this.infoLabel.ForeColor = System.Drawing.Color.White;
+            //
             // SettingsBtn
-            // 
+            //
             resources.ApplyResources(this.SettingsBtn, "SettingsBtn");
             this.SettingsBtn.BackColor = System.Drawing.Color.Transparent;
-            this.SettingsBtn.BackgroundImage = global::CrusaderWars.Properties.Resources.options_btn_new;
+            this.SettingsBtn.BackgroundImage = global::CrusaderWars.Properties.Resources.options_btn_no_text;
             this.SettingsBtn.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SettingsBtn.FlatAppearance.BorderSize = 0;
             this.SettingsBtn.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -116,13 +116,14 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.SettingsBtn.MouseEnter += new System.EventHandler(this.SettingsBtn_MouseEnter);
             this.SettingsBtn.MouseLeave += new System.EventHandler(this.SettingsBtn_MouseLeave);
             this.SettingsBtn.MouseHover += new System.EventHandler(this.SettingsBtn_MouseHover);
-            // 
+            //
+            //
             // InformationToolTip
-            // 
+            //
             this.InformationToolTip.IsBalloon = true;
-            // 
+            //
             // viewLogsLink
-            // 
+            //
             this.viewLogsLink.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.viewLogsLink.AutoSize = true;
             this.viewLogsLink.BackColor = System.Drawing.Color.Transparent;
@@ -138,9 +139,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.viewLogsLink.UseVisualStyleBackColor = false;
             this.viewLogsLink.Click += new System.EventHandler(this.viewLogsLink_Click);
             this.viewLogsLink.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // labelVersion
-            // 
+            //
             resources.ApplyResources(this.labelVersion, "labelVersion");
             this.labelVersion.AutoSize = true;
             this.labelVersion.BackColor = System.Drawing.Color.Transparent;
@@ -155,9 +156,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.labelVersion.UseVisualStyleBackColor = false;
             this.labelVersion.Click += new System.EventHandler(this.labelVersion_Click);
             this.labelVersion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // labelMappersVersion
-            // 
+            //
             resources.ApplyResources(this.labelMappersVersion, "labelMappersVersion");
             this.labelMappersVersion.AutoSize = true;
             this.labelMappersVersion.BackColor = System.Drawing.Color.Transparent;
@@ -172,17 +173,17 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.labelMappersVersion.UseVisualStyleBackColor = false;
             this.labelMappersVersion.Click += new System.EventHandler(this.labelMappersVersion_Click);
             this.labelMappersVersion.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            // 
+            //
             // pictureBox1
-            // 
+            //
             resources.ApplyResources(this.pictureBox1, "pictureBox1");
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = global::CrusaderWars.Properties.Resources.crusader_conflicts_logo;
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.TabStop = false;
-            // 
+            //
             // MainPanelLayout
-            // 
+            //
             resources.ApplyResources(this.MainPanelLayout, "MainPanelLayout");
             this.MainPanelLayout.BackColor = System.Drawing.Color.Transparent;
             this.MainPanelLayout.Controls.Add(this.pictureBox1);
@@ -190,9 +191,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.MainPanelLayout.Controls.Add(this.infoLabel);
             this.MainPanelLayout.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.MainPanelLayout.Name = "MainPanelLayout";
-            // 
+            //
             // ButtonsContainerPanel
-            // 
+            //
             resources.ApplyResources(this.ButtonsContainerPanel, "ButtonsContainerPanel");
             this.ButtonsContainerPanel.AutoSize = true;
             this.ButtonsContainerPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
@@ -203,9 +204,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.ButtonsContainerPanel.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.ButtonsContainerPanel.Margin = new System.Windows.Forms.Padding(47, -35, 4, 4);
             this.ButtonsContainerPanel.Name = "ButtonsContainerPanel";
-            // 
+            //
             // ContinueBattleButton
-            // 
+            //
             this.ContinueBattleButton.BackColor = System.Drawing.Color.Transparent;
             this.ContinueBattleButton.BackgroundImage = global::CrusaderWars.Properties.Resources.start_new;
             resources.ApplyResources(this.ContinueBattleButton, "ContinueBattleButton");
@@ -222,9 +223,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.ContinueBattleButton.Click += new System.EventHandler(this.ContinueBattleButton_Click);
             this.ContinueBattleButton.MouseEnter += new System.EventHandler(this.ContinueBattleButton_MouseEnter);
             this.ContinueBattleButton.MouseLeave += new System.EventHandler(this.ContinueBattleButton_MouseLeave);
-            // 
+            //
             // LaunchAutoFixerButton
-            // 
+            //
             this.LaunchAutoFixerButton.BackColor = System.Drawing.Color.Transparent;
             this.LaunchAutoFixerButton.BackgroundImage = global::CrusaderWars.Properties.Resources.start_new;
             resources.ApplyResources(this.LaunchAutoFixerButton, "LaunchAutoFixerButton");
@@ -240,9 +241,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.LaunchAutoFixerButton.Click += new System.EventHandler(this.LaunchAutoFixerButton_Click);
             this.LaunchAutoFixerButton.MouseEnter += new System.EventHandler(this.LaunchAutoFixerButton_MouseEnter);
             this.LaunchAutoFixerButton.MouseLeave += new System.EventHandler(this.LaunchAutoFixerButton_MouseLeave);
-            // 
+            //
             // BottomPanelLayout
-            // 
+            //
             this.BottomPanelLayout.AutoSize = true;
             this.BottomPanelLayout.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BottomPanelLayout.BackColor = System.Drawing.Color.Transparent;
@@ -256,9 +257,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.BottomPanelLayout.Name = "BottomPanelLayout";
             this.BottomPanelLayout.RowCount = 1;
             this.BottomPanelLayout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-            // 
+            //
             // BottomLeftFlowPanel
-            // 
+            //
             this.BottomLeftFlowPanel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.BottomLeftFlowPanel.AutoSize = true;
             this.BottomLeftFlowPanel.BackColor = System.Drawing.Color.Transparent;
@@ -267,9 +268,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             resources.ApplyResources(this.BottomLeftFlowPanel, "BottomLeftFlowPanel");
             this.BottomLeftFlowPanel.Name = "BottomLeftFlowPanel";
             this.BottomLeftFlowPanel.WrapContents = false;
-            // 
+            //
             // VersionInfoFlowPanel
-            // 
+            //
             this.VersionInfoFlowPanel.AutoSize = true;
             this.VersionInfoFlowPanel.BackColor = System.Drawing.Color.Transparent;
             this.VersionInfoFlowPanel.Controls.Add(this.labelVersion);
@@ -283,16 +284,16 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.VersionInfoFlowPanel.Size = new System.Drawing.Size(256, 27);
             this.VersionInfoFlowPanel.TabIndex = 2;
             this.VersionInfoFlowPanel.WrapContents = false;
-            // 
+            //
             // labelSeparatorLeft
-            // 
+            //
             resources.ApplyResources(this.labelSeparatorLeft, "labelSeparatorLeft");
             this.labelSeparatorLeft.BackColor = System.Drawing.Color.Transparent;
             this.labelSeparatorLeft.ForeColor = System.Drawing.Color.WhiteSmoke;
             this.labelSeparatorLeft.Name = "labelSeparatorLeft";
-            // 
+            //
             // BottomRightFlowPanel
-            // 
+            //
             this.BottomRightFlowPanel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.BottomRightFlowPanel.AutoSize = true;
             this.BottomRightFlowPanel.BackColor = System.Drawing.Color.Transparent;
@@ -303,16 +304,16 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             resources.ApplyResources(this.BottomRightFlowPanel, "BottomRightFlowPanel");
             this.BottomRightFlowPanel.Name = "BottomRightFlowPanel";
             this.BottomRightFlowPanel.WrapContents = false;
-            // 
+            //
             // labelSeparatorRight
-            // 
+            //
             resources.ApplyResources(this.labelSeparatorRight, "labelSeparatorRight");
             this.labelSeparatorRight.BackColor = System.Drawing.Color.Transparent;
             this.labelSeparatorRight.ForeColor = System.Drawing.Color.WhiteSmoke;
             this.labelSeparatorRight.Name = "labelSeparatorRight";
-            // 
+            //
             // discordLink
-            // 
+            //
             this.discordLink.Anchor = System.Windows.Forms.AnchorStyles.None;
             this.discordLink.BackColor = System.Drawing.Color.Transparent;
             this.discordLink.BackgroundImage = global::CrusaderWars.Properties.Resources.discord;
@@ -327,20 +328,20 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.discordLink.TabStop = false;
             this.discordLink.UseVisualStyleBackColor = false;
             this.discordLink.Click += new System.EventHandler(this.discordLink_Click);
-            // 
+            //
             // EA_Label
-            // 
+            //
             resources.ApplyResources(this.EA_Label, "EA_Label");
             this.EA_Label.BackColor = System.Drawing.Color.Transparent;
             this.EA_Label.ForeColor = System.Drawing.Color.WhiteSmoke;
             this.EA_Label.Name = "EA_Label";
             this.EA_Label.TextAlign = System.Drawing.ContentAlignment.TopCenter;
-            // 
+            //
             // WebsiteBTN
-            // 
+            //
             resources.ApplyResources(this.WebsiteBTN, "WebsiteBTN");
             this.WebsiteBTN.BackColor = System.Drawing.Color.Transparent;
-            this.WebsiteBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.website_btn_new;
+            this.WebsiteBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.website_btn_no_text;
             this.WebsiteBTN.Cursor = System.Windows.Forms.Cursors.Hand;
             this.WebsiteBTN.FlatAppearance.BorderSize = 0;
             this.WebsiteBTN.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -352,12 +353,12 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.WebsiteBTN.MouseEnter += new System.EventHandler(this.WebsiteBTN_MouseEnter);
             this.WebsiteBTN.MouseLeave += new System.EventHandler(this.WebsiteBTN_MouseLeave);
             this.WebsiteBTN.MouseHover += new System.EventHandler(this.WebsiteBTN_MouseHover);
-            // 
+            //
             // SteamBTN
-            // 
+            //
             resources.ApplyResources(this.SteamBTN, "SteamBTN");
             this.SteamBTN.BackColor = System.Drawing.Color.Transparent;
-            this.SteamBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.steam_btn_new;
+            this.SteamBTN.BackgroundImage = global::CrusaderWars.Properties.Resources.steam_btn_no_text;
             this.SteamBTN.Cursor = System.Windows.Forms.Cursors.Hand;
             this.SteamBTN.FlatAppearance.BorderSize = 0;
             this.SteamBTN.FlatAppearance.MouseDownBackColor = System.Drawing.Color.Transparent;
@@ -369,9 +370,10 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.SteamBTN.MouseEnter += new System.EventHandler(this.SteamBTN_MouseEnter);
             this.SteamBTN.MouseLeave += new System.EventHandler(this.SteamBTN_MouseLeave);
             this.SteamBTN.MouseHover += new System.EventHandler(this.SteamBTN_MouseHover);
-            // 
+            //
+            //
             // tableLayoutPanel1
-            // 
+            //
             this.tableLayoutPanel1.BackColor = System.Drawing.Color.Transparent;
             resources.ApplyResources(this.tableLayoutPanel1, "tableLayoutPanel1");
             this.tableLayoutPanel1.ColumnCount = 1;
@@ -384,9 +386,9 @@ this.infoLabel.ForeColor = System.Drawing.Color.White;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 33.33333F));
-            // 
+            //
             // HomePage
-            // 
+            //
 this.ClientSize = new System.Drawing.Size(1280, 720);
 resources.ApplyResources(this, "$this");
 

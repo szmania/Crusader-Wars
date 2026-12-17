@@ -1,3 +1,5 @@
+﻿using CrusaderWars.client;
+
 namespace CrusaderWars.mod_manager
 {
     partial class SubmodSelectionForm
@@ -53,7 +55,7 @@ namespace CrusaderWars.mod_manager
             this.btnOk.Name = "btnOk";
             this.btnOk.Size = new System.Drawing.Size(75, 23);
             this.btnOk.TabIndex = 1;
-            this.btnOk.Text = "OK";
+            this.btnOk.Text = LocalizationService.GetString("SS_OK");
             this.btnOk.UseVisualStyleBackColor = true;
             this.btnOk.Click += new System.EventHandler(this.btnOk_Click);
             // 
@@ -65,7 +67,7 @@ namespace CrusaderWars.mod_manager
             this.btnCancel.Name = "btnCancel";
             this.btnCancel.Size = new System.Drawing.Size(75, 23);
             this.btnCancel.TabIndex = 2;
-            this.btnCancel.Text = "Cancel";
+            this.btnCancel.Text = LocalizationService.GetString("SS_Cancel");
             this.btnCancel.UseVisualStyleBackColor = true;
             // 
             // labelDescription
@@ -75,7 +77,7 @@ namespace CrusaderWars.mod_manager
             this.labelDescription.Name = "labelDescription";
             this.labelDescription.Size = new System.Drawing.Size(228, 13);
             this.labelDescription.TabIndex = 3;
-            this.labelDescription.Text = "Select the sub-mods you want to activate:";
+            this.labelDescription.Text = LocalizationService.GetString("SS_Description");
             // 
             // SubmodSelectionForm
             // 
@@ -96,7 +98,7 @@ namespace CrusaderWars.mod_manager
             this.ShowIcon = false;
             this.ShowInTaskbar = false;
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Optional Playthrough Sub-Mod Selection";
+            this.Text = LocalizationService.GetString("SS_Title");
             this.Load += new System.EventHandler(this.SubmodSelectionForm_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

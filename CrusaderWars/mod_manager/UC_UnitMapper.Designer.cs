@@ -1,3 +1,5 @@
+﻿using CrusaderWars.client;
+
 namespace CrusaderWars.mod_manager
 {
     partial class UC_UnitMapper
@@ -61,7 +63,7 @@ this.button1.Location = new System.Drawing.Point(720, 60);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(160, 30);
             this.button1.TabIndex = 2;
-            this.button1.Text = "Required Mods";
+            this.button1.Text = LocalizationService.GetString("UM_RequiredModsButton");
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -75,13 +77,13 @@ this.button1.Location = new System.Drawing.Point(720, 60);
             this.BtnVerifyMods.Size = new System.Drawing.Size(40, 35);
             this.BtnVerifyMods.TabIndex = 3;
             this.BtnVerifyMods.Text = "";
-            this.toolTip1.SetToolTip(this.BtnVerifyMods, "Verify required mods are installed");
+            this.toolTip1.SetToolTip(this.BtnVerifyMods, LocalizationService.GetString("UM_VerifyModsTooltip"));
             this.BtnVerifyMods.UseVisualStyleBackColor = true;
             this.BtnVerifyMods.Click += new System.EventHandler(this.BtnVerifyMods_Click);
             // 
             // toolTip1
             // 
-            this.toolTip1.ToolTipTitle = "Mod Verification";
+            this.toolTip1.ToolTipTitle = LocalizationService.GetString("UM_ModVerificationComplete");
             // 
             // uC_Toggle1
             // 
@@ -91,7 +93,7 @@ this.uC_Toggle1.Location = new System.Drawing.Point(405, 42);
             this.uC_Toggle1.Name = "uC_Toggle1";
             this.uC_Toggle1.Size = new System.Drawing.Size(80, 60);
 this.uC_Toggle1.TabIndex = 1;
-            this.toolTip1.SetToolTip(this.uC_Toggle1, "Enable or disable this playthrough. Only one playthrough can be active at a time.");
+            this.toolTip1.SetToolTip(this.uC_Toggle1, LocalizationService.GetString("UM_ToggleTooltip"));
             this.uC_Toggle1.Click += new System.EventHandler(this.uC_Toggle1_Click);
             // 
             // BtnSubmods
@@ -107,9 +109,8 @@ this.BtnSubmods.Location = new System.Drawing.Point(720, 100);
             this.BtnSubmods.Name = "BtnSubmods";
             this.BtnSubmods.Size = new System.Drawing.Size(160, 30);
             this.BtnSubmods.TabIndex = 4;
-            this.BtnSubmods.Text = "OPTIONAL SUB-MODS";
-            this.toolTip1.SetToolTip(this.BtnSubmods, "Select supported optional sub-mods for Total War: Attila that add additional fac" +
-        "tions or units.");
+            this.BtnSubmods.Text = LocalizationService.GetString("UM_SubmodsButton");
+            this.toolTip1.SetToolTip(this.BtnSubmods, LocalizationService.GetString("UM_SubmodsTooltip"));
             this.BtnSubmods.UseVisualStyleBackColor = true;
             this.BtnSubmods.Visible = false;
             this.BtnSubmods.Click += new System.EventHandler(this.BtnSubmods_Click);
@@ -121,11 +122,11 @@ this.BtnSubmods.Location = new System.Drawing.Point(720, 100);
             this.customMapperLabel.AutoSize = true;
             this.customMapperLabel.Font = new System.Drawing.Font("Paradox King Script", 9.75F);
             this.customMapperLabel.ForeColor = System.Drawing.Color.White;
-this.customMapperLabel.Location = new System.Drawing.Point(779, 10);
+            this.customMapperLabel.Location = new System.Drawing.Point(779, 10);
             this.customMapperLabel.Name = "customMapperLabel";
             this.customMapperLabel.Size = new System.Drawing.Size(101, 16);
             this.customMapperLabel.TabIndex = 5;
-            this.customMapperLabel.Text = "Select Mapper:";
+            this.customMapperLabel.Text = LocalizationService.GetString("UM_SelectMapper");
             this.customMapperLabel.Visible = false;
             // 
             // customMapperComboBox
@@ -169,8 +170,8 @@ this.customMapperComboBox.Location = new System.Drawing.Point(720, 30);
             this.BtnTwGame.Name = "BtnTwGame";
             this.BtnTwGame.Size = new System.Drawing.Size(160, 30);
             this.BtnTwGame.TabIndex = 9;
-            this.BtnTwGame.Text = "TW GAME SELECTION";
-            this.toolTip1.SetToolTip(this.BtnTwGame, "Choose which Total War game runs this playthrough for each time period. Only shown when both Attila and Rome 2 have mappers for this playthrough.");
+            this.BtnTwGame.Text = LocalizationService.GetString("UM_TwGameButton");
+            this.toolTip1.SetToolTip(this.BtnTwGame, LocalizationService.GetString("UM_TwGameTooltip"));
             this.BtnTwGame.UseVisualStyleBackColor = true;
             this.BtnTwGame.Visible = false;
             this.BtnTwGame.Click += new System.EventHandler(this.BtnTwGame_Click);
