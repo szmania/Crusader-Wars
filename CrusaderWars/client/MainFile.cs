@@ -1273,6 +1273,11 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             if (playthroughSubmodsTitleLabel != null) playthroughSubmodsTitleLabel.Text = LocalizationService.GetString("OptionalSubMods");
             if (playthroughGameMappingTitleLabel != null) playthroughGameMappingTitleLabel.Text = LocalizationService.GetString("TotalWarGameByEra");
 
+
+            // Update button texts for localized strings
+            if (viewLogsLink != null) viewLogsLink.Text = LocalizationService.GetString("ViewLogs");
+            if (LaunchAutoFixerButton != null) LaunchAutoFixerButton.Text = LocalizationService.GetString("BattleTools");
+
             // Localized button labels are drawn in the Paint event; force a repaint
             // so the new language is visible immediately.
             SettingsBtn?.Invalidate();
