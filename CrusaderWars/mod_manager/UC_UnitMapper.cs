@@ -172,7 +172,7 @@ namespace CrusaderWars.mod_manager
         private void PopulateCustomMappers()
         {
             customMapperComboBox.Items.Clear();
-string unitMappersDir = Path.Combine(UnitMappers_BETA.UnitMappersRootDir, UnitMappers_BETA.GetMapperSubDir(_gameType));
+            string unitMappersDir = Path.Combine(UnitMappers_BETA.UnitMappersRootDir, UnitMappers_BETA.GetMapperSubDir(_gameType));
             if (Directory.Exists(unitMappersDir))
             {
                 var customTags = Directory.GetDirectories(unitMappersDir)
@@ -182,7 +182,7 @@ string unitMappersDir = Path.Combine(UnitMappers_BETA.UnitMappersRootDir, UnitMa
                                               if (File.Exists(tagFile))
                                               {
                                                   string tag = File.ReadAllText(tagFile).Trim();
-if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
+                                                  if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                                                   {
                                                       return tag;
                                                   }
@@ -682,14 +682,14 @@ if (tag.StartsWith("Custom_", StringComparison.OrdinalIgnoreCase))
                 statusForm.Close();
                 this.Cursor = Cursors.Default;
                 uC_Toggle1.Enabled = true;
-            if (AllControlsReferences != null)
-            {
-                foreach (var controlReference in AllControlsReferences)
+                if (AllControlsReferences != null)
                 {
-                    // Do not re-enable a tab that was disabled because its game path is unconfigured.
-                    if (controlReference != this) { controlReference.uC_Toggle1.Enabled = !controlReference._playthroughDisabled; }
+                    foreach (var controlReference in AllControlsReferences)
+                    {
+                        // Do not re-enable a tab that was disabled because its game path is unconfigured.
+                        if (controlReference != this) { controlReference.uC_Toggle1.Enabled = !controlReference._playthroughDisabled; }
+                    }
                 }
-            }
                 BtnVerifyMods.Enabled = true;
                 button1.Enabled = true;
             }

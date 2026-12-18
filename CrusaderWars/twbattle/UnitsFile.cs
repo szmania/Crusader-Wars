@@ -201,7 +201,7 @@ namespace CrusaderWars
                 else
                     knights_unit = new Unit("Knight", knightSystem.GetKnightsSoldiers(), army.Owner.GetCulture(), RegimentType.Knight, false, army.Owner, 0);
 
-knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.GetCulture(), knights_unit.GetHeritage()));
+                knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.GetCulture(), knights_unit.GetHeritage()));
                 // Rank of the highest-Prowess knight, consistent with the bestKnight display logic below
                 var bestRankKnight = knightSystem.GetKnightsList()?.OrderByDescending(k => k.GetProwess()).FirstOrDefault();
                 knights_unit.SetCharacterRank(bestRankKnight?.Rank ?? 0);

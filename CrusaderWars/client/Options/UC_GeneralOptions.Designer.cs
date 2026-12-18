@@ -54,6 +54,10 @@
             this.OptionSelection_SendTelemetry = new System.Windows.Forms.ComboBox();
             this.label_HybridCulturePopup = new System.Windows.Forms.Label();
             this.OptionSelection_HybridCulturePopup = new System.Windows.Forms.ComboBox();
+            this.label_CoastalBattleFrequency = new System.Windows.Forms.Label();
+            this.OptionSelection_CoastalBattleFrequency = new System.Windows.Forms.ComboBox();
+            this.label_RiverCrossingBattleFrequency = new System.Windows.Forms.Label();
+            this.OptionSelection_RiverCrossingBattleFrequency = new System.Windows.Forms.ComboBox();
             this.OptionSelection_ShowPostBattleReport = new System.Windows.Forms.ComboBox();
             this.label_OptInPreReleases = new System.Windows.Forms.Label();
             this.OptionSelection_OptInPreReleases = new System.Windows.Forms.ComboBox();
@@ -95,19 +99,17 @@
             this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.tableLayoutPanel1.Location = new System.Drawing.Point(0, 0);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 13;
+            this.tableLayoutPanel1.RowCount = 15;
             this.tableLayoutPanel1.Controls.Add(this.label_HybridCulturePopup, 0, 12);
             this.tableLayoutPanel1.Controls.Add(this.OptionSelection_HybridCulturePopup, 1, 12);
+            this.tableLayoutPanel1.Controls.Add(this.label_CoastalBattleFrequency, 0, 13);
+            this.tableLayoutPanel1.Controls.Add(this.OptionSelection_CoastalBattleFrequency, 1, 13);
+            this.tableLayoutPanel1.Controls.Add(this.label_RiverCrossingBattleFrequency, 0, 14);
+            this.tableLayoutPanel1.Controls.Add(this.OptionSelection_RiverCrossingBattleFrequency, 1, 14);
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
+            // 15 rows at ~32px each (the sibling row pattern) so the two new frequency
+            // rows are not cramped; AutoSize still trims the panel to its content at runtime.
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(544, 480);
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
             this.tableLayoutPanel1.Size = new System.Drawing.Size(544, 384);
@@ -478,6 +480,71 @@
             this.label_HybridCulturePopup.TabIndex = 22;
             this.label_HybridCulturePopup.Text = LocalizationService.GetString("LabelHybridCulturePopup");
             //
+            // label_CoastalBattleFrequency
+            //
+            this.label_CoastalBattleFrequency.AutoSize = true;
+            this.label_CoastalBattleFrequency.Font = new System.Drawing.Font("Paradox King Script", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label_CoastalBattleFrequency.ForeColor = System.Drawing.Color.White;
+            this.label_CoastalBattleFrequency.Location = new System.Drawing.Point(3, 384);
+            this.label_CoastalBattleFrequency.Name = "label_CoastalBattleFrequency";
+            this.label_CoastalBattleFrequency.Size = new System.Drawing.Size(250, 19);
+            this.label_CoastalBattleFrequency.TabIndex = 24;
+            this.label_CoastalBattleFrequency.Text = "Coastal Battle Frequency:";
+            //
+            // OptionSelection_CoastalBattleFrequency
+            //
+            this.OptionSelection_CoastalBattleFrequency.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.OptionSelection_CoastalBattleFrequency.BackColor = System.Drawing.Color.White;
+            this.OptionSelection_CoastalBattleFrequency.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.OptionSelection_CoastalBattleFrequency.Font = new System.Drawing.Font("Paradox King Script", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.OptionSelection_CoastalBattleFrequency.FormattingEnabled = true;
+            // Percentage values 0-100, generated programmatically to keep the list in sync.
+            for (int percent = 0; percent <= 100; percent++)
+            {
+                this.OptionSelection_CoastalBattleFrequency.Items.Add(percent.ToString());
+            }
+            this.OptionSelection_CoastalBattleFrequency.SelectedItem = "30";
+            this.OptionSelection_CoastalBattleFrequency.Location = new System.Drawing.Point(360, 387);
+            this.OptionSelection_CoastalBattleFrequency.Name = "OptionSelection_CoastalBattleFrequency";
+            this.OptionSelection_CoastalBattleFrequency.Size = new System.Drawing.Size(181, 26);
+            this.OptionSelection_CoastalBattleFrequency.TabIndex = 25;
+            this.General_ToopTip.SetToolTip(this.OptionSelection_CoastalBattleFrequency, "Percentage chance that a coastal battle occurs when fighting in a coastal province.\r\n0 disables coastal battles, 100 always uses a coastal battle map.");
+            // label_RiverCrossingBattleFrequency
+            //
+            this.Size = new System.Drawing.Size(544, 480);
+            //
+            this.label_RiverCrossingBattleFrequency.AutoSize = true;
+            this.label_RiverCrossingBattleFrequency.Font = new System.Drawing.Font("Paradox King Script", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label_RiverCrossingBattleFrequency.ForeColor = System.Drawing.Color.White;
+            this.label_RiverCrossingBattleFrequency.Location = new System.Drawing.Point(3, 416);
+            this.label_RiverCrossingBattleFrequency.Name = "label_RiverCrossingBattleFrequency";
+            this.label_RiverCrossingBattleFrequency.Size = new System.Drawing.Size(250, 19);
+            this.label_RiverCrossingBattleFrequency.TabIndex = 26;
+            this.label_RiverCrossingBattleFrequency.Text = "River Crossing Battle Frequency:";
+            //
+            // OptionSelection_RiverCrossingBattleFrequency
+            //
+            this.OptionSelection_RiverCrossingBattleFrequency.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
+            | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.OptionSelection_RiverCrossingBattleFrequency.BackColor = System.Drawing.Color.White;
+            this.OptionSelection_RiverCrossingBattleFrequency.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.OptionSelection_RiverCrossingBattleFrequency.Font = new System.Drawing.Font("Paradox King Script", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.OptionSelection_RiverCrossingBattleFrequency.FormattingEnabled = true;
+            // Percentage values 0-100, generated programmatically to keep the list in sync.
+            for (int percent = 0; percent <= 100; percent++)
+            {
+                this.OptionSelection_RiverCrossingBattleFrequency.Items.Add(percent.ToString());
+            }
+            this.OptionSelection_RiverCrossingBattleFrequency.SelectedItem = "75";
+            this.OptionSelection_RiverCrossingBattleFrequency.Location = new System.Drawing.Point(360, 419);
+            this.OptionSelection_RiverCrossingBattleFrequency.Name = "OptionSelection_RiverCrossingBattleFrequency";
+            this.OptionSelection_RiverCrossingBattleFrequency.Size = new System.Drawing.Size(181, 26);
+            this.OptionSelection_RiverCrossingBattleFrequency.TabIndex = 27;
+            this.General_ToopTip.SetToolTip(this.OptionSelection_RiverCrossingBattleFrequency, "Percentage chance that a river crossing battle occurs when a battle takes place in a river crossing province.\r\n0 disables river crossing battles, 100 always uses a river crossing battle map.");
+            //
             // OptionSelection_HybridCulturePopup
             //
             this.OptionSelection_HybridCulturePopup.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)
@@ -549,6 +616,10 @@
         private System.Windows.Forms.Label label_OptInPreReleases;
         private System.Windows.Forms.ComboBox OptionSelection_OptInPreReleases;
         private System.Windows.Forms.Label label_HybridCulturePopup;
-        private System.Windows.Forms.ComboBox OptionSelection_HybridCulturePopup;
+private System.Windows.Forms.ComboBox OptionSelection_HybridCulturePopup;
+        private System.Windows.Forms.Label label_CoastalBattleFrequency;
+        private System.Windows.Forms.ComboBox OptionSelection_CoastalBattleFrequency;
+        private System.Windows.Forms.Label label_RiverCrossingBattleFrequency;
+        private System.Windows.Forms.ComboBox OptionSelection_RiverCrossingBattleFrequency;
     }
 }

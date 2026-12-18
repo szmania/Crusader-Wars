@@ -9,7 +9,7 @@ using System.Xml;
 using CrusaderWars.client.MacSetup.Models;
 using CrusaderWars.client.MacSetup.Services;
 using CrusaderWars.client.MacSetup.Steps;
-  using CrusaderWars.client;
+using CrusaderWars.client;
 
 namespace CrusaderWars.client.MacSetup
 {
@@ -66,7 +66,7 @@ namespace CrusaderWars.client.MacSetup
             progressBar.Value = 0;
             lblStatus.Text = "Starting macOS Setup Wizard...";
             _currentStep = 0;
-            
+
             if (!await RunDetectionStep())
             {
                 btnNext.Enabled = false;

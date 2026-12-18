@@ -207,11 +207,11 @@ scripting.AddEventCallBack(""BattleUnitAttacksWalls"", walls_attacked_func);
             }
             if (UnitMappers_BETA.ResolvedBattleGameType == "rome_2")
             {
-showUI = @"
+                showUI = @"
 -- Show Battle UI
 bm:enable_cinematic_ui(false, true, false);
 ";
-endBattleLog = @"
+                endBattleLog = @"
     dev.log(""Battle has finished"")
 ";
             }

@@ -496,8 +496,8 @@ namespace CrusaderWars.data.save_file
                         unit.GetRegimentType().ToString(),
                         string.Empty,
                         mapperPath);
-            }
                 }
+            }
             Program.Logger.Debug("Finished getting Attila factions.");
             return units;
         }

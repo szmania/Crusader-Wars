@@ -48,6 +48,14 @@ namespace CrusaderWars.client
         public string GetSendAnonymousTelemetry() => OptionSelection_SendTelemetry.SelectedItem?.ToString() ?? "Enabled";
         public string GetHybridCulturePopup() => OptionSelection_HybridCulturePopup.SelectedItem?.ToString() ?? "Disabled";
 
+        public string GetCoastalBattleFrequency() => OptionSelection_CoastalBattleFrequency.SelectedItem?.ToString() ?? "30";
+
+        public void SetCoastalBattleFrequency(string value) { OptionSelection_CoastalBattleFrequency.SelectedItem = value; if (OptionSelection_CoastalBattleFrequency.SelectedItem == null) OptionSelection_CoastalBattleFrequency.SelectedIndex = 0; }
+
+        public string GetRiverCrossingBattleFrequency() => OptionSelection_RiverCrossingBattleFrequency.SelectedItem?.ToString() ?? "75";
+
+        public void SetRiverCrossingBattleFrequency(string value) { OptionSelection_RiverCrossingBattleFrequency.SelectedItem = value; if (OptionSelection_RiverCrossingBattleFrequency.SelectedItem == null) OptionSelection_RiverCrossingBattleFrequency.SelectedIndex = 0; }
+
         [SupportedOSPlatform("windows")]
         public string GetOptInPreReleases() => OptionSelection_OptInPreReleases.SelectedItem?.ToString() ?? "Enabled";
 
