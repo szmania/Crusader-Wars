@@ -302,7 +302,7 @@ namespace CrusaderWars
                 else // User clicked No
                 {
                     Program.Logger.Debug("User declined to change 'Armies Control' setting. Aborting battle generation.");
-MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerArmy"), CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerArmyTitle"),
+                    MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerArmy"), CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerArmyTitle"),
                     MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                     throw new Exception("Battle aborted: Player declined to change 'Armies Control' setting.");
                 }
@@ -575,6 +575,43 @@ MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerAr
             CloseBattle();
         }
 
+        /// <summary>
+        /// CC-332: gates the mapper's Land_Bridge battle_type by the user-configurable
+        /// frequency settings. TerrainGenerator.CheckForSpecialCrossingBattle already rolled
+        /// CoastalBattleFrequency / RiverCrossingBattleFrequency and set isCoastal / isRiver,
+        /// so a river-crossing or coastal mapper type is only honored when its matching roll
+        /// succeeded; otherwise the caller falls back to the TerrainGenerator flag logic.
+        /// Other custom types (and strait land bridges, which have no frequency setting)
+        /// are always allowed.
+        /// </summary>
+        private static bool MapperBattleTypeAllowedByFrequency(string mapperBattleType)
+        {
+            // Straits are not frequency-gated (no user setting controls them), so the
+            // mapper's battle_type always applies there.
+            if (TerrainGenerator.isStrait) return true;
+
+            if (mapperBattleType.Equals("land_bridge", StringComparison.OrdinalIgnoreCase) ||
+                mapperBattleType.Equals("river_crossing_battle", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!TerrainGenerator.isRiver)
+                {
+                    Program.Logger.Debug($"Land_Bridge mapper battle_type '{mapperBattleType}' rejected: RiverCrossingBattleFrequency roll failed. Falling back to TerrainGenerator flags.");
+                }
+                return TerrainGenerator.isRiver;
+            }
+
+            if (mapperBattleType.Equals("coastal_battle", StringComparison.OrdinalIgnoreCase))
+            {
+                if (!TerrainGenerator.isCoastal)
+                {
+                    Program.Logger.Debug($"Land_Bridge mapper battle_type '{mapperBattleType}' rejected: CoastalBattleFrequency roll failed. Falling back to TerrainGenerator flags.");
+                }
+                return TerrainGenerator.isCoastal;
+            }
+
+            return true;
+        }
+
         private static void DetermineBattleType()
         {
             string battleType = "land_normal";
@@ -583,7 +620,7 @@ MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerAr
             // This allows CK3 mods to specify battle_type in their Land_Bridge XML tags
             // Falls back to TerrainGenerator flags for backward compatibility with existing saves
             var landBridgeMap = UnitMappers_BETA.GetLandBridgeMap(data.battle_results.BattleResult.ProvinceID);
-            if (landBridgeMap != null && !string.IsNullOrEmpty(landBridgeMap.BattleType))
+            if (landBridgeMap != null && !string.IsNullOrEmpty(landBridgeMap.BattleType) && MapperBattleTypeAllowedByFrequency(landBridgeMap.BattleType))
             {
                 battleType = landBridgeMap.BattleType;
                 Program.Logger.Debug($"Battle type read from Land_Bridge mapper: '{battleType}'");
@@ -600,7 +637,7 @@ MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerAr
                 }
                 else if (TerrainGenerator.isRiver)
                 {
-                    battleType = "river_crossing_battle";
+                    battleType = "land_bridge";
                     Program.Logger.Debug($"River crossing battle detected. Setting battle type to '{battleType}'.");
                 }
             }
