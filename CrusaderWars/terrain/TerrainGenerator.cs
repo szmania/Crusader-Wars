@@ -106,8 +106,15 @@ namespace CrusaderWars
 
         public static void CheckForSpecialCrossingBattle(List<Army> attacker_armies, List<Army> defender_armies)
         {
+            // Reset crossing state before re-evaluating so a failed roll cannot inherit a
+            // special battle type from an earlier attempt.
+            isStraitBattle(false);
+            isRiverBattle(false);
+            isCoastalBattle(false);
+
             // Check for army movement across a land bridge first (strait/river crossing)
             var landBridge = unit_mapper.UnitMappers_BETA.GetLandBridgeMap(data.battle_results.BattleResult.ProvinceID!);
+            bool riverRollAttempted = false;
 
             if (landBridge != null)
             {
@@ -157,6 +164,7 @@ namespace CrusaderWars
                                             riverFrequency = parsedRiver;
                                         }
 
+                                        riverRollAttempted = true;
                                         if (_random.Next(100) < riverFrequency)
                                         {
                                             Program.Logger.Debug($"River crossing battle detected for army unit {unitIdMatch.Groups[1].Value}. {riverFrequency}% chance succeeded. Setting as river battle.");
@@ -201,6 +209,32 @@ namespace CrusaderWars
                 {
                     Program.Logger.Debug($"Coastal province battle detected for province {data.battle_results.BattleResult.ProvinceID}. {coastalFrequency}% chance failed. Proceeding with normal land battle terrain.");
                 }
+            }
+
+            // Province-based Land_Bridge fallback: a river battle remains eligible even when
+            // no army is actively crossing. This runs after the coastal roll fails (or when
+            // there is no coastal map), but never re-rolls a river chance already attempted
+            // for an active crossing.
+            if (landBridge != null && landBridge.CK3Type != "strait" && !riverRollAttempted)
+            {
+                int riverFrequency = 75; // default
+                if (int.TryParse(client.ModOptions.optionsValuesCollection.TryGetValue("RiverCrossingBattleFrequency", out string? riverFreq) ? riverFreq : "75", out int parsedRiver))
+                {
+                    riverFrequency = parsedRiver;
+                }
+
+                if (_random.Next(100) < riverFrequency)
+                {
+                    Program.Logger.Debug($"Coastal battle was not selected. Province Land_Bridge fallback '{landBridge.Name}' succeeded its {riverFrequency}% river crossing chance. Setting as river battle.");
+                    isRiverBattle(true);
+                    return;
+                }
+
+                Program.Logger.Debug($"Province Land_Bridge fallback '{landBridge.Name}' failed its {riverFrequency}% river crossing chance. Proceeding with normal land battle terrain.");
+            }
+            else if (landBridge != null && landBridge.CK3Type != "strait" && riverRollAttempted)
+            {
+                Program.Logger.Debug($"Skipping province Land_Bridge fallback '{landBridge.Name}': the river crossing chance was already rolled for an active crossing.");
             }
         }
 
