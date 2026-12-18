@@ -139,6 +139,23 @@ namespace CrusaderWars
 
         private static string RxReplace(string input, string pattern, string replacement) => Rx(pattern).Replace(input, replacement);
 
+        // ------------------------------------------------------------------
+        // Phase 2 (task 2.5): marker-anchored slicing for the big army sections.
+        // The army-section extractions in Search() previously ran lazy [\s\S]*?
+        // regexes across the whole log; IndexOf-based slicing returns the identical
+        // substring (text between the markers, markers excluded; empty when either
+        // marker is missing, same as a failed regex match) without re-scanning
+        // every position for the end marker.
+        // ------------------------------------------------------------------
+        private static string SliceBetween(string log, string startMarker, string endMarker)
+        {
+            int start = log.IndexOf(startMarker, StringComparison.Ordinal);
+            if (start < 0) return string.Empty;
+            start += startMarker.Length;
+            int end = log.IndexOf(endMarker, start, StringComparison.Ordinal);
+            return end < 0 ? string.Empty : log.Substring(start, end - start);
+        }
+
 
         public static PlayerChar? Player_Character { get; set; }
         public static string? Player_Heir_ID { get; set; }
@@ -346,8 +363,11 @@ namespace CrusaderWars
              * ::::::::::::::Left-Side-Army:::::::::::::::::::
              ---------------------------------------------*/
 
-            string PlayerArmy = RxMatch(log, @"---------Left-Side-Army---------([\s\S]*?)---------Right-Side-Army---------").Groups[1].Value;
-
+            // Phase 2 (task 2.5): marker-anchored slicing instead of a lazy [\s\S]*?
+            // regex over the whole log. SliceBetween returns the identical substring
+            // (text between the markers, markers excluded; empty when a marker is
+            // missing, same as a failed match) without re-scanning every position.
+            string PlayerArmy = SliceBetween(log, "---------Left-Side-Army---------", "---------Right-Side-Army---------");
 
             /*---------------------------------------------
              * ::::::::::Player Commander System:::::::::::
@@ -366,7 +386,8 @@ namespace CrusaderWars
              * ::::::::::::::::Right-Side-Army::::::::::::::::::
              ---------------------------------------------*/
 
-            string EnemyArmy = RxMatch(log, @"---------Right-Side-Army---------([\s\S]*?)---------Completed---------").Groups[1].Value;
+            // Phase 2 (task 2.5): same anchored slicing for the enemy army section.
+            string EnemyArmy = SliceBetween(log, "---------Right-Side-Army---------", "---------Completed---------");
 
             /*---------------------------------------------
              * ::::::::::Enemy Commander System:::::::::::
