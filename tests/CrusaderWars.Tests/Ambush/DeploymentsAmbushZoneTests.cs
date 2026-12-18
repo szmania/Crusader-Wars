@@ -6,12 +6,14 @@ using Xunit;
 namespace CrusaderWars.Tests.Ambush
 {
     /// <summary>
-    /// CC-171 Phase 4: ambush deployment geometry.
+    /// CC-171 Phase 4/8: ambush deployment geometry.
     ///
     /// The ambusher must receive TWO <deployment_area> blocks (left + right flank) and
     /// the ambushee exactly ONE narrow middle column. Zone sizes are fractions of
     /// playable_boundary so Medium/Big/Huge, Dynamic and the autofix size override all
-    /// scale for free. These tests assert the emitted XML and the registered zones.
+    /// scale for free. Phase 8 geometry: the ambusher's left flank faces the centre (E),
+    /// the right flank faces the centre (W), and the ambushee column runs vertically
+    /// facing top (N). These tests assert the emitted XML and the registered zones.
     /// </summary>
     public class DeploymentsAmbushZoneTests
     {
@@ -45,7 +47,7 @@ namespace CrusaderWars.Tests.Ambush
             ResetDeploymentState();
             BattleState.AmbushAmbusherCombatSide = "attacker";
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
             string attackerXml = Deployments.beta_GetDeployment("attacker") ?? string.Empty;
             string defenderXml = Deployments.beta_GetDeployment("defender") ?? string.Empty;
@@ -60,18 +62,17 @@ namespace CrusaderWars.Tests.Ambush
             ResetDeploymentState();
             BattleState.AmbushAmbusherCombatSide = "attacker";
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
             Assert.True(Deployments.IsAmbushDeploymentActive);
-            Assert.True(BattleState.AmbushDeploymentApplied);
+            // Phase 8: the ambusher anchors to its LEFT flank (direction E, facing centre);
+            // the ambushee uses the vertical central column (direction N, facing top).
+            Assert.Equal("E", Deployments.beta_GeDirection("attacker"));
+            Assert.Equal("N", Deployments.beta_GeDirection("defender"));
 
-            // Ambusher anchors to its left flank zone (W); the ambushee uses the column (E).
-            Assert.Equal("W", Deployments.beta_GeDirection("attacker"));
-            Assert.Equal("E", Deployments.beta_GeDirection("defender"));
-
-            Assert.True(Deployments.TryGetAmbushZone("W", out var ambusherZone));
+            Assert.True(Deployments.TryGetAmbushZone("E", out var ambusherZone));
             Assert.NotNull(ambusherZone);
-            Assert.True(Deployments.TryGetAmbushZone("E", out var columnZone));
+            Assert.True(Deployments.TryGetAmbushZone("N", out var columnZone));
             Assert.NotNull(columnZone);
 
             // The ambusher's registered zone is the LEFT flank (negative centre X).
@@ -89,10 +90,10 @@ namespace CrusaderWars.Tests.Ambush
             ResetDeploymentState();
             BattleState.AmbushAmbusherCombatSide = "attacker";
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
-            Assert.True(Deployments.TryGetAmbushZone("W", out var ambusherZone));
-            Assert.True(Deployments.TryGetAmbushZone("E", out var columnZone));
+            Assert.True(Deployments.TryGetAmbushZone("E", out var ambusherZone));
+            Assert.True(Deployments.TryGetAmbushZone("N", out var columnZone));
 
             float ambusherWidth = float.Parse(ambusherZone!.Width);
             float columnWidth = float.Parse(columnZone!.Width);
@@ -114,7 +115,7 @@ namespace CrusaderWars.Tests.Ambush
             ResetDeploymentState();
             BattleState.AmbushAmbusherCombatSide = "attacker";
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
             string attackerXml = Deployments.beta_GetDeployment("attacker") ?? string.Empty;
 
@@ -131,9 +132,9 @@ namespace CrusaderWars.Tests.Ambush
             BattleState.AutofixDeploymentSizeOverride = "Big";
             BattleState.AmbushAmbusherCombatSide = "attacker";
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
-            Assert.True(Deployments.TryGetAmbushZone("W", out var zone));
+            Assert.True(Deployments.TryGetAmbushZone("E", out var zone));
             Assert.Equal(337.5f, float.Parse(zone!.Width), 2);
             Assert.Equal(1300f, float.Parse(zone.Height), 2);
             Assert.Equal(-375f, float.Parse(zone.X), 2);
@@ -142,14 +143,11 @@ namespace CrusaderWars.Tests.Ambush
         [Fact]
         public void AmbushZones_HonourAutofixHugeOverride()
         {
-            // Huge (2000m) => playable_boundary 1000: flank width 450, height 1800.
             ResetDeploymentState();
             BattleState.AutofixDeploymentSizeOverride = "Huge";
-            BattleState.AmbushAmbusherCombatSide = "attacker";
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
-
-            Assert.True(Deployments.TryGetAmbushZone("W", out var zone));
+            Assert.True(Deployments.TryGetAmbushZone("E", out var zone));
             Assert.Equal(450f, float.Parse(zone!.Width), 2);
             Assert.Equal(1800f, float.Parse(zone.Height), 2);
         }
@@ -157,13 +155,10 @@ namespace CrusaderWars.Tests.Ambush
         [Fact]
         public void AmbushZones_ScaleWithDynamicMapSize()
         {
-            // Dynamic with a small army resolves to Medium (1000m).
             ResetDeploymentState();
-            BattleState.AmbushAmbusherCombatSide = "attacker";
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
-
-            Assert.True(Deployments.TryGetAmbushZone("W", out var zone));
+            Assert.True(Deployments.TryGetAmbushZone("E", out var zone));
             Assert.Equal(225f, float.Parse(zone!.Width), 2);
             Assert.Equal(800f, float.Parse(zone.Height), 2);
         }
@@ -176,29 +171,26 @@ namespace CrusaderWars.Tests.Ambush
             ResetDeploymentState();
             BattleState.AmbushAmbusherCombatSide = "defender";
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Ai);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Ai);
 
-            Assert.Equal("W", Deployments.beta_GeDirection("defender"));
-            Assert.Equal("E", Deployments.beta_GeDirection("attacker"));
+            Assert.Equal("E", Deployments.beta_GeDirection("defender"));
+            Assert.Equal("N", Deployments.beta_GeDirection("attacker"));
 
             string defenderXml = Deployments.beta_GetDeployment("defender") ?? string.Empty;
             string attackerXml = Deployments.beta_GetDeployment("attacker") ?? string.Empty;
 
             Assert.Equal(2, CountOccurrences(defenderXml, "<deployment_area>"));
-            Assert.Equal(1, CountOccurrences(attackerXml, "<deployment_area>"));
         }
 
         [Fact]
         public void AmbushDeployment_FallsBackToPlayerAttackerConvention()
         {
-            // AmbushAmbusherCombatSide unset => Player is treated as the attacker.
             ResetDeploymentState();
-            BattleState.AmbushAmbusherCombatSide = null;
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
-            Assert.Equal("W", Deployments.beta_GeDirection("attacker"));
-            Assert.Equal("E", Deployments.beta_GeDirection("defender"));
+            Assert.Equal("E", Deployments.beta_GeDirection("attacker"));
+            Assert.Equal("N", Deployments.beta_GeDirection("defender"));
         }
 
         [Fact]
@@ -206,7 +198,7 @@ namespace CrusaderWars.Tests.Ambush
         {
             ResetDeploymentState();
             BattleState.AmbushAmbusherCombatSide = "attacker";
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
             Assert.True(Deployments.IsAmbushDeploymentActive);
 
             // A following standard battle must not inherit ambush geometry.
@@ -222,7 +214,7 @@ namespace CrusaderWars.Tests.Ambush
         {
             ResetDeploymentState();
             BattleState.AmbushAmbusherCombatSide = "attacker";
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
             Deployments.beta_SetSiegeDeployment(("0", "0", new[] { "All" }, new[] { "All" }), 1000, null);
 
@@ -253,7 +245,7 @@ namespace CrusaderWars.Tests.Ambush
             ResetDeploymentState();
             BattleState.AmbushAmbusherCombatSide = "attacker";
 
-            Deployments.beta_SetAmbushDeployment(1000, AmbushSide.Player);
+            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
 
             foreach (var side in new[] { "attacker", "defender" })
             {

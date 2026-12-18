@@ -22,6 +22,11 @@ namespace CrusaderWars.armies
         bool isVictoriousMomentum { get; set; }
         bool isHumblingDefeat { get; set; }
         bool isDecisiveVictory { get; set; }
+        bool isAmbushAdvantage { get; set; }
+
+        /// <summary>True when this side's advantage text contains the CC-171 ambush modifier
+        /// (cc_ambush_advantage), i.e. this side is the ambusher for the current battle.</summary>
+        public bool IsAmbushAdvantage() { return isAmbushAdvantage; }
 
         public Modifiers(string modifiers_text_side)
         {
@@ -82,6 +87,7 @@ namespace CrusaderWars.armies
             if (modifiers_text_side.Contains("cc_victorious_momentum")) { isVictoriousMomentum = true; }
             if (modifiers_text_side.Contains("cc_decisive_victory")) { isDecisiveVictory = true; }
             if (modifiers_text_side.Contains("cc_humbling_defeat")) { isHumblingDefeat = true; }
+            if (modifiers_text_side.Contains("cc_ambush_advantage")) { isAmbushAdvantage = true; }
         }
 
     }
