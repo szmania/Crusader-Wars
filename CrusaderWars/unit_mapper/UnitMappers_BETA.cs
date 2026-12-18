@@ -230,7 +230,13 @@ namespace CrusaderWars.unit_mapper
         // actually changes — not on every battle.
         private static string? _cacheContextTag;
         private static string? _cacheContextSubmods;
-        private static string? _cacheContextFolder;
+        // qa_tester (Phase 3 regression fix): initialized to string.Empty, NOT null. A null
+        // default made the FIRST GetUnitMapperModFromTagAndTimePeriod call treat any real
+        // mapper folder as "folder changed" and fire ClearFactionCache(), which broke the
+        // task-1.9 same-context cache-warm guarantee right after a successful cache warmup.
+        // Empty string never equals a real folder path, so the first load still clears
+        // (correct), and genuine folder switches still clear (correct).
+        private static string _cacheContextFolder = string.Empty;
 
         /// <summary>
         /// Phase 1 perf: returns the parsed XmlDocument for a mapper XML file, loading and
@@ -269,7 +275,39 @@ namespace CrusaderWars.unit_mapper
                 _dynastyOverrideCache = null;
                 _cacheContextTag = null;
                 _cacheContextSubmods = null;
-                _cacheContextFolder = null;
+                _cacheContextFolder = string.Empty;
+            }
+        }
+
+        /// <summary>
+        /// qa_tester (Phase 3 regression fix, task 1.9): clears only the caches DERIVED from
+        /// the active mapper folder's XML content (parsed documents and their derived maps),
+        /// while PRESERVING the playthrough-context fingerprint (_cacheContextTag /
+        /// _cacheContextSubmods). ProcessMapper's folder-change branch must use this instead
+        /// of ClearFactionCache(): a full clear nulls the context fingerprint the caller just
+        /// recorded, so the NEXT GetUnitMapperModFromTagAndTimePeriod call always mismatches
+        /// on "context change" and re-clears — silently defeating the same-context cache-warm
+        /// guarantee and re-parsing every mapper XML on every battle.
+        /// </summary>
+        private static void ClearFolderDerivedCaches()
+        {
+            lock (_cacheLock)
+            {
+                _factionFileCache = null;
+                _levyCache = null;
+                _garrisonCache = null;
+                _cultureFactionCache = null;
+                _factionSubcultureCache = null;
+                _factionMaxCache = null;
+                _allAvailableUnitsCache = null;
+                _optionalFolderFileCache = null;
+                _sortedFilePathsCache = null;
+                _titleAvailableUnitsCache = null;
+                _titleOverrideCache = null;
+                _dynastyAvailableUnitsCache = null;
+                _dynastyOverrideCache = null;
+                // _cacheContextTag / _cacheContextSubmods are intentionally NOT touched here:
+                // they describe the caller's playthrough context and must survive a folder switch.
             }
         }
 
@@ -1867,12 +1905,14 @@ namespace CrusaderWars.unit_mapper
                                 }
                             }
                         }
-                        // Phase 1 (task 1.9): a different mapper folder means different XML
-                        // content — invalidate the parsed-document caches so they rebuild from
-                        // the new folder instead of serving stale documents.
+                        // Phase 1 (task 1.9) + qa_tester Phase 3 regression fix: a different mapper
+                        // folder means different XML content — invalidate the FOLDER-DERIVED caches
+                        // so they rebuild from the new folder, but PRESERVE the tag/submods context
+                        // fingerprint the caller just recorded (a full ClearFactionCache() here nulled
+                        // it and made every subsequent call look like a context change).
                         if (_cacheContextFolder != mapperPath)
                         {
-                            ClearFactionCache();
+                            ClearFolderDerivedCaches();
                             _cacheContextFolder = mapperPath;
                         }
                         LoadedUnitMapper_FolderPath = mapperPath; // This will only store the last loaded mapper path.
