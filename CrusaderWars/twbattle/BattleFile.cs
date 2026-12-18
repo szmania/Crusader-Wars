@@ -746,7 +746,7 @@ MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerAr
                 // instead of the standard opposing-edge deployment.
                 if (BattleState.AmbushSide != AmbushSide.None && !BattleState.IsSiegeBattle)
                 {
-                    Deployments.beta_SetAmbushDeployment(total_soldiers, BattleState.AmbushSide);
+                    Deployments.SetAmbushDeployment(total_soldiers, BattleState.AmbushSide);
                 }
                 else if (shouldPlayerRotateDeployment || shouldEnemyRotateDeployment)
                 {
@@ -1081,6 +1081,14 @@ MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_NoPlayerAr
 
         private static void AddDeployablesDefenses(Army army)
         {
+            // CC-171: the ambushee (victim) side deploys no defensive deployables in an
+            // ambush battle - it was caught unprepared. The ambusher side keeps them.
+            if (BattleState.IsAmbusheeSide(army.CombatSide))
+            {
+                Program.Logger.Debug($"Ambush: skipping deployables for ambushee side '{army.CombatSide}' (army {army.ID}).");
+                return;
+            }
+
             if (army.CombatSide == "defender" && ModOptions.DefensiveDeployables() is true && army.Commander != null)
             {
                 int deployables_boost = UnitsFile.GetCommanderTraitsObj(army.IsPlayer())?.GetDeployablesBoost() ?? 0;

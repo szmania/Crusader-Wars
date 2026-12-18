@@ -402,9 +402,9 @@ knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.Get
             var newMAAUnits = new List<Unit>();
             foreach (var unit in maa_units)
             {
-                if (!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles && unit.IsSiege())
+                if (unit.IsSiege() && ((!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles) || BattleState.IsAmbusheeSide(army.CombatSide)))
                 {
-                    Program.Logger.Debug($"  - Skipping siege unit '{unit.GetName()}' in field battle as per 'Siege Engines in Field Battles' option.");
+                    Program.Logger.Debug($"  - Skipping siege unit '{unit.GetName()}' in field battle as per 'Siege Engines in Field Battles' option or the ambush ambushee restriction.");
                     continue;
                 }
                 string unitName = unit.GetName();
@@ -583,9 +583,9 @@ knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.Get
                     isSiege = autofixReplacement.isSiege;
                 }
 
-                if (!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles && isSiege)
+                if (isSiege && ((!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles) || BattleState.IsAmbusheeSide(army.CombatSide)))
                 {
-                    Program.Logger.Debug($"  - Skipping siege unit '{currentKey}' in levy pool for field battle.");
+                    Program.Logger.Debug($"  - Skipping siege unit '{currentKey}' in levy pool for field battle (option or ambush ambushee restriction).");
                     continue;
                 }
 

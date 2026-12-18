@@ -45,8 +45,22 @@ cc_battle_outcome_winner = {
 		# advantage to the commander and every knight on that side, then clear the
 		# one-shot flag so it cannot re-trigger on a later battle. Winner-only: an
 		# ambusher who LOST does not get an "ambush advantage" bonus.
+		# Terrain restriction: the C# battle processor only writes cc_ambush_flag on
+		# forest/taiga/jungle terrain, so this modifier can only trigger there.
 		if = {
-			limit = { side_commander = { has_variable = cc_ambush_flag } }
+			limit = {
+				side_commander = { has_variable = cc_ambush_flag }
+				# CC-171 terrain restriction: ambushes only happen on forest/taiga/jungle.
+				# The C# battle processor also gates on this, but the CK3-side check is the
+				# authoritative guard so the modifier can never trigger on any other terrain.
+				combat.location = {
+					OR = {
+						terrain = forest
+						terrain = taiga
+						terrain = jungle
+					}
+				}
+			}
 			side_commander ?= {
 				add_character_modifier = { modifier = cc_ambush_advantage_modifier years = 2 }
 				remove_variable = cc_ambush_flag

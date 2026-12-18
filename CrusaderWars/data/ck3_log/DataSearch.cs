@@ -155,6 +155,8 @@ namespace CrusaderWars
         /// is finished by BattleProcessor.ResolveAmbush, because the AI chance rises when the
         /// AI army is smaller and army sizes are only known after the save file is read.
         /// Siege battles never have an ambusher.
+        /// The terrain restriction (ambushes only on forest/taiga/jungle) is enforced by
+        /// BattleProcessor.ResolveAmbush, the final authority over BattleState.AmbushSide.
         /// </summary>
         private static void IdentifyAmbushSide()
         {

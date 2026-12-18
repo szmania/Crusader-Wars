@@ -1606,6 +1606,18 @@ namespace CrusaderWars.twbattle
                 return;
             }
 
+            // CC-171: ambushes only happen on forest/taiga/jungle terrain (stakeholder rule).
+            // Gating here cascades everywhere: BattleFile never builds ambush deployment zones
+            // and BattleResult.EditAmbushFlags never writes cc_ambush_flag, so the CK3
+            // cc_ambush_advantage modifier cannot trigger on any other terrain.
+            if (!BattleState.IsAmbushTerrain(TerrainGenerator.TerrainType))
+            {
+                BattleState.AmbushSide = AmbushSide.None;
+                BattleState.AmbushAmbusherCombatSide = null;
+                Program.Logger.Debug($"No ambush this battle (terrain '{TerrainGenerator.TerrainType}' is not forest/taiga/jungle).");
+                return;
+            }
+
             var playerArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsPlayer()).ToList();
             var enemyArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsEnemy()).ToList();
 
