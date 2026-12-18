@@ -305,10 +305,13 @@ this.BottomPanelLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(Sys
             resources.ApplyResources(this.BottomRightFlowPanel, "BottomRightFlowPanel");
             this.BottomRightFlowPanel.Name = "BottomRightFlowPanel";
             this.BottomRightFlowPanel.WrapContents = false;
-            // Wider container floor: guarantees the runtime-added language selector (200px wide),
-            // View Logs, separator and Discord all fit without clipping. AutoSize still grows
-            // past this floor when localized labels are longer than the English ones.
-            this.BottomRightFlowPanel.MinimumSize = new System.Drawing.Size(400, 0);
+            // Safety-net floor BELOW every language's content width (narrowest is ja/zh-CN at
+            // ~364px: 200px selector + 101px View Logs + 19px separator + 32px Discord + three
+            // 4px gaps; English is 370px). AutoSize therefore always sizes the panel to actual
+            // content, so Discord pins tight to the window corner in ALL languages; the old
+            // 400px floor exceeded en/es/ja/zh-CN content and left 40-90px dead space that
+            // detached the Discord button from the corner.
+            this.BottomRightFlowPanel.MinimumSize = new System.Drawing.Size(340, 0);
             //
             // labelSeparatorRight
             //

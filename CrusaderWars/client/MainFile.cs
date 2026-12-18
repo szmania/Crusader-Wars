@@ -1286,6 +1286,13 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             // Battle-state dependent texts.
             UpdateUIForBattleState();
             UpdatePlaythroughDisplay();
+
+            // The bottom-right flow row is AutoSize, and WinForms AutoSize grows but does not
+            // SHRINK on a text change. After a wide label (ru/pl "View Logs") the row kept the
+            // wide width when switching back to a narrow language, spreading the group apart
+            // and leaving Discord detached from the corner. Force a re-layout from the current
+            // (already updated) content so the row collapses back for narrow languages.
+            RefreshBottomRightRow();
         }
 
         // Main-menu buttons whose neutral background images get a localized label
@@ -1321,6 +1328,29 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                 _buttonLabelFontLang = lang;
             }
             return _buttonLabelFont;
+        }
+
+        /// <summary>
+        /// Re-lays-out the bottom-right row (language selector + View Logs + separator + Discord)
+        /// from the current text. FlowLayoutPanel.AutoSize grows for wide labels but never
+        /// shrinks on its own, so a language switch from ru/pl back to en left the row wide and
+        /// the group spread out. Removing then re-adding the controls forces the layout engine
+        /// to re-measure them at their new sizes.
+        /// </summary>
+        private void RefreshBottomRightRow()
+        {
+            if (BottomRightFlowPanel is null || BottomRightFlowPanel.IsDisposed) return;
+            var controls = BottomRightFlowPanel.Controls
+                .Cast<Control>()
+                .OrderBy(c => c.Bounds.X)
+                .ToArray();
+            BottomRightFlowPanel.SuspendLayout();
+            foreach (var c in controls)
+                BottomRightFlowPanel.Controls.Remove(c);
+            foreach (var c in controls)
+                BottomRightFlowPanel.Controls.Add(c);
+            BottomRightFlowPanel.ResumeLayout(true);
+            BottomRightFlowPanel.PerformLayout();
         }
 
         /// <summary>White text on all button states (normal, hover, click).</summary>
