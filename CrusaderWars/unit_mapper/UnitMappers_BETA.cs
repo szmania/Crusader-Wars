@@ -219,6 +219,14 @@ namespace CrusaderWars.unit_mapper
         // (null until first use). Invalidated by ClearFactionCache().
         private static List<AvailableUnit>? _dynastyAvailableUnitsCache;
 
+        // Phase 1 (task 1.9): mapper context the parsed-document caches were built for.
+        // Mapper XML files are static during a session, so the caches persist across battles
+        // and are only invalidated when the playthrough tag, active submods, or mapper folder
+        // actually changes — not on every battle.
+        private static string? _cacheContextTag;
+        private static string? _cacheContextSubmods;
+        private static string? _cacheContextFolder;
+
         /// <summary>
         /// Phase 1 perf: returns the parsed XmlDocument for a mapper XML file, loading and
         /// memoizing it on first use. Used for the optional Titles/Dynasties folders whose
@@ -250,6 +258,9 @@ namespace CrusaderWars.unit_mapper
             _titleOverrideCache = null;
             _dynastyAvailableUnitsCache = null;
             _dynastyOverrideCache = null;
+            _cacheContextTag = null;
+            _cacheContextSubmods = null;
+            _cacheContextFolder = null;
         }
 
         private static void EnsureFactionCacheLoaded()
@@ -1635,6 +1646,17 @@ namespace CrusaderWars.unit_mapper
 
         public static List<string> GetUnitMapperModFromTagAndTimePeriod(string tag, List<string> activeSubmods)
         {
+            // Phase 1 (task 1.9): invalidate the parsed-document caches only when the mapper
+            // context (playthrough tag + active submods) changes. Same-context re-entry keeps
+            // the cache warm across battles instead of re-parsing every mapper XML each time.
+            string newSubmodFingerprint = string.Join(",", activeSubmods);
+            if (_cacheContextTag != tag || _cacheContextSubmods != newSubmodFingerprint)
+            {
+                ClearFactionCache();
+            }
+            _cacheContextTag = tag;
+            _cacheContextSubmods = newSubmodFingerprint;
+
             ActivePlaythroughTag = tag;
             AvailableSubmods.Clear();
             List<string> requiredMods = new List<string>();
@@ -1814,6 +1836,14 @@ namespace CrusaderWars.unit_mapper
                                     }
                                 }
                             }
+                        }
+                        // Phase 1 (task 1.9): a different mapper folder means different XML
+                        // content — invalidate the parsed-document caches so they rebuild from
+                        // the new folder instead of serving stale documents.
+                        if (_cacheContextFolder != mapperPath)
+                        {
+                            ClearFactionCache();
+                            _cacheContextFolder = mapperPath;
                         }
                         LoadedUnitMapper_FolderPath = mapperPath; // This will only store the last loaded mapper path.
                         ReadTerrainsFile(); // This will only read terrains from the last loaded mapper path.
@@ -2827,13 +2857,14 @@ namespace CrusaderWars.unit_mapper
             string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
             var files_paths = GetSortedFilePaths(factions_folder_path, priorityFilePattern);
             files_paths.Reverse(); // Prioritize submods over base mappers
+            EnsureFactionCacheLoaded(); // Phase 1 perf: populate the shared parsed-document cache before reading from it
 
             string? maxCategory = null;
 
             foreach (var xml_file in files_paths)
             {
-                XmlDocument FactionsFile = new XmlDocument();
-                FactionsFile.Load(xml_file);
+                // Phase 1 perf: read the parsed document from the shared faction-file cache.
+                if (_factionFileCache == null || !_factionFileCache.TryGetValue(xml_file, out var FactionsFile)) continue;
                 if (FactionsFile.DocumentElement == null) continue;
 
                 // Search for the specific unit type in any faction to determine its category
@@ -2870,12 +2901,13 @@ namespace CrusaderWars.unit_mapper
 
             string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
             var filesPaths = GetSortedFilePaths(factionsFolderPath, priorityFilePattern);
+            EnsureFactionCacheLoaded(); // Phase 1 perf: populate the shared parsed-document cache before reading from it
 
             XmlNode? defaultFactionNode = null;
             foreach (var xmlFile in filesPaths)
             {
-                XmlDocument factionsFile = new XmlDocument();
-                factionsFile.Load(xmlFile);
+                // Phase 1 perf: read the parsed document from the shared faction-file cache.
+                if (_factionFileCache == null || !_factionFileCache.TryGetValue(xmlFile, out var factionsFile)) continue;
                 XmlNode? currentNode = factionsFile.SelectSingleNode("/Factions/Faction[@name='Default' or @name='DEFAULT']");
                 if (currentNode != null)
                 {
@@ -3003,11 +3035,12 @@ namespace CrusaderWars.unit_mapper
             string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
             var files_paths = GetSortedFilePaths(factions_folder_path, priorityFilePattern);
             files_paths.Reverse(); // Prioritize sub-mods
+            EnsureFactionCacheLoaded(); // Phase 1 perf: populate the shared parsed-document cache before reading from it
 
             foreach (var xml_file in files_paths)
             {
-                XmlDocument FactionsFile = new XmlDocument();
-                FactionsFile.Load(xml_file);
+                // Phase 1 perf: read the parsed document from the shared faction-file cache.
+                if (_factionFileCache == null || !_factionFileCache.TryGetValue(xml_file, out var FactionsFile)) continue;
                 if (FactionsFile.DocumentElement == null) continue;
                 XmlNode? factionNode = FactionsFile.SelectSingleNode($"/Factions/Faction[@name='{targetFaction}']");
 
@@ -3754,6 +3787,7 @@ namespace CrusaderWars.unit_mapper
             string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
             var files_paths = GetSortedFilePaths(factions_folder_path, priorityFilePattern);
             files_paths.Reverse(); // Search from last-loaded (submods) to first (OfficialCC)
+            EnsureFactionCacheLoaded(); // Phase 1 perf: populate the shared parsed-document cache before reading from it
 
             // This function will check a given faction node for the siege attribute.
             bool CheckFactionNodeForSiege(XmlNode factionNode, string maaName)
@@ -3772,8 +3806,8 @@ namespace CrusaderWars.unit_mapper
             // Priority 1: Search for a specific faction mapping in reverse file order
             foreach (var xml_file in files_paths)
             {
-                XmlDocument FactionsFile = new XmlDocument();
-                FactionsFile.Load(xml_file);
+                // Phase 1 perf: read the parsed document from the shared faction-file cache.
+                if (_factionFileCache == null || !_factionFileCache.TryGetValue(xml_file, out var FactionsFile)) continue;
                 if (FactionsFile.DocumentElement == null) continue;
                 XmlNode? factionNode = FactionsFile.SelectSingleNode($"/Factions/Faction[@name='{attilaFaction}']");
 
@@ -3789,8 +3823,8 @@ namespace CrusaderWars.unit_mapper
             // Priority 2: If no specific mapping found, search for a default mapping in reverse file order
             foreach (var xml_file in files_paths)
             {
-                XmlDocument FactionsFile = new XmlDocument();
-                FactionsFile.Load(xml_file);
+                // Phase 1 perf: read the parsed document from the shared faction-file cache.
+                if (_factionFileCache == null || !_factionFileCache.TryGetValue(xml_file, out var FactionsFile)) continue;
                 XmlNode? factionNode = FactionsFile.SelectSingleNode($"/Factions/Faction[@name='Default' or @name='DEFAULT']");
 
                 if (factionNode != null)
@@ -3822,13 +3856,14 @@ namespace CrusaderWars.unit_mapper
 
             string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
             var files_paths = GetSortedFilePaths(factions_folder_path, priorityFilePattern);
+            EnsureFactionCacheLoaded(); // Phase 1 perf: populate the shared parsed-document cache before reading from it
 
             foreach (var xml_file in files_paths)
             {
                 try
                 {
-                    XmlDocument FactionsFile = new XmlDocument();
-                    FactionsFile.Load(xml_file);
+                    // Phase 1 perf: read the parsed document from the shared faction-file cache.
+                    if (_factionFileCache == null || !_factionFileCache.TryGetValue(xml_file, out var FactionsFile)) continue;
                     if (FactionsFile.DocumentElement == null) continue;
 
                     foreach (XmlNode factionNode in FactionsFile.SelectNodes("/Factions/Faction"))
