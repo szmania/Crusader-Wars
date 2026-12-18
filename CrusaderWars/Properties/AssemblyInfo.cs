@@ -17,3 +17,7 @@ using System.Runtime.InteropServices;
 [assembly: Guid("4dbbcd93-9794-413e-ae59-fe8d68001588")]
 // Allow CWUpdater to access internal types in CrusaderWars
 [assembly: InternalsVisibleTo("CWUpdater")]
+// Allow the xUnit test project to access internal types (e.g. UnitMappers_BETA) for cache testing.
+[assembly: InternalsVisibleTo("CrusaderWars.Tests")]
+// Allow the xUnit test project to observe internal mapper state (UnitMappers_BETA caches).
+[assembly: InternalsVisibleTo("CrusaderWars.Tests")]
