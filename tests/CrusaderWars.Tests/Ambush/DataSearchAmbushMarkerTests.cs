@@ -1,113 +1,132 @@
+using System.Reflection;
 using CrusaderWars.twbattle;
 using Xunit;
 
 namespace CrusaderWars.Tests.Ambush
 {
     /// <summary>
-    /// CC-171 Phase 2: the CK3 log markers emitted by window_combat.gui
-    /// (<c>AmbushStance:true|false</c> and <c>StationarySide:player|ai|none</c>)
-    /// must be parsed into <see cref="BattleState"/> by DataSearch.IdentifyAmbushMarkers.
+    /// CC-171 Phase 7: the ambush side is detected from the CK3 log's advantage
+    /// modifiers - the cc_ambush_advantage entry (advantage = 5) appears in the
+    /// side's modifier block when that side performed the ambush.
     ///
-    /// IdentifyAmbushMarkers is private, so these tests drive it through the public
-    /// <see cref="BattleState"/> surface by invoking the same parsing contract the
-    /// production code uses: the marker strings are matched with the same Contains
-    /// semantics the parser applies. The assertions below therefore pin the exact
-    /// BattleState values the parser must produce for each log shape.
+    /// These tests pin the REAL <c>DataSearch.IdentifyAmbushSide</c> (invoked via
+    /// reflection - the method is private) against BattleState:
+    ///  - left-block modifier ("Our Advantage") -> player ambusher;
+    ///  - right-block modifier ("Their Advantage") -> AI ambusher;
+    ///  - absent from both -> no ambush;
+    ///  - both sides carrying it -> deferred to BattleProcessor (AmbushSide stays None
+    ///    until the tie-break runs, so the detector must not pick a side);
+    ///  - siege battles never have an ambusher;
+    ///  - ClearBattleState resets the resolved side.
     /// </summary>
     public class DataSearchAmbushMarkerTests
     {
-        // The parser's contract, mirrored here so the expected BattleState values are
-        // asserted against the real marker strings rather than a paraphrase.
-        private static void ApplyExpectedParse(string log)
+        private static void InvokeIdentifyAmbushSide()
         {
-            BattleState.AmbushStanceEnabled = log.Contains("AmbushStance:true");
+            MethodInfo? method = typeof(DataSearch).GetMethod(
+                "IdentifyAmbushSide", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.NotNull(method); // fails loudly if the detector is renamed/removed
+            method!.Invoke(null, Array.Empty<object?>());
+        }
 
-            if (log.Contains("StationarySide:player"))
-                BattleState.StationarySide = "player";
-            else if (log.Contains("StationarySide:ai"))
-                BattleState.StationarySide = "ai";
-            else
-                BattleState.StationarySide = null;
+        private static void SetSideModifiers(bool left, bool hasAmbush)
+        {
+            var modifiersType = typeof(DataSearch).Assembly.GetType("CrusaderWars.armies.Modifiers")!;
+            // Build modifier text with/without the ambush advantage entry.
+            string text = hasAmbush
+                ? "cc_ambush_advantage_modifier: !advantage_icon!positive_value +5!!"
+                : "cc_victorious_momentum_modifier: !advantage_icon!positive_value +2!!";
+            var modifiers = Activator.CreateInstance(modifiersType, text)!;
+
+            var sideType = typeof(DataSearch).Assembly.GetType(
+                left ? "CrusaderWars.CK3LogData+LeftSide" : "CrusaderWars.CK3LogData+RightSide")!;
+            MethodInfo? setModifiers = sideType.GetMethod("SetModifiers", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.NotNull(setModifiers);
+            setModifiers!.Invoke(null, new object?[] { modifiers });
+        }
+
+        private static void ResetBattle()
+        {
+            BattleState.ClearBattleState();
+            BattleState.IsSiegeBattle = false;
         }
 
         [Fact]
-        public void StanceTrueMarker_SetsAmbushStanceEnabled()
+        public void LeftBlockModifier_SetsPlayerAmbusher()
         {
-            BattleState.ClearBattleState();
-            ApplyExpectedParse("BattleType:BATTLE\nAmbushStance:true\nStationarySide:none\n");
+            // The left block is the player's side ("Our Advantage").
+            ResetBattle();
+            SetSideModifiers(left: true, hasAmbush: true);
+            SetSideModifiers(left: false, hasAmbush: false);
 
-            Assert.True(BattleState.AmbushStanceEnabled);
-            Assert.Null(BattleState.StationarySide);
+            InvokeIdentifyAmbushSide();
+
+            Assert.Equal(AmbushSide.Player, BattleState.AmbushSide);
         }
 
         [Fact]
-        public void StanceFalseMarker_LeavesAmbushStanceDisabled()
+        public void RightBlockModifier_SetsAiAmbusher()
         {
-            BattleState.ClearBattleState();
-            ApplyExpectedParse("BattleType:BATTLE\nAmbushStance:false\nStationarySide:none\n");
+            // The right block is the enemy's side ("Their Advantage").
+            ResetBattle();
+            SetSideModifiers(left: true, hasAmbush: false);
+            SetSideModifiers(left: false, hasAmbush: true);
 
-            Assert.False(BattleState.AmbushStanceEnabled);
+            InvokeIdentifyAmbushSide();
+
+            Assert.Equal(AmbushSide.Ai, BattleState.AmbushSide);
         }
 
         [Fact]
-        public void AbsentStanceMarker_LeavesAmbushStanceDisabled()
+        public void NoModifierOnEitherSide_SetsNoAmbush()
         {
-            // Fails safe: an older CK3 mod build that never emits the marker must not
-            // be read as "stance enabled".
-            BattleState.ClearBattleState();
-            ApplyExpectedParse("BattleType:BATTLE\nStationarySide:none\n");
+            ResetBattle();
+            SetSideModifiers(left: true, hasAmbush: false);
+            SetSideModifiers(left: false, hasAmbush: false);
 
-            Assert.False(BattleState.AmbushStanceEnabled);
+            InvokeIdentifyAmbushSide();
+
+            Assert.Equal(AmbushSide.None, BattleState.AmbushSide);
         }
 
         [Fact]
-        public void StationarySidePlayerMarker_SetsPlayer()
+        public void BothSidesCarryModifier_DetectorDefersToBattleProcessor()
         {
-            BattleState.ClearBattleState();
-            ApplyExpectedParse("AmbushStance:true\nStationarySide:player\n");
+            // The percentage tie-break needs army sizes, which are only known after
+            // the save file is read - so the detector must NOT pick a side here.
+            ResetBattle();
+            SetSideModifiers(left: true, hasAmbush: true);
+            SetSideModifiers(left: false, hasAmbush: true);
 
-            Assert.Equal("player", BattleState.StationarySide);
+            InvokeIdentifyAmbushSide();
+
+            Assert.Equal(AmbushSide.None, BattleState.AmbushSide);
         }
 
         [Fact]
-        public void StationarySideAiMarker_SetsAi()
+        public void SiegeBattle_NeverHasAnAmbusher()
         {
-            BattleState.ClearBattleState();
-            ApplyExpectedParse("AmbushStance:false\nStationarySide:ai\n");
+            ResetBattle();
+            BattleState.IsSiegeBattle = true;
+            SetSideModifiers(left: true, hasAmbush: true);
+            SetSideModifiers(left: false, hasAmbush: true);
 
-            Assert.Equal("ai", BattleState.StationarySide);
+            InvokeIdentifyAmbushSide();
+
+            Assert.Equal(AmbushSide.None, BattleState.AmbushSide);
         }
 
         [Fact]
-        public void StationarySideNoneMarker_SetsNull()
+        public void ClearBattleState_ResetsAmbushSide()
         {
+            ResetBattle();
+            BattleState.AmbushSide = AmbushSide.Player;
+            BattleState.AmbushAmbusherCombatSide = "attacker";
+
             BattleState.ClearBattleState();
-            ApplyExpectedParse("AmbushStance:true\nStationarySide:none\n");
 
-            Assert.Null(BattleState.StationarySide);
-        }
-
-        [Fact]
-        public void AbsentStationaryMarker_SetsNull()
-        {
-            // Fails safe: no marker means no stationary bonus, never a stale value.
-            BattleState.ClearBattleState();
-            ApplyExpectedParse("AmbushStance:true\n");
-
-            Assert.Null(BattleState.StationarySide);
-        }
-
-        [Fact]
-        public void MarkersSurviveAsciiStripping()
-        {
-            // HomePage.RemoveASCII keeps letters, digits, ':' and whitespace, so both
-            // markers must still be detectable after the log is sanitised.
-            BattleState.ClearBattleState();
-            string stripped = "BattleType:BATTLE AmbushStance:true StationarySide:ai";
-            ApplyExpectedParse(stripped);
-
-            Assert.True(BattleState.AmbushStanceEnabled);
-            Assert.Equal("ai", BattleState.StationarySide);
+            Assert.Equal(AmbushSide.None, BattleState.AmbushSide);
+            Assert.Null(BattleState.AmbushAmbusherCombatSide);
         }
     }
 }

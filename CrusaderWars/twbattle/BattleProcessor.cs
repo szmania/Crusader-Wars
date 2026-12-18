@@ -284,7 +284,7 @@ namespace CrusaderWars.twbattle
                         header.AppendLine($"Initial Strength: {left_side_total} vs. {right_side_total}");
                         if (BattleState.AmbushSide != AmbushSide.None)
                         {
-                            header.AppendLine($"{AmbushResolver.DescribeSide(BattleState.AmbushSide)} (chance {BattleState.AmbushEffectiveChance:P0}{(BattleState.AmbushStationaryApplied ? ", stationary defender x3" : "")})");
+                            header.AppendLine($"{AmbushResolver.DescribeSide(BattleState.AmbushSide)}");
                         }
                         header.AppendLine("-------------------------------------------------------------------------");
                         header.AppendLine($"--- PRE-BATTLE ARMY COMPOSITION (Scaled for {CurrentGameDisplayName}) ---");
@@ -1586,79 +1586,86 @@ namespace CrusaderWars.twbattle
         }
 
         /// <summary>
-        /// CC-171: resolves whether this battle is an ambush and which side is the ambusher.
-        /// Runs once per battle (guarded by BattleState.AmbushResolved) so autofix re-runs of
-        /// ProcessBattle keep the same outcome. Writes the side-identification line to the debug
-        /// log; the battle.log header line is emitted separately during file generation.
+        /// CC-171 Phase 7: finalizes the modifier-based ambush detection for this battle.
+        /// DataSearch.IdentifyAmbushSide (run during log parsing) already set AmbushSide for
+        /// the simple cases (no modifier / exactly one side carrying cc_ambush_advantage).
+        /// This pass breaks the both-sides tie where army sizes are known, maps the ambusher
+        /// side onto the combat sides used by the deployment-zone logic, and writes the
+        /// side-identification line to the debug log (the battle.log header is emitted
+        /// separately during file generation).
         /// </summary>
         private static void ResolveAmbush(List<Army> attacker_armies, List<Army> defender_armies)
         {
             if (BattleState.AmbushResolved) return;
             BattleState.AmbushResolved = true;
-
             // Ambush is a field-battle mechanic only (sieges have their own battle type).
             if (BattleState.IsSiegeBattle)
             {
                 BattleState.AmbushSide = AmbushSide.None;
+                BattleState.AmbushAmbusherCombatSide = null;
                 return;
             }
+
             var playerArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsPlayer()).ToList();
             var enemyArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsEnemy()).ToList();
-            int playerSoldiers = playerArmies.Sum(a => a.GetTotalSoldiers());
-            int aiSoldiers = enemyArmies.Sum(a => a.GetTotalSoldiers());
 
-            bool playerSideStationary = string.Equals(BattleState.StationarySide, "player", StringComparison.OrdinalIgnoreCase);
-            bool aiSideStationary = string.Equals(BattleState.StationarySide, "ai", StringComparison.OrdinalIgnoreCase);
+            // CC-171 Phase 7: DataSearch.IdentifyAmbushSide already resolved the simple cases
+            // (no modifier / exactly one side carrying cc_ambush_advantage). When BOTH sides
+            // carry it, break the tie here where army sizes are known: compare the effective
+            // ambush chances (the AI chance rises to 15% when the AI army is smaller), cap
+            // both at the 50% absolute maximum, and pick 50/50 on an exact tie.
+            bool leftHasAmbush = CK3LogData.LeftSide.GetModifiers()?.IsAmbushAdvantage() ?? false;
+            bool rightHasAmbush = CK3LogData.RightSide.GetModifiers()?.IsAmbushAdvantage() ?? false;
+            if (leftHasAmbush && rightHasAmbush)
+            {
+                int playerSoldiers = playerArmies.Sum(a => a.GetTotalSoldiers());
+                int aiSoldiers = enemyArmies.Sum(a => a.GetTotalSoldiers());
 
-            // CC-171 Phase 3: chance settings come from the options collection (percent values,
-            // default 5%). Keys written by the Mod Settings UI; absent keys fall back to defaults.
-            (double playerChance, double aiChance) = ReadAmbushChanceOptions();
+                (double playerChance, double aiChance) = ReadAmbushChanceOptions(aiSoldiers < playerSoldiers);
+                double effectivePlayer = Math.Min(playerChance, 0.50);
+                double effectiveAi = Math.Min(aiChance, 0.50);
 
-            var outcome = AmbushResolver.Resolve(
-                playerSoldiers,
-                aiSoldiers,
-                BattleState.AmbushStanceEnabled,
-                playerSideStationary,
-                aiSideStationary,
-                playerChance: playerChance,
-                aiChance: aiChance);
+                if (effectivePlayer > effectiveAi)
+                    BattleState.AmbushSide = AmbushSide.Player;
+                else if (effectiveAi > effectivePlayer)
+                    BattleState.AmbushSide = AmbushSide.Ai;
+                else
+                    BattleState.AmbushSide = _random.Next(2) == 0 ? AmbushSide.Player : AmbushSide.Ai;
 
-            BattleState.AmbushSide = outcome.Side;
-            BattleState.AmbushEffectiveChance = outcome.EffectiveChance;
-            BattleState.AmbushStationaryApplied = outcome.StationaryApplied;
+                Program.Logger.Debug($"Both sides have cc_ambush_advantage. Player chance: {effectivePlayer:P0}, AI chance: {effectiveAi:P0}. Ambusher: {BattleState.AmbushSide}.");
+            }
 
             // CC-171 Phase 4: record which combat side is the ambusher so the deployment
             // zone logic can give it the two flank zones and the ambushee the middle column.
-            if (outcome.Side == AmbushSide.Player)
-                BattleState.AmbushAmbusherCombatSide = playerArmies.FirstOrDefault()?.CombatSide;
-            else if (outcome.Side == AmbushSide.Ai)
-                BattleState.AmbushAmbusherCombatSide = enemyArmies.FirstOrDefault()?.CombatSide;
-            else
-                BattleState.AmbushAmbusherCombatSide = null;
-
-            if (outcome.IsAmbush)
+            if (BattleState.AmbushSide == AmbushSide.None)
             {
-                Program.Logger.Debug($"{AmbushResolver.DescribeSide(outcome.Side)} (chance {outcome.EffectiveChance:P0}, stationary x3 applied: {outcome.StationaryApplied}). Player soldiers: {playerSoldiers}, AI soldiers: {aiSoldiers}.");
+                BattleState.AmbushAmbusherCombatSide = null;
+                Program.Logger.Debug("No ambush this battle (no cc_ambush_advantage on either side).");
             }
             else
             {
-                Program.Logger.Debug($"No ambush this battle (stance enabled: {BattleState.AmbushStanceEnabled}, stationary side: {BattleState.StationarySide ?? "none"}). Player soldiers: {playerSoldiers}, AI soldiers: {aiSoldiers}.");
+                var ambusherArmies = BattleState.AmbushSide == AmbushSide.Player ? playerArmies : enemyArmies;
+                BattleState.AmbushAmbusherCombatSide = ambusherArmies.FirstOrDefault()?.CombatSide;
+                Program.Logger.Debug(AmbushResolver.DescribeSide(BattleState.AmbushSide));
             }
         }
 
-
         /// <summary>
-        /// CC-171 Phase 3: reads the configurable ambush chances from the options collection.
-        /// Values are percentages (0-100), clamped; missing/invalid values fall back to the
-        /// per-side resolver defaults (5% for both sides).
+        /// CC-171 Phase 7: reads the configurable ambush chances from the options collection
+        /// for the both-sides tie-break. Values are percentages clamped to the 50% absolute
+        /// maximum; missing/invalid values fall back to the 5% defaults. The AI chance rises
+        /// to 15% when the AI army is smaller than the player's.
         /// </summary>
-        private static (double playerChance, double aiChance) ReadAmbushChanceOptions()
+        private static (double playerChance, double aiChance) ReadAmbushChanceOptions(bool aiArmySmaller)
         {
+            const double DefaultChance = 0.05;
+            const double AiSmallerArmyChance = 0.15;
+
             static double ParsePercent(string? raw, double fallback)
             {
                 if (raw != null && int.TryParse(raw.Trim('%'), out int value))
                 {
-                    return Math.Clamp(value, 0, 100) / 100.0;
+                    return Math.Clamp(value, 0, 50) / 100.0;
                 }
                 return fallback;
             }
@@ -1666,8 +1673,8 @@ namespace CrusaderWars.twbattle
             client.ModOptions.optionsValuesCollection.TryGetValue("AmbushPlayerChance", out string? playerRaw);
             client.ModOptions.optionsValuesCollection.TryGetValue("AmbushAiChance", out string? aiRaw);
             return (
-                ParsePercent(playerRaw, AmbushResolver.DefaultPlayerChance),
-                ParsePercent(aiRaw, AmbushResolver.DefaultAiChance));
+                ParsePercent(playerRaw, DefaultChance),
+                aiArmySmaller ? AiSmallerArmyChance : ParsePercent(aiRaw, DefaultChance));
         }
 
         private static CharacterReport GetCharacterReport(dynamic character)

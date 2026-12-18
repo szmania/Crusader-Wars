@@ -1010,24 +1010,11 @@ namespace CrusaderWars
                 var CommanderSlainChance_Node = xmlDoc.SelectSingleNode("//Option [@name='CommanderSlainChance']");
 
                 var AmbushPlayerChance_Node = xmlDoc.SelectSingleNode("//Option [@name='AmbushPlayerChance']");
-                if (AmbushPlayerChance_Node != null) AmbushPlayerChance_Node.InnerText = AmbushPlayerChance_Value;
-                else
-                {
-                    AmbushPlayerChance_Node = xmlDoc.CreateElement("Option");
-                    AmbushPlayerChance_Node.SetAttribute("name", "AmbushPlayerChance");
-                    AmbushPlayerChance_Node.InnerText = AmbushPlayerChance_Value;
-                    xmlDoc.DocumentElement?.AppendChild(AmbushPlayerChance_Node);
-                }
+                if (AmbushPlayerChance_Node != null) AmbushPlayerChance_Node.InnerText = ModOptions.optionsValuesCollection["AmbushPlayerChance"];
 
                 var AmbushAiChance_Node = xmlDoc.SelectSingleNode("//Option [@name='AmbushAiChance']");
-                if (AmbushAiChance_Node != null) AmbushAiChance_Node.InnerText = AmbushAiChance_Value;
-                else
-                {
-                    AmbushAiChance_Node = xmlDoc.CreateElement("Option");
-                    AmbushAiChance_Node.SetAttribute("name", "AmbushAiChance");
-                    AmbushAiChance_Node.InnerText = AmbushAiChance_Value;
-                    xmlDoc.DocumentElement?.AppendChild(AmbushAiChance_Node);
-                }
+                if (AmbushAiChance_Node != null) AmbushAiChance_Node.InnerText = ModOptions.optionsValuesCollection["AmbushAiChance"];
+
                 if (CommanderSlainChance_Node != null && numCommanderSlain != null) CommanderSlainChance_Node.InnerText = numCommanderSlain.Value.ToString();
                 var CommanderPrisonerChance_Node = xmlDoc.SelectSingleNode("//Option [@name='CommanderPrisonerChance']");
                 if (CommanderPrisonerChance_Node != null && numCommanderPrisoner != null) CommanderPrisonerChance_Node.InnerText = numCommanderPrisoner.Value.ToString();
