@@ -1859,4 +1859,18 @@ Fehler: {1}</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>Nicht gefunden</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>Küstenschlacht-Häufigkeit:</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Flussüberquerungs-Schlachthäufigkeit:</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>Prozentuale Chance, dass eine Küstenschlacht stattfindet, wenn in einer Küstenprovinz gekämpft wird.
+0 deaktiviert Küstenschlachten, 100 verwendet immer eine Küstenschlachtkarte.</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Prozentuale Chance, dass eine Flussüberquerungsschlacht stattfindet, wenn eine Schlacht in einer Flussüberquerungsprovinz stattfindet.
+0 deaktiviert Flussüberquerungsschlachten, 100 verwendet immer eine Flussüberquerungsschlachtkarte.</value>
+  </data>
 </root>

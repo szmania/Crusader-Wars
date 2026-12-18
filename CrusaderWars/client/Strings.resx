@@ -1859,4 +1859,18 @@ Error: {1}</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>Not Found</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>Coastal Battle Frequency:</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>River Crossing Battle Frequency:</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>Percentage chance that a coastal battle occurs when fighting in a coastal province.
+0 disables coastal battles, 100 always uses a coastal battle map.</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Percentage chance that a river crossing battle occurs when a battle takes place in a river crossing province.
+0 disables river crossing battles, 100 always uses a river crossing battle map.</value>
+  </data>
 </root>

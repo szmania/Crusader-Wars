@@ -1859,4 +1859,18 @@ Attila 的战斗结果将 100% 缩放至 CK3。</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>未找到</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>海岸战斗频率：</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>渡河战斗频率：</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>在沿海省份作战时发生海岸战斗的概率百分比。
+0 表示禁用海岸战斗，100 表示始终使用海岸战斗地图。</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>在渡河省份发生战斗时发生渡河战斗的概率百分比。
+0 表示禁用渡河战斗，100 表示始终使用渡河战斗地图。</value>
+  </data>
 </root>

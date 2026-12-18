@@ -1859,4 +1859,18 @@ Erreur : {1}</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>Introuvable</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>Fréquence des batailles côtières :</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Fréquence des batailles de franchissement de rivière :</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>Pourcentage de chances qu'une bataille côtière se produise lors d'un combat dans une province côtière.
+0 désactive les batailles côtières, 100 utilise toujours une carte de bataille côtière.</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Pourcentage de chances qu'une bataille de franchissement de rivière se produise lorsqu'une bataille a lieu dans une province de franchissement de rivière.
+0 désactive les batailles de franchissement de rivière, 100 utilise toujours une carte de bataille de franchissement de rivière.</value>
+  </data>
 </root>

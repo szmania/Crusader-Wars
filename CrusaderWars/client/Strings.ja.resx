@@ -1859,4 +1859,18 @@ Attilaからの戦闘結果はCK3に100%スケールされます。</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>見つかりません</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>沿岸戦闘の頻度：</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>川渡河戦闘の頻度：</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>沿岸州で戦闘が行われる際に沿岸戦闘が発生する確率（%）。
+0で沿岸戦闘を無効化、100で常に沿岸戦闘マップを使用します。</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>川渡河州で戦闘が行われる際に川渡河戦闘が発生する確率（%）。
+0で川渡河戦闘を無効化、100で常に川渡河戦闘マップを使用します。</value>
+  </data>
 </root>
