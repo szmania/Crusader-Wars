@@ -664,6 +664,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             // Proactively create launcher shortcuts for every configured Total War game so
             // they exist before a battle needs them (fixes missing CC Attila.lnk / CC Rome2.lnk).
             EnsureGameShortcuts();
+            ApplyLocalization();
             SubmodManager.LoadActiveSubmods();
 
             // Set locations programmatically
@@ -1130,11 +1131,8 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 DrawMode = DrawMode.OwnerDrawFixed,
                 ItemHeight = 26,
-                Width = 170,
-                DropDownWidth = 200,
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(37, 37, 37),
-                ForeColor = Color.WhiteSmoke,
+                Width = 220,
+                DropDownWidth = 260,
                 Font = new Font("Segoe UI", 9.75f),
                 Margin = new Padding(0, 0, 8, 0),
                 Name = "languageSelectorComboBox",

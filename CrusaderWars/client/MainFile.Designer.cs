@@ -251,7 +251,7 @@ namespace CrusaderWars
             this.BottomPanelLayout.ColumnCount = 3;
             this.BottomPanelLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
             this.BottomPanelLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.BottomPanelLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+this.BottomPanelLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
             this.BottomPanelLayout.Controls.Add(this.BottomLeftFlowPanel, 0, 0);
             this.BottomPanelLayout.Controls.Add(this.BottomRightFlowPanel, 2, 0);
             this.BottomPanelLayout.Name = "BottomPanelLayout";
