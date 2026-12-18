@@ -746,7 +746,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             infoLabel.Margin = new Padding(4, 0, 4, 0);
             infoLabel.Padding = new Padding(3, 3, 3, 3);
             SettingsBtn.Margin = new Padding(4, 4, 4, 4);
-            viewLogsLink.Margin = new Padding(4, 3, 4, 0);
+            viewLogsLink.Margin = new Padding(2, 3, 2, 0); // tightened horizontal gap (was 4px each side)
             viewLogsLink.Padding = new Padding(3, 3, 3, 3);
             labelVersion.Margin = new Padding(0, 3, 4, 0);
             labelMappersVersion.Margin = new Padding(4, 3, 4, 0);
@@ -754,7 +754,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             MainPanelLayout.Margin = new Padding(4, 4, 4, 4);
             EA_Label.Margin = new Padding(4, 0, 4, 0);
             EA_Label.Padding = new Padding(3, 3, 3, 3);
-            discordLink.Margin = new Padding(4, 3, 4, 0);
+            discordLink.Margin = new Padding(2, 3, 0, 0); // tightened; no trailing margin (last in flow)
             BottomPanelLayout.Margin = new Padding(0, 4, 4, 4);
             BottomPanelLayout.Padding = new Padding(0); // Added this line
             WebsiteBTN.Margin = new Padding(4, 4, 4, 4);
@@ -765,7 +765,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             BottomLeftFlowPanel.Margin = new Padding(0, 3, 3, 3); // Added this line
             BottomRightFlowPanel.Padding = new Padding(0, 5, 0, 0);
             labelSeparatorLeft.Margin = new Padding(4, 3, 4, 0);
-            labelSeparatorRight.Margin = new Padding(4, 3, 4, 0);
+            labelSeparatorRight.Margin = new Padding(2, 3, 2, 0); // tightened horizontal gap (was 4px each side)
 
 
             // Configure tableLayoutPanel1 layout settings programmatically
@@ -1135,7 +1135,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                 DropDownWidth = 200,
                 Anchor = AnchorStyles.None,
                 Font = new Font("Segoe UI", 9.75f),
-                Margin = new Padding(0, 0, 8, 0),
+                Margin = new Padding(0, 0, 2, 0), // tight gap to View Logs (was 8px right margin)
                 Name = "languageSelectorComboBox",
                 AccessibleName = "Language",
                 TabStop = true,

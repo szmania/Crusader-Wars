@@ -305,6 +305,10 @@ this.BottomPanelLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(Sys
             resources.ApplyResources(this.BottomRightFlowPanel, "BottomRightFlowPanel");
             this.BottomRightFlowPanel.Name = "BottomRightFlowPanel";
             this.BottomRightFlowPanel.WrapContents = false;
+            // Wider container floor: guarantees the runtime-added language selector (200px wide),
+            // View Logs, separator and Discord all fit without clipping. AutoSize still grows
+            // past this floor when localized labels are longer than the English ones.
+            this.BottomRightFlowPanel.MinimumSize = new System.Drawing.Size(400, 0);
             //
             // labelSeparatorRight
             //
