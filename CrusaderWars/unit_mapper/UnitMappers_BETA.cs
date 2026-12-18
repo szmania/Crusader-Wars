@@ -219,6 +219,11 @@ namespace CrusaderWars.unit_mapper
         // (null until first use). Invalidated by ClearFactionCache().
         private static List<AvailableUnit>? _dynastyAvailableUnitsCache;
 
+        // Phase 2 (task 2.4): guards all mutable mapper caches. The parallel culture->faction
+        // warmup (BattleProcessor) requires synchronized check-and-set on these dictionaries;
+        // concurrent Dictionary writes are not thread-safe even for distinct keys.
+        private static readonly object _cacheLock = new object();
+
         // Phase 1 (task 1.9): mapper context the parsed-document caches were built for.
         // Mapper XML files are static during a session, so the caches persist across battles
         // and are only invalidated when the playthrough tag, active submods, or mapper folder
@@ -245,27 +250,41 @@ namespace CrusaderWars.unit_mapper
 
         public static void ClearFactionCache()
         {
-            _factionFileCache = null;
-            _levyCache = null;
-            _garrisonCache = null;
-            _cultureFactionCache = null;
-            _factionSubcultureCache = null;
-            _factionMaxCache = null;
-            _allAvailableUnitsCache = null;
-            _optionalFolderFileCache = null;
-            _sortedFilePathsCache = null;
-            _titleAvailableUnitsCache = null;
-            _titleOverrideCache = null;
-            _dynastyAvailableUnitsCache = null;
-            _dynastyOverrideCache = null;
-            _cacheContextTag = null;
-            _cacheContextSubmods = null;
-            _cacheContextFolder = null;
+            // Phase 2 (task 2.4): clear under the cache lock so it can never interleave with a
+            // concurrent cache population or store.
+            lock (_cacheLock)
+            {
+                _factionFileCache = null;
+                _levyCache = null;
+                _garrisonCache = null;
+                _cultureFactionCache = null;
+                _factionSubcultureCache = null;
+                _factionMaxCache = null;
+                _allAvailableUnitsCache = null;
+                _optionalFolderFileCache = null;
+                _sortedFilePathsCache = null;
+                _titleAvailableUnitsCache = null;
+                _titleOverrideCache = null;
+                _dynastyAvailableUnitsCache = null;
+                _dynastyOverrideCache = null;
+                _cacheContextTag = null;
+                _cacheContextSubmods = null;
+                _cacheContextFolder = null;
+            }
         }
 
+        /// <summary>
+        /// Phase 2 (task 2.4): double-checked lock around cache population. Population loads
+        /// XML files and writes several caches; concurrent callers wait for the populating
+        /// thread and reuse the completed cache instead of racing it.
+        /// </summary>
         private static void EnsureFactionCacheLoaded()
         {
-            if (_factionFileCache != null) return; // Cache is already loaded
+            if (_factionFileCache != null) return; // Fast path
+
+            lock (_cacheLock)
+            {
+            if (_factionFileCache != null) return; // Re-check under lock
 
             _factionFileCache = new Dictionary<string, XmlDocument>();
             _levyCache = new Dictionary<string, (List<(int porcentage, string unit_key, string name, string max)>, string)>();
@@ -310,7 +329,6 @@ namespace CrusaderWars.unit_mapper
                     {
                         _levyCache[factionName] = (levies, factionName);
                     }
-
                     var garrisons = Garrison(doc, factionName);
                     if (garrisons.Any())
                     {
@@ -318,6 +336,7 @@ namespace CrusaderWars.unit_mapper
                     }
                 }
             }
+            } // end lock (task 2.4 thread-safety)
         }
 
         [SupportedOSPlatform("windows")]
@@ -1074,11 +1093,16 @@ namespace CrusaderWars.unit_mapper
             // key and invalidate via ClearFactionCache().
             string submodFingerprint = ActivePlaythroughTag + "|" + string.Join(",", activeSubmods);
             var cacheKey = (directoryPath, priorityFilePattern, submodFingerprint);
-            _sortedFilePathsCache ??= new Dictionary<(string, string, string), List<string>>();
-            if (_sortedFilePathsCache.TryGetValue(cacheKey, out var cachedPaths))
+            // Phase 2 (task 2.4): cache read under the lock; the directory scan below stays
+            // outside it (two concurrent misses may both scan - same result, last write wins).
+            lock (_cacheLock)
             {
-                // Return a copy: several callers mutate the returned list (e.g. Reverse()).
-                return new List<string>(cachedPaths);
+                _sortedFilePathsCache ??= new Dictionary<(string, string, string), List<string>>();
+                if (_sortedFilePathsCache.TryGetValue(cacheKey, out var cachedPaths))
+                {
+                    // Return a copy: several callers mutate the returned list (e.g. Reverse()).
+                    return new List<string>(cachedPaths);
+                }
             }
 
             var allFiles = Directory.GetFiles(directoryPath, "*.xml").ToList();
@@ -1157,7 +1181,13 @@ namespace CrusaderWars.unit_mapper
             combinedList.AddRange(submodFiles);
             combinedList.AddRange(addonFiles);
 
-            _sortedFilePathsCache[cacheKey] = combinedList;
+            // Phase 2 (task 2.4): store under the lock (last write wins on concurrent misses).
+            lock (_cacheLock)
+            {
+                var cache = _sortedFilePathsCache ?? new Dictionary<(string, string, string), List<string>>();
+                cache[cacheKey] = combinedList;
+                _sortedFilePathsCache = cache;
+            }
             return new List<string>(combinedList);
         }
 
@@ -3245,11 +3275,16 @@ namespace CrusaderWars.unit_mapper
             // cached resolution (faction + resolution kind) is returned verbatim on a hit.
             EnsureFactionCacheLoaded();
             var cultureCacheKey = (CultureName ?? string.Empty, HeritageName ?? string.Empty);
-            if (_cultureFactionCache != null && _cultureFactionCache.TryGetValue(cultureCacheKey, out var cachedResolution))
+            // Phase 2 (task 2.4): read under the cache lock - concurrent warmup threads may
+            // write distinct keys simultaneously and Dictionary is not thread-safe.
+            lock (_cacheLock)
             {
-                resolution = cachedResolution.resolution;
-                Program.Logger.Debug($"Culture-faction cache hit for '{CultureName}/{HeritageName}' -> '{cachedResolution.faction}'.");
-                return cachedResolution.faction;
+                if (_cultureFactionCache != null && _cultureFactionCache.TryGetValue(cultureCacheKey, out var cachedResolution))
+                {
+                    resolution = cachedResolution.resolution;
+                    Program.Logger.Debug($"Culture-faction cache hit for '{CultureName}/{HeritageName}' -> '{cachedResolution.faction}'.");
+                    return cachedResolution.faction;
+                }
             }
 
             (string faction, string file) heritage_mapping = ("", "");
@@ -3382,8 +3417,11 @@ namespace CrusaderWars.unit_mapper
             }
 
             // Phase 1 perf: memoize the resolved faction (including the empty "not found"
-            // result) for this culture/heritage pair.
-            if (_cultureFactionCache != null) _cultureFactionCache[cultureCacheKey] = (faction, resolution);
+            // result) for this culture/heritage pair. Store under the cache lock (task 2.4).
+            lock (_cacheLock)
+            {
+                if (_cultureFactionCache != null) _cultureFactionCache[cultureCacheKey] = (faction, resolution);
+            }
             if (string.IsNullOrEmpty(faction))
             {
                 Program.Logger.Debug($"ERROR: Faction not found for Culture '{CultureName}', Heritage '{HeritageName}'. All fallbacks failed.");
