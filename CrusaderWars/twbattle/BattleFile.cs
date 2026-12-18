@@ -902,6 +902,13 @@ namespace CrusaderWars
             Program.Logger.Debug(string.Format("[PERF] BattleFile battle type/map resolution: {0} ms", battleCreationStopwatch.ElapsedMilliseconds - checkpointMs));
             checkpointMs = battleCreationStopwatch.ElapsedMilliseconds;
 
+            // Phase 2 (task 2.4): batch-resolve every army's commander/knight unit keys in ONE
+            // pre-pass before the per-army file-writing loop. MAA/levy/garrison keys are already
+            // resolved during Armies_Functions.CreateUnits; this pre-pass covers the commander
+            // and combined-knight units that were previously resolved inside the write loop,
+            // removing the remaining mapping cost from the I/O path.
+            UnitsFile.PreResolveArmyUnitKeys(temp_attacker_armies.Concat(temp_defender_armies));
+
             //  ALL CONTROLED ARMIES
             //
             if (ModOptions.SeparateArmies() == ModOptions.ArmiesSetup.All_Controled)
