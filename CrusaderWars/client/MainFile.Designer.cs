@@ -296,6 +296,7 @@ this.BottomPanelLayout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(Sys
             //
             this.BottomRightFlowPanel.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.BottomRightFlowPanel.AutoSize = true;
+            this.BottomRightFlowPanel.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.BottomRightFlowPanel.BackColor = System.Drawing.Color.Transparent;
             this.BottomRightFlowPanel.Controls.Add(this.viewLogsLink);
             this.BottomRightFlowPanel.Controls.Add(this.labelSeparatorRight);
