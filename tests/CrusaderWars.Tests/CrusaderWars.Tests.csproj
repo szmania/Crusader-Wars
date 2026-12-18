@@ -1,0 +1,50 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.2" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.13.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\CrusaderWars\CrusaderWars.csproj" />
+  </ItemGroup>
+
+  <!-- Pre-existing files that never compiled (MSTest-style assertions, invalid escapes, garbage
+       content); excluded so the SDK-style project builds. Mirrors the exclusion list the original
+       root CrusaderWars.Tests project used before the tests/ consolidation. -->
+  <ItemGroup>
+    <Compile Remove="BookmarksPlus\OptionsTabTests.cs" />
+    <Compile Remove="BookmarksPlus\MainFilePlaythroughTests.cs" />
+    <Compile Remove="BookmarksPlus\UnitMapperTests.cs" />
+    <Compile Remove="BookmarksPlus\UnitCardsNamesTests.cs" />
+    <Compile Remove="BookmarksPlus\XmlValidationTests.cs" />
+    <Compile Remove="MigrationServiceTests.cs" />
+    <Compile Remove="SiegesTests.cs" />
+    <Compile Remove="Rome2GameServiceTests.cs" />
+    <Compile Remove="SecurityTests.cs" />
+    <Compile Remove="OptionsUITests.cs" />
+  </ItemGroup>
+
+  <!-- Section 18 Phase D tests live as SIBLING folders of this csproj (TestHelpers/, Localization/,
+       Migration/, Options/). They have no project of their own, so they are compiled in explicitly. -->
+  <ItemGroup>
+    <Compile Include="TestHelpers\TestFileSystem.cs" />
+    <Compile Include="Localization\UnitsCardsNamesTests.cs" />
+    <Compile Include="Migration\UnitsCardsNamesMigrationTests.cs" />
+    <Compile Include="Options\RefreshPlaythroughTabsTests.cs" />
+  </ItemGroup>
+</Project>
