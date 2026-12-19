@@ -50,8 +50,8 @@ namespace CrusaderWars.unit_mapper
                     {
                         if (_isRetryingLoad)
                         {
-MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_DefaultMapperSelectionsInvalid"),
-                                "Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_DefaultMapperSelectionsInvalid"),
+                                                            "Fatal Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                             Application.Exit();
                             return;
                         }

@@ -47,4 +47,16 @@
     <Compile Include="Migration\UnitsCardsNamesMigrationTests.cs" />
     <Compile Include="Options\RefreshPlaythroughTabsTests.cs" />
   </ItemGroup>
+
+  <!-- Optimization-plan test suites (Sections 10/11 of .cecli.plans.md). EnableDefaultCompileItems is
+       false to keep the known-broken legacy files excluded, so these are compiled in explicitly too. -->
+  <ItemGroup>
+    <Compile Include="UnitMapper\MapperCacheCollection.cs" />
+    <Compile Include="UnitMapper\TestHelpers\SyntheticMapperBuilder.cs" />
+    <Compile Include="UnitMapper\TestHelpers\MapperTestContext.cs" />
+    <Compile Include="UnitMapper\TestHelpers\UnitFactory.cs" />
+    <Compile Include="UnitMapper\UnitMappersCacheTests.cs" />
+    <Compile Include="UnitMapper\PerformanceBenchmarkTests.cs" />
+    <Compile Include="UnitMapper\BattleSizeRegressionTests.cs" />
+  </ItemGroup>
 </Project>

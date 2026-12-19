@@ -44,8 +44,8 @@ namespace CrusaderWars.client.BETAUPDATE_Message
             //Offline
             catch
             {
-MessageBox.Show(LocalizationService.GetString("UM_NoInternetBeta"), LocalizationService.GetString("ErrorTitle"),
-                MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
+                MessageBox.Show(LocalizationService.GetString("UM_NoInternetBeta"), LocalizationService.GetString("ErrorTitle"),
+                                MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1, MessageBoxOptions.DefaultDesktopOnly);
                 this.Close();
             }
         }
