@@ -489,7 +489,7 @@
             this.label_CoastalBattleFrequency.Name = "label_CoastalBattleFrequency";
             this.label_CoastalBattleFrequency.Size = new System.Drawing.Size(250, 19);
             this.label_CoastalBattleFrequency.TabIndex = 24;
-            this.label_CoastalBattleFrequency.Text = "Coastal Battle Frequency:";
+this.label_CoastalBattleFrequency.Text = LocalizationService.GetString("LabelCoastalBattleFrequency");
             //
             // OptionSelection_CoastalBattleFrequency
             //
@@ -510,7 +510,7 @@
             this.OptionSelection_CoastalBattleFrequency.Name = "OptionSelection_CoastalBattleFrequency";
             this.OptionSelection_CoastalBattleFrequency.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_CoastalBattleFrequency.TabIndex = 25;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_CoastalBattleFrequency, "Percentage chance that a coastal battle occurs when fighting in a coastal province.\r\n0 disables coastal battles, 100 always uses a coastal battle map.");
+this.General_ToopTip.SetToolTip(this.OptionSelection_CoastalBattleFrequency, LocalizationService.GetString("TooltipCoastalBattleFrequency"));
             // label_RiverCrossingBattleFrequency
             //
             this.Size = new System.Drawing.Size(544, 480);
@@ -522,7 +522,7 @@
             this.label_RiverCrossingBattleFrequency.Name = "label_RiverCrossingBattleFrequency";
             this.label_RiverCrossingBattleFrequency.Size = new System.Drawing.Size(250, 19);
             this.label_RiverCrossingBattleFrequency.TabIndex = 26;
-            this.label_RiverCrossingBattleFrequency.Text = "River Crossing Battle Frequency:";
+this.label_RiverCrossingBattleFrequency.Text = LocalizationService.GetString("LabelRiverCrossingBattleFrequency");
             //
             // OptionSelection_RiverCrossingBattleFrequency
             //
@@ -543,7 +543,7 @@
             this.OptionSelection_RiverCrossingBattleFrequency.Name = "OptionSelection_RiverCrossingBattleFrequency";
             this.OptionSelection_RiverCrossingBattleFrequency.Size = new System.Drawing.Size(181, 26);
             this.OptionSelection_RiverCrossingBattleFrequency.TabIndex = 27;
-            this.General_ToopTip.SetToolTip(this.OptionSelection_RiverCrossingBattleFrequency, "Percentage chance that a river crossing battle occurs when a battle takes place in a river crossing province.\r\n0 disables river crossing battles, 100 always uses a river crossing battle map.");
+this.General_ToopTip.SetToolTip(this.OptionSelection_RiverCrossingBattleFrequency, LocalizationService.GetString("TooltipRiverCrossingBattleFrequency"));
             //
             // OptionSelection_HybridCulturePopup
             //

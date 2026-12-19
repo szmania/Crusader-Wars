@@ -1859,4 +1859,18 @@ Hata: {1}</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>Bulunamadı</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>Kıyı Savaşı Sıklığı:</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Nehir Geçişi Savaşı Sıklığı:</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>Kıyı eyaletinde savaşılırken bir kıyı savaşı gerçekleşme yüzdesi şansı.
+0 kıyı savaşlarını devre dışı bırakır, 100 her zaman bir kıyı savaş haritası kullanır.</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Bir savaş nehir geçişi eyaletinde gerçekleştiğinde nehir geçişi savaşı gerçekleşme yüzdesi şansı.
+0 nehir geçişi savaşlarını devre dışı bırakır, 100 her zaman bir nehir geçişi savaş haritası kullanır.</value>
+  </data>
 </root>

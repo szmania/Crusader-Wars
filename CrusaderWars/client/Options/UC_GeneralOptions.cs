@@ -76,6 +76,8 @@ namespace CrusaderWars.client
             label_SendTelemetry.Text = LocalizationService.GetString("LabelSendAnonymousTelemetry");
             label_OptInPreReleases.Text = LocalizationService.GetString("LabelOptInPreReleases");
             label_HybridCulturePopup.Text = LocalizationService.GetString("LabelHybridCulturePopup");
+            label_CoastalBattleFrequency.Text = LocalizationService.GetString("LabelCoastalBattleFrequency");
+            label_RiverCrossingBattleFrequency.Text = LocalizationService.GetString("LabelRiverCrossingBattleFrequency");
 
             General_ToopTip.SetToolTip(OptionSelection_CloseCK3, LocalizationService.GetString("TooltipCloseCK3"));
             General_ToopTip.SetToolTip(OptionSelection_CloseAttila, LocalizationService.GetString("TooltipCloseTotalWarGame"));
@@ -90,6 +92,8 @@ namespace CrusaderWars.client
             General_ToopTip.SetToolTip(OptionSelection_SendTelemetry, LocalizationService.GetString("TooltipSendAnonymousTelemetry"));
             General_ToopTip.SetToolTip(OptionSelection_OptInPreReleases, LocalizationService.GetString("TooltipOptInPreReleases"));
             General_ToopTip.SetToolTip(OptionSelection_HybridCulturePopup, LocalizationService.GetString("TooltipHybridCulturePopup"));
+            General_ToopTip.SetToolTip(OptionSelection_CoastalBattleFrequency, LocalizationService.GetString("TooltipCoastalBattleFrequency"));
+            General_ToopTip.SetToolTip(OptionSelection_RiverCrossingBattleFrequency, LocalizationService.GetString("TooltipRiverCrossingBattleFrequency"));
         }
 
         // Methods to set values of controls

@@ -1859,4 +1859,18 @@ Erro: {1}</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>Não encontrado</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>Frequência de batalhas costeiras:</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Frequência de batalhas de travessia de rio:</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>Porcentagem de chance de uma batalha costeira ocorrer ao lutar em uma província costeira.
+0 desativa batalhas costeiras, 100 sempre usa um mapa de batalha costeira.</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Porcentagem de chance de uma batalha de travessia de rio ocorrer quando uma batalha acontece em uma província de travessia de rio.
+0 desativa batalhas de travessia de rio, 100 sempre usa um mapa de batalha de travessia de rio.</value>
+  </data>
 </root>

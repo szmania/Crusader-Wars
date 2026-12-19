@@ -1859,4 +1859,18 @@ Attila의 전투 결과는 CK3에 100% 규모 조정됩니다.</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>찾을 수 없음</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>해안 전투 빈도:</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>강 도하 전투 빈도:</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>해안 주에서 전투 시 해안 전투가 발생할 확률(%)입니다.
+0은 해안 전투를 비활성화하고, 100은 항상 해안 전투 맵을 사용합니다.</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>강 도하 주에서 전투가 벌어질 때 강 도하 전투가 발생할 확률(%)입니다.
+0은 강 도하 전투를 비활성화하고, 100은 항상 강 도하 전투 맵을 사용합니다.</value>
+  </data>
 </root>

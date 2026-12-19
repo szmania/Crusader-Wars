@@ -664,6 +664,7 @@ namespace CrusaderWars
             // Proactively create launcher shortcuts for every configured Total War game so
             // they exist before a battle needs them (fixes missing CC Attila.lnk / CC Rome2.lnk).
             EnsureGameShortcuts();
+            ApplyLocalization();
             SubmodManager.LoadActiveSubmods();
 
             // Set locations programmatically
@@ -745,15 +746,19 @@ namespace CrusaderWars
             infoLabel.Margin = new Padding(4, 0, 4, 0);
             infoLabel.Padding = new Padding(3, 3, 3, 3);
             SettingsBtn.Margin = new Padding(4, 4, 4, 4);
-            viewLogsLink.Margin = new Padding(4, 3, 4, 0);
-            viewLogsLink.Padding = new Padding(3, 3, 3, 3);
+            viewLogsLink.Margin = new Padding(2, 3, 2, 0); // tightened horizontal gap (was 4px each side)
+            viewLogsLink.Padding = new Padding(2, 3, 2, 3);
+            // GrowOnly default grows for the long ru/pl "View Logs" text but never shrinks
+            // back for en (the grown size becomes the new floor); GrowAndShrink re-measures
+            // on every language switch so the bottom-right row returns to its compact width.
+            viewLogsLink.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             labelVersion.Margin = new Padding(0, 3, 4, 0);
             labelMappersVersion.Margin = new Padding(4, 3, 4, 0);
             pictureBox1.Margin = new Padding(4, 4, 4, 4);
             MainPanelLayout.Margin = new Padding(4, 4, 4, 4);
             EA_Label.Margin = new Padding(4, 0, 4, 0);
             EA_Label.Padding = new Padding(3, 3, 3, 3);
-            discordLink.Margin = new Padding(4, 3, 4, 0);
+            discordLink.Margin = new Padding(2, 3, 0, 0); // tightened; no trailing margin (last in flow)
             BottomPanelLayout.Margin = new Padding(0, 4, 4, 4);
             BottomPanelLayout.Padding = new Padding(0); // Added this line
             WebsiteBTN.Margin = new Padding(4, 4, 4, 4);
@@ -764,7 +769,7 @@ namespace CrusaderWars
             BottomLeftFlowPanel.Margin = new Padding(0, 3, 3, 3); // Added this line
             BottomRightFlowPanel.Padding = new Padding(0, 5, 0, 0);
             labelSeparatorLeft.Margin = new Padding(4, 3, 4, 0);
-            labelSeparatorRight.Margin = new Padding(4, 3, 4, 0);
+            labelSeparatorRight.Margin = new Padding(2, 3, 2, 0); // tightened horizontal gap (was 4px each side)
 
 
             // Configure tableLayoutPanel1 layout settings programmatically
@@ -1130,13 +1135,11 @@ namespace CrusaderWars
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 DrawMode = DrawMode.OwnerDrawFixed,
                 ItemHeight = 26,
-                Width = 170,
-                DropDownWidth = 200,
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(37, 37, 37),
-                ForeColor = Color.WhiteSmoke,
+                Width = 125,
+                DropDownWidth = 125,
+                Anchor = AnchorStyles.None,
                 Font = new Font("Segoe UI", 9.75f),
-                Margin = new Padding(0, 0, 8, 0),
+                Margin = new Padding(0, 0, 2, 0), // tight gap to View Logs (was 8px right margin)
                 Name = "languageSelectorComboBox",
                 AccessibleName = "Language",
                 TabStop = true,
@@ -1287,6 +1290,13 @@ namespace CrusaderWars
             // Battle-state dependent texts.
             UpdateUIForBattleState();
             UpdatePlaythroughDisplay();
+
+            // The bottom-right flow row is AutoSize, and WinForms AutoSize grows but does not
+            // SHRINK on a text change. After a wide label (ru/pl "View Logs") the row kept the
+            // wide width when switching back to a narrow language, spreading the group apart
+            // and leaving Discord detached from the corner. Force a re-layout from the current
+            // (already updated) content so the row collapses back for narrow languages.
+            RefreshBottomRightRow();
         }
 
         // Main-menu buttons whose neutral background images get a localized label
@@ -1322,6 +1332,29 @@ namespace CrusaderWars
                 _buttonLabelFontLang = lang;
             }
             return _buttonLabelFont;
+        }
+
+        /// <summary>
+        /// Re-lays-out the bottom-right row (language selector + View Logs + separator + Discord)
+        /// from the current text. FlowLayoutPanel.AutoSize grows for wide labels but never
+        /// shrinks on its own, so a language switch from ru/pl back to en left the row wide and
+        /// the group spread out. Removing then re-adding the controls forces the layout engine
+        /// to re-measure them at their new sizes.
+        /// </summary>
+        private void RefreshBottomRightRow()
+        {
+            if (BottomRightFlowPanel is null || BottomRightFlowPanel.IsDisposed) return;
+            var controls = BottomRightFlowPanel.Controls
+                .Cast<Control>()
+                .OrderBy(c => c.Bounds.X)
+                .ToArray();
+            BottomRightFlowPanel.SuspendLayout();
+            foreach (var c in controls)
+                BottomRightFlowPanel.Controls.Remove(c);
+            foreach (var c in controls)
+                BottomRightFlowPanel.Controls.Add(c);
+            BottomRightFlowPanel.ResumeLayout(true);
+            BottomRightFlowPanel.PerformLayout();
         }
 
         /// <summary>White text on all button states (normal, hover, click).</summary>
