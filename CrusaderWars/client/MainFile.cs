@@ -747,7 +747,11 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             infoLabel.Padding = new Padding(3, 3, 3, 3);
             SettingsBtn.Margin = new Padding(4, 4, 4, 4);
             viewLogsLink.Margin = new Padding(2, 3, 2, 0); // tightened horizontal gap (was 4px each side)
-            viewLogsLink.Padding = new Padding(3, 3, 3, 3);
+            viewLogsLink.Padding = new Padding(2, 3, 2, 3);
+            // GrowOnly default grows for the long ru/pl "View Logs" text but never shrinks
+            // back for en (the grown size becomes the new floor); GrowAndShrink re-measures
+            // on every language switch so the bottom-right row returns to its compact width.
+            viewLogsLink.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             labelVersion.Margin = new Padding(0, 3, 4, 0);
             labelMappersVersion.Margin = new Padding(4, 3, 4, 0);
             pictureBox1.Margin = new Padding(4, 4, 4, 4);
@@ -1131,8 +1135,8 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 DrawMode = DrawMode.OwnerDrawFixed,
                 ItemHeight = 26,
-                Width = 200,
-                DropDownWidth = 200,
+                Width = 125,
+                DropDownWidth = 125,
                 Anchor = AnchorStyles.None,
                 Font = new Font("Segoe UI", 9.75f),
                 Margin = new Padding(0, 0, 2, 0), // tight gap to View Logs (was 8px right margin)
