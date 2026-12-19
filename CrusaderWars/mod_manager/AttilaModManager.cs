@@ -161,7 +161,7 @@ MessageBox.Show(errorMessage, CrusaderWars.client.LocalizationService.GetString(
         }
 
         [SupportedOSPlatform("windows")]
-public static void SetLoadingRequiredMods(List<string> requiredMods, string gameType = "attila")
+        public static void SetLoadingRequiredMods(List<string> requiredMods, string gameType = "attila")
         {
             _currentGameType = gameType; // flag the freshly populated list for this game
             // Reset all mods' loading required status before setting new ones
@@ -208,7 +208,7 @@ public static void SetLoadingRequiredMods(List<string> requiredMods, string game
         }
 
         [SupportedOSPlatform("windows")]
-public static void CreateUserModsFile(string gameType = "attila")
+        public static void CreateUserModsFile(string gameType = "attila")
         {
             _currentGameType = gameType; // write this game's used_mods file from its own mod list
             var gameService = games.GameServiceFactory.GetGameService(gameType);
@@ -297,7 +297,7 @@ public static void CreateUserModsFile(string gameType = "attila")
             }
         }
         [SupportedOSPlatform("windows")]
-public static void ReadInstalledMods(string gameType = "attila")
+        public static void ReadInstalledMods(string gameType = "attila")
         {
             _currentGameType = gameType; // route the ModsPaths / ModManagerControl helpers at this game
             var gameService = games.GameServiceFactory.GetGameService(gameType);

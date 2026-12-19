@@ -48,6 +48,14 @@ namespace CrusaderWars.client
         public string GetSendAnonymousTelemetry() => OptionSelection_SendTelemetry.SelectedItem?.ToString() ?? "Enabled";
         public string GetHybridCulturePopup() => OptionSelection_HybridCulturePopup.SelectedItem?.ToString() ?? "Disabled";
 
+        public string GetCoastalBattleFrequency() => OptionSelection_CoastalBattleFrequency.SelectedItem?.ToString() ?? "30";
+
+        public void SetCoastalBattleFrequency(string value) { OptionSelection_CoastalBattleFrequency.SelectedItem = value; if (OptionSelection_CoastalBattleFrequency.SelectedItem == null) OptionSelection_CoastalBattleFrequency.SelectedIndex = 0; }
+
+        public string GetRiverCrossingBattleFrequency() => OptionSelection_RiverCrossingBattleFrequency.SelectedItem?.ToString() ?? "75";
+
+        public void SetRiverCrossingBattleFrequency(string value) { OptionSelection_RiverCrossingBattleFrequency.SelectedItem = value; if (OptionSelection_RiverCrossingBattleFrequency.SelectedItem == null) OptionSelection_RiverCrossingBattleFrequency.SelectedIndex = 0; }
+
         [SupportedOSPlatform("windows")]
         public string GetOptInPreReleases() => OptionSelection_OptInPreReleases.SelectedItem?.ToString() ?? "Enabled";
 
@@ -68,6 +76,8 @@ namespace CrusaderWars.client
             label_SendTelemetry.Text = LocalizationService.GetString("LabelSendAnonymousTelemetry");
             label_OptInPreReleases.Text = LocalizationService.GetString("LabelOptInPreReleases");
             label_HybridCulturePopup.Text = LocalizationService.GetString("LabelHybridCulturePopup");
+            label_CoastalBattleFrequency.Text = LocalizationService.GetString("LabelCoastalBattleFrequency");
+            label_RiverCrossingBattleFrequency.Text = LocalizationService.GetString("LabelRiverCrossingBattleFrequency");
 
             General_ToopTip.SetToolTip(OptionSelection_CloseCK3, LocalizationService.GetString("TooltipCloseCK3"));
             General_ToopTip.SetToolTip(OptionSelection_CloseAttila, LocalizationService.GetString("TooltipCloseTotalWarGame"));
@@ -82,6 +92,8 @@ namespace CrusaderWars.client
             General_ToopTip.SetToolTip(OptionSelection_SendTelemetry, LocalizationService.GetString("TooltipSendAnonymousTelemetry"));
             General_ToopTip.SetToolTip(OptionSelection_OptInPreReleases, LocalizationService.GetString("TooltipOptInPreReleases"));
             General_ToopTip.SetToolTip(OptionSelection_HybridCulturePopup, LocalizationService.GetString("TooltipHybridCulturePopup"));
+            General_ToopTip.SetToolTip(OptionSelection_CoastalBattleFrequency, LocalizationService.GetString("TooltipCoastalBattleFrequency"));
+            General_ToopTip.SetToolTip(OptionSelection_RiverCrossingBattleFrequency, LocalizationService.GetString("TooltipRiverCrossingBattleFrequency"));
         }
 
         // Methods to set values of controls

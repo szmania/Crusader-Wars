@@ -1859,4 +1859,18 @@
   <data name="UM_NotFound" xml:space="preserve">
     <value>Не найдено</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>Частота прибрежных битв:</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Частота битв при переправе через реку:</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>Процентная вероятность прибрежной битвы при сражении в прибрежной провинции.
+0 отключает прибрежные битвы, 100 всегда использует карту прибрежной битвы.</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Процентная вероятность битвы при переправе через реку, когда битва происходит в провинции переправы.
+0 отключает битвы при переправе, 100 всегда использует карту битвы при переправе.</value>
+  </data>
 </root>

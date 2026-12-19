@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Diagnostics;
 using System.Windows.Forms;
@@ -336,31 +336,31 @@ namespace CWUpdater
                 try // NEW: Specific try block for ZipException
                 {
                     Logger.Log("Extracting update file.");
-                // Secure extraction to prevent path traversal (Zip Slip)
-                using (ZipArchive archive = ZipFile.OpenRead(updateFilePath))
-                {
-                    foreach (ZipArchiveEntry entry in archive.Entries)
+                    // Secure extraction to prevent path traversal (Zip Slip)
+                    using (ZipArchive archive = ZipFile.OpenRead(updateFilePath))
                     {
-                        string fullPath = Path.GetFullPath(Path.Combine(tempDirectory, entry.FullName));
+                        foreach (ZipArchiveEntry entry in archive.Entries)
+                        {
+                            string fullPath = Path.GetFullPath(Path.Combine(tempDirectory, entry.FullName));
 
-                        if (!fullPath.StartsWith(tempDirectory, StringComparison.OrdinalIgnoreCase))
-                        {
-                            throw new IOException("Detected attempt to extract file outside of the destination directory.");
-                        }
+                            if (!fullPath.StartsWith(tempDirectory, StringComparison.OrdinalIgnoreCase))
+                            {
+                                throw new IOException("Detected attempt to extract file outside of the destination directory.");
+                            }
 
-                        if (Path.GetFileName(fullPath).Length == 0)
-                        {
-                            // It's a directory, create it
-                            Directory.CreateDirectory(fullPath);
-                        }
-                        else
-                        {
-                            string? parentDir = Path.GetDirectoryName(fullPath);
-                            if (parentDir != null) Directory.CreateDirectory(parentDir);
-                            entry.ExtractToFile(fullPath, true);
+                            if (Path.GetFileName(fullPath).Length == 0)
+                            {
+                                // It's a directory, create it
+                                Directory.CreateDirectory(fullPath);
+                            }
+                            else
+                            {
+                                string? parentDir = Path.GetDirectoryName(fullPath);
+                                if (parentDir != null) Directory.CreateDirectory(parentDir);
+                                entry.ExtractToFile(fullPath, true);
+                            }
                         }
                     }
-                }
 
                     // Safeguard: Check if the extracted directory is empty
                     if (!Directory.EnumerateFileSystemEntries(tempDirectory).Any())

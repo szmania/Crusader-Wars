@@ -65,7 +65,7 @@ namespace CrusaderWars.client
 
         public static int GetBattleScale()
         {
-if (optionsValuesCollection.TryGetValue("BattleScale", out var value) && int.TryParse(value.Trim('%'), out int result))
+            if (optionsValuesCollection.TryGetValue("BattleScale", out var value) && int.TryParse(value.Trim('%'), out int result))
             {
                 return result;
             }
@@ -306,7 +306,7 @@ if (optionsValuesCollection.TryGetValue("BattleScale", out var value) && int.Try
             }
             return 65;
         }
-public static int GetCommanderSeverelyInjuredChance()
+        public static int GetCommanderSeverelyInjuredChance()
         {
             if (optionsValuesCollection.TryGetValue("CommanderSeverelyInjuredChance", out var value) && int.TryParse(value, out int result))
             {
@@ -314,7 +314,7 @@ public static int GetCommanderSeverelyInjuredChance()
             }
             return 10;
         }
-public static int GetCommanderBrutallyMauledChance()
+        public static int GetCommanderBrutallyMauledChance()
         {
             if (optionsValuesCollection.TryGetValue("CommanderBrutallyMauledChance", out var value) && int.TryParse(value, out int result))
             {
@@ -322,7 +322,7 @@ public static int GetCommanderBrutallyMauledChance()
             }
             return 5;
         }
-public static int GetCommanderMaimedChance()
+        public static int GetCommanderMaimedChance()
         {
             if (optionsValuesCollection.TryGetValue("CommanderMaimedChance", out var value) && int.TryParse(value, out int result))
             {
@@ -330,7 +330,7 @@ public static int GetCommanderMaimedChance()
             }
             return 5;
         }
-public static int GetCommanderOneLeggedChance()
+        public static int GetCommanderOneLeggedChance()
         {
             if (optionsValuesCollection.TryGetValue("CommanderOneLeggedChance", out var value) && int.TryParse(value, out int result))
             {
@@ -338,7 +338,7 @@ public static int GetCommanderOneLeggedChance()
             }
             return 2;
         }
-public static int GetCommanderOneEyedChance()
+        public static int GetCommanderOneEyedChance()
         {
             if (optionsValuesCollection.TryGetValue("CommanderOneEyedChance", out var value) && int.TryParse(value, out int result))
             {
@@ -346,7 +346,7 @@ public static int GetCommanderOneEyedChance()
             }
             return 3;
         }
-public static int GetCommanderDisfiguredChance()
+        public static int GetCommanderDisfiguredChance()
         {
             if (optionsValuesCollection.TryGetValue("CommanderDisfiguredChance", out var value) && int.TryParse(value, out int result))
             {
@@ -381,7 +381,7 @@ public static int GetCommanderDisfiguredChance()
             return 15; // Default value
         }
 
-public static int GetKnightWoundedChance()
+        public static int GetKnightWoundedChance()
         {
             if (optionsValuesCollection.TryGetValue("KnightWoundedChance", out var value) && int.TryParse(value, out int result))
             {
@@ -389,7 +389,7 @@ public static int GetKnightWoundedChance()
             }
             return 65;
         }
-public static int GetKnightSeverelyInjuredChance()
+        public static int GetKnightSeverelyInjuredChance()
         {
             if (optionsValuesCollection.TryGetValue("KnightSeverelyInjuredChance", out var value) && int.TryParse(value, out int result))
             {
@@ -397,7 +397,7 @@ public static int GetKnightSeverelyInjuredChance()
             }
             return 10;
         }
-public static int GetKnightBrutallyMauledChance()
+        public static int GetKnightBrutallyMauledChance()
         {
             if (optionsValuesCollection.TryGetValue("KnightBrutallyMauledChance", out var value) && int.TryParse(value, out int result))
             {
@@ -405,7 +405,7 @@ public static int GetKnightBrutallyMauledChance()
             }
             return 5;
         }
-public static int GetKnightMaimedChance()
+        public static int GetKnightMaimedChance()
         {
             if (optionsValuesCollection.TryGetValue("KnightMaimedChance", out var value) && int.TryParse(value, out int result))
             {
@@ -413,7 +413,7 @@ public static int GetKnightMaimedChance()
             }
             return 5;
         }
-public static int GetKnightOneLeggedChance()
+        public static int GetKnightOneLeggedChance()
         {
             if (optionsValuesCollection.TryGetValue("KnightOneLeggedChance", out var value) && int.TryParse(value, out int result))
             {
@@ -421,7 +421,7 @@ public static int GetKnightOneLeggedChance()
             }
             return 2;
         }
-public static int GetKnightOneEyedChance()
+        public static int GetKnightOneEyedChance()
         {
             if (optionsValuesCollection.TryGetValue("KnightOneEyedChance", out var value) && int.TryParse(value, out int result))
             {
@@ -429,7 +429,7 @@ public static int GetKnightOneEyedChance()
             }
             return 3;
         }
-public static int GetKnightDisfiguredChance()
+        public static int GetKnightDisfiguredChance()
         {
             if (optionsValuesCollection.TryGetValue("KnightDisfiguredChance", out var value) && int.TryParse(value, out int result))
             {
@@ -438,7 +438,7 @@ public static int GetKnightDisfiguredChance()
             return 2;
         }
 
-public static int GetCommanderPrisonerChance()
+        public static int GetCommanderPrisonerChance()
         {
             if (optionsValuesCollection.TryGetValue("CommanderPrisonerChance", out var value) && int.TryParse(value, out int result))
             {
@@ -446,7 +446,7 @@ public static int GetCommanderPrisonerChance()
             }
             return 60;
         }
-public static int GetKnightPrisonerChance()
+        public static int GetKnightPrisonerChance()
         {
             if (optionsValuesCollection.TryGetValue("KnightPrisonerChance", out var value) && int.TryParse(value, out int result))
             {

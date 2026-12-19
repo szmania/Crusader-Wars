@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -267,7 +267,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             string attilaExecutable = Path.GetFileName(Properties.Settings.Default.VAR_attila_path).ToLower();
 
             // Strict matching to make sure the executable is given.
-string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_path).ToLower();
+            string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_path).ToLower();
 
             bool ck3Valid = ck3Executable == "ck3" || ck3Executable == "ck3.exe";
             bool attilaValid = attilaExecutable == "attila" || attilaExecutable == "attila.exe";
@@ -664,6 +664,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             // Proactively create launcher shortcuts for every configured Total War game so
             // they exist before a battle needs them (fixes missing CC Attila.lnk / CC Rome2.lnk).
             EnsureGameShortcuts();
+            ApplyLocalization();
             SubmodManager.LoadActiveSubmods();
 
             // Set locations programmatically
@@ -745,15 +746,19 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             infoLabel.Margin = new Padding(4, 0, 4, 0);
             infoLabel.Padding = new Padding(3, 3, 3, 3);
             SettingsBtn.Margin = new Padding(4, 4, 4, 4);
-            viewLogsLink.Margin = new Padding(4, 3, 4, 0);
-            viewLogsLink.Padding = new Padding(3, 3, 3, 3);
+            viewLogsLink.Margin = new Padding(2, 3, 2, 0); // tightened horizontal gap (was 4px each side)
+            viewLogsLink.Padding = new Padding(2, 3, 2, 3);
+            // GrowOnly default grows for the long ru/pl "View Logs" text but never shrinks
+            // back for en (the grown size becomes the new floor); GrowAndShrink re-measures
+            // on every language switch so the bottom-right row returns to its compact width.
+            viewLogsLink.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             labelVersion.Margin = new Padding(0, 3, 4, 0);
             labelMappersVersion.Margin = new Padding(4, 3, 4, 0);
             pictureBox1.Margin = new Padding(4, 4, 4, 4);
             MainPanelLayout.Margin = new Padding(4, 4, 4, 4);
             EA_Label.Margin = new Padding(4, 0, 4, 0);
             EA_Label.Padding = new Padding(3, 3, 3, 3);
-            discordLink.Margin = new Padding(4, 3, 4, 0);
+            discordLink.Margin = new Padding(2, 3, 0, 0); // tightened; no trailing margin (last in flow)
             BottomPanelLayout.Margin = new Padding(0, 4, 4, 4);
             BottomPanelLayout.Padding = new Padding(0); // Added this line
             WebsiteBTN.Margin = new Padding(4, 4, 4, 4);
@@ -764,7 +769,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             BottomLeftFlowPanel.Margin = new Padding(0, 3, 3, 3); // Added this line
             BottomRightFlowPanel.Padding = new Padding(0, 5, 0, 0);
             labelSeparatorLeft.Margin = new Padding(4, 3, 4, 0);
-            labelSeparatorRight.Margin = new Padding(4, 3, 4, 0);
+            labelSeparatorRight.Margin = new Padding(2, 3, 2, 0); // tightened horizontal gap (was 4px each side)
 
 
             // Configure tableLayoutPanel1 layout settings programmatically
@@ -955,13 +960,13 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
             {
                 Program.Logger.Debug($"Error accessing last_um_version.txt: {ex.Message}. Cannot check for unit mapper updates.");
                 MessageBox.Show(LocalizationService.GetString("UnitMapperVersionFileError", ex.Message), LocalizationService.GetString("FileAccessErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return;
+                return;
             }
             catch (Exception ex)
             {
                 Program.Logger.Debug($"An unexpected error occurred while checking for unit mapper updates: {ex.Message}");
                 MessageBox.Show(LocalizationService.GetString("UnexpectedErrorCheckingUpdates", ex.Message), LocalizationService.GetString("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
-            return;
+                return;
             }
 
             if (_updater.IsNewerVersion(lastKnownVersion, _umVersion ?? "0.0.0"))
@@ -1014,7 +1019,7 @@ string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_
                     allErrors.AddRange(ValidateUnitMapper(playthroughFolderPath));
 
                     // 2. Mod Validation
-var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(activePlaythroughTag, _gameType);
+                    var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(activePlaythroughTag, _gameType);
                     var modsToVerify = modsCollection.requiredMods.Select(m => (m.FileName, m.Sha256, m.ScreenName, m.Url)).ToList();
 
                     // Create and show a simple status form for mod verification
@@ -1130,13 +1135,11 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
                 DropDownStyle = ComboBoxStyle.DropDownList,
                 DrawMode = DrawMode.OwnerDrawFixed,
                 ItemHeight = 26,
-                Width = 170,
-                DropDownWidth = 200,
-                FlatStyle = FlatStyle.Flat,
-                BackColor = Color.FromArgb(37, 37, 37),
-                ForeColor = Color.WhiteSmoke,
+                Width = 125,
+                DropDownWidth = 125,
+                Anchor = AnchorStyles.None,
                 Font = new Font("Segoe UI", 9.75f),
-                Margin = new Padding(0, 0, 8, 0),
+                Margin = new Padding(0, 0, 2, 0), // tight gap to View Logs (was 8px right margin)
                 Name = "languageSelectorComboBox",
                 AccessibleName = "Language",
                 TabStop = true,
@@ -1273,6 +1276,11 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             if (playthroughSubmodsTitleLabel != null) playthroughSubmodsTitleLabel.Text = LocalizationService.GetString("OptionalSubMods");
             if (playthroughGameMappingTitleLabel != null) playthroughGameMappingTitleLabel.Text = LocalizationService.GetString("TotalWarGameByEra");
 
+
+            // Update button texts for localized strings
+            if (viewLogsLink != null) viewLogsLink.Text = LocalizationService.GetString("ViewLogs");
+            if (LaunchAutoFixerButton != null) LaunchAutoFixerButton.Text = LocalizationService.GetString("BattleTools");
+
             // Localized button labels are drawn in the Paint event; force a repaint
             // so the new language is visible immediately.
             SettingsBtn?.Invalidate();
@@ -1282,6 +1290,13 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
             // Battle-state dependent texts.
             UpdateUIForBattleState();
             UpdatePlaythroughDisplay();
+
+            // The bottom-right flow row is AutoSize, and WinForms AutoSize grows but does not
+            // SHRINK on a text change. After a wide label (ru/pl "View Logs") the row kept the
+            // wide width when switching back to a narrow language, spreading the group apart
+            // and leaving Discord detached from the corner. Force a re-layout from the current
+            // (already updated) content so the row collapses back for narrow languages.
+            RefreshBottomRightRow();
         }
 
         // Main-menu buttons whose neutral background images get a localized label
@@ -1317,6 +1332,29 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
                 _buttonLabelFontLang = lang;
             }
             return _buttonLabelFont;
+        }
+
+        /// <summary>
+        /// Re-lays-out the bottom-right row (language selector + View Logs + separator + Discord)
+        /// from the current text. FlowLayoutPanel.AutoSize grows for wide labels but never
+        /// shrinks on its own, so a language switch from ru/pl back to en left the row wide and
+        /// the group spread out. Removing then re-adding the controls forces the layout engine
+        /// to re-measure them at their new sizes.
+        /// </summary>
+        private void RefreshBottomRightRow()
+        {
+            if (BottomRightFlowPanel is null || BottomRightFlowPanel.IsDisposed) return;
+            var controls = BottomRightFlowPanel.Controls
+                .Cast<Control>()
+                .OrderBy(c => c.Bounds.X)
+                .ToArray();
+            BottomRightFlowPanel.SuspendLayout();
+            foreach (var c in controls)
+                BottomRightFlowPanel.Controls.Remove(c);
+            foreach (var c in controls)
+                BottomRightFlowPanel.Controls.Add(c);
+            BottomRightFlowPanel.ResumeLayout(true);
+            BottomRightFlowPanel.PerformLayout();
         }
 
         /// <summary>White text on all button states (normal, hover, click).</summary>
@@ -1544,7 +1582,7 @@ var modsCollection = UnitMappers_BETA.GetUnitMappersModsCollectionFromTag(active
                     // Format name and update label
                     if (activePlaythroughTag == "Custom")
                     {
-userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
+                        userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                     }
                     else
                     {
@@ -1660,7 +1698,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 }
 
                 playthroughPanel.Size = new Size(280, lastBottom + 10);
-                }
+            }
         }
 
         private Version ParseVersionString(string? versionString, string versionType) // Made versionString nullable
@@ -2350,30 +2388,30 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                     bool loadOrderCorrect = true;
                                     string expectedOrderMessage = "";
 
-                                     if (activePlaythrough == "AGOT")
-                                     {
-                                         int agotPatchIndex = enabledModsList.FindLastIndex(m =>
-                                             m.Equals(agotPatchLocal, StringComparison.OrdinalIgnoreCase) ||
-                                             m.Equals(agotPatchSteam, StringComparison.OrdinalIgnoreCase));
-                                         if (mainModIndex == -1 || agotPatchIndex != enabledModsList.Count - 1 ||
-                                             mainModIndex > agotPatchIndex)
-                                         {
-                                             loadOrderCorrect = false;
-                                             expectedOrderMessage =
-                                                 "For the AGOT playthrough, it is recommended to have the 'Crusader Conflicts' mod loaded before the 'AGOT Compatibility Patch', and the patch should be last in your playset.";
-                                         }
-                                     }
-                                     else if (activePlaythrough == "RealmsInExile")
-                                     {
-                                         int lotrPatchIndex = enabledModsList.FindLastIndex(m =>
-                                             m.Equals(lotrPatchLocal, StringComparison.OrdinalIgnoreCase) ||
-                                             m.Equals(lotrPatchSteam, StringComparison.OrdinalIgnoreCase));
-                                         if (mainModIndex == -1 || lotrPatchIndex != enabledModsList.Count - 1 ||
-                                             mainModIndex > lotrPatchIndex)
-                                         {
-                                             loadOrderCorrect = false;
-                                             expectedOrderMessage =
-                                                 "For the Realms in Exile (LOTR) playthrough, it is recommended to have the 'Crusader Conflicts' mod loaded before the 'Realms in Exile Compatibility Patch', and the patch should be last in your playset.";
+                                    if (activePlaythrough == "AGOT")
+                                    {
+                                        int agotPatchIndex = enabledModsList.FindLastIndex(m =>
+                                            m.Equals(agotPatchLocal, StringComparison.OrdinalIgnoreCase) ||
+                                            m.Equals(agotPatchSteam, StringComparison.OrdinalIgnoreCase));
+                                        if (mainModIndex == -1 || agotPatchIndex != enabledModsList.Count - 1 ||
+                                            mainModIndex > agotPatchIndex)
+                                        {
+                                            loadOrderCorrect = false;
+                                            expectedOrderMessage =
+                                                "For the AGOT playthrough, it is recommended to have the 'Crusader Conflicts' mod loaded before the 'AGOT Compatibility Patch', and the patch should be last in your playset.";
+                                        }
+                                    }
+                                    else if (activePlaythrough == "RealmsInExile")
+                                    {
+                                        int lotrPatchIndex = enabledModsList.FindLastIndex(m =>
+                                            m.Equals(lotrPatchLocal, StringComparison.OrdinalIgnoreCase) ||
+                                            m.Equals(lotrPatchSteam, StringComparison.OrdinalIgnoreCase));
+                                        if (mainModIndex == -1 || lotrPatchIndex != enabledModsList.Count - 1 ||
+                                            mainModIndex > lotrPatchIndex)
+                                        {
+                                            loadOrderCorrect = false;
+                                            expectedOrderMessage =
+                                                "For the Realms in Exile (LOTR) playthrough, it is recommended to have the 'Crusader Conflicts' mod loaded before the 'Realms in Exile Compatibility Patch', and the patch should be last in your playset.";
                                         }
                                     }
                                     else if (activePlaythrough == "TheFallenEagle")
@@ -2391,14 +2429,14 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                                         }
                                     }
                                     else // Default case
-                                     {
-                                         if (mainModIndex != enabledModsList.Count - 1)
-                                         {
-                                             loadOrderCorrect = false;
-                                             expectedOrderMessage =
-                                                 "For maximum compatibility, it is recommended to place the 'Crusader Conflicts' mod at the very end of your playset's load order.";
-                                         }
-                                     }
+                                    {
+                                        if (mainModIndex != enabledModsList.Count - 1)
+                                        {
+                                            loadOrderCorrect = false;
+                                            expectedOrderMessage =
+                                                "For maximum compatibility, it is recommended to place the 'Crusader Conflicts' mod at the very end of your playset's load order.";
+                                        }
+                                    }
 
                                     if (!loadOrderCorrect)
                                     {
@@ -3479,33 +3517,33 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 }
             }
 
-    public static void StartTotalWarProcess(string gameType)
-        {
-            string gameDisplayName = gameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila";
-            Program.Logger.Debug($"Starting {gameDisplayName} process...");
-            string shortcutPath;
-            bool isLinux = new client.LinuxSetup.Services.LinuxEnvironmentDetector().IsRunningOnLinux();
+            public static void StartTotalWarProcess(string gameType)
+            {
+                string gameDisplayName = gameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila";
+                Program.Logger.Debug($"Starting {gameDisplayName} process...");
+                string shortcutPath;
+                bool isLinux = new client.LinuxSetup.Services.LinuxEnvironmentDetector().IsRunningOnLinux();
 
-            if (isLinux)
-            {
-                shortcutPath = gameType == "rome_2" ? @".\data\attila\Rome2 CC.lnk" : @".\data\attila\Attila CC.lnk";
-                Program.Logger.Debug($"Using Linux shortcut path: {shortcutPath}");
-            }
-            else
-            {
-                // Determine shortcut name based on game type
-                string shortcutName = gameType switch
+                if (isLinux)
                 {
-                    "attila" => "CC Attila.lnk",
-                    "rome_2" => "CC Rome2.lnk",
-                    _ => "CC.lnk"
-                };
-                shortcutPath = @".\" + shortcutName;
-                Program.Logger.Debug($"Using Windows shortcut path: {shortcutPath}");
-                // Ensure the shortcut exists before we try to launch it: it may not have
-                // been created at startup if the game path was configured afterwards.
-                CreateGameShortcut(gameType);
-            }
+                    shortcutPath = gameType == "rome_2" ? @".\data\attila\Rome2 CC.lnk" : @".\data\attila\Attila CC.lnk";
+                    Program.Logger.Debug($"Using Linux shortcut path: {shortcutPath}");
+                }
+                else
+                {
+                    // Determine shortcut name based on game type
+                    string shortcutName = gameType switch
+                    {
+                        "attila" => "CC Attila.lnk",
+                        "rome_2" => "CC Rome2.lnk",
+                        _ => "CC.lnk"
+                    };
+                    shortcutPath = @".\" + shortcutName;
+                    Program.Logger.Debug($"Using Windows shortcut path: {shortcutPath}");
+                    // Ensure the shortcut exists before we try to launch it: it may not have
+                    // been created at startup if the game path was configured afterwards.
+                    CreateGameShortcut(gameType);
+                }
 
                 // Prefer the .lnk shortcut; fall back to the .bat launcher written by
                 // CreateBatchFallback when WSH could not create the .lnk.
@@ -3539,7 +3577,7 @@ userFriendlyName = $"Custom ({ModOptions.GetSelectedCustomMapper()})";
                 Process.Start(new ProcessStartInfo(launchPath) { UseShellExecute = true });
             }
 
-        public async static Task CloseTotalWarProcess()
+            public async static Task CloseTotalWarProcess()
             {
                 // Kill whichever Total War game the current battle resolved to (Attila or Rome 2).
                 string processName = unit_mapper.UnitMappers_BETA.ResolvedBattleGameType == "rome_2" ? "Rome2" : "Attila";

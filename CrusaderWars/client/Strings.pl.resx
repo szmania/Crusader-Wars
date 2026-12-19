@@ -1859,4 +1859,18 @@ Błąd: {1}</value>
   <data name="UM_NotFound" xml:space="preserve">
     <value>Nie znaleziono</value>
   </data>
+  <data name="LabelCoastalBattleFrequency" xml:space="preserve">
+    <value>Częstotliwość bitew nadbrzeżnych:</value>
+  </data>
+  <data name="LabelRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Częstotliwość bitew na przeprawie rzecznej:</value>
+  </data>
+  <data name="TooltipCoastalBattleFrequency" xml:space="preserve">
+    <value>Procentowa szansa, że bitwa nadbrzeżna wystąpi podczas walki w prowincji nadbrzeżnej.
+0 wyłącza bitwy nadbrzeżne, 100 zawsze używa mapy bitwy nadbrzeżnej.</value>
+  </data>
+  <data name="TooltipRiverCrossingBattleFrequency" xml:space="preserve">
+    <value>Procentowa szansa, że bitwa na przeprawie rzecznej wystąpi, gdy bitwa odbywa się w prowincji przeprawy rzecznej.
+0 wyłącza bitwy na przeprawach rzecznych, 100 zawsze używa mapy bitwy na przeprawie rzecznej.</value>
+  </data>
 </root>
