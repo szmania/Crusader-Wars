@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
@@ -250,7 +250,7 @@ namespace CrusaderWars.terrain
         /// Zone sizes are fractions of playable_boundary so Medium/Big/Huge, Dynamic and
         /// the autofix size override all scale for free.
         /// </summary>
-        public static void beta_SetAmbushDeployment(int total_soldiers, AmbushSide ambusherSide)
+        public static void SetAmbushDeployment(int total_soldiers, AmbushSide ambusherSide)
         {
             // Same playable_boundary source DeploymentArea uses; honour the autofix size
             // override for the category so the autofixer's map-size fix still applies.
@@ -275,27 +275,30 @@ namespace CrusaderWars.terrain
             // upgrade path: derive from the widest unit in the ambushee army if columns overflow.
             const float defender_column_width = 250f;
 
-            // The ambusher anchors to its left flank zone; the ambushee deploys in a
-            // middle column facing it (direction E/W => vertical stack in UnitsPositionament).
-            string ambusher_direction = "W";
-            string ambushee_direction = "E";
+            // CC-171 Phase 8: ambushee deploys in a central vertical column facing top/bottom
+            // (direction N/S => vertical stack in UnitsPositionament). Ambusher splits 50/50
+            // across two flank zones facing the map centre (left zone faces E, right zone faces W).
+            string ambusher_left_direction = "E";  // left flank faces right (towards centre)
+            string ambusher_right_direction = "W"; // right flank faces left (towards centre)
+            string ambushee_direction = "N";       // central column faces top (vertical stack)
 
-            // Ambusher XML: two <deployment_area> blocks (left + right flank).
+            // Ambusher XML: two <deployment_area> blocks (left + right flank), each facing centre.
             DeploymentArea left_zone = new DeploymentArea(-ambusher_centre_x, 0f, ambusher_width, zone_height);
             DeploymentArea right_zone = new DeploymentArea(+ambusher_centre_x, 0f, ambusher_width, zone_height);
             string ambusher_deployment_xml =
                 EmitDeploymentArea(left_zone, ROTATION_180º) +
                 EmitDeploymentArea(right_zone, ROTATION_360º);
 
-            // Ambushee XML: one narrow middle column.
+            // Ambushee XML: one narrow middle column running full map height.
             DeploymentArea column_zone = new DeploymentArea(0f, 0f, defender_column_width, zone_height);
             string ambushee_deployment_xml = EmitDeploymentArea(column_zone, ROTATION_0º);
 
             // Register the zones so UnitsDeploymentsPosition clamps units to the ambush
-            // geometry (the ambusher anchors to its left flank zone; the ambushee to the column).
+            // geometry (ambusher left flank / ambushee central column).
             ambush_active = true;
             ambush_zones.Clear();
-            ambush_zones[ambusher_direction] = left_zone;
+            ambush_zones[ambusher_left_direction] = left_zone;
+            ambush_zones[ambusher_right_direction] = right_zone;
             ambush_zones[ambushee_direction] = column_zone;
 
             // Map AmbushSide (Player/Ai) onto the combat sides set by SetArmiesSides.
@@ -307,14 +310,14 @@ namespace CrusaderWars.terrain
 
             if (ambusher_combat_side == "attacker")
             {
-                attacker_direction = ambusher_direction;
+                attacker_direction = ambusher_left_direction;
                 defender_direction = ambushee_direction;
                 attacker_deployment = ambusher_deployment_xml;
                 defender_deployment = ambushee_deployment_xml;
             }
             else
             {
-                defender_direction = ambusher_direction;
+                defender_direction = ambusher_left_direction;
                 attacker_direction = ambushee_direction;
                 defender_deployment = ambusher_deployment_xml;
                 attacker_deployment = ambushee_deployment_xml;
@@ -322,8 +325,9 @@ namespace CrusaderWars.terrain
 
             BattleState.AmbushDeploymentApplied = true;
             Program.Logger.Debug($"Ambush deployment applied: ambusher side '{ambusherSide}' on combat side '{ambusher_combat_side}' " +
-                                 $"(direction {ambusher_direction}, two flank zones {ambusher_width:F0}x{zone_height:F0} at x=±{ambusher_centre_x:F0}); " +
-                                 $"ambushee column {defender_column_width:F0}x{zone_height:F0} (direction {ambushee_direction}). " +
+                                 $"(left flank direction {ambusher_left_direction}, right flank direction {ambusher_right_direction}, " +
+                                 $"two flank zones {ambusher_width:F0}x{zone_height:F0} at x=±{ambusher_centre_x:F0}); " +
+                                 $"ambushee central column {defender_column_width:F0}x{zone_height:F0} (direction {ambushee_direction}). " +
                                  $"Map size source '{map_size_source}', playable boundary {playable_boundary:F0}.");
         }
 

@@ -4,34 +4,18 @@ using Xunit;
 namespace CrusaderWars.Tests.Ambush
 {
     /// <summary>
-    /// CC-171: the AmbushResolver public contract - documented constants, the battle-log side
-    /// line, the empty-battle sad paths, and a rate sanity check against the production defaults.
+    /// CC-171 Phase 8: the surviving AmbushResolver contract.
+    ///
+    /// The Phase 7/8 rework retired the chance-roll machinery (stance gating, stationary
+    /// x3 multiplier, mutual exclusion, rate sanity) together with the CK3 GUI markers
+    /// that fed it (removed from window_combat.gui in stakeholder commit 538c36e4), so
+    /// the chance/multiplier/stance/mutual-exclusion test files were deleted along with
+    /// the logic they covered. What remains pinned here is the part other components
+    /// still depend on: the AmbushSide enum shape and the battle-log side-identification
+    /// lines written by BattleProcessor and the data/battle.log header.
     /// </summary>
     public class AmbushResolverContractTests
     {
-        private const int Precision = 6;
-
-        [Fact]
-        public void DefaultChances_MatchPhaseSpec()
-        {
-            Assert.Equal(0.05, AmbushResolver.DefaultPlayerChance, Precision);
-            Assert.Equal(0.05, AmbushResolver.DefaultAiChance, Precision);
-            Assert.Equal(0.15, AmbushResolver.AiSmallerArmyChance, Precision);
-        }
-
-        [Fact]
-        public void AmbushOutcome_IsAmbush_IsTrueForBothAmbusherSides()
-        {
-            Assert.True(new AmbushResolver.AmbushOutcome(AmbushSide.Player, 0.05, false).IsAmbush);
-            Assert.True(new AmbushResolver.AmbushOutcome(AmbushSide.Ai, 0.05, false).IsAmbush);
-        }
-
-        [Fact]
-        public void AmbushOutcome_IsAmbush_IsFalseForNoAmbush()
-        {
-            Assert.False(new AmbushResolver.AmbushOutcome(AmbushSide.None, 0.0, false).IsAmbush);
-        }
-
         [Theory]
         [InlineData(AmbushSide.Player, "[AMBUSH] Player ambushed AI army")]
         [InlineData(AmbushSide.Ai, "[AMBUSH] AI ambushed player army")]
@@ -42,77 +26,14 @@ namespace CrusaderWars.Tests.Ambush
         }
 
         [Fact]
-        public void Resolve_ZeroPlayerSoldiers_ReturnsNoneWithoutRolling()
+        public void AmbushSide_Enum_HasExactlyTheThreeDocumentedValues()
         {
-            var rng = new StubRandom(new[] { 0.0, 0.0 });
+            AmbushSide[] values = Enum.GetValues<AmbushSide>();
 
-            var outcome = AmbushResolver.Resolve(0, 1000, true, false, false, random: rng);
-
-            Assert.Equal(AmbushSide.None, outcome.Side);
-            Assert.Equal(0, rng.CallCount);
-        }
-
-        [Fact]
-        public void Resolve_ZeroAiSoldiers_ReturnsNoneWithoutRolling()
-        {
-            var rng = new StubRandom(new[] { 0.0, 0.0 });
-
-            var outcome = AmbushResolver.Resolve(1000, 0, true, false, false, random: rng);
-
-            Assert.Equal(AmbushSide.None, outcome.Side);
-            Assert.Equal(0, rng.CallCount);
-        }
-
-        [Fact]
-        public void Resolve_NegativeSoldiers_ReturnsNoneWithoutRolling()
-        {
-            var rng = new StubRandom(new[] { 0.0, 0.0 });
-
-            var outcome = AmbushResolver.Resolve(-500, -500, true, false, false, random: rng);
-
-            Assert.Equal(AmbushSide.None, outcome.Side);
-            Assert.Equal(0, rng.CallCount);
-        }
-
-        [Fact]
-        public void Resolve_ObservedPlayerRateMatchesDefaultFivePercent()
-        {
-            // Seeded RNG keeps this deterministic; aiChance 0 isolates the player rate.
-            var rng = new Random(12345);
-            const int trials = 20000;
-            int ambushes = 0;
-
-            for (int i = 0; i < trials; i++)
-            {
-                if (AmbushResolver.Resolve(1000, 1000, true, false, false,
-                        aiChance: 0.0, random: rng).Side == AmbushSide.Player)
-                {
-                    ambushes++;
-                }
-            }
-
-            double observed = (double)ambushes / trials;
-            Assert.InRange(observed, 0.035, 0.065);
-        }
-
-        [Fact]
-        public void Resolve_ObservedPlayerRateMatchesConfiguredFiftyPercent()
-        {
-            var rng = new Random(98765);
-            const int trials = 20000;
-            int ambushes = 0;
-
-            for (int i = 0; i < trials; i++)
-            {
-                if (AmbushResolver.Resolve(1000, 1000, true, false, false,
-                        playerChance: 0.5, aiChance: 0.0, random: rng).Side == AmbushSide.Player)
-                {
-                    ambushes++;
-                }
-            }
-
-            double observed = (double)ambushes / trials;
-            Assert.InRange(observed, 0.47, 0.53);
+            Assert.Equal(3, values.Length);
+            Assert.Contains(AmbushSide.None, values);
+            Assert.Contains(AmbushSide.Player, values);
+            Assert.Contains(AmbushSide.Ai, values);
         }
     }
 }
