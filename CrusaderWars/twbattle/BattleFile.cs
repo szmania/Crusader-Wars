@@ -35,6 +35,38 @@ namespace CrusaderWars
         // surfaces as an opaque TypeInitializationException.
         static readonly string battlePath = ResolveBattleTemplatePath();
 
+        // ------------------------------------------------------------------
+        // Phase 2 (task 2.2): buffered battle-file writer. The battle XML is
+        // accumulated in memory and flushed to disk in ONE write per battle
+        // instead of one File.AppendAllText open/close cycle per unit/section
+        // (hundreds of cycles for large battles).
+        // ponytail: a single StringBuilder buffer is safe because battle file
+        // generation is strictly sequential (one battle at a time); if battle
+        // files are ever written concurrently, switch to a lock + StreamWriter.
+        // ------------------------------------------------------------------
+        static readonly StringBuilder _battleBuffer = new StringBuilder(capacity: 256 * 1024);
+
+        /// <summary>Appends text to the in-memory battle file buffer.</summary>
+        private static void AppendBattle(string text)
+        {
+            _battleBuffer.Append(text);
+        }
+
+        /// <summary>Flushes the buffered battle XML to disk in a single write.</summary>
+        private static void FlushBattleBuffer()
+        {
+            if (_battleBuffer.Length == 0) return;
+            File.WriteAllText(battlePath, _battleBuffer.ToString());
+            _battleBuffer.Clear();
+            Program.Logger.Debug("Battle file buffer flushed to disk.");
+        }
+
+        /// <summary>Drops buffered battle XML without writing (error paths).</summary>
+        internal static void DiscardBattleBuffer()
+        {
+            _battleBuffer.Clear();
+        }
+
 
         private static string ResolveBattleTemplatePath()
         {
@@ -86,6 +118,9 @@ namespace CrusaderWars
 
         public static void ClearFile()
         {
+            // Phase 2: drop stale in-memory battle XML so a failed attempt cannot leak into the next battle.
+            DiscardBattleBuffer();
+
 
             bool isCreated = false;
             if (isCreated == false)
@@ -674,6 +709,10 @@ namespace CrusaderWars
         public static void BETA_CreateBattle(List<Army> attacker_armies, List<Army> defender_armies)
         {
             Program.Logger.Debug("Starting TW:Attila battle file creation...");
+
+            // Phase 2 (task 2.1): [PERF] checkpoints identify slow phases per battle.
+            Stopwatch battleCreationStopwatch = Stopwatch.StartNew();
+            long checkpointMs = 0;
             //  TEMP OBJETS TO USE HERE
             List<Army> temp_attacker_armies = new List<Army>(),
                        temp_defender_armies = new List<Army>();
@@ -810,10 +849,72 @@ namespace CrusaderWars
             }
 
 
+            Program.Logger.Debug(string.Format("[PERF] BattleFile map/deployment setup: {0} ms", battleCreationStopwatch.ElapsedMilliseconds - checkpointMs));
+            checkpointMs = battleCreationStopwatch.ElapsedMilliseconds;
+
             DetermineBattleType();
 
             GameMap = (games.GameServiceFactory.GetCurrentGameService().GetGameType() == "rome_2") ? GetRome2Map() : GetAttilaMap();
 
+            // Phase 2 (task 2.4): pre-warm the culture -> Attila faction mapping for every
+            // distinct (culture, heritage) pair in the battle BEFORE the per-unit writing
+            // loop. GetAttilaFaction is idempotent and memoizes internally, so resolving
+            // each distinct pair once here turns the hundreds of per-unit lookups in
+            // UnitsFile/BattleFile into cache hits instead of repeated Cultures-XML scans.
+            // Single-threaded on purpose: UnitMappers_BETA caches are plain Dictionaries,
+            // so Parallel.ForEach over GetAttilaFaction would race their writes.
+            {
+                var distinctPairs = new HashSet<(string, string)>();
+                foreach (var army in attacker_armies.Concat(defender_armies))
+                {
+                    if (army?.Units != null)
+                    {
+                        foreach (var unit in army.Units)
+                        {
+                            if (unit == null) continue;
+                            var cultureObj = unit.GetObjCulture();
+                            if (cultureObj == null) continue;
+                            distinctPairs.Add((cultureObj.GetCultureName() ?? string.Empty, cultureObj.GetHeritageName() ?? string.Empty));
+                        }
+                    }
+                    if (army?.Owner != null)
+                    {
+                        var ownerCulture = army.Owner.GetCulture();
+                        if (ownerCulture != null)
+                            distinctPairs.Add((ownerCulture.GetCultureName() ?? string.Empty, ownerCulture.GetHeritageName() ?? string.Empty));
+                    }
+                    if (army?.Commander != null)
+                        distinctPairs.Add((army.Commander.GetCultureName() ?? string.Empty, army.Commander.GetHeritageName() ?? string.Empty));
+                    if (army?.Knights != null && army.Knights.GetKnightsList() != null)
+                    {
+                        foreach (var knight in army.Knights.GetKnightsList())
+                        {
+                            if (knight == null) continue;
+                            distinctPairs.Add((knight.GetCultureName() ?? string.Empty, knight.GetHeritageName() ?? string.Empty));
+                        }
+                    }
+                }
+                foreach (var pair in distinctPairs)
+                {
+                    try { UnitMappers_BETA.GetAttilaFaction(pair.Item1, pair.Item2); }
+                    catch (Exception prewarmEx)
+                    {
+                        Program.Logger.Debug($"[PERF] Faction pre-warm failed for culture {pair.Item1}, heritage {pair.Item2}: {prewarmEx.Message}");
+                    }
+                }
+                Program.Logger.Debug($"[PERF] Pre-warmed faction mapping for {distinctPairs.Count} distinct culture/heritage pair(s).");
+            }
+
+
+            Program.Logger.Debug(string.Format("[PERF] BattleFile battle type/map resolution: {0} ms", battleCreationStopwatch.ElapsedMilliseconds - checkpointMs));
+            checkpointMs = battleCreationStopwatch.ElapsedMilliseconds;
+
+            // Phase 2 (task 2.4): batch-resolve every army's commander/knight unit keys in ONE
+            // pre-pass before the per-army file-writing loop. MAA/levy/garrison keys are already
+            // resolved during Armies_Functions.CreateUnits; this pre-pass covers the commander
+            // and combined-knight units that were previously resolved inside the write loop,
+            // removing the remaining mapping cost from the I/O path.
+            UnitsFile.PreResolveArmyUnitKeys(temp_attacker_armies.Concat(temp_defender_armies));
 
             //  ALL CONTROLED ARMIES
             //
@@ -839,6 +940,9 @@ namespace CrusaderWars
                 string mapperName = UnitMappers_BETA.GetLoadedUnitMapperName() ?? "default_mapper";
                 UnitsCardsNames.ChangeUnitsCardsNames(mapperName, attacker_armies, defender_armies);
             }
+
+            Program.Logger.Debug(string.Format("[PERF] BattleFile.BETA_CreateBattle army writing + unit cards: {0} ms", battleCreationStopwatch.ElapsedMilliseconds - checkpointMs));
+            Program.Logger.Debug(string.Format("[PERF] BattleFile.BETA_CreateBattle TOTAL: {0} ms", battleCreationStopwatch.ElapsedMilliseconds));
 
             UnitMappers_BETA.SetMapperImage();
 
@@ -916,7 +1020,7 @@ namespace CrusaderWars
             // Add <can_withdraw> tag for attacking armies in field battles
             if (!twbattle.BattleState.IsSiegeBattle && army.CombatSide == "attacker")
             {
-                File.AppendAllText(battlePath, "<can_withdraw>true</can_withdraw>\n\n");
+                AppendBattle("<can_withdraw>true</can_withdraw>\n\n");
             }
 
             // Set deployment area and unit positions
@@ -946,7 +1050,7 @@ namespace CrusaderWars
                     {
                         // For player-defended sieges, use deployment_area_alliance_index
                         string allianceIndex = (strategic_side == "defender") ? "1" : "0";
-                        File.AppendAllText(battlePath, $"<deployment_area_alliance_index>{allianceIndex}</deployment_area_alliance_index>\n\n");
+                        AppendBattle($"<deployment_area_alliance_index>{allianceIndex}</deployment_area_alliance_index>\n\n");
                     }
                     // If PlayerIsSiegeDefender is false (player is besieger), do nothing.
                     AddDeployablesDefenses(army);
@@ -1011,7 +1115,7 @@ namespace CrusaderWars
 
         private static void OpenBattle()
         {
-            File.AppendAllText(battlePath, "<?xml version=\"1.0\"?>\n<battle>\n");
+            AppendBattle("<?xml version=\"1.0\"?>\n<battle>\n");
 
         }
 
@@ -1032,32 +1136,32 @@ namespace CrusaderWars
 
         private static void OpenPlayerAlliance()
         {
-            File.AppendAllText(battlePath, "<alliance id=\"0\">\n");
+            AppendBattle("<alliance id=\"0\">\n");
 
         }
 
         private static void OpenArmy()
         {
-            File.AppendAllText(battlePath, "<army>\n\n");
+            AppendBattle("<army>\n\n");
         }
 
         private static void OpenReinforcementArmy()
         {
-            File.AppendAllText(battlePath, "<army>\n\n");
+            AppendBattle("<army>\n\n");
         }
 
         private static void AddArmyName(string name)
         {
             if (name != String.Empty)
             {
-                File.AppendAllText(battlePath, $"<army_name>{name}</army_name>\n\n");
+                AppendBattle($"<army_name>{name}</army_name>\n\n");
             }
 
         }
 
         private static void SetPlayerFaction(Army army)
         {
-            File.AppendAllText(battlePath, $"<faction>{GetAOJFaction(army, true)}</faction>\n\n");
+            AppendBattle($"<faction>{GetAOJFaction(army, true)}</faction>\n\n");
         }
 
         // TEMPORARY CODE FOR AGE OF JUSTINIAN REPEATED UNIT KEYS
@@ -1120,7 +1224,7 @@ namespace CrusaderWars
 
         private static void SetEnemyFaction(Army army)
         {
-            File.AppendAllText(battlePath, $"<faction>{GetAOJFaction(army, false)}</faction>\n\n");
+            AppendBattle($"<faction>{GetAOJFaction(army, false)}</faction>\n\n");
         }
 
         private static void SetDeploymentArea(string combat_side)
@@ -1128,7 +1232,7 @@ namespace CrusaderWars
             string? PR_Deployment = Deployments.beta_GetDeployment(combat_side);
             if (PR_Deployment != null)
             {
-                File.AppendAllText(battlePath, PR_Deployment);
+                AppendBattle(PR_Deployment);
             }
         }
 
@@ -1149,7 +1253,7 @@ namespace CrusaderWars
                 var defences = new DefensiveSystem(army_soldiers, army.Commander.Martial, deployables_boost);
                 army.SetDefences(defences);
                 string PR_DefensiveDeployments = defences.GetText();
-                File.AppendAllText(battlePath, PR_DefensiveDeployments);
+                AppendBattle(PR_DefensiveDeployments);
             }
         }
 
@@ -1275,7 +1379,7 @@ namespace CrusaderWars
                 Data.units_scripts.Add((Unit_Script_Name, "UNIT" + Unit_Script_Name));
 
                 //Write to file
-                File.AppendAllText(battlePath, PR_Unit);
+                AppendBattle(PR_Unit);
             }
 
             //Add vertical spacing between units
@@ -1353,7 +1457,7 @@ namespace CrusaderWars
                     DeclarationsFile.AddUnitDeclaration("UNIT" + Unit_Script_Name, Unit_Script_Name);
                     BattleScript.SetLocals(Unit_Script_Name, "UNIT" + Unit_Script_Name);
                     Data.units_scripts.Add((Unit_Script_Name, "UNIT" + Unit_Script_Name));
-                    File.AppendAllText(battlePath, PR_General);
+                    AppendBattle(PR_General);
                 }
 
                 //Add vertical spacing between units
@@ -1437,7 +1541,7 @@ namespace CrusaderWars
                 DeclarationsFile.AddUnitDeclaration("UNIT" + Unit_Script_Name, Unit_Script_Name);
                 BattleScript.SetLocals(Unit_Script_Name, "UNIT" + Unit_Script_Name);
                 Data.units_scripts.Add((Unit_Script_Name, "UNIT" + Unit_Script_Name));
-                File.AppendAllText(battlePath, PR_Unit);
+                AppendBattle(PR_Unit);
             }
 
             //Add vertical spacing between units
@@ -1478,7 +1582,7 @@ namespace CrusaderWars
             }
 
             assaultEquipmentBuilder.Append("</assault_equipment>\n\n");
-            File.AppendAllText(battlePath, assaultEquipmentBuilder.ToString());
+            AppendBattle(assaultEquipmentBuilder.ToString());
             Program.Logger.Debug("Finished adding assault equipment.");
         }
 
@@ -1569,26 +1673,26 @@ namespace CrusaderWars
 
             victoryConditions.Append("\n"); // Add an extra newline for formatting
 
-            File.AppendAllText(battlePath, victoryConditions.ToString());
+            AppendBattle(victoryConditions.ToString());
         }
 
         private static void CloseArmy()
         {
-            File.AppendAllText(battlePath, "</army>\n\n");
+            AppendBattle("</army>\n\n");
         }
         private static void CloseReinforcementArmy()
         {
-            File.AppendAllText(battlePath, "</army>\n\n");
+            AppendBattle("</army>\n\n");
         }
 
         private static void CloseAlliance()
         {
-            File.AppendAllText(battlePath, "</alliance>\n\n");
+            AppendBattle("</alliance>\n\n");
         }
 
         private static void OpenEnemyAlliance()
         {
-            File.AppendAllText(battlePath, "<alliance id=\"1\">\n");
+            AppendBattle("<alliance id=\"1\">\n");
         }
 
         [SupportedOSPlatform("windows")]
@@ -1667,9 +1771,8 @@ namespace CrusaderWars
 
             battleDescriptionBuilder.Append($"<playable_area dimension=\"{ModOptions.SetMapSize(total_soldiers, twbattle.BattleState.IsSiegeBattle)}\"/>\n\n");
 
-            File.AppendAllText(battlePath, battleDescriptionBuilder.ToString());
+            AppendBattle(battleDescriptionBuilder.ToString());
         }
-
         private static void SetBattleTerrain(string X, string Y, string weather_key, string game_map)
         {
             string battleMapDefinitionContent;
@@ -1701,12 +1804,14 @@ namespace CrusaderWars
             battleTerrainBuilder.Append(battleMapDefinitionContent);
             battleTerrainBuilder.Append("</battle_map_definition>\n\n");
 
-            File.AppendAllText(battlePath, battleTerrainBuilder.ToString());
+            AppendBattle(battleTerrainBuilder.ToString());
         }
 
         private static void CloseBattle()
         {
-            File.AppendAllText(battlePath, "</battle>\n");
+            AppendBattle("</battle>\n");
+            // Phase 2 (task 2.2): flush the entire buffered battle XML to disk in ONE write.
+            FlushBattleBuffer();
         }
 
 

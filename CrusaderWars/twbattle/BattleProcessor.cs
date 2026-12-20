@@ -30,6 +30,11 @@ namespace CrusaderWars.twbattle
         private static readonly Random _random = new Random();
         public static Dictionary<string, (string replacementKey, bool isSiege)> AutofixReplacements { get; private set; } = new Dictionary<string, (string, bool)>();
 
+        // Phase 2 (task 2.3): original (pre-scale) total soldiers for both sides, captured
+        // once per ProcessBattle entry. Lets the autofix map-size logic reuse it instead
+        // of re-reading and re-parsing the whole CK3 save file for a soldier count.
+        private static int _originalBattleTotalSoldiers;
+
         // Set once the backend-unreachable warning popup has been shown, so the user is
         // never popup-spammed when the telemetry backend stays unreachable across battles.
         private static bool _backendUnreachablePopupShown = false;
@@ -84,6 +89,10 @@ namespace CrusaderWars.twbattle
         public static async Task<bool> ProcessBattle(HomePage form, List<Army> attacker_armies, List<Army> defender_armies, CancellationToken token, bool regenerateAndRestart = true, AutofixState? autofixState = null)
         {
             BattleResult.WarID = ArmiesReader.FindWarID();
+
+            // Phase 2 (task 2.1): [PERF] checkpoints identify slow battle-processing phases.
+            Stopwatch battleProcessingStopwatch = Stopwatch.StartNew();
+            long battleCheckpointMs = 0;
             Program.Logger.Debug("--- BattleProcessor: Checking for Deployment Zone Overrides ---");
             if (BattleState.DeploymentZoneOverrideAttacker != null)
             {
@@ -156,6 +165,39 @@ namespace CrusaderWars.twbattle
                         CultureMappingPopup.ShowDialog(cultureFailures, mapperPath);
                     }
 
+                    // Phase 2 (task 2.4): warm the culture->faction cache for every overridden
+                    // (culture, heritage) pair in parallel BEFORE the per-unit re-apply below.
+                    // Each distinct pair is an independent mapper resolution (fresh XML loads +
+                    // lock-guarded memoized store), so the pairs parallelize cleanly; the
+                    // per-unit application afterwards is pure cache hits and stays sequential.
+                    // ponytail: mapper cache sites not on this parallel path (GetMax,
+                    // GetSubculture, Titles/Dynasties caches) remain sequential-only; parallelize
+                    // them only together with shared-XmlDocument read safety.
+                    var overriddenPairs = attacker_armies.Concat(defender_armies)
+                        .Where(a => a?.Units != null)
+                        .SelectMany(a => a.Units)
+                        .Where(u => u != null)
+                        .Select(u => (u.GetCulture(), u.GetHeritage()))
+                        .Where(p => (CultureMappingOverrideStore.TryGet(p.Item1, p.Item2, out var ovFaction) && !string.IsNullOrEmpty(ovFaction))
+                                 || (CultureMappingOverrideStore.TryGetHeritage(p.Item2, out var ovHeritage) && !string.IsNullOrEmpty(ovHeritage)))
+                        .Distinct()
+                        .ToList();
+                    if (overriddenPairs.Count > 1)
+                    {
+                        try
+                        {
+                            Parallel.ForEach(overriddenPairs, pair =>
+                                UnitMappers_BETA.GetAttilaFaction(pair.Item1, pair.Item2));
+                            Program.Logger.Debug($"Culture mapping override: warmed {overriddenPairs.Count} (culture, heritage) resolutions in parallel.");
+                        }
+                        catch (Exception warmupEx)
+                        {
+                            // The sequential re-apply below is authoritative: it resolves any pair
+                            // the warmup missed (or failed on) and reports the same error it always did.
+                            Program.Logger.Debug($"Culture mapping override parallel warmup skipped: {warmupEx.Message}");
+                        }
+                    }
+
                     // The popup has closed: apply any chosen overrides to units that already
                     // carry a faction from read time (levies/MAA), then clear the surfaced
                     // failures so the post-crash Battle Tools path does not re-prompt.
@@ -226,6 +268,8 @@ namespace CrusaderWars.twbattle
             Program.Logger.Debug($"******************** BATTLE SIDES (Original CK3 Sizes) ********************");
             Program.Logger.Debug($"LEFT SIDE ({left_side_combat_side}) TOTAL SOLDIERS: {left_side_total}");
             Program.Logger.Debug($"RIGHT SIDE ({right_side[0].CombatSide}) TOTAL SOLDIERS: {right_side_total}");
+            // Phase 2 (task 2.3): snapshot original totals BEFORE units are scaled.
+            _originalBattleTotalSoldiers = left_side_total + right_side_total;
             Program.Logger.Debug($"*************************************************************************");
 
             if (regenerateAndRestart)
@@ -241,6 +285,8 @@ namespace CrusaderWars.twbattle
                     UnitsCardsNames.RemoveFiles();
                     Program.Logger.Debug("Previous battle files cleared.");
 
+                    Program.Logger.Debug(string.Format("[PERF] ProcessBattle setup (sides/cultures/knights/terrain): {0} ms", battleProcessingStopwatch.ElapsedMilliseconds - battleCheckpointMs));
+                    battleCheckpointMs = battleProcessingStopwatch.ElapsedMilliseconds;
                     Program.Logger.Debug("Creating TW:Attila battle files.");
                     BattleDetails.ChangeBattleDetails(left_side_total, right_side_total, left_side_combat_side, right_side[0].CombatSide);
 
@@ -572,6 +618,9 @@ namespace CrusaderWars.twbattle
                     Program.Logger.Debug("--------------------------------------------------");
                     //Creates .pack mod file
                     Program.Logger.Debug("Creating .pack file...");
+                    Program.Logger.Debug(string.Format("[PERF] ProcessBattle battle file + scripts: {0} ms", battleProcessingStopwatch.ElapsedMilliseconds - battleCheckpointMs));
+                    battleCheckpointMs = battleProcessingStopwatch.ElapsedMilliseconds;
+                    Program.Logger.Debug(string.Format("[PERF] ProcessBattle file generation TOTAL: {0} ms", battleProcessingStopwatch.ElapsedMilliseconds));
                     PackFile.PackFileCreator();
                 }
                 catch (Exception ex)
@@ -1036,8 +1085,9 @@ namespace CrusaderWars.twbattle
                     string option_map_size = ModOptions.DeploymentsZones();
                     if (option_map_size == "Dynamic")
                     {
-                        var (fresh_attackers_for_size, fresh_defenders_for_size) = ArmiesReader.ReadBattleArmies();
-                        int total_soldiers = fresh_attackers_for_size.Sum(a => a.GetTotalSoldiers()) + fresh_defenders_for_size.Sum(a => a.GetTotalSoldiers());
+                        // Phase 2 (task 2.3): reuse the original pre-scale side totals captured at ProcessBattle
+                        // entry instead of re-reading and re-parsing the whole CK3 save file just for a count.
+                        int total_soldiers = _originalBattleTotalSoldiers;
 
                         if (twbattle.BattleState.IsSiegeBattle)
                         {

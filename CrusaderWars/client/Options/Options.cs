@@ -432,7 +432,7 @@ namespace CrusaderWars
                     {
                         if (_isRetryingOptionsLoad)
                         {
-                        MessageBox.Show(LocalizationService.GetString("DefaultOptionsFileInvalid"), LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show(LocalizationService.GetString("DefaultOptionsFileInvalid"), LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                             Application.Exit();
                             return;
                         }
@@ -1359,7 +1359,7 @@ namespace CrusaderWars
                     {
                         if (_isRetryingPathsLoad)
                         {
-                        MessageBox.Show(client.LocalizationService.GetString("DefaultPathsFileInvalid"), client.LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            MessageBox.Show(client.LocalizationService.GetString("DefaultPathsFileInvalid"), client.LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                             Application.Exit();
                             return;
                         }

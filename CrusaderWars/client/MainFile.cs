@@ -31,7 +31,7 @@ using CrusaderWars.process;
 namespace CrusaderWars
 {
     [SupportedOSPlatform("windows")]
-public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
+    public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
     {
         private LoadingScreen? loadingScreen;
         private Thread? loadingThread;

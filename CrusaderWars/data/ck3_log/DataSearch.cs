@@ -120,6 +120,42 @@ namespace CrusaderWars
     public static class DataSearch
     {
 
+        // ------------------------------------------------------------------
+        // Phase 2 (task 2.5): compiled, cached regexes. DataSearch previously called
+        // Regex.Match/Matches/Replace with literal patterns ~60x per battle, which
+        // recompiled each pattern on every call. RxMatch/RxMatches/RxReplace compile
+        // each distinct pattern once (RegexOptions.Compiled) and reuse it.
+        // Behavior is identical: static RxMatch(p) == new Regex(p).Match().
+        // ponytail: ConcurrentDictionary keyed by the pattern string - a few dozen
+        // small patterns per session, so no eviction policy is needed.
+        // ------------------------------------------------------------------
+        private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Regex> _regexCache = new System.Collections.Concurrent.ConcurrentDictionary<string, Regex>();
+
+        private static Regex Rx(string pattern) => _regexCache.GetOrAdd(pattern, p => new Regex(p, RegexOptions.Compiled));
+
+        private static Match RxMatch(string input, string pattern) => Rx(pattern).Match(input);
+
+        private static MatchCollection RxMatches(string input, string pattern) => Rx(pattern).Matches(input);
+
+        private static string RxReplace(string input, string pattern, string replacement) => Rx(pattern).Replace(input, replacement);
+
+        // ------------------------------------------------------------------
+        // Phase 2 (task 2.5): marker-anchored slicing for the big army sections.
+        // The army-section extractions in Search() previously ran lazy [\s\S]*?
+        // regexes across the whole log; IndexOf-based slicing returns the identical
+        // substring (text between the markers, markers excluded; empty when either
+        // marker is missing, same as a failed regex match) without re-scanning
+        // every position for the end marker.
+        // ------------------------------------------------------------------
+        private static string SliceBetween(string log, string startMarker, string endMarker)
+        {
+            int start = log.IndexOf(startMarker, StringComparison.Ordinal);
+            if (start < 0) return string.Empty;
+            start += startMarker.Length;
+            int end = log.IndexOf(endMarker, start, StringComparison.Ordinal);
+            return end < 0 ? string.Empty : log.Substring(start, end - start);
+        }
+
 
         public static PlayerChar? Player_Character { get; set; }
         public static string? Player_Heir_ID { get; set; }
@@ -195,22 +231,22 @@ namespace CrusaderWars
             Program.Logger.Debug("Searching for siege-specific data in log...");
 
             // Holding type key
-            string holdingLevel = Regex.Match(log, @"HoldingLevel:\s*(.+)").Groups[1].Value.Trim();
+            string holdingLevel = RxMatch(log, @"HoldingLevel:\s*(.+)").Groups[1].Value.Trim();
             Program.Logger.Debug($"Found HoldingLevel Key: {holdingLevel}");
             twbattle.Sieges.SetHoldingLevelKey(holdingLevel);
 
             // Disease
-            string diseaseFrameStr = Regex.Match(log, @"Diseases:\s*(.+)").Groups[1].Value.Trim();
+            string diseaseFrameStr = RxMatch(log, @"Diseases:\s*(.+)").Groups[1].Value.Trim();
             Program.Logger.Debug($"Found Sickness Status: {diseaseFrameStr}");
             twbattle.Sieges.SetHoldingSickness(diseaseFrameStr);
 
             // Starvation
-            string suppliesStr = Regex.Match(log, @"Supplies:\s*(.+)").Groups[1].Value.Trim();
+            string suppliesStr = RxMatch(log, @"Supplies:\s*(.+)").Groups[1].Value.Trim();
             Program.Logger.Debug($"Found Supply Status: {suppliesStr}");
             twbattle.Sieges.SetHoldingSupplies(suppliesStr);
 
             // Walls
-            string wallsStr = Regex.Match(log, @"Walls:\s*(.+)").Groups[1].Value.Trim();
+            string wallsStr = RxMatch(log, @"Walls:\s*(.+)").Groups[1].Value.Trim();
             Program.Logger.Debug($"Found Breach Status: {wallsStr}");
             twbattle.Sieges.SetHoldingEscalation(wallsStr);
 
@@ -225,14 +261,14 @@ namespace CrusaderWars
             }
 
             // Garrison culture and heritage
-            string garrisonCulture = Regex.Match(log, @"GarrisonCulture:.*?ONCLICK:CULTURE[,]*(\d+)").Groups[1].Value.Trim();
-            string garrisonHeritage = Regex.Match(log, @"GarrisonHeritage:.*?TOOLTIP:CULTURE_PILLAR[,]*(\S+)").Groups[1].Value.Trim();
+            string garrisonCulture = RxMatch(log, @"GarrisonCulture:.*?ONCLICK:CULTURE[,]*(\d+)").Groups[1].Value.Trim();
+            string garrisonHeritage = RxMatch(log, @"GarrisonHeritage:.*?TOOLTIP:CULTURE_PILLAR[,]*(\S+)").Groups[1].Value.Trim();
             Program.Logger.Debug($"Found Garrison Culture: {garrisonCulture}, Heritage: {garrisonHeritage}");
             twbattle.Sieges.SetGarrisonCulture(garrisonCulture);
             twbattle.Sieges.SetGarrisonHeritage(garrisonHeritage);
 
             // Garrison size
-            string garrisonSizeStr = Regex.Match(log, @"GarrisonSize:\s*(\d+)").Groups[1].Value;
+            string garrisonSizeStr = RxMatch(log, @"GarrisonSize:\s*(\d+)").Groups[1].Value;
             if (int.TryParse(garrisonSizeStr, out int garrisonSize))
             {
                 Program.Logger.Debug($"Found Garrison Size: {garrisonSize}");
@@ -240,7 +276,7 @@ namespace CrusaderWars
             }
 
             // Attacker's army composition string.
-            string attackerArmyComposition = Regex.Match(log, @"---------Attacker Army---------([\s\S]*?)Attacker Martial:").Groups[1].Value.Trim();
+            string attackerArmyComposition = RxMatch(log, @"---------Attacker Army---------([\s\S]*?)Attacker Martial:").Groups[1].Value.Trim();
             Program.Logger.Debug($"Found Attacker Army Composition for siege.");
             twbattle.Sieges.SetAttackerArmyComposition(attackerArmyComposition);
 
@@ -286,39 +322,39 @@ namespace CrusaderWars
             /*---------------------------------------------
              * ::::::::::::::Player Character::::::::::::::
              ---------------------------------------------*/
-            string player_culture_id = Regex.Match(log, @"PlayerCharacter_Culture:\s*(.+)").Groups[1].Value.Trim();
-            string playerID = Regex.Match(log, @"PlayerCharacter_ID:\s*(.+)").Groups[1].Value.Trim();
+            string player_culture_id = RxMatch(log, @"PlayerCharacter_Culture:\s*(.+)").Groups[1].Value.Trim();
+            string playerID = RxMatch(log, @"PlayerCharacter_ID:\s*(.+)").Groups[1].Value.Trim();
             Player_Character = new PlayerChar(playerID, player_culture_id);
             Program.Logger.Debug($"Player character: ID={playerID}, CultureID={player_culture_id}");
 
             /*---------------------------------------------
              * ::::::::::::::Main Participants::::::::::::::
              ---------------------------------------------*/
-            string left_side_mainparticipant_id = Regex.Match(log, @"LeftSide_Owner_ID:\s*(\d*)").Groups[1].Value.Trim();
-            string left_side_mainparticipant_culture_id = Regex.Match(log, @"LeftSide_Owner_Culture:\s*(\d*)").Groups[1].Value.Trim();
+            string left_side_mainparticipant_id = RxMatch(log, @"LeftSide_Owner_ID:\s*(\d*)").Groups[1].Value.Trim();
+            string left_side_mainparticipant_culture_id = RxMatch(log, @"LeftSide_Owner_Culture:\s*(\d*)").Groups[1].Value.Trim();
 
-            string right_side_mainparticipant_id = Regex.Match(log, @"RightSide_Owner_ID:\s*(\d*)").Groups[1].Value.Trim();
-            string right_side_mainparticipant_culture_id = Regex.Match(log, @"RightSide_Owner_Culture:\s*(\d*)").Groups[1].Value.Trim();
+            string right_side_mainparticipant_id = RxMatch(log, @"RightSide_Owner_ID:\s*(\d*)").Groups[1].Value.Trim();
+            string right_side_mainparticipant_culture_id = RxMatch(log, @"RightSide_Owner_Culture:\s*(\d*)").Groups[1].Value.Trim();
 
             /*---------------------------------------------
              * ::::::::::::Commanders ID's:::::::::::::::::
              ---------------------------------------------*/
 
             //Search player ID
-            string left_side_commander_id = Regex.Match(log, @"LeftSide_ID:\s*(\d*)").Groups[1].Value.Trim();
+            string left_side_commander_id = RxMatch(log, @"LeftSide_ID:\s*(\d*)").Groups[1].Value.Trim();
             string left_side_commander_culture_id = "";
             if (twbattle.BattleState.IsSiegeBattle)
             {
-                left_side_commander_culture_id = Regex.Match(log, @"LeftSide_Commander_Culture:.*ONCLICK:CULTURE[,]*(\d*)").Groups[1].Value.Trim();
+                left_side_commander_culture_id = RxMatch(log, @"LeftSide_Commander_Culture:.*ONCLICK:CULTURE[,]*(\d*)").Groups[1].Value.Trim();
             }
             else
             {
-                left_side_commander_culture_id = Regex.Match(log, @"LeftSide_Commander_Culture:\s*(\d*)").Groups[1].Value.Trim();
+                left_side_commander_culture_id = RxMatch(log, @"LeftSide_Commander_Culture:\s*(\d*)").Groups[1].Value.Trim();
             }
 
             //Search enemy ID
-            string right_side_commander_id = Regex.Match(log, @"RightSide_ID:\s*(\d*)").Groups[1].Value.Trim();
-            string right_side_commander_culture_id = Regex.Match(log, @"RightSide_Commander_Culture:\s*(\d*)").Groups[1].Value.Trim();
+            string right_side_commander_id = RxMatch(log, @"RightSide_ID:\s*(\d*)").Groups[1].Value.Trim();
+            string right_side_commander_culture_id = RxMatch(log, @"RightSide_Commander_Culture:\s*(\d*)").Groups[1].Value.Trim();
 
             // --- Consolidated Fallback & Correction Logic ---
             // Left Side
@@ -374,8 +410,11 @@ namespace CrusaderWars
              * ::::::::::::::Left-Side-Army:::::::::::::::::::
              ---------------------------------------------*/
 
-            string PlayerArmy = Regex.Match(log, @"---------Left-Side-Army---------([\s\S]*?)---------Right-Side-Army---------").Groups[1].Value;
-
+            // Phase 2 (task 2.5): marker-anchored slicing instead of a lazy [\s\S]*?
+            // regex over the whole log. SliceBetween returns the identical substring
+            // (text between the markers, markers excluded; empty when a marker is
+            // missing, same as a failed match) without re-scanning every position.
+            string PlayerArmy = SliceBetween(log, "---------Left-Side-Army---------", "---------Right-Side-Army---------");
 
             /*---------------------------------------------
              * ::::::::::Player Commander System:::::::::::
@@ -394,7 +433,8 @@ namespace CrusaderWars
              * ::::::::::::::::Right-Side-Army::::::::::::::::::
              ---------------------------------------------*/
 
-            string EnemyArmy = Regex.Match(log, @"---------Right-Side-Army---------([\s\S]*?)---------Completed---------").Groups[1].Value;
+            // Phase 2 (task 2.5): same anchored slicing for the enemy army section.
+            string EnemyArmy = SliceBetween(log, "---------Right-Side-Army---------", "---------Completed---------");
 
             /*---------------------------------------------
              * ::::::::::Enemy Commander System:::::::::::
@@ -417,7 +457,7 @@ namespace CrusaderWars
 
         private static void BattleNameSearch(string log)
         {
-            string battle_name = Regex.Match(log, @"BattleName:(?<BattleName>.+)\n").Groups["BattleName"].Value.Trim();
+            string battle_name = RxMatch(log, @"BattleName:(?<BattleName>.+)\n").Groups["BattleName"].Value.Trim();
 
             // If it's a siege battle, the name might contain extra GUI metadata from GetName.
             if (twbattle.BattleState.IsSiegeBattle && battle_name.Contains("ONCLICK:PROVINCE"))
@@ -425,7 +465,7 @@ namespace CrusaderWars
                 Program.Logger.Debug($"Original siege battle name: '{battle_name}'");
 
                 // New simplified replacement logic
-                battle_name = Regex.Replace(battle_name, @"ONCLICK:.*?( L |L;)", " ");
+                battle_name = RxReplace(battle_name, @"ONCLICK:.*?( L |L;)", " ");
 
                 // First, truncate at the first exclamation mark
                 int exclamationIndex = battle_name.IndexOf('!');
@@ -435,10 +475,10 @@ namespace CrusaderWars
                 }
 
                 // Second, remove any trailing non-letter, non-whitespace, non-hyphen characters
-                battle_name = Regex.Replace(battle_name, @"[^\p{L}\s-]*$", "").Trim();
+                battle_name = RxReplace(battle_name, @"[^\p{L}\s-]*$", "").Trim();
 
                 // Existing cleanup logic for multiple spaces
-                battle_name = Regex.Replace(battle_name, @"\s{2,}", " ").Trim();
+                battle_name = RxReplace(battle_name, @"\s{2,}", " ").Trim();
 
                 Program.Logger.Debug($"Cleaned siege battle name: '{battle_name}'");
             }
@@ -462,8 +502,8 @@ namespace CrusaderWars
             string year;
             try
             {
-                month = Regex.Match(log, @"DateMonth:\s*(\d+)").Groups[1].Value;
-                year = Regex.Match(log, @"DateYear:\s*(\d+)").Groups[1].Value;
+                month = RxMatch(log, @"DateMonth:\s*(\d+)").Groups[1].Value;
+                year = RxMatch(log, @"DateYear:\s*(\d+)").Groups[1].Value;
                 Date.Month = Int32.Parse(month);
                 Date.Year = Int32.Parse(year);
                 Date.Day = 1; // Day is not available in the log, default to 1
@@ -551,7 +591,7 @@ namespace CrusaderWars
             int rank = 0;
 
 
-            Match martial_match = Regex.Match(army_data, @"(?:positive_value|zero_value|negative_value)\s+(\d+)");
+            Match martial_match = RxMatch(army_data, @"(?:positive_value|zero_value|negative_value)\s+(\d+)");
             if (martial_match.Success)
             {
                 string martial_str = martial_match.Groups[1].Value;
@@ -567,17 +607,17 @@ namespace CrusaderWars
             if (side is DataSearchSides.LeftSide)
             {
                 pattern = @"LeftSide_Prowess:(?<Num>\d+)";
-                rank = Int32.Parse(Regex.Match(log, @"LeftSide_Rank:(?<Name>.+)").Groups["Name"].Value);
-                name = Regex.Match(log, @"LeftSide_Name:(?<Name>.+)").Groups["Name"].Value;
+                rank = Int32.Parse(RxMatch(log, @"LeftSide_Rank:(?<Name>.+)").Groups["Name"].Value);
+                name = RxMatch(log, @"LeftSide_Name:(?<Name>.+)").Groups["Name"].Value;
             }
             else if (side is DataSearchSides.RightSide)
             {
                 pattern = @"RightSide_Prowess:(?<Num>\d+)";
-                rank = Int32.Parse(Regex.Match(log, @"RightSide_Rank:(?<Name>.+)").Groups["Name"].Value);
-                name = Regex.Match(log, @"RightSide_Name:(?<Name>.+)").Groups["Name"].Value;
+                rank = Int32.Parse(RxMatch(log, @"RightSide_Rank:(?<Name>.+)").Groups["Name"].Value);
+                name = RxMatch(log, @"RightSide_Name:(?<Name>.+)").Groups["Name"].Value;
             }
 
-            Match prowess_match = Regex.Match(army_data, pattern);
+            Match prowess_match = RxMatch(army_data, pattern);
             if (prowess_match.Success)
             {
                 string prowess_str = prowess_match.Groups["Num"].Value;
@@ -606,8 +646,8 @@ namespace CrusaderWars
             if (twbattle.BattleState.IsSiegeBattle)
             {
                 // New, specific logic for siege battles
-                string text = Regex.Match(log, @"([\s\S]*?)---------Left-Side-Army---------").Groups[1].Value;
-                MatchCollection found_armies = Regex.Matches(text, @"TOOLTIP:LANDED_TITLE.+L (.+)");
+                string text = RxMatch(log, @"([\s\S]*?)---------Left-Side-Army---------").Groups[1].Value;
+                MatchCollection found_armies = RxMatches(text, @"TOOLTIP:LANDED_TITLE.+L (.+)");
 
                 if (found_armies.Count >= 2)
                 {
@@ -615,8 +655,8 @@ namespace CrusaderWars
                     string enemy_army = found_armies[1].Groups[1].Value;
 
                     // Clean the names
-                    player_army = Regex.Replace(player_army, @"(\s*!)+$", "").Trim();
-                    enemy_army = Regex.Replace(enemy_army, @"(\s*!)+$", "").Trim();
+                    player_army = RxReplace(player_army, @"(\s*!)+$", "").Trim();
+                    enemy_army = RxReplace(enemy_army, @"(\s*!)+$", "").Trim();
 
                     CK3LogData.LeftSide.SetRealmName(player_army);
                     CK3LogData.RightSide.SetRealmName(enemy_army);
@@ -631,8 +671,8 @@ namespace CrusaderWars
             else
             {
                 // Original logic for field battles, with minor improvements
-                string text = Regex.Match(log, "(Log[\\s\\S]*?)---------Left-Side-Army---------[\\s\\S]*?").Groups[1].Value;
-                MatchCollection found_armies = Regex.Matches(text, "L (.+)");
+                string text = RxMatch(log, "(Log[\\s\\S]*?)---------Left-Side-Army---------[\\s\\S]*?").Groups[1].Value;
+                MatchCollection found_armies = RxMatches(text, "L (.+)");
 
                 if (found_armies.Count >= 2) // Corrected condition
                 {
@@ -640,8 +680,8 @@ namespace CrusaderWars
                     string enemy_army = found_armies[1].Groups[1].Value;
 
                     // Clean the names
-                    player_army = Regex.Replace(player_army, @"(\s*!)+$", "").Trim();
-                    enemy_army = Regex.Replace(enemy_army, @"(\s*!)+$", "").Trim();
+                    player_army = RxReplace(player_army, @"(\s*!)+$", "").Trim();
+                    enemy_army = RxReplace(enemy_army, @"(\s*!)+$", "").Trim();
 
                     CK3LogData.LeftSide.SetRealmName(player_army);
                     CK3LogData.RightSide.SetRealmName(enemy_army);
@@ -659,23 +699,23 @@ namespace CrusaderWars
 
         static void KnightsSearch(string army_data, DataSearchSides side)
         {
-            string Knights = Regex.Match(army_data, @"(?<Knights>ONCLICK:CHARACTER[\s\S]*?)\z[\s\S]*?").Groups["Knights"].Value;
-            MatchCollection knights_text_data = Regex.Matches(Knights, @"ONCLICK:CHARACTER(?<ID>\d+).+ (?<Prowess>\d+)");
+            string Knights = RxMatch(army_data, @"(?<Knights>ONCLICK:CHARACTER[\s\S]*?)\z[\s\S]*?").Groups["Knights"].Value;
+            MatchCollection knights_text_data = RxMatches(Knights, @"ONCLICK:CHARACTER(?<ID>\d+).+ (?<Prowess>\d+)");
 
             List<(string id, string prowess, string name, int effectiveness)> data = new List<(string id, string prowess, string name, int effectiveness)>();
             string names = Knights;
             names = names.Replace("high", "");
             string[] names_arr = new string[knights_text_data.Count];
             int count = 0;
-            foreach (Match knight in Regex.Matches(names, @"L  (.+): "))
+            foreach (Match knight in RxMatches(names, @"L  (.+): "))
             {
                 string name = knight.Groups[1].Value;
-                name = Regex.Replace(name, @"\s+", " ");
+                name = RxReplace(name, @"\s+", " ");
                 names_arr[count] = name;
                 count++;
             }
 
-            MatchCollection knight_effectiveness = Regex.Matches(Knights, @"(?<Effectiveness>\d+)%");
+            MatchCollection knight_effectiveness = RxMatches(Knights, @"(?<Effectiveness>\d+)%");
             int effectiveness = 0;
             foreach (Match effect in knight_effectiveness)
             {
@@ -706,7 +746,7 @@ namespace CrusaderWars
 
         static void UniqueMapsSearch(string log)
         {
-            Match match = Regex.Match(log, @"SpecialBuilding:(.+)");
+            Match match = RxMatch(log, @"SpecialBuilding:(.+)");
             if (match.Success)
             {
                 string building_key = match.Groups[1].Value;
@@ -717,13 +757,13 @@ namespace CrusaderWars
         [SupportedOSPlatform("windows")]
         static string SearchForTerrain(string content)
         {
-            string terrain_data = Regex.Match(content, "---------Completed---------([\\s\\S]*?)LeftSide_ID").Groups[1].Value;
+            string terrain_data = RxMatch(content, "---------Completed---------([\\s\\S]*?)LeftSide_ID").Groups[1].Value;
             terrain_data = HomePage.RemoveASCII(terrain_data);
 
-            string region_data = Regex.Match(terrain_data, @"Region:(.+)").Groups[1].Value;
+            string region_data = RxMatch(terrain_data, @"Region:(.+)").Groups[1].Value;
             TerrainGenerator.SetRegion(region_data);
 
-            string terrain = Regex.Match(terrain_data, @"TOOLTIP:TERRAIN,?(?<terrain>\w+)\s+L;?").Groups["terrain"].Value;
+            string terrain = RxMatch(terrain_data, @"TOOLTIP:TERRAIN,?(?<terrain>\w+)\s+L;?").Groups["terrain"].Value;
             return terrain;
         }
 
@@ -744,7 +784,7 @@ namespace CrusaderWars
 
         static string SearchForWinter(string content)
         {
-            string terrain_data = Regex.Match(content, "---------Completed---------([\\s\\S]*?)LeftSide_ID").Groups[1].Value;
+            string terrain_data = RxMatch(content, "---------Completed---------([\\s\\S]*?)LeftSide_ID").Groups[1].Value;
 
             string[] AllWinter = new string[] {"Mild", "Normal", "Harsh" ,
                                               "suave", "normal", "duro" ,
@@ -760,7 +800,7 @@ namespace CrusaderWars
 
             for (int i = 0; i < AllWinter.Length; i++)
             {
-                Match hasFound = Regex.Match(terrain_data, $"{AllWinter[i]}");
+                Match hasFound = RxMatch(terrain_data, $"{AllWinter[i]}");
 
                 if (hasFound.Success)
                 {
@@ -780,12 +820,12 @@ namespace CrusaderWars
             try
             {
                 // Extract the entire line containing "ProvinceID:"
-                string provinceIDLine = Regex.Match(log, @"ProvinceID:(.+)\n").Groups[1].Value.Trim();
+                string provinceIDLine = RxMatch(log, @"ProvinceID:(.+)\n").Groups[1].Value.Trim();
 
                 if (provinceIDLine.Contains("ONCLICK:PROVINCE"))
                 {
                     // Complex format (siege battle)
-                    Match match = Regex.Match(provinceIDLine, @"ONCLICK:PROVINCE[,]*(\d+)");
+                    Match match = RxMatch(provinceIDLine, @"ONCLICK:PROVINCE[,]*(\d+)");
                     if (match.Success)
                     {
                         provinceID = match.Groups[1].Value;
@@ -797,7 +837,7 @@ namespace CrusaderWars
                     }
 
                     // New logic to parse the province name as suggested
-                    Match nameMatch = Regex.Match(provinceIDLine, @"\s*L[;]*\s*(.*)");
+                    Match nameMatch = RxMatch(provinceIDLine, @"\s*L[;]*\s*(.*)");
                     if (nameMatch.Success)
                     {
                         provinceName = nameMatch.Groups[1].Value;
@@ -808,7 +848,7 @@ namespace CrusaderWars
                             provinceName = provinceName.Substring(0, exclamationIndex);
                         }
                         // Second, remove any trailing non-letter, non-whitespace, non-hyphen characters
-                        provinceName = Regex.Replace(provinceName, @".*\d+\s*L[;\s]+", "").Trim();
+                        provinceName = RxReplace(provinceName, @".*\d+\s*L[;\s]+", "").Trim();
                         Program.Logger.Debug($"Province Name found and cleaned (complex format): '{provinceName}'");
                     }
                     else
@@ -859,7 +899,7 @@ namespace CrusaderWars
                     string? line;
                     while ((line = sr.ReadLine()) != null)
                     {
-                        Match idMatch = Regex.Match(line, @"\t\t(\d+)={");
+                        Match idMatch = RxMatch(line, @"\t\t(\d+)={");
                         if (idMatch.Success)
                         {
                             currentBlockId = idMatch.Groups[1].Value;
@@ -874,7 +914,7 @@ namespace CrusaderWars
                             {
                                 if (line.Trim().StartsWith("progress="))
                                 {
-                                    string progressValueStr = Regex.Match(line, @"progress=([\d\.]+)").Groups[1].Value;
+                                    string progressValueStr = RxMatch(line, @"progress=([\d\.]+)").Groups[1].Value;
                                     if (double.TryParse(progressValueStr, NumberStyles.Any, CultureInfo.InvariantCulture, out double parsedProgress))
                                     {
                                         twbattle.Sieges.SetSiegeProgress(parsedProgress);
