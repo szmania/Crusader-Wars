@@ -1,4 +1,4 @@
-﻿window = {
+window = {
 	name = "army_window"
 	datacontext = "[ArmyWindow.GetArmy]"
 
