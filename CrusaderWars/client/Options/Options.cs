@@ -505,8 +505,6 @@ namespace CrusaderWars
                 var LevyMinSize_Value = GetOptionValue(xmlDoc, "LevyMinSize", "10");
                 var SendAnonymousTelemetry_Value = GetOptionValue(xmlDoc, "SendAnonymousTelemetry", "Enabled");
                 var HybridCulturePopup_Value = GetOptionValue(xmlDoc, "HybridCulturePopup", "Disabled");
-                var AmbushPlayerChance_Value = GetOptionValue(xmlDoc, "AmbushPlayerChance", "5");
-                var AmbushAiChance_Value = GetOptionValue(xmlDoc, "AmbushAiChance", "5");
 
 
                 xmlDoc.Save(file);
@@ -557,8 +555,6 @@ namespace CrusaderWars
                 ModOptions.optionsValuesCollection.Add("MacSetupCompleted", MacSetupCompleted_Value);
                 ModOptions.optionsValuesCollection.Add("SendAnonymousTelemetry", SendAnonymousTelemetry_Value);
                 ModOptions.optionsValuesCollection.Add("HybridCulturePopup", HybridCulturePopup_Value);
-                ModOptions.optionsValuesCollection.Add("AmbushPlayerChance", AmbushPlayerChance_Value);
-                ModOptions.optionsValuesCollection.Add("AmbushAiChance", AmbushAiChance_Value);
                 ModOptions.SelectedCustomMapper = SelectedCustomMapper_Value;
                 Program.Logger.Debug("Options collection populated.");
 
@@ -639,8 +635,6 @@ namespace CrusaderWars
                 AddDefaultOption(xmlDoc, root, "HybridCulturePopup", "Disabled");
                 AddDefaultOption(xmlDoc, root, "CoastalBattleFrequency", "30");
                 AddDefaultOption(xmlDoc, root, "RiverCrossingBattleFrequency", "75");
-                AddDefaultOption(xmlDoc, root, "AmbushPlayerChance", "5");
-                AddDefaultOption(xmlDoc, root, "AmbushAiChance", "5");
 
                 xmlDoc.Save(file);
                 Program.Logger.Debug("Default Options.xml file created successfully.");
@@ -1022,13 +1016,6 @@ namespace CrusaderWars
                 var CommanderDisfiguredChance_Node = xmlDoc.SelectSingleNode("//Option [@name='CommanderDisfiguredChance']");
                 if (CommanderDisfiguredChance_Node != null && numCommanderDisfigured != null) CommanderDisfiguredChance_Node.InnerText = numCommanderDisfigured.Value.ToString();
                 var CommanderSlainChance_Node = xmlDoc.SelectSingleNode("//Option [@name='CommanderSlainChance']");
-
-                var AmbushPlayerChance_Node = xmlDoc.SelectSingleNode("//Option [@name='AmbushPlayerChance']");
-                if (AmbushPlayerChance_Node != null) AmbushPlayerChance_Node.InnerText = ModOptions.optionsValuesCollection["AmbushPlayerChance"];
-
-                var AmbushAiChance_Node = xmlDoc.SelectSingleNode("//Option [@name='AmbushAiChance']");
-                if (AmbushAiChance_Node != null) AmbushAiChance_Node.InnerText = ModOptions.optionsValuesCollection["AmbushAiChance"];
-
                 if (CommanderSlainChance_Node != null && numCommanderSlain != null) CommanderSlainChance_Node.InnerText = numCommanderSlain.Value.ToString();
                 var CommanderPrisonerChance_Node = xmlDoc.SelectSingleNode("//Option [@name='CommanderPrisonerChance']");
                 if (CommanderPrisonerChance_Node != null && numCommanderPrisoner != null) CommanderPrisonerChance_Node.InnerText = numCommanderPrisoner.Value.ToString();

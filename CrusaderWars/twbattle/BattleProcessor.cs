@@ -1621,30 +1621,17 @@ namespace CrusaderWars.twbattle
             var playerArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsPlayer()).ToList();
             var enemyArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsEnemy()).ToList();
 
-            // CC-171 Phase 7: DataSearch.IdentifyAmbushSide already resolved the simple cases
+            // CC-171 Phase 7/9: DataSearch.IdentifyAmbushSide already resolved the simple cases
             // (no modifier / exactly one side carrying cc_ambush_advantage). When BOTH sides
-            // carry it, break the tie here where army sizes are known: compare the effective
-            // ambush chances (the AI chance rises to 15% when the AI army is smaller), cap
-            // both at the 50% absolute maximum, and pick 50/50 on an exact tie.
+            // carry it, break the tie with a 50/50 coin flip - the stakeholder's 50% absolute
+            // maximum means both sides' effective chances are equal at the cap, so neither
+            // side can be favoured by a percentage comparison anymore.
             bool leftHasAmbush = CK3LogData.LeftSide.GetModifiers()?.IsAmbushAdvantage() ?? false;
             bool rightHasAmbush = CK3LogData.RightSide.GetModifiers()?.IsAmbushAdvantage() ?? false;
             if (leftHasAmbush && rightHasAmbush)
             {
-                int playerSoldiers = playerArmies.Sum(a => a.GetTotalSoldiers());
-                int aiSoldiers = enemyArmies.Sum(a => a.GetTotalSoldiers());
-
-                (double playerChance, double aiChance) = ReadAmbushChanceOptions(aiSoldiers < playerSoldiers);
-                double effectivePlayer = Math.Min(playerChance, 0.50);
-                double effectiveAi = Math.Min(aiChance, 0.50);
-
-                if (effectivePlayer > effectiveAi)
-                    BattleState.AmbushSide = AmbushSide.Player;
-                else if (effectiveAi > effectivePlayer)
-                    BattleState.AmbushSide = AmbushSide.Ai;
-                else
-                    BattleState.AmbushSide = _random.Next(2) == 0 ? AmbushSide.Player : AmbushSide.Ai;
-
-                Program.Logger.Debug($"Both sides have cc_ambush_advantage. Player chance: {effectivePlayer:P0}, AI chance: {effectiveAi:P0}. Ambusher: {BattleState.AmbushSide}.");
+                BattleState.AmbushSide = _random.Next(2) == 0 ? AmbushSide.Player : AmbushSide.Ai;
+                Program.Logger.Debug($"Both sides have cc_ambush_advantage; 50/50 tie-break selected: {BattleState.AmbushSide}.");
             }
 
             // CC-171 Phase 4: record which combat side is the ambusher so the deployment
@@ -1660,33 +1647,6 @@ namespace CrusaderWars.twbattle
                 BattleState.AmbushAmbusherCombatSide = ambusherArmies.FirstOrDefault()?.CombatSide;
                 Program.Logger.Debug(AmbushResolver.DescribeSide(BattleState.AmbushSide));
             }
-        }
-
-        /// <summary>
-        /// CC-171 Phase 7: reads the configurable ambush chances from the options collection
-        /// for the both-sides tie-break. Values are percentages clamped to the 50% absolute
-        /// maximum; missing/invalid values fall back to the 5% defaults. The AI chance rises
-        /// to 15% when the AI army is smaller than the player's.
-        /// </summary>
-        private static (double playerChance, double aiChance) ReadAmbushChanceOptions(bool aiArmySmaller)
-        {
-            const double DefaultChance = 0.05;
-            const double AiSmallerArmyChance = 0.15;
-
-            static double ParsePercent(string? raw, double fallback)
-            {
-                if (raw != null && int.TryParse(raw.Trim('%'), out int value))
-                {
-                    return Math.Clamp(value, 0, 50) / 100.0;
-                }
-                return fallback;
-            }
-
-            client.ModOptions.optionsValuesCollection.TryGetValue("AmbushPlayerChance", out string? playerRaw);
-            client.ModOptions.optionsValuesCollection.TryGetValue("AmbushAiChance", out string? aiRaw);
-            return (
-                ParsePercent(playerRaw, DefaultChance),
-                aiArmySmaller ? AiSmallerArmyChance : ParsePercent(aiRaw, DefaultChance));
         }
 
         private static CharacterReport GetCharacterReport(dynamic character)
