@@ -89,7 +89,7 @@ this.button1.Location = new System.Drawing.Point(720, 60);
             // 
             this.uC_Toggle1.BackgroundImage = global::CrusaderWars.Properties.Resources.toggle_no;
             this.uC_Toggle1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-this.uC_Toggle1.Location = new System.Drawing.Point(405, 42);
+this.uC_Toggle1.Location = new System.Drawing.Point(532, 42);
             this.uC_Toggle1.Name = "uC_Toggle1";
             this.uC_Toggle1.Size = new System.Drawing.Size(80, 60);
 this.uC_Toggle1.TabIndex = 1;
@@ -152,7 +152,7 @@ this.customMapperComboBox.Location = new System.Drawing.Point(720, 30);
             this.playthroughTitleLabel.ForeColor = System.Drawing.Color.White;
             this.playthroughTitleLabel.Location = new System.Drawing.Point(0, 8);
             this.playthroughTitleLabel.Name = "playthroughTitleLabel";
-            this.playthroughTitleLabel.Size = new System.Drawing.Size(890, 30);
+            this.playthroughTitleLabel.Size = new System.Drawing.Size(1144, 30);
             this.playthroughTitleLabel.TabIndex = 7;
             this.playthroughTitleLabel.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
@@ -190,7 +190,7 @@ this.customMapperComboBox.Location = new System.Drawing.Point(720, 30);
             this.Controls.Add(this.playthroughTitleLabel);
             this.Controls.Add(this.BtnTwGame);
             this.Name = "UC_UnitMapper";
-            this.Size = new System.Drawing.Size(890, 225);
+            this.Size = new System.Drawing.Size(1144, 225);
             this.Paint += new System.Windows.Forms.PaintEventHandler(this.UC_UnitMapper_Paint);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
