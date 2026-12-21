@@ -702,6 +702,13 @@ namespace CrusaderWars
                 }
             }
 
+            // CC-171: Set battle type to land_ambush for ambush battles (takes precedence over terrain defaults)
+            if (BattleState.AmbushSide != AmbushSide.None && !BattleState.IsSiegeBattle)
+            {
+                battleType = "land_ambush";
+                Program.Logger.Debug($"Ambush battle detected. Setting battle type to '{battleType}'.");
+            }
+
             twbattle.BattleState.BattleType = battleType;
         }
 
