@@ -151,7 +151,7 @@ Voulez-vous quand même continuer ?</value>
 
 {0}
 
-Voulez-vous quand même continuer ?</value>
+Vous pouvez ignorer cet avertissement si vous utilisez des versions locales (non Steam) de ces mods avec des noms de fichiers différents. Voulez-vous continuer de toute façon ?</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>Démarrer une nouvelle bataille annulera votre progression dans celle en cours dans TW:Attila. Êtes-vous sûr de vouloir continuer ?</value>

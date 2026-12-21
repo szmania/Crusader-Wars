@@ -147,11 +147,11 @@ Paradox Plaza版の登録を解除し、このアプリケーションに同梱�
 それでも続行しますか？</value>
   </data>
   <data name="CK3ModsNotEnabled" xml:space="preserve">
-    <value>アクティブなプレイスルーに必要な以下のCK3 modが、Paradox Launcherのプレイセットで有効になっていません：
+    <value>アクティブなプレイスルーに必要な以下のCK3 modが、Paradox ランチャーのプレイセットで有効になっていません：
 
 {0}
 
-それでも続行しますか？</value>
+これらのmodが異なるファイル名でローカルインストール（Steam非版）を使用している場合は、この警告を無視しても問題ありません。引き続き進めますか？</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>新しい戦闘を開始すると、TW:Attilaでの現在の戦闘の進行状況が破棄されます。続行してもよろしいですか？</value>

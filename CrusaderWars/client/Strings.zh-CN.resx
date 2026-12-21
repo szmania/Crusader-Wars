@@ -151,7 +151,7 @@
 
 {0}
 
-仍要继续吗？</value>
+如果您使用的是具有不同文件名的本地安装（非 Steam）版本的这些 mod，可以安全地忽略此警告。是否仍要继续？</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>开始新战斗将放弃您在当前 TW:Attila 战斗中的进度。确定要继续吗？</value>
