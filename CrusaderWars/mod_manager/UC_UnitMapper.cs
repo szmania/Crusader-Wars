@@ -60,9 +60,25 @@ namespace CrusaderWars.mod_manager
             }
         }
 
+        /// <summary>
+        /// Keeps the playthrough toggle horizontally centered and just below the title.
+        /// WinForms anchors cannot center a control, and this UserControl is docked Fill
+        /// inside a padded panel so its width can change at runtime.
+        /// </summary>
+        private void CenterPlaythroughToggle()
+        {
+            uC_Toggle1.Left = (Width - uC_Toggle1.Width) / 2;
+            uC_Toggle1.Top = playthroughTitleLabel.Bottom + 4;
+        }
+
         public UC_UnitMapper(Bitmap image, string steamCollectionLink, List<(string FileName, string Sha256, string? ScreenName, string? Url)> requiredMods, bool state, string playthroughTag, List<Submod> submods, string gameType) // Add gameType
         {
             InitializeComponent();
+
+            // Center the playthrough toggle at runtime: WinForms anchors cannot center,
+            // and this control is docked Fill so its width changes with the parent panel.
+            Resize += (s, e) => CenterPlaythroughToggle();
+            CenterPlaythroughToggle();
 
             toolTip2 = new ToolTip(); // Initialize ToolTip
             toolTip2.AutoPopDelay = 5000;
