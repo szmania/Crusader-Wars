@@ -1,272 +1,558 @@
-using CrusaderWars.client;
-using CrusaderWars.terrain;
+using System.Reflection;
+using System.Text.RegularExpressions;
 using CrusaderWars.twbattle;
 using Xunit;
 
 namespace CrusaderWars.Tests.Ambush
 {
     /// <summary>
-    /// CC-171 Phase 4/8: ambush deployment geometry.
+    /// CC-171 Phase 8/10: ambush deployment-zone geometry.
     ///
-    /// The ambusher must receive TWO <deployment_area> blocks (left + right flank) and
-    /// the ambushee exactly ONE narrow middle column. Zone sizes are fractions of
-    /// playable_boundary so Medium/Big/Huge, Dynamic and the autofix size override all
-    /// scale for free. Phase 8 geometry: the ambusher's left flank faces the centre (E),
-    /// the right flank faces the centre (W), and the ambushee column runs vertically
-    /// facing top (N). These tests assert the emitted XML and the registered zones.
+    /// Stakeholder spec pinned here (Phase 10, authoritative):
+    ///  - Ambushee (victim): ONE deployment zone, in the MIDDLE of the map, running
+    ///    vertically from the TOP to the BOTTOM of the map (a narrow central column,
+    ///    full map height), direction N (column formation, vertical facing).
+    ///  - Ambusher: TWO deployment zones, one on each FLANK (left and right edges),
+    ///    each facing the map centre (left flank key W -> rotation 1.57 = east,
+    ///    right flank key E -> rotation 4.71 = west).
+    ///  - 50/50 army split: the ambusher's units alternate between the two flank
+    ///    zones (unit 0 -> left, unit 1 -> right, unit 2 -> left, ...), counter reset
+    ///    per army. The BattleFile flank-split wiring (pre-built flank positions in
+    ///    SetPositions + the per-unit parity toggle) is asserted in the flank-split
+    ///    section below.
+    ///  - Zones scale with the map size (Medium/Big/Huge/Dynamic) and honour the
+    ///    autofix Huge override (1800m zone height).
+    ///  - An AI ambusher on the defender combat side gets the flank zones; a missing
+    ///    combat-side state falls back to the Player==attacker convention.
+    ///  - beta_SetSidesDirections / beta_SetSiegeDeployment clear the ambush state so
+    ///    it never leaks into a following battle.
+    ///
+    /// All tests run against the REAL Deployments/BattleFile classes (reflection for
+    /// private statics). Deterministic: every test seeds the option dictionary and
+    /// resets static state in its setup, so results are idempotent.
     /// </summary>
+    [Collection(nameof(AmbushStaticsCollection))]
     public class DeploymentsAmbushZoneTests
     {
+        // ------------------------------------------------------------------
+        // Reflection helpers (Deployments statics are private)
+        // ------------------------------------------------------------------
+
+        private static readonly Type DeploymentsType = typeof(CrusaderWars.terrain.Deployments);
+
+        private static object? GetStatic(string field)
+            => DeploymentsType.GetField(field, BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null);
+
+        private static void SetStatic(string field, object? value)
+            => DeploymentsType.GetField(field, BindingFlags.NonPublic | BindingFlags.Static)!.SetValue(null, value);
+
+        private static void InvokeStatic(string method, params object?[] args)
+            => DeploymentsType.GetMethod(method, BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static)!
+                .Invoke(null, args);
+
+        private static T GetStatic<T>(string field) => (T)GetStatic(field)!;
+
+        // ------------------------------------------------------------------
+        // BattleFile static-initialization helper
+        // ------------------------------------------------------------------
+
+        private static bool _battleFileInitialized;
+
         /// <summary>
-        /// Seeds the internal ModOptions dictionary so <see cref="ModOptions.DeploymentsZones"/>
-        /// (which indexes "BattleMapsSize" directly) does not throw in the test host, where no
-        /// Options.xml has been loaded. Reflection is required because the dictionary is internal.
+        /// Forces BattleFile's class constructor to run. The static ctor resolves the
+        /// battle template ('tut_battle.xml') with a bounded CWD walk, and the test bin
+        /// has no data folder, so the ctor must run while CWD points at the app's build
+        /// output (where the template lives). The CWD is restored immediately; the
+        /// resolved absolute path is frozen for the rest of the run.
         /// </summary>
-        private static void SeedBattleMapsSizeOption(string value)
+        private static void EnsureBattleFileInitialized()
         {
-            var field = typeof(ModOptions).GetField("optionsValuesCollection",
-                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
-            Assert.NotNull(field);
-            var dict = (System.Collections.Generic.Dictionary<string, string>)field!.GetValue(null)!;
-            dict["BattleMapsSize"] = value;
+            if (_battleFileInitialized) return;
+            var battleFileType = typeof(CrusaderWars.BattleFile);
+
+            // Find the app's battle-template data folder (walk up from the test bin).
+            string? dir = AppContext.BaseDirectory;
+            string? appDataDir = null;
+            for (int i = 0; i < 10 && dir != null && appDataDir == null; i++)
+            {
+                foreach (var config in new[] { "Debug", "Release" })
+                {
+                    string candidate = Path.Combine(dir, "CrusaderWars", "bin", config, "net9.0-windows", "data");
+                    if (Directory.Exists(Path.Combine(candidate, "attila_battle_files", "script")))
+                    {
+                        appDataDir = candidate;
+                        break;
+                    }
+                }
+                dir = Path.GetDirectoryName(dir);
+            }
+
+            if (appDataDir == null)
+                throw new InvalidOperationException(
+                    "Could not locate the battle template data folder (CrusaderWars/bin/*/net9.0-windows/data). " +
+                    "Build the CrusaderWars project once so its data folder exists.");
+
+            string oldCwd = Directory.GetCurrentDirectory();
+            try
+            {
+                Directory.SetCurrentDirectory(appDataDir);
+                System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(battleFileType.TypeHandle);
+            }
+            finally
+            {
+                Directory.SetCurrentDirectory(oldCwd);
+            }
+            _battleFileInitialized = true;
         }
 
-        private static void ResetDeploymentState()
+        /// <summary>BattleFile's private static Rotation (the current unit facing in radians).</summary>
+        private static string GetBattleFileRotation()
         {
+            var battleFileType = typeof(CrusaderWars.BattleFile);
+            return (string?)battleFileType.GetField("Rotation", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!;
+        }
+
+        // ------------------------------------------------------------------
+        // Setup / teardown
+        // ------------------------------------------------------------------
+
+        /// <summary>
+        /// Seeds the option dictionary (the test host has no Options.xml, and
+        /// ModOptions.DeploymentsZones() indexes the key directly) and resets every
+        /// static the geometry reads or writes.
+        /// </summary>
+        private static void ResetDeploymentState(string mapSize = "Medium")
+        {
+            var options = CrusaderWars.client.ModOptions.optionsValuesCollection;
+            options["BattleMapsSize"] = mapSize;
+            options["DefensiveDeployables"] = "Enabled";
+
             BattleState.ClearBattleState();
+            BattleState.IsSiegeBattle = false;
             BattleState.AutofixDeploymentSizeOverride = null;
+            BattleState.AutofixDeploymentRotationOverride = null;
+            BattleState.AmbushSide = AmbushSide.None;
             BattleState.AmbushAmbusherCombatSide = null;
-            SeedBattleMapsSizeOption("Medium");
-            // Leave ambush geometry behind so a later non-ambush test starts clean.
-            Deployments.beta_SetSidesDirections(1000, ("0", "0", new[] { "All" }, new[] { "All" }), false);
+            BattleState.AmbushDeploymentApplied = false;
+
+            // Reset the private statics the geometry mutates so tests cannot leak
+            // state into each other.
+            SetStatic("ambush_active", false);
+            var zones = GetStatic<System.Collections.IDictionary>("ambush_zones");
+            zones!.Clear();
+            SetStatic("attacker_direction", "N");
+            SetStatic("defender_direction", "S");
+            SetStatic("attacker_deployment", null);
+            SetStatic("defender_deployment", null);
         }
 
-        [Fact]
-        public void AmbusherEmitsTwoDeploymentAreas_AmbusheeEmitsOne()
+        /// <summary>Applies the ambush deployment for a player ambusher on the attacker side.</summary>
+        private static void ApplyPlayerAmbush(string mapSize = "Medium")
         {
-            ResetDeploymentState();
+            ResetDeploymentState(mapSize);
+            BattleState.AmbushSide = AmbushSide.Player;
             BattleState.AmbushAmbusherCombatSide = "attacker";
-
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
-
-            string attackerXml = Deployments.beta_GetDeployment("attacker") ?? string.Empty;
-            string defenderXml = Deployments.beta_GetDeployment("defender") ?? string.Empty;
-
-            Assert.Equal(2, CountOccurrences(attackerXml, "<deployment_area>"));
-            Assert.Equal(1, CountOccurrences(defenderXml, "<deployment_area>"));
+            InvokeStatic("SetAmbushDeployment", 10000, AmbushSide.Player);
         }
+
+        /// <summary>Applies the ambush deployment for an AI ambusher on the defender side.</summary>
+        private static void ApplyAiAmbush(string mapSize = "Medium")
+        {
+            ResetDeploymentState(mapSize);
+            BattleState.AmbushSide = AmbushSide.Ai;
+            BattleState.AmbushAmbusherCombatSide = "defender";
+            InvokeStatic("SetAmbushDeployment", 10000, AmbushSide.Ai);
+        }
+
+        // ------------------------------------------------------------------
+        // Zone registration / directions
+        // ------------------------------------------------------------------
 
         [Fact]
         public void AmbushDeployment_RegistersZonesAndDirections()
         {
-            ResetDeploymentState();
-            BattleState.AmbushAmbusherCombatSide = "attacker";
+            ApplyPlayerAmbush();
 
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
+            // Ambusher (attacker) anchors to the LEFT flank key "W"; the ambushee
+            // (defender) takes the central column key "N".
+            Assert.Equal("W", GetStatic<string>("attacker_direction"));
+            Assert.Equal("N", GetStatic<string>("defender_direction"));
 
-            Assert.True(Deployments.IsAmbushDeploymentActive);
-            // Phase 8: the ambusher anchors to its LEFT flank (direction E, facing centre);
-            // the ambushee uses the vertical central column (direction N, facing top).
-            Assert.Equal("E", Deployments.beta_GeDirection("attacker"));
-            Assert.Equal("N", Deployments.beta_GeDirection("defender"));
+            // All three zones are registered for unit clamping.
+            AssertZoneRegistered("W");
+            AssertZoneRegistered("E");
+            AssertZoneRegistered("N");
+            // The standard S edge key must NOT be hijacked by ambush zones.
+            AssertZoneNotRegistered("S");
 
-            Assert.True(Deployments.TryGetAmbushZone("E", out var ambusherZone));
-            Assert.NotNull(ambusherZone);
-            Assert.True(Deployments.TryGetAmbushZone("N", out var columnZone));
-            Assert.NotNull(columnZone);
-
-            // The ambusher's registered zone is the LEFT flank (negative centre X).
-            Assert.Equal(-250f, float.Parse(ambusherZone!.X), 2);
-            Assert.Equal(0f, float.Parse(ambusherZone.Y), 2);
-
-            // The ambushee column is centred on the middle of the map.
-            Assert.Equal(0f, float.Parse(columnZone!.X), 2);
-            Assert.Equal(0f, float.Parse(columnZone.Y), 2);
-        }
-
-        [Fact]
-        public void AmbusherZone_IsNarrowerThanTheAmbusheeColumnIsTall()
-        {
-            ResetDeploymentState();
-            BattleState.AmbushAmbusherCombatSide = "attacker";
-
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
-
-            Assert.True(Deployments.TryGetAmbushZone("E", out var ambusherZone));
-            Assert.True(Deployments.TryGetAmbushZone("N", out var columnZone));
-
-            float ambusherWidth = float.Parse(ambusherZone!.Width);
-            float columnWidth = float.Parse(columnZone!.Width);
-            float ambusherHeight = float.Parse(ambusherZone.Height);
-            float columnHeight = float.Parse(columnZone.Height);
-
-            // Medium map (1000m) => playable_boundary 500.
-            // Ambusher flank width = 500 * 0.45 = 225; column width = 250 (fixed).
-            Assert.Equal(225f, ambusherWidth, 2);
-            Assert.Equal(250f, columnWidth, 2);
-            // Both zones span the full playable height: (500 - 100) * 2 = 800.
-            Assert.Equal(800f, ambusherHeight, 2);
-            Assert.Equal(800f, columnHeight, 2);
-        }
-
-        [Fact]
-        public void AmbusherZones_AreSymmetricAboutTheMapCentre()
-        {
-            ResetDeploymentState();
-            BattleState.AmbushAmbusherCombatSide = "attacker";
-
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
-
-            string attackerXml = Deployments.beta_GetDeployment("attacker") ?? string.Empty;
-
-            // The two flank centres are +/- playable_boundary * 0.5 = +/- 250 on Medium.
-            Assert.Contains("<centre x =\"-250.00\" y =\"0.00\"/>", attackerXml);
-            Assert.Contains("<centre x =\"250.00\" y =\"0.00\"/>", attackerXml);
-        }
-
-        [Fact]
-        public void AmbushZones_ScaleWithMapSize()
-        {
-            // Big (1500m) => playable_boundary 750: flank width 337.5, height 1300.
-            ResetDeploymentState();
-            BattleState.AutofixDeploymentSizeOverride = "Big";
-            BattleState.AmbushAmbusherCombatSide = "attacker";
-
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
-
-            Assert.True(Deployments.TryGetAmbushZone("E", out var zone));
-            Assert.Equal(337.5f, float.Parse(zone!.Width), 2);
-            Assert.Equal(1300f, float.Parse(zone.Height), 2);
-            Assert.Equal(-375f, float.Parse(zone.X), 2);
-        }
-
-        [Fact]
-        public void AmbushZones_HonourAutofixHugeOverride()
-        {
-            ResetDeploymentState();
-            BattleState.AutofixDeploymentSizeOverride = "Huge";
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
-
-            Assert.True(Deployments.TryGetAmbushZone("E", out var zone));
-            Assert.Equal(450f, float.Parse(zone!.Width), 2);
-            Assert.Equal(1800f, float.Parse(zone.Height), 2);
-        }
-
-        [Fact]
-        public void AmbushZones_ScaleWithDynamicMapSize()
-        {
-            ResetDeploymentState();
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
-
-            Assert.True(Deployments.TryGetAmbushZone("E", out var zone));
-            Assert.Equal(225f, float.Parse(zone!.Width), 2);
-            Assert.Equal(800f, float.Parse(zone.Height), 2);
+            Assert.True((bool)GetStatic<bool>("ambush_active"));
+            Assert.True(BattleState.AmbushDeploymentApplied);
         }
 
         [Fact]
         public void AmbushDeployment_AiAmbusherOnDefenderSide_SwapsGeometry()
         {
-            // When the AI is the ambusher and sits on the defender combat side, the
-            // two-block geometry must move to the defender and the column to the attacker.
-            ResetDeploymentState();
-            BattleState.AmbushAmbusherCombatSide = "defender";
+            ApplyAiAmbush();
 
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Ai);
+            // The ambusher is the defender combat side: it gets the left flank key,
+            // the player (attacker) gets the central column.
+            Assert.Equal("W", GetStatic<string>("defender_direction"));
+            Assert.Equal("N", GetStatic<string>("attacker_direction"));
 
-            Assert.Equal("E", Deployments.beta_GeDirection("defender"));
-            Assert.Equal("N", Deployments.beta_GeDirection("attacker"));
-
-            string defenderXml = Deployments.beta_GetDeployment("defender") ?? string.Empty;
-            string attackerXml = Deployments.beta_GetDeployment("attacker") ?? string.Empty;
-
-            Assert.Equal(2, CountOccurrences(defenderXml, "<deployment_area>"));
+            AssertZoneRegistered("W");
+            AssertZoneRegistered("E");
+            AssertZoneRegistered("N");
         }
 
         [Fact]
         public void AmbushDeployment_FallsBackToPlayerAttackerConvention()
         {
+            // No combat-side state recorded: the Player==attacker convention applies.
             ResetDeploymentState();
+            BattleState.AmbushSide = AmbushSide.Player;
+            BattleState.AmbushAmbusherCombatSide = null;
+            InvokeStatic("SetAmbushDeployment", 10000, AmbushSide.Player);
 
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
+            Assert.Equal("W", GetStatic<string>("attacker_direction"));
+            Assert.Equal("N", GetStatic<string>("defender_direction"));
+        }
 
-            Assert.Equal("E", Deployments.beta_GeDirection("attacker"));
-            Assert.Equal("N", Deployments.beta_GeDirection("defender"));
+        // ------------------------------------------------------------------
+        // Geometry: ambushee central column + ambusher flanks
+        // ------------------------------------------------------------------
+
+        [Fact]
+        public void AmbusheeColumn_IsCentralVerticalFullHeight()
+        {
+            ApplyPlayerAmbush("Medium"); // boundary 500
+
+            object? column = GetZone("N");
+            Assert.NotNull(column);
+
+            // Centre at the map centre, narrow X band, full playable height.
+            Assert.Equal("0.00", GetProp(column, "X"));
+            Assert.Equal("0.00", GetProp(column, "Y"));
+            Assert.Equal(250f, GetPropFloat(column, "Width"));
+            // Full height: (boundary - 100) * 2 = (500 - 100) * 2 = 800
+            Assert.Equal(800f, GetPropFloat(column, "Height"));
+
+            // The column spans the full map height (top to bottom).
+            Assert.Equal(-400f, GetPropFloat(column, "MinY"));
+            Assert.Equal(400f, GetPropFloat(column, "MaxY"));
         }
 
         [Fact]
-        public void NonAmbushDeployment_ClearsAmbushState()
+        public void AmbusherFlankZones_AreOnBothEdges_FacingCentre()
         {
-            ResetDeploymentState();
+            ApplyPlayerAmbush("Medium"); // boundary 500
+
+            object? left = GetZone("W");
+            object? right = GetZone("E");
+            Assert.NotNull(left);
+            Assert.NotNull(right);
+
+            // Left flank centred at -boundary*0.5 = -250, right at +250.
+            Assert.Equal("-250.00", GetProp(left, "X"));
+            Assert.Equal("250.00", GetProp(right, "X"));
+
+            // Each flank is 0.45*boundary = 225 wide, full height 800.
+            Assert.Equal(225f, GetPropFloat(left, "Width"));
+            Assert.Equal(225f, GetPropFloat(right, "Width"));
+            Assert.Equal(800f, GetPropFloat(left, "Height"));
+            Assert.Equal(800f, GetPropFloat(right, "Height"));
+
+            // The flanks are symmetric about the map centre.
+            Assert.Equal(GetPropFloat(left, "MinX"), -GetPropFloat(right, "MaxX"));
+            Assert.Equal(GetPropFloat(left, "MaxX"), -GetPropFloat(right, "MinX"));
+        }
+
+        [Fact]
+        public void AmbusherZone_IsNarrowerThanTheAmbusheeColumnIsTall()
+        {
+            ApplyPlayerAmbush();
+
+            float flankWidth = GetPropFloat(GetZone("W"), "Width");
+            float columnHeight = GetPropFloat(GetZone("N"), "Height");
+            float columnWidth = GetPropFloat(GetZone("N"), "Width");
+
+            // Flank zones are narrow/tall; the column is narrow and full height.
+            Assert.True(flankWidth < columnHeight,
+                $"flank width {flankWidth} should be narrower than the column height {columnHeight}");
+            Assert.True(columnWidth < columnHeight,
+                $"column width {columnWidth} should be narrower than its height {columnHeight}");
+        }
+
+        // ------------------------------------------------------------------
+        // Scaling across map sizes + autofix override
+        // ------------------------------------------------------------------
+
+        [Theory]
+        [InlineData("Medium", 250f, 800f)]   // boundary 500:  flank centre ±500*0.5, height (500-100)*2
+        [InlineData("Big", 375f, 1300f)]     // boundary 750:  flank centre ±750*0.5, height (750-100)*2
+        [InlineData("Huge", 500f, 1800f)]    // boundary 1000: flank centre ±1000*0.5, height (1000-100)*2
+        public void AmbushZones_ScaleWithMapSize(string mapSize, float expectedFlankCentreX, float expectedHeight)
+        {
+            ApplyPlayerAmbush(mapSize);
+
+            object? left = GetZone("W");
+            object? right = GetZone("E");
+            object? column = GetZone("N");
+
+            Assert.Equal(expectedHeight, GetPropFloat(column, "Height"));
+            Assert.Equal(expectedHeight, GetPropFloat(left, "Height"));
+            Assert.Equal(expectedHeight, GetPropFloat(right, "Height"));
+
+            // Flank centres at ±boundary*0.5.
+            Assert.Equal($"-{expectedFlankCentreX.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)}", GetProp(left, "X"));
+            Assert.Equal($"{expectedFlankCentreX.ToString("F2", System.Globalization.CultureInfo.InvariantCulture)}", GetProp(right, "X"));
+
+            // Flank width 0.45*boundary.
+            // Flank width 0.45*boundary. 0.45f is not exactly representable, so the
+            // emitted value ("337.50"-style) is compared with a small tolerance.
+            float actualWidth = GetPropFloat(left, "Width");
+            Assert.True(Math.Abs(actualWidth - expectedFlankCentreX * 0.9f) < 0.5f,
+                $"flank width {actualWidth} should be ~0.45*boundary ({expectedFlankCentreX * 0.9f})");
+        }
+
+        [Fact]
+        public void AmbushZones_ScaleWithDynamicMapSize()
+        {
+            // Dynamic maps the soldier count to a category: 10000 soldiers -> Big (1500).
+            ApplyPlayerAmbush("Dynamic");
+
+            object? column = GetZone("N");
+            // Big: boundary 750, height (750-100)*2 = 1300.
+            Assert.Equal(1300f, GetPropFloat(column, "Height"));
+            Assert.Equal("-375.00", GetProp(GetZone("W"), "X"));
+            Assert.Equal("375.00", GetProp(GetZone("E"), "X"));
+        }
+
+        [Fact]
+        public void AmbushZones_HonourAutofixHugeOverride()
+        {
+            // The autofixer forces Huge regardless of the user option.
+            ResetDeploymentState("Medium");
+            BattleState.AutofixDeploymentSizeOverride = "Huge";
+            BattleState.AmbushSide = AmbushSide.Player;
             BattleState.AmbushAmbusherCombatSide = "attacker";
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
-            Assert.True(Deployments.IsAmbushDeploymentActive);
+            InvokeStatic("SetAmbushDeployment", 10000, AmbushSide.Player);
 
-            // A following standard battle must not inherit ambush geometry.
-            Deployments.beta_SetSidesDirections(1000, ("0", "0", new[] { "All" }, new[] { "All" }), false);
+            // Huge: boundary 1000, height (1000-100)*2 = 1800.
+            Assert.Equal(1800f, GetPropFloat(GetZone("N"), "Height"));
+            Assert.Equal(1800f, GetPropFloat(GetZone("W"), "Height"));
+            Assert.Equal("-500.00", GetProp(GetZone("W"), "X"));
+            Assert.Equal("500.00", GetProp(GetZone("E"), "X"));
+        }
 
-            Assert.False(Deployments.IsAmbushDeploymentActive);
-            Assert.False(Deployments.TryGetAmbushZone("W", out _));
-            Assert.False(Deployments.TryGetAmbushZone("E", out _));
+        // ------------------------------------------------------------------
+        // Generated XML: block counts, orientations, well-formedness
+        // ------------------------------------------------------------------
+
+        [Fact]
+        public void AmbusherEmitsTwoDeploymentAreas_AmbusheeEmitsOne()
+        {
+            ApplyPlayerAmbush();
+
+            string ambusherXml = GetStatic<string>("attacker_deployment")!;
+            string ambusheeXml = GetStatic<string>("defender_deployment")!;
+
+            Assert.Equal(2, Regex.Matches(ambusherXml, "<deployment_area>").Count);
+            Assert.Equal(1, Regex.Matches(ambusheeXml, "<deployment_area>").Count);
+        }
+        [Fact]
+        public void AmbusherFlankXml_AreaOrientations()
+        {
+            ApplyPlayerAmbush();
+
+            string ambusherXml = GetStatic<string>("attacker_deployment")!;
+            var orientations = Regex.Matches(ambusherXml, "<orientation radians =\"([^\"]+)\"")
+                .Select(m => m.Groups[1].Value).ToList();
+
+            Assert.Equal(2, orientations.Count);
+            // NOTE (researcher R1c): the <deployment_area> orientation is NOT a facing
+            // encoding (Directions.SetNorth and SetWest both emit 3.14). The area
+            // orientations are the fixed 3.14/6.28 pair; the ambusher's unit FACING
+            // towards the centre is asserted in AmbushUnitRotation_FlankKeysFaceTheCentre.
+            Assert.Contains("3.14", orientations);
+            Assert.Contains("6.28", orientations);
         }
 
         [Fact]
-        public void SiegeDeployment_ClearsAmbushState()
+        public void AmbushUnitRotation_FlankKeysFaceTheCentre()
         {
-            ResetDeploymentState();
-            BattleState.AmbushAmbusherCombatSide = "attacker";
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
+            EnsureBattleFileInitialized();
+            ApplyPlayerAmbush();
 
-            Deployments.beta_SetSiegeDeployment(("0", "0", new[] { "All" }, new[] { "All" }), 1000, null);
+            var battleFileType = typeof(CrusaderWars.BattleFile);
+            var setPositions = battleFileType.GetMethod("SetPositions", BindingFlags.Public | BindingFlags.Static)!;
 
-            Assert.False(Deployments.IsAmbushDeploymentActive);
+            // Left (west) flank: rotation 1.57 = units face east/towards the centre.
+            setPositions.Invoke(null, new object?[] { 10000, "W", false });
+            Assert.Equal("1.57", GetBattleFileRotation());
+
+            // Right (east) flank: rotation 4.71 = units face west/towards the centre.
+            setPositions.Invoke(null, new object?[] { 10000, "E", false });
+            Assert.Equal("4.71", GetBattleFileRotation());
+
+            // Central column: rotation 3.14 = units face south (vertical column -
+            // the spec allows facing either the TOP or the BOTTOM).
+            setPositions.Invoke(null, new object?[] { 10000, "N", false });
+            Assert.Equal("3.14", GetBattleFileRotation());
         }
-
         [Fact]
-        public void ExplicitGeometryConstructor_ComputesMinMaxLikeDirectionConstructor()
+        public void AmbusheeColumnXml_HasVerticalOrientation()
         {
-            // The explicit-geometry ctor must compute Min/Max exactly as the direction ctor
-            // does at the end of its body, so unit clamping behaves identically.
-            var zone = new DeploymentArea(-250f, 0f, 225f, 800f);
+            ApplyPlayerAmbush();
 
-            Assert.Equal(-250f, float.Parse(zone.X), 2);
-            Assert.Equal(0f, float.Parse(zone.Y), 2);
-            Assert.Equal(225f, float.Parse(zone.Width), 2);
-            Assert.Equal(800f, float.Parse(zone.Height), 2);
-
-            Assert.Equal(-362.5f, zone.MinX, 2);
-            Assert.Equal(-137.5f, zone.MaxX, 2);
-            Assert.Equal(-400f, zone.MinY, 2);
-            Assert.Equal(400f, zone.MaxY, 2);
+            string ambusheeXml = GetStatic<string>("defender_deployment")!;
+            // The central column's area orientation is 0.00 (vertical band).
+            Assert.Contains("<orientation radians =\"0.00\"/>", ambusheeXml);
         }
 
         [Fact]
         public void AmbushZoneXml_IsWellFormed()
         {
-            ResetDeploymentState();
-            BattleState.AmbushAmbusherCombatSide = "attacker";
+            ApplyPlayerAmbush();
 
-            Deployments.SetAmbushDeployment(1000, AmbushSide.Player);
-
-            foreach (var side in new[] { "attacker", "defender" })
+            foreach (var xml in new[] { GetStatic<string>("attacker_deployment"), GetStatic<string>("defender_deployment") })
             {
-                string xml = Deployments.beta_GetDeployment(side) ?? string.Empty;
-                int open = CountOccurrences(xml, "<deployment_area>");
-                int close = CountOccurrences(xml, "</deployment_area>");
-                Assert.Equal(open, close);
-                Assert.True(open >= 1);
+                Assert.NotNull(xml);
+                Assert.Equal(Regex.Matches(xml!, "<deployment_area>").Count,
+                             Regex.Matches(xml!, "</deployment_area>").Count);
             }
         }
 
-        private static int CountOccurrences(string haystack, string needle)
+        // ------------------------------------------------------------------
+        // 50/50 flank split (Phase 10)
+        // ------------------------------------------------------------------
+
+        [Fact]
+        public void AmbushFlankSplit_WiringPrebuildsBothFlankPositions()
         {
-            if (string.IsNullOrEmpty(haystack)) return 0;
-            int count = 0, index = 0;
-            while ((index = haystack.IndexOf(needle, index, StringComparison.Ordinal)) >= 0)
-            {
-                count++;
-                index += needle.Length;
-            }
-            return count;
+            // CONTRACT TEST: BattleFile.SetPositions must pre-build both flank
+            // positions when it receives a flank key during an ambush battle, so
+            // ApplyAmbushFlankSplit can alternate units between them.
+            EnsureBattleFileInitialized();
+            ApplyPlayerAmbush();
+            var battleFileType = typeof(CrusaderWars.BattleFile);
+            const BindingFlags Flags = BindingFlags.NonPublic | BindingFlags.Static;
+
+            // Simulate the ambusher army's SetPositions call (left flank key).
+            battleFileType.GetMethod("SetPositions", BindingFlags.Public | BindingFlags.Static)!
+                .Invoke(null, new object?[] { 10000, "W", false });
+
+            var leftPos = battleFileType.GetField("_ambushLeftPosition", Flags)!.GetValue(null);
+            var rightPos = battleFileType.GetField("_ambushRightPosition", Flags)!.GetValue(null);
+
+            Assert.NotNull(leftPos);
+            Assert.NotNull(rightPos);
+
+            // The two flanks must be distinct position objects (each accumulates
+            // its own stacking) anchored in their own zones.
+            Assert.NotSame(leftPos, rightPos);
+            int leftX = (int)leftPos!.GetType().GetProperty("X")!.GetValue(leftPos)!;
+            int rightX = (int)rightPos!.GetType().GetProperty("X")!.GetValue(rightPos)!;
+            Assert.True(leftX < 0, $"left flank position should be on the west side, got {leftX}");
+            Assert.True(rightX > 0, $"right flank position should be on the east side, got {rightX}");
         }
+
+        [Fact]
+        public void AmbushFlankSplit_InactiveForAmbusheeAndNonAmbushArmies()
+        {
+            var battleFileType = typeof(CrusaderWars.BattleFile);
+            const BindingFlags Flags = BindingFlags.NonPublic | BindingFlags.Static;
+
+            // Non-ambush battle: the split flag must stay off.
+            ResetDeploymentState();
+            battleFileType.GetMethod("SetPositions", BindingFlags.Public | BindingFlags.Static)!
+                .Invoke(null, new object?[] { 10000, "N", false });
+            Assert.False((bool)battleFileType.GetField("_ambushUnitSplitActive", Flags)!.GetValue(null)!);
+
+            // Ambush battle, ambushee army (defender combat side): flag stays off.
+            ApplyPlayerAmbush();
+            battleFileType.GetMethod("SetPositions", BindingFlags.Public | BindingFlags.Static)!
+                .Invoke(null, new object?[] { 10000, "N", false });
+            Assert.False((bool)battleFileType.GetField("_ambushUnitSplitActive", Flags)!.GetValue(null)!);
+        }
+
+        // ------------------------------------------------------------------
+        // State clearing
+        // ------------------------------------------------------------------
+
+        [Fact]
+        public void NonAmbushDeployment_ClearsAmbushState()
+        {
+            ApplyPlayerAmbush();
+            Assert.True((bool)GetStatic<bool>("ambush_active"));
+
+            InvokeStatic("beta_SetSidesDirections", 10000,
+                ("0", "0", new[] { "N" }, new[] { "S" }), false);
+
+            Assert.False((bool)GetStatic<bool>("ambush_active"));
+            AssertZoneNotRegistered("W");
+            AssertZoneNotRegistered("E");
+            AssertZoneNotRegistered("N");
+        }
+
+        [Fact]
+        public void SiegeDeployment_ClearsAmbushState()
+        {
+            ApplyPlayerAmbush();
+            Assert.True((bool)GetStatic<bool>("ambush_active"));
+
+            BattleState.IsSiegeBattle = true;
+            InvokeStatic("beta_SetSiegeDeployment",
+                ("0", "0", new[] { "N" }, new[] { "S" }), 10000, (List<string>?)null);
+
+            Assert.False((bool)GetStatic<bool>("ambush_active"));
+            AssertZoneNotRegistered("W");
+            AssertZoneNotRegistered("E");
+        }
+
+        // ------------------------------------------------------------------
+        // Explicit-geometry constructor parity
+        // ------------------------------------------------------------------
+
+        [Fact]
+        public void ExplicitGeometryConstructor_ComputesMinMaxLikeDirectionConstructor()
+        {
+            // The explicit ctor must compute Min/Max exactly as the direction ctor's
+            // tail does: Min = centre - size/2, Max = centre + size/2.
+            var areaType = DeploymentsType.Assembly.GetType("CrusaderWars.terrain.DeploymentArea");
+            Assert.NotNull(areaType);
+
+            float centreX = -250f, centreY = 0f, width = 225f, height = 800f;
+            var explicitArea = Activator.CreateInstance(areaType!, centreX, centreY, width, height)!;
+
+            Assert.Equal(centreX - width / 2f, GetPropFloat(explicitArea, "MinX"));
+            Assert.Equal(centreX + width / 2f, GetPropFloat(explicitArea, "MaxX"));
+            Assert.Equal(centreY - height / 2f, GetPropFloat(explicitArea, "MinY"));
+            Assert.Equal(centreY + height / 2f, GetPropFloat(explicitArea, "MaxY"));
+        }
+
+        // ------------------------------------------------------------------
+        // Helpers
+        // ------------------------------------------------------------------
+
+        private static object? GetZone(string direction)
+        {
+            var args = new object?[] { direction, null };
+            bool found = (bool)DeploymentsType
+                .GetMethod("TryGetAmbushZone", BindingFlags.Public | BindingFlags.Static)!
+                .Invoke(null, args)!;
+            return found ? args[1] : null;
+        }
+
+        private static void AssertZoneRegistered(string direction)
+            => Assert.NotNull(GetZone(direction));
+
+        private static void AssertZoneNotRegistered(string direction)
+            => Assert.Null(GetZone(direction));
+
+        private static string GetProp(object? obj, string prop)
+            => (string)obj!.GetType().GetProperty(prop)!.GetValue(obj)!;
+
+        private static float GetPropFloat(object? obj, string prop)
+            => Convert.ToSingle(obj!.GetType().GetProperty(prop)!.GetValue(obj)!, System.Globalization.CultureInfo.InvariantCulture);
     }
 }

@@ -863,9 +863,12 @@ namespace CrusaderWars
                     currentKey = autofixReplacement.replacementKey;
                     isSiege = autofixReplacement.isSiege;
                 }
-                if (!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles && isSiege)
+                // CC-171: mirrors the levy path - in ambush battles the ambushee (victim)
+                // side fields no siege units. Garrisons are siege-only today (ambush is
+                // field-only), so this is defensive-in-depth guard parity.
+                if (isSiege && ((!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles) || BattleState.IsAmbusheeSide(army.CombatSide)))
                 {
-                    Program.Logger.Debug($"  - Skipping siege unit '{currentKey}' in garrison pool for field battle.");
+                    Program.Logger.Debug($"  - Skipping siege unit '{currentKey}' in garrison pool for field battle or ambushee side (army {army.ID}).");
                     continue;
                 }
 

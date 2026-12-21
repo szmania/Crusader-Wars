@@ -15,6 +15,7 @@ namespace CrusaderWars.Tests.Ambush
     ///    ambusher side is unrestricted. Outside an ambush (no ambush resolved, or a
     ///    siege battle) no side is restricted.
     /// </summary>
+    [Collection(nameof(AmbushStaticsCollection))]
     public class AmbushRestrictionTests
     {
         [Theory]

@@ -244,9 +244,10 @@ namespace CrusaderWars.terrain
         }
 
         /// <summary>
-        /// CC-171 Phase 4: builds the ambush deployment geometry for a field battle.
-        /// The ambusher side gets two flank zones (left/right of the map); the ambushee
-        /// gets one narrow middle column (direction E/W so units stack vertically).
+        /// CC-171 Phase 4/10: builds the ambush deployment geometry for a field battle.
+        /// The ambusher side gets two flank zones (left/right of the map, keyed "W"/"E" so
+        /// units face the map centre); the ambushee gets one narrow middle column
+        /// (direction "N" so units stack vertically, facing top/bottom).
         /// Zone sizes are fractions of playable_boundary so Medium/Big/Huge, Dynamic and
         /// the autofix size override all scale for free.
         /// </summary>
@@ -275,12 +276,17 @@ namespace CrusaderWars.terrain
             // upgrade path: derive from the widest unit in the ambushee army if columns overflow.
             const float defender_column_width = 250f;
 
-            // CC-171 Phase 8: ambushee deploys in a central vertical column facing top/bottom
+            // CC-171 Phase 10: ambushee deploys in a central vertical column facing top/bottom
             // (direction N/S => vertical stack in UnitsPositionament). Ambusher splits 50/50
-            // across two flank zones facing the map centre (left zone faces E, right zone faces W).
-            string ambusher_left_direction = "E";  // left flank faces right (towards centre)
-            string ambusher_right_direction = "W"; // right flank faces left (towards centre)
-            string ambushee_direction = "N";       // central column faces top (vertical stack)
+            // across two flank zones facing the map centre. Flank keys follow the standard
+            // battle convention (direction = the unit's own deployment edge, and a unit at
+            // edge D faces the opposite edge): the LEFT (west) flank is keyed "W" so its
+            // units get rotation 1.57 = facing EAST towards the centre, and the RIGHT (east)
+            // flank is keyed "E" so its units get rotation 4.71 = facing WEST towards the
+            // centre. (Unit facing still needs in-game verification - qa_tester.)
+            string ambusher_left_direction = "W";  // left (west) flank units face east/towards centre
+            string ambusher_right_direction = "E"; // right (east) flank units face west/towards centre
+            string ambushee_direction = "N";       // central column faces bottom (vertical stack)
 
             // Ambusher XML: two <deployment_area> blocks (left + right flank), each facing centre.
             DeploymentArea left_zone = new DeploymentArea(-ambusher_centre_x, 0f, ambusher_width, zone_height);

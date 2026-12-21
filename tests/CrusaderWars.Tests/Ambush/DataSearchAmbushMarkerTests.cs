@@ -19,6 +19,7 @@ namespace CrusaderWars.Tests.Ambush
     ///  - siege battles never have an ambusher;
     ///  - ClearBattleState resets the resolved side.
     /// </summary>
+    [Collection(nameof(AmbushStaticsCollection))]
     public class DataSearchAmbushMarkerTests
     {
         private static void InvokeIdentifyAmbushSide()
