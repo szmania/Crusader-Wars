@@ -147,11 +147,11 @@ Mevcut yükleme sıranız sorunlara yol açabilir.
 Yine de devam etmek istiyor musunuz?</value>
   </data>
   <data name="CK3ModsNotEnabled" xml:space="preserve">
-    <value>Etkin oyun turu için gereken şu CK3 modları Paradox Launcher oyun setinizde etkin değil:
+    <value>Etkin oyun turu için gereken sonraki CK3 modları Paradox Launcher oyun setinizde etkin değildir:
 
 {0}
 
-Yine de devam etmek istiyor musunuz?</value>
+Bu modların farklı dosya adlarıyla yerel (Steam olmayan) sürümlerini kullanıyorsanız bu uyarıyı göz ardı edebilirsiniz. Yine de devam etmek istiyor musunuz？</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>Yeni bir savaş başlatmak, TW:Attila'daki mevcut savaştaki ilerlemenizi siler. Devam etmek istediğinizden emin misiniz?</value>

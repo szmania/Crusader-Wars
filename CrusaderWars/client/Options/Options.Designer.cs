@@ -607,7 +607,7 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.UMpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.UMpanel.Location = new System.Drawing.Point(3, 64);
             this.UMpanel.Name = "UMpanel";
-            this.UMpanel.Size = new System.Drawing.Size(890, 225);
+            this.UMpanel.Size = new System.Drawing.Size(1144, 225);
             this.UMpanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
 // 4px padding gives the UC_UnitMapper yellow pulse border breathing room so its
             // 3px stroke is not flush against (and clipped by) the panel edge.
@@ -627,7 +627,7 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
             this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flowLayoutPanel2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.flowLayoutPanel2.Size = new System.Drawing.Size(890, 34);
+            this.flowLayoutPanel2.Size = new System.Drawing.Size(1144, 34);
             this.flowLayoutPanel2.TabIndex = 33;
             this.flowLayoutPanel2.WrapContents = false;
             //
@@ -791,7 +791,7 @@ this.TableLayoutGamePaths.ColumnCount = 3;
             this.TableLayoutSettings.Controls.Add(this.label3, 0, 0);
             this.TableLayoutSettings.Controls.Add(this.flowLayoutPanel1, 0, 1);
             this.TableLayoutSettings.Controls.Add(this.OptionsPanel, 0, 2);
-            this.TableLayoutSettings.Location = new System.Drawing.Point(950, 145);
+            this.TableLayoutSettings.Location = new System.Drawing.Point(1200, 145);
             this.TableLayoutSettings.Name = "TableLayoutSettings";
             this.TableLayoutSettings.RowCount = 3;
             this.TableLayoutSettings.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -816,7 +816,7 @@ this.TableLayoutGamePaths.ColumnCount = 3;
             this.TableLayoutPlaythroughs.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.TableLayoutPlaythroughs.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.TableLayoutPlaythroughs.RowStyles.Add(new System.Windows.Forms.RowStyle());
-this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
+this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(1150, 330);
             this.TableLayoutPlaythroughs.TabIndex = 38;
             this.TableLayoutPlaythroughs.Paint += new System.Windows.Forms.PaintEventHandler(this.TableLayoutPlaythroughs_Paint);
             //
@@ -986,7 +986,7 @@ this.TableLayoutModManager.TabIndex = 0;
             // section and the bottom-anchored Mod Manager. Dynamic playthrough tabs added to
             // flowLayoutPanel2 grow the Playthroughs section downward; without headroom its
             // higher z-order panel paints over the "Mod Manager" toggle button.
-            this.ClientSize = new System.Drawing.Size(1530, 1080);
+            this.ClientSize = new System.Drawing.Size(1800, 1080);
             // CloseBtn is added BEFORE ScrollHost so it sits above it in the z-order
             // (index 0 = topmost) — ScrollHost is Dock=Fill and would otherwise cover it.
             this.Controls.Add(this.CloseBtn);

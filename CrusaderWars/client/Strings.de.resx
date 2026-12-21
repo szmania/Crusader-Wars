@@ -151,7 +151,7 @@ Möchten Sie trotzdem fortfahren?</value>
 
 {0}
 
-Möchten Sie trotzdem fortfahren?</value>
+Sie können diese Warnung ignorieren, wenn Sie lokal installierte (nicht-Steam) Versionen dieser Mods mit anderen Dateinamen verwenden. Möchten Sie trotzdem fortfahren?</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>Das Starten einer neuen Schlacht verwirft Ihren Fortschritt in der aktuellen TW:Attila-Schlacht. Sind Sie sicher, dass Sie fortfahren möchten?</value>

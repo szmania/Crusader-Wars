@@ -147,11 +147,11 @@ Paradox Plaza 버전 구독을 취소하고 이 애플리케이션에 포함된 
 그래도 계속하시겠습니까?</value>
   </data>
   <data name="CK3ModsNotEnabled" xml:space="preserve">
-    <value>활성 플레이스루에 필요한 다음 CK3 모드가 Paradox Launcher 플레이셋에서 활성화되어 있지 않습니다:
+    <value>활성 플레이스루에 필요한 다음 CK3 모드가 Paradox 런처 플레이스크에서 활성화되어 있지 않습니다:
 
 {0}
 
-그래도 계속하시겠습니까?</value>
+이러한 mod의 파일명이 다른 로컬 설치형(Non-Steam)을 사용하는 경우 이 경고를 무시해도 됩니다. 계속 진행하시겠습니까？</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>새 전투를 시작하면 TW:Attila에서 현재 전투 진행 상황이 삭제됩니다. 계속하시겠습니까?</value>
