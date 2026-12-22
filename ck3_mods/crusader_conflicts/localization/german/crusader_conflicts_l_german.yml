@@ -2,6 +2,7 @@
  game_concept_crusader_conflicts:0 "Kreuzfahrerkonflikte"
  game_concept_crusader_conflicts_desc:0 "$game_concept_crusader_conflicts$ ist ein Mod, mit dem du deine Cursader Kings III-Schlachten in Attila: Total War spielen kannst. Klicken Sie auf die Swords-Taste im Battle-Interface, um die Schlacht in Attila: Total War zu beginnen."
  game_concept_crusader_conflicts_2:0 "CC"
+ game_concept_crusader_conflicts_2_desc:0 "$game_concept_crusader_conflicts_2$ ist die Kurzform von $game_concept_crusader_conflicts$."
  game_concept_cc_soldiers:0 "[crusader_conflicts_2|E] Soldaten"
  game_concept_cc_soldiers_desc:0 "Die Soldaten der Kreuzfahrerkonflikte sind die Anzahl der Soldaten, die einer Einheit in Attila: Total War hinzugefügt werden."
  game_concept_cc_experience:0 "[crusader_conflicts_2|E] Flache Erfahrung"

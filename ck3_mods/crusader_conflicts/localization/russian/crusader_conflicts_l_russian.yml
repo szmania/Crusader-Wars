@@ -2,6 +2,7 @@
  game_concept_crusader_conflicts:0 "Конфликты крестоносцев"
  game_concept_crusader_conflicts_desc:0 "$game_concept_crusader_conflicts$ — это мод, который позволяет вам играть в сражениях Cursader Kings III в Attila:Total War. Нажмите кнопку «Мечи» в интерфейсе битвы, чтобы начать битву в Attila: Total War." 
  game_concept_crusader_conflicts_2:0 "СС"
+ game_concept_crusader_conflicts_2_desc:0 "$game_concept_crusader_conflicts_2$ — сокращение от $game_concept_crusader_conflicts$."
  game_concept_cc_soldiers:0 "[crusader_conflicts_2|E] Солдаты"
  game_concept_cc_soldiers_desc:0 "Солдаты Crusader Conflicts — это количество солдат, добавляемых в отряд в Attila: Total War."
  game_concept_cc_experience:0 "[crusader_conflicts_2|E] Плоский опыт"

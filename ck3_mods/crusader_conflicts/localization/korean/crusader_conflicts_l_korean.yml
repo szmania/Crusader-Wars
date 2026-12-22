@@ -2,6 +2,7 @@
  game_concept_crusader_conflicts:0 "십자군 분쟁"
  game_concept_crusader_conflicts_desc:0 "$game_concept_crusader_conflicts$ Attila:Total War에서 Cursader Kings III 전투를 플레이할 수 있는 모드입니다. Attila: Total War에서 전투를 시작하려면 전투 인터페이스에서 검 버튼을 클릭하세요." 
  game_concept_crusader_conflicts_2:0 "CC"
+ game_concept_crusader_conflicts_2_desc:0 "$game_concept_crusader_conflicts_2$은 $game_concept_crusader_conflicts$의 약어입니다."
  game_concept_cc_soldiers:0 "[crusader_conflicts_2|E] 군인"
  game_concept_cc_soldiers_desc:0 "Crusader Contributes 군인은 Attila: Total War에서 유닛에 추가되는 군인의 수입니다."
  game_concept_cc_experience:0 "[crusader_conflicts_2|E] 플랫 경험"

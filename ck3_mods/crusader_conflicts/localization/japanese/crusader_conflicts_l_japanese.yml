@@ -2,6 +2,7 @@
  game_concept_crusader_conflicts:0 "十字軍の紛争"
  game_concept_crusader_conflicts_desc:0 "$game_concept_crusader_conflicts$ は、Attila:Total War で Cursader Kings III の戦いをプレイできるようにする MOD です。戦闘インターフェイスの剣ボタンをクリックして、Attila: Total War での戦いを開始します。" 
  game_concept_crusader_conflicts_2:0 "CC"
+ game_concept_crusader_conflicts_2_desc:0 "$game_concept_crusader_conflicts_2$は$game_concept_crusader_conflicts$の略称です。"
  game_concept_cc_soldiers:0 "[crusader_conflicts_2|E] 兵士"
  game_concept_cc_soldiers_desc:0 "Crusader Conflicts の兵士は、Attila: Total War のユニットに追加される兵士の数です。"
  game_concept_cc_experience:0 "[crusader_conflicts_2|E] フラットエクスペリエンス"
