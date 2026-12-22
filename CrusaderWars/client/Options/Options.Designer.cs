@@ -135,7 +135,11 @@ namespace CrusaderWars
             this.CloseBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.CloseBtn.FlatAppearance.BorderSize = 0;
             this.CloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CloseBtn.Location = new System.Drawing.Point(1467, 35);
+            // X = ClientSize.Width (1800) - button width (53) - 10px margin, matching the
+            // original 1530px design (1467 + 53 = 10px from the right edge). Anchor Top|Right
+            // keeps that margin pinned on resize; the stale 1467 left a 280px gap on the
+            // 1800px form.
+            this.CloseBtn.Location = new System.Drawing.Point(1737, 35);
             this.CloseBtn.Name = "CloseBtn";
             this.CloseBtn.Size = new System.Drawing.Size(53, 54);
             this.CloseBtn.TabIndex = 9;
@@ -629,7 +633,17 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.flowLayoutPanel2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
             this.flowLayoutPanel2.Size = new System.Drawing.Size(1144, 34);
             this.flowLayoutPanel2.TabIndex = 33;
-            this.flowLayoutPanel2.WrapContents = false;
+            // WrapContents=true lets the playthrough tab strip flow onto multiple rows when
+            // there are more tabs than fit on one line (dynamic playthroughs can exceed the
+            // six designer tabs). AutoSize + GrowAndShrink + MinimumSize keeps the full
+            // 1144px width (GrowAndShrink alone would shrink to the content's preferred
+            // width, misaligning the strip from UMpanel below) while growing downward when
+            // tabs wrap onto a second row, so the TableLayoutPanel row below (UMpanel)
+            // shifts down instead of the wrapped rows being clipped.
+            this.flowLayoutPanel2.WrapContents = true;
+            this.flowLayoutPanel2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowLayoutPanel2.MinimumSize = new System.Drawing.Size(1144, 34);
+            this.flowLayoutPanel2.AutoSize = true;
             //
             // Btn_CK3Tab
             //
