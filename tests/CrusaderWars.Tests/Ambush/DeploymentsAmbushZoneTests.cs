@@ -508,7 +508,83 @@ namespace CrusaderWars.Tests.Ambush
             AssertZoneNotRegistered("W");
             AssertZoneNotRegistered("E");
         }
+        // ------------------------------------------------------------------
+        // Battle type override (CC-171)
+        // ------------------------------------------------------------------
 
+        [Fact]
+        public void DetermineBattleType_AmbushBattle_SetsAmbushBattleType()
+        {
+            EnsureBattleFileInitialized();
+            ApplyPlayerAmbush();
+
+            // No mapper loaded -> LandBridge lookup returns null; terrain flags unset.
+            InvokeBattleFileType("DetermineBattleType");
+
+            // CC-171: ambush battles use the "ambush" battle type, taking precedence
+            // over the terrain defaults.
+            Assert.Equal("ambush", BattleState.BattleType);
+        }
+
+        [Fact]
+        public void DetermineBattleType_NonAmbushBattle_SetsLandNormal()
+        {
+            EnsureBattleFileInitialized();
+            ResetDeploymentState();
+            BattleState.AmbushSide = AmbushSide.None;
+
+            InvokeBattleFileType("DetermineBattleType");
+
+            // Non-ambush field battles keep the terrain default.
+            Assert.Equal("land_normal", BattleState.BattleType);
+        }
+
+        [Fact]
+        public void DetermineBattleType_SiegeBattle_NeverUsesAmbushBattleType()
+        {
+            EnsureBattleFileInitialized();
+            ResetDeploymentState();
+            BattleState.IsSiegeBattle = true;
+            BattleState.AmbushSide = AmbushSide.Player;
+            BattleState.AmbushAmbusherCombatSide = "attacker";
+
+            // The siege branch of DetermineBattleType resolves the garrison faction via
+            // UnitMappers_BETA.GetAttilaFaction, which throws when no mapper folder is
+            // configured (the test host loads none). Point the mapper path at a throwaway
+            // skeleton (empty Cultures/Factions folders) so the lookup returns "" instead
+            // of throwing; this test asserts the battle TYPE, not the faction.
+            string tempMapper = Path.Combine(Path.GetTempPath(), "cc171_siege_mapper_" + Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(Path.Combine(tempMapper, "Cultures"));
+            Directory.CreateDirectory(Path.Combine(tempMapper, "Factions"));
+            var mapperPathProperty = typeof(CrusaderWars.unit_mapper.UnitMappers_BETA)
+                .GetProperty("LoadedUnitMapper_FolderPath", BindingFlags.NonPublic | BindingFlags.Static);
+            Assert.NotNull(mapperPathProperty);
+            string? originalMapperPath = (string?)mapperPathProperty!.GetValue(null);
+            mapperPathProperty!.SetValue(null, tempMapper);
+            try
+            {
+                InvokeBattleFileType("DetermineBattleType");
+
+                // Sieges cannot have an ambusher: the ambush override is gated on
+                // !IsSiegeBattle, so a siege keeps its settlement battle type.
+                Assert.NotEqual("ambush", BattleState.BattleType);
+            }
+            finally
+            {
+                mapperPathProperty.SetValue(null, originalMapperPath);
+                CrusaderWars.unit_mapper.UnitMappers_BETA.ClearFactionCache();
+                try { Directory.Delete(tempMapper, recursive: true); }
+                catch (IOException) { }
+                catch (UnauthorizedAccessException) { }
+            }
+        }
+
+        private static void InvokeBattleFileType(string method)
+        {
+            typeof(CrusaderWars.BattleFile)
+                .GetMethod(method, BindingFlags.NonPublic | BindingFlags.Static)!
+                .Invoke(null, Array.Empty<object?>());
+        }
         // ------------------------------------------------------------------
         // Explicit-geometry constructor parity
         // ------------------------------------------------------------------
