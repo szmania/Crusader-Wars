@@ -620,7 +620,7 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             //
             // flowLayoutPanel2
             //
-            this.flowLayoutPanel2.BackColor = System.Drawing.Color.Transparent;
+this.flowLayoutPanel2.BackColor = System.Drawing.Color.Transparent;
             this.flowLayoutPanel2.Controls.Add(this.Btn_CK3Tab);
             this.flowLayoutPanel2.Controls.Add(this.Btn_TFETab);
             this.flowLayoutPanel2.Controls.Add(this.Btn_LOTRTab);
@@ -644,6 +644,8 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.flowLayoutPanel2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.flowLayoutPanel2.MinimumSize = new System.Drawing.Size(1144, 34);
             this.flowLayoutPanel2.AutoSize = true;
+            // Allow vertical growth so wrapped rows expand and don't clip
+            this.flowLayoutPanel2.MaximumSize = new System.Drawing.Size(1144, 0);
             //
             // Btn_CK3Tab
             //
