@@ -1785,6 +1785,13 @@ namespace CrusaderWars
                 string deploymentDirection = Deployments.beta_GeDirection(army.CombatSide);
                 (string routX, string routY) = GetRoutPositionCoordinates(deploymentDirection);
                 victoryConditions.Append($"<rout_position x=\"{routX}\" y=\"{routY}\"/>\n");
+
+                // CC-171: In ambush battles, the ambushee (caught side) always deploys first.
+                // Non-ambush field battles are unchanged (no deploys_first emitted).
+                if (BattleState.AmbushSide != AmbushSide.None && BattleState.IsAmbusheeSide(army.CombatSide))
+                {
+                    victoryConditions.Append("<deploys_first></deploys_first>\n");
+                }
             }
 
             victoryConditions.Append("\n"); // Add an extra newline for formatting
