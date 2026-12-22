@@ -270,41 +270,33 @@ namespace CrusaderWars.terrain
 
             const float buffer = 100f;
             float zone_height = (playable_boundary - buffer) * 2f;
-            float ambusher_width = playable_boundary * 0.45f;
-            float ambusher_centre_x = playable_boundary * 0.5f;
-            // ponytail: defender column width is a fixed 250m (one unit-width plus spacing);
-            // upgrade path: derive from the widest unit in the ambushee army if columns overflow.
+            // Phase 10c: single full-field ambusher zone centred at (0,0) with padding
+            float field = (playable_boundary - buffer) * 2f;
+            // Ambushee column: 250 wide, 500 tall (2:1 ratio per req 3)
             const float defender_column_width = 250f;
 
             // CC-171 Phase 10: ambushee deploys in a central vertical column facing top/bottom
-            // (direction N/S => vertical stack in UnitsPositionament). Ambusher splits 50/50
-            // across two flank zones facing the map centre. Flank keys follow the standard
-            // battle convention (direction = the unit's own deployment edge, and a unit at
-            // edge D faces the opposite edge): the LEFT (west) flank is keyed "W" so its
-            // units get rotation 1.57 = facing EAST towards the centre, and the RIGHT (east)
-            // flank is keyed "E" so its units get rotation 4.71 = facing WEST towards the
-            // centre. (Unit facing still needs in-game verification - qa_tester.)
-            string ambusher_left_direction = "W";  // left (west) flank units face east/towards centre
-            string ambusher_right_direction = "E"; // right (east) flank units face west/towards centre
+            // (direction N/S => vertical stack in UnitsPositionament). Ambusher gets a single
+            // full-field zone centred at (0,0) with padding. The ambusher key is "W" (left/west
+            // flank key) so its units get rotation 1.57 = facing EAST towards the centre.
+            // Ambushee uses "N" so its units get rotation 3.14 = facing SOUTH (vertical stack).
+            // (Unit facing still needs in-game verification - qa_tester.)
+            string ambusher_direction = "W";  // ambusher units face east/towards centre
             string ambushee_direction = "N";       // central column faces bottom (vertical stack)
 
-            // Ambusher XML: two <deployment_area> blocks (left + right flank), each facing centre.
-            DeploymentArea left_zone = new DeploymentArea(-ambusher_centre_x, 0f, ambusher_width, zone_height);
-            DeploymentArea right_zone = new DeploymentArea(+ambusher_centre_x, 0f, ambusher_width, zone_height);
-            string ambusher_deployment_xml =
-                EmitDeploymentArea(left_zone, ROTATION_180º) +
-                EmitDeploymentArea(right_zone, ROTATION_360º);
+            // Ambusher XML: ONE <deployment_area> block covering the whole battlefield minus padding.
+            DeploymentArea ambusher_zone = new DeploymentArea(0f, 0f, field, field);
+            string ambusher_deployment_xml = EmitDeploymentArea(ambusher_zone, ROTATION_180º);
 
             // Ambushee XML: one narrow middle column running full map height.
-            DeploymentArea column_zone = new DeploymentArea(0f, 0f, defender_column_width, zone_height);
+            DeploymentArea column_zone = new DeploymentArea(0f, 0f, defender_column_width, defender_column_width * 2);
             string ambushee_deployment_xml = EmitDeploymentArea(column_zone, ROTATION_0º);
 
             // Register the zones so UnitsDeploymentsPosition clamps units to the ambush
-            // geometry (ambusher left flank / ambushee central column).
+            // geometry (ambusher full-field / ambushee central column).
             ambush_active = true;
             ambush_zones.Clear();
-            ambush_zones[ambusher_left_direction] = left_zone;
-            ambush_zones[ambusher_right_direction] = right_zone;
+            ambush_zones[ambusher_direction] = ambusher_zone;
             ambush_zones[ambushee_direction] = column_zone;
 
             // Map AmbushSide (Player/Ai) onto the combat sides set by SetArmiesSides.
@@ -316,14 +308,14 @@ namespace CrusaderWars.terrain
 
             if (ambusher_combat_side == "attacker")
             {
-                attacker_direction = ambusher_left_direction;
+                attacker_direction = ambusher_direction;
                 defender_direction = ambushee_direction;
                 attacker_deployment = ambusher_deployment_xml;
                 defender_deployment = ambushee_deployment_xml;
             }
             else
             {
-                defender_direction = ambusher_left_direction;
+                defender_direction = ambusher_direction;
                 attacker_direction = ambushee_direction;
                 defender_deployment = ambusher_deployment_xml;
                 attacker_deployment = ambushee_deployment_xml;
@@ -331,13 +323,10 @@ namespace CrusaderWars.terrain
 
             BattleState.AmbushDeploymentApplied = true;
             Program.Logger.Debug($"Ambush deployment applied: ambusher side '{ambusherSide}' on combat side '{ambusher_combat_side}' " +
-                                 $"(left flank direction {ambusher_left_direction}, right flank direction {ambusher_right_direction}, " +
-                                 $"two flank zones {ambusher_width:F0}x{zone_height:F0} at x=±{ambusher_centre_x:F0}); " +
-                                 $"ambushee central column {defender_column_width:F0}x{zone_height:F0} (direction {ambushee_direction}). " +
+                                 $"(full-field zone {field:F0}x{field:F0} centred at (0,0)); " +
+                                 $"ambushee central column {defender_column_width:F0}x{defender_column_width * 2:F0} (direction {ambushee_direction}). " +
                                  $"Map size source '{map_size_source}', playable boundary {playable_boundary:F0}.");
         }
-
-        /// <summary>CC-171: emits one &lt;deployment_area&gt; XML block for an explicit-geometry zone.</summary>
         private static string EmitDeploymentArea(DeploymentArea area, string orientation)
         {
             return "<deployment_area>\n" +

@@ -702,10 +702,10 @@ namespace CrusaderWars
                 }
             }
 
-            // CC-171: Set battle type to land_ambush for ambush battles (takes precedence over terrain defaults)
+            // CC-171: Set battle type to ambush for ambush battles (takes precedence over terrain defaults)
             if (BattleState.AmbushSide != AmbushSide.None && !BattleState.IsSiegeBattle)
             {
-                battleType = "land_ambush";
+                battleType = "ambush";
                 Program.Logger.Debug($"Ambush battle detected. Setting battle type to '{battleType}'.");
             }
 
@@ -1024,10 +1024,15 @@ namespace CrusaderWars
             else
                 SetEnemyFaction(army);
 
-            // Add <can_withdraw> tag for attacking armies in field battles
-            if (!twbattle.BattleState.IsSiegeBattle && army.CombatSide == "attacker")
+            // CC-171: in ambush battles only the ambusher may withdraw (the ambushee is caught).
+            // Non-ambush field battles keep the existing rule (attacker may withdraw); sieges: none.
+            if (!twbattle.BattleState.IsSiegeBattle)
             {
-                AppendBattle("<can_withdraw>true</can_withdraw>\n\n");
+                bool armyMayWithdraw = BattleState.AmbushSide != AmbushSide.None
+                    ? string.Equals(army.CombatSide, BattleState.AmbushAmbusherCombatSide, StringComparison.OrdinalIgnoreCase)
+                    : army.CombatSide == "attacker";
+                if (armyMayWithdraw)
+                    AppendBattle("<can_withdraw>true</can_withdraw>\n\n");
             }
 
             // Set deployment area and unit positions
@@ -1298,11 +1303,20 @@ namespace CrusaderWars
         // AddKnightUnit alternate units between the two cached flank positions instead of
         // stacking everything into the army's primary flank. The flag and counter are reset
         // per army in WriteArmy; the flank positions are (re)built in SetPositions whenever
-        // a flank-key direction is set during an ambush battle.
+        // a flank-key direction is set during an ambush battle. The same flag also gates
+        // the CC-171 Phase 10b ambusher <unit_capabilities> emission in the Add* methods.
         static bool _ambushUnitSplitActive = false;
         static int _ambushUnitFlankIndex = 0;
         static UnitsDeploymentsPosition? _ambushLeftPosition;
         static UnitsDeploymentsPosition? _ambushRightPosition;
+
+        // CC-171 Phase 10b: ambusher special abilities emitted into <unit_capabilities>.
+        // Non-commander ambusher units get AmbushUnitAbilities; ambusher commanders/
+        // generals get AmbushCommanderAbilities (which includes the unit set). Ambushee
+        // units and non-ambush battles emit nothing new. Keys are merged (deduped) after
+        // any existing accolade-based abilities so that feature is not regressed.
+        private static readonly string[] AmbushUnitAbilities = { "frenzy", "killing_spree" };
+        private static readonly string[] AmbushCommanderAbilities = { "com_relentless", "com_shock_and_awe", "com_taunt_group", "com_war_cry_group", "frenzy", "killing_spree" };
 
         /// <summary>
         /// CC-171 Phase 10: ambush 50/50 flank split. While active (ambusher army being
@@ -1407,26 +1421,34 @@ namespace CrusaderWars
                 prUnitBuilder.Append("<width metres=\"21.70\"/>\n");
                 prUnitBuilder.Append($"<unit_experience level=\"{unit_experience}\"/>\n");
 
+                // CC-171 Phase 10b: collect the knight-commander's accolade abilities
+                // (existing behaviour), then merge the ambusher unit abilities when this
+                // army is the ambusher side of an ambush battle. One capabilities block
+                // per unit; non-ambush output is byte-identical to the previous code.
+                List<string> unitAbilities = new List<string>();
                 if (knightCommander != null)
                 {
                     var accolade = knightCommander.GetAccolade();
                     if (accolade != null)
                     {
                         var special_ability = AccoladesAbilities.ReturnAbilitiesKeys(accolade);
-                        if (special_ability.primaryKey != "null" || special_ability.secundaryKey != "null")
-                        {
-                            prUnitBuilder.Append("<unit_capabilities>\n");
-                            if (special_ability.primaryKey != "null")
-                            {
-                                prUnitBuilder.Append($"<special_ability>{special_ability.primaryKey}</special_ability>\n");
-                            }
-                            if (special_ability.secundaryKey != "null")
-                            {
-                                prUnitBuilder.Append($"<special_ability>{special_ability.secundaryKey}</special_ability>\n");
-                            }
-                            prUnitBuilder.Append("</unit_capabilities>\n");
-                        }
+                        if (special_ability.primaryKey != "null") unitAbilities.Add(special_ability.primaryKey);
+                        if (special_ability.secundaryKey != "null") unitAbilities.Add(special_ability.secundaryKey);
                     }
+                }
+                if (_ambushUnitSplitActive)
+                {
+                    foreach (var ability in AmbushUnitAbilities)
+                        if (!unitAbilities.Contains(ability)) unitAbilities.Add(ability);
+                }
+                if (unitAbilities.Any())
+                {
+                    prUnitBuilder.Append("<unit_capabilities>\n");
+                    foreach (var ability in unitAbilities)
+                    {
+                        prUnitBuilder.Append($"<special_ability>{ability}</special_ability>\n");
+                    }
+                    prUnitBuilder.Append("</unit_capabilities>\n");
                 }
 
                 prUnitBuilder.Append("</unit>\n\n");
@@ -1495,22 +1517,30 @@ namespace CrusaderWars
                     prGeneralBuilder.Append($"<unit_experience level=\"{experience}\"/>\n");
 
 
+                    // CC-171 Phase 10b: collect the commander's accolade abilities (existing
+                    // behaviour), then merge the ambusher commander abilities when this army
+                    // is the ambusher side of an ambush battle. One capabilities block per
+                    // unit; non-ambush output is byte-identical to the previous code.
+                    List<string> commanderAbilities = new List<string>();
                     if (accolade != null)
                     {
                         var special_ability = AccoladesAbilities.ReturnAbilitiesKeys(accolade);
-                        if (special_ability.primaryKey != "null" || special_ability.secundaryKey != "null")
+                        if (special_ability.primaryKey != "null") commanderAbilities.Add(special_ability.primaryKey);
+                        if (special_ability.secundaryKey != "null") commanderAbilities.Add(special_ability.secundaryKey);
+                    }
+                    if (_ambushUnitSplitActive)
+                    {
+                        foreach (var ability in AmbushCommanderAbilities)
+                            if (!commanderAbilities.Contains(ability)) commanderAbilities.Add(ability);
+                    }
+                    if (commanderAbilities.Any())
+                    {
+                        prGeneralBuilder.Append("<unit_capabilities>\n");
+                        foreach (var ability in commanderAbilities)
                         {
-                            prGeneralBuilder.Append("<unit_capabilities>\n");
-                            if (special_ability.primaryKey != "null")
-                            {
-                                prGeneralBuilder.Append($"<special_ability>{special_ability.primaryKey}</special_ability>\n");
-                            }
-                            if (special_ability.secundaryKey != "null")
-                            {
-                                prGeneralBuilder.Append($"<special_ability>{special_ability.secundaryKey}</special_ability>\n");
-                            }
-                            prGeneralBuilder.Append("</unit_capabilities>\n");
+                            prGeneralBuilder.Append($"<special_ability>{ability}</special_ability>\n");
                         }
+                        prGeneralBuilder.Append("</unit_capabilities>\n");
                     }
 
                     prGeneralBuilder.Append("<general>\n");
@@ -1593,6 +1623,15 @@ namespace CrusaderWars
                             validAbilities.Add(accoladeAbilites.secundaryKey);
                         }
                     }
+                }
+
+                // CC-171 Phase 10b: merge the ambusher unit abilities (knights are
+                // non-commander units) when this army is the ambusher side of an
+                // ambush battle. Ambushee and non-ambush battles are unchanged.
+                if (_ambushUnitSplitActive)
+                {
+                    foreach (var ability in AmbushUnitAbilities)
+                        if (!validAbilities.Contains(ability)) validAbilities.Add(ability);
                 }
 
                 if (validAbilities.Any())
