@@ -1683,6 +1683,19 @@ namespace CrusaderWars.twbattle
                 BattleState.AmbushSide = _random.Next(2) == 0 ? AmbushSide.Player : AmbushSide.Ai;
                 Program.Logger.Debug($"Both sides have cc_ambush_advantage; 50/50 tie-break selected: {BattleState.AmbushSide}.");
             }
+            else if (!leftHasAmbush && !rightHasAmbush)
+            {
+                // CC-171 Phase 11: bootstrap path. cc_ambush_advantage is granted by
+                // on_combat_end_winner AFTER a battle, so it can never be present in the
+                // log for the current battle - when neither side carries it, the ambush
+                // is decided by the chance roll. Corrected stationary semantics: the
+                // StationarySide marker names the combat DEFENDER (lying in wait = the
+                // potential ambusher), so "player" boosts the PLAYER's chance.
+                int playerSoldiers = playerArmies.Sum(a => a.GetTotalSoldiers());
+                int aiSoldiers = enemyArmies.Sum(a => a.GetTotalSoldiers());
+                BattleState.AmbushSide = AmbushResolver.Resolve(playerSoldiers, aiSoldiers, BattleState.StationarySide, BattleState.AmbushStanceEnabled, _random);
+                Program.Logger.Debug($"Ambush chance roll (no modifier on either side): {AmbushResolver.DescribeSide(BattleState.AmbushSide)}");
+            }
 
             // CC-171 Phase 4: record which combat side is the ambusher so the deployment
             // zone logic can give it the two flank zones and the ambushee the middle column.
