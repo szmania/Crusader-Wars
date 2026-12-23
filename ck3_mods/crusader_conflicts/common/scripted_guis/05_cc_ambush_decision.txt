@@ -1,0 +1,193 @@
+######################################################################
+#  CC-171: CK3-side ambush decision.
+#
+#  Called from the window_combat.gui console chain (state "ambush_decision")
+#  BEFORE print_modifiers runs, so a granted cc_ambush_advantage appears in
+#  the current battle's advantage description - and therefore in
+#  console_history.txt - for the CrusaderWars C# battle processor to detect
+#  via DataSearch.IdentifyAmbushSide. This breaks the bootstrap cycle: the
+#  FIRST ambush no longer requires a previous ambush win.
+#
+#  Decision inputs (global variables set by the GUI chain in the same state):
+#    cc_ambush_player_stationary - the PLAYER side's army is NOT moving
+#    cc_ambush_ai_stationary     - the AI side's army is NOT moving
+#    cc_ambush_player_smaller    - the player side has fewer soldiers
+#    cc_ambush_ai_smaller        - the AI side has fewer soldiers
+#
+#  Stance input (character variable on the player, toggled by the
+#  window_army.gui ambush-stance checkbox via cc_set_ambush_stance):
+#    cc_ambush_stance_enabled
+#
+#  Chance matrix (mirrors the C# AmbushResolver):
+#    stationary AND smaller -> 45%   (15% x 3)
+#    stationary only        -> 15%   (5%  x 3)
+#    smaller only           -> 15%
+#    neither                -> 5%
+#
+#  Mutual exclusion: the player roll runs first; the AI only rolls when the
+#  player's roll failed (player wins ties, matching AmbushResolver.Resolve).
+#
+#  Grant: cc_ambush_advantage (advantage = 5, 2 years) to the ambusher
+#  side's commander. The existing on_combat_end_winner / loser chains are
+#  unaffected - they key off cc_ambush_flag, which only the C# writes.
+######################################################################
+
+# Toggles the cc_ambush_stance_enabled character variable on the army owner.
+# Called by the window_army.gui ambush-stance checkbox so the CK3-side
+# ambush decision (cc_ambush_decision) can read the stance without needing
+# access to GUI-only GetVariableSystem state.
+cc_set_ambush_stance = {
+	scope = character
+	effect = {
+		if = {
+			limit = { has_variable = cc_ambush_stance_enabled }
+			remove_variable = cc_ambush_stance_enabled
+		}
+		else = {
+			set_variable = cc_ambush_stance_enabled
+		}
+	}
+}
+
+cc_ambush_decision = {
+	scope = character  # root = the player character
+
+	effect = {
+		# ---- Clear previous roll results (fresh roll per Play-Battle click) ----
+		remove_global_variable = cc_ambush_player_won
+		remove_global_variable = cc_ambush_ai_won
+
+		# ---- Terrain gate: ambushes only on forest/taiga/jungle ----
+		if = {
+			limit = {
+				scope:combat = {
+					location = {
+						OR = {
+							terrain = forest
+							terrain = taiga
+							terrain = jungle
+						}
+					}
+				}
+			}
+
+			# ---- PLAYER CHANCE ROLL (stance checkbox required) ----
+			if = {
+				limit = { root = { has_variable = cc_ambush_stance_enabled } }
+				if = {
+					limit = {
+						has_global_variable = cc_ambush_player_stationary
+						has_global_variable = cc_ambush_player_smaller
+					}
+					# Player stationary AND smaller: 45% (15% x 3)
+					random = {
+						chance = 45
+						set_global_variable = cc_ambush_player_won
+					}
+				}
+				else_if = {
+					limit = { has_global_variable = cc_ambush_player_stationary }
+					# Player stationary only: 15% (5% x 3)
+					random = {
+						chance = 15
+						set_global_variable = cc_ambush_player_won
+					}
+				}
+				else_if = {
+					limit = { has_global_variable = cc_ambush_player_smaller }
+					# Player smaller only: 15%
+					random = {
+						chance = 15
+						set_global_variable = cc_ambush_player_won
+					}
+				}
+				else = {
+					# Player base: 5%
+					random = {
+						chance = 5
+						set_global_variable = cc_ambush_player_won
+					}
+				}
+			}
+
+			# ---- AI CHANCE ROLL (no stance needed; only if player didn't win) ----
+			if = {
+				limit = {
+					NOT = { has_global_variable = cc_ambush_player_won }
+				}
+				if = {
+					limit = {
+						has_global_variable = cc_ambush_ai_stationary
+						has_global_variable = cc_ambush_ai_smaller
+					}
+					# AI stationary AND smaller: 45% (15% x 3)
+					random = {
+						chance = 45
+						set_global_variable = cc_ambush_ai_won
+					}
+				}
+				else_if = {
+					limit = { has_global_variable = cc_ambush_ai_stationary }
+					# AI stationary only: 15% (5% x 3)
+					random = {
+						chance = 15
+						set_global_variable = cc_ambush_ai_won
+					}
+				}
+				else_if = {
+					limit = { has_global_variable = cc_ambush_ai_smaller }
+					# AI smaller only: 15%
+					random = {
+						chance = 15
+						set_global_variable = cc_ambush_ai_won
+					}
+				}
+				else = {
+					# AI base: 5%
+					random = {
+						chance = 5
+						set_global_variable = cc_ambush_ai_won
+					}
+				}
+			}
+
+			# ---- GRANT cc_ambush_advantage to the ambusher's commander ----
+			if = {
+				limit = { has_global_variable = cc_ambush_player_won }
+				# Player is the ambusher: grant to root (the player character).
+				root = {
+					add_character_modifier = {
+						modifier = cc_ambush_advantage
+						years = 2
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_variable = cc_ambush_ai_won }
+				# AI is the ambusher: grant to the AI-side commander
+				# (the commander scope that is NOT root).
+				if = {
+					limit = { scope:left_commander = { this = root } }
+					scope:right_commander = {
+						add_character_modifier = {
+							modifier = cc_ambush_advantage
+							years = 2
+						}
+					}
+				}
+				else = {
+					scope:left_commander = {
+						add_character_modifier = {
+							modifier = cc_ambush_advantage
+							years = 2
+						}
+					}
+				}
+			}
+		}
+
+		# ---- Clean up roll globals (they served their purpose) ----
+		remove_global_variable = cc_ambush_player_won
+		remove_global_variable = cc_ambush_ai_won
+	}
+}

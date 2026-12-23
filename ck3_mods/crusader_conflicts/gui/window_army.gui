@@ -1404,7 +1404,7 @@ window = {
 
 				button_checkbox_label = {
 					name = "toggle_ambush_stance"
-					onclick = "[GetVariableSystem.Toggle( Concatenate('cc_ambush_stance_', Army.ID) ); If( GetVariableSystem.Exists( Concatenate('cc_ambush_stance_', Army.ID) ), GetVariableSystem.Set( 'cc_ambush_stance', 'true' ), GetVariableSystem.Clear( 'cc_ambush_stance' ) )]"
+					onclick = "[GetVariableSystem.Toggle( Concatenate('cc_ambush_stance_', Army.ID) ); If( GetVariableSystem.Exists( Concatenate('cc_ambush_stance_', Army.ID) ), GetVariableSystem.Set( 'cc_ambush_stance', 'true' ), GetVariableSystem.Clear( 'cc_ambush_stance' ) ); GetScriptedGui('cc_set_ambush_stance').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					tooltip = "cc_ambush_stance_tooltip"
 
 					blockoverride "checkbox"

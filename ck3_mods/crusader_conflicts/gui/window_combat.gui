@@ -1351,9 +1351,16 @@ window = {
 			state = {	
 				name = "print_modifiers"
 				duration = 0.01
-				next = "log_keyword"
-				on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
-			}
+					next = "ambush_decision"
+					on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
+				}
+
+				state = {
+					name = "ambush_decision"
+					duration = 0.01
+					next = "log_keyword"
+					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
             
 			state = {
 				name = "log_keyword"
@@ -1681,9 +1688,16 @@ window = {
 			state = {	
 				name = "print_modifiers"
 				duration = 0.01
-				next = "log_keyword"
-				on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
-			}
+					next = "ambush_decision"
+					on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
+				}
+
+				state = {
+					name = "ambush_decision"
+					duration = 0.01
+					next = "log_keyword"
+					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
             
 			state = {
 				name = "log_keyword"
@@ -2010,9 +2024,16 @@ window = {
 			state = {	
 				name = "print_modifiers"
 				duration = 0.01
-				next = "log_keyword"
-				on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
-			}
+					next = "ambush_decision"
+					on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
+				}
+
+				state = {
+					name = "ambush_decision"
+					duration = 0.01
+					next = "log_keyword"
+					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
 
             state = {
 				name = "log_keyword"
@@ -2345,9 +2366,16 @@ window = {
 			state = {	
 				name = "print_modifiers"
 				duration = 0.01
-				next = "log_keyword"
-				on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
-			}
+					next = "ambush_decision"
+					on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
+				}
+
+				state = {
+					name = "ambush_decision"
+					duration = 0.01
+					next = "log_keyword"
+					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+				}
             
 			state = {
 				name = "log_keyword"
