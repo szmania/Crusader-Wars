@@ -1359,7 +1359,7 @@ window = {
 					name = "ambush_decision"
 					duration = 0.01
 					next = "log_keyword"
-					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ambush_province', CombatWindow.GetCombat.GetProvince.MakeScope).AddScope('left_commander', CombatWindow.GetLeftSideCommander.MakeScope).AddScope('right_commander', CombatWindow.GetRightSideCommander.MakeScope).End)]"
 				}
             
 			state = {
@@ -1696,7 +1696,7 @@ window = {
 					name = "ambush_decision"
 					duration = 0.01
 					next = "log_keyword"
-					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ambush_province', CombatWindow.GetCombat.GetProvince.MakeScope).AddScope('left_commander', CombatWindow.GetLeftSideCommander.MakeScope).AddScope('right_commander', CombatWindow.GetRightSideCommander.MakeScope).End)]"
 				}
             
 			state = {
@@ -2032,7 +2032,7 @@ window = {
 					name = "ambush_decision"
 					duration = 0.01
 					next = "log_keyword"
-					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ambush_province', CombatWindow.GetCombat.GetProvince.MakeScope).AddScope('left_commander', CombatWindow.GetLeftSideCommander.MakeScope).AddScope('right_commander', CombatWindow.GetRightSideCommander.MakeScope).End)]"
 				}
 
             state = {
@@ -2374,7 +2374,7 @@ window = {
 					name = "ambush_decision"
 					duration = 0.01
 					next = "log_keyword"
-					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					on_start = "[GetScriptedGui('cc_ambush_decision').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('ambush_province', CombatWindow.GetCombat.GetProvince.MakeScope).AddScope('left_commander', CombatWindow.GetLeftSideCommander.MakeScope).AddScope('right_commander', CombatWindow.GetRightSideCommander.MakeScope).End)]"
 				}
             
 			state = {
@@ -2450,7 +2450,7 @@ window = {
 		############################################################
 		############################################################
 button = { name = cc_ambush_icon
-  visible = "[GetVariableSystem.Exists('cc_ambush_stance')]"
+  visible = "[GetPlayer.MakeScope.Var('cc_ambush_stance_enabled').IsSet]"
   tooltip = "cc_ambush_stance_active_tooltip"
   parentanchor = center
   position = { 10 20 }

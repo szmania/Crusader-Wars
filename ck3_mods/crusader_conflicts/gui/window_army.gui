@@ -1404,18 +1404,21 @@ window = {
 
 				button_checkbox_label = {
 					name = "toggle_ambush_stance"
-					onclick = "[GetVariableSystem.Toggle( Concatenate('cc_ambush_stance_', Army.ID) ); If( GetVariableSystem.Exists( Concatenate('cc_ambush_stance_', Army.ID) ), GetVariableSystem.Set( 'cc_ambush_stance', 'true' ), GetVariableSystem.Clear( 'cc_ambush_stance' ) ); GetScriptedGui('cc_set_ambush_stance').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+					# CC-171: the player-level character variable cc_ambush_stance_enabled is the
+					# single source of truth: cc_set_ambush_stance toggles it and the CK3-side
+					# cc_ambush_decision reads it. (The previous onclick used Army.ID and If(),
+					# which are not valid GUI data functions, so the onclick failed to parse and
+					# clicks did nothing. GUI VariableSystem state is unreadable from script, so
+					# the character variable is the only GUI->script bridge.)
+					onclick = "[GetScriptedGui('cc_set_ambush_stance').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
 					tooltip = "cc_ambush_stance_tooltip"
 
 					blockoverride "checkbox"
 					{
-						checked = "[GetVariableSystem.Exists( Concatenate('cc_ambush_stance_', Army.ID) )]"
+						checked = "[GetPlayer.MakeScope.Var('cc_ambush_stance_enabled').IsSet]"
 					}
 
 					blockoverride "text"
-					{
-						text = "cc_ambush_stance_button"
-					}
 					{
 						text = "cc_ambush_stance_button"
 					}

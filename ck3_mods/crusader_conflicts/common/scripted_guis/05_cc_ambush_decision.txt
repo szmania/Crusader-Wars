@@ -60,13 +60,14 @@ cc_ambush_decision = {
 		# ---- Terrain gate: ambushes only on forest/taiga/jungle ----
 		if = {
 			limit = {
-				scope:combat = {
-					location = {
-						OR = {
-							terrain = forest
-							terrain = taiga
-							terrain = jungle
-						}
+				# ambush_province is passed from window_combat.gui via AddScope
+				# (CombatWindow.GetCombat.GetProvince.MakeScope) - a province scope, so
+				# the standard terrain trigger applies directly.
+				scope:ambush_province = {
+					OR = {
+						terrain = forest
+						terrain = taiga
+						terrain = jungle
 					}
 				}
 			}
