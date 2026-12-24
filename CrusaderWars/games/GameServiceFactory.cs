@@ -9,6 +9,7 @@ namespace CrusaderWars.games
     {
         private static readonly Lazy<AttilaGameService> _attilaService = new Lazy<AttilaGameService>(() => new AttilaGameService());
         private static readonly Lazy<Rome2GameService> _rome2Service = new Lazy<Rome2GameService>(() => new Rome2GameService());
+        private static readonly Lazy<AttilaEEGameService> _attilaEEService = new Lazy<AttilaEEGameService>(() => new AttilaEEGameService());
 
         // Currently resolved game service (set during startup/playthrough changes)
         private static GameService? _currentService;
@@ -19,6 +20,7 @@ namespace CrusaderWars.games
             {
                 "attila" => _attilaService.Value,
                 "rome_2" => _rome2Service.Value,
+                "attila_ee" => _attilaEEService.Value,
                 _ => throw new ArgumentException($"Unknown game type: {gameType}", nameof(gameType))
             };
         }

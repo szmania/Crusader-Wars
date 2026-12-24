@@ -542,6 +542,7 @@ namespace CrusaderWars.client
             {
                 "attila" => Properties.Settings.Default.VAR_attila_path,
                 "rome_2" => Properties.Settings.Default.VAR_rome2_path,
+                "attila_ee" => Properties.Settings.Default.VAR_attila_ee_path,
                 _ => string.Empty
             };
         }
@@ -552,6 +553,7 @@ namespace CrusaderWars.client
             {
                 "attila" => Properties.Settings.Default.VAR_log_attila,
                 "rome_2" => Properties.Settings.Default.VAR_log_rome2,
+                "attila_ee" => Properties.Settings.Default.VAR_log_attila_ee,
                 _ => string.Empty
             };
         }
@@ -565,6 +567,9 @@ namespace CrusaderWars.client
                     break;
                 case "rome_2":
                     Properties.Settings.Default.VAR_rome2_path = path;
+                    break;
+                case "attila_ee":
+                    Properties.Settings.Default.VAR_attila_ee_path = path;
                     break;
             }
         }
@@ -600,5 +605,6 @@ namespace CrusaderWars.client
         // Backward-compatible accessors
         public static string GetAttilaPath() => GetGamePath("attila");
         public static string GetRome2Path() => GetGamePath("rome_2");
+        public static string GetAttilaEEPath() => GetGamePath("attila_ee");
     }
 }
