@@ -720,12 +720,18 @@ namespace CrusaderWars
             // Phase 2 (task 2.1): [PERF] checkpoints identify slow phases per battle.
             Stopwatch battleCreationStopwatch = Stopwatch.StartNew();
             long checkpointMs = 0;
+
+            // CC-171: reset the night-ambush decision so each battle-file generation
+            // (including autofix re-runs) re-rolls the 50/50 night chance.
+            _ambushNightResolved = false;
+            _ambushNightEnvironmentKey = null;
             //  TEMP OBJETS TO USE HERE
             List<Army> temp_attacker_armies = new List<Army>(),
                        temp_defender_armies = new List<Army>();
 
             temp_attacker_armies.AddRange(attacker_armies);
             temp_defender_armies.AddRange(defender_armies);
+
 
             // SIDES MAIN ARMIES
             Army? player_main_army = null;
@@ -1084,6 +1090,15 @@ namespace CrusaderWars
                 && string.Equals(army.CombatSide, BattleState.AmbushAmbusherCombatSide, StringComparison.OrdinalIgnoreCase);
             _ambushUnitFlankIndex = 0;
 
+            // CC-171 Phase 10d: ambushee-side commanders emit com_we_stand_and_fight.
+            // True only for the ambushee (victim) side of an ambush field battle - the
+            // complement of _ambushUnitSplitActive, so an army is never both. Consumed
+            // by AddGeneralUnit; non-ambush battles and sieges leave it false.
+            _ambushAmbusheeCommanderAbilitiesActive = !isReinforcement
+                && BattleState.AmbushSide != AmbushSide.None
+                && !twbattle.BattleState.IsSiegeBattle
+                && BattleState.IsAmbusheeSide(army.CombatSide);
+
             SetPositions(total_soldiers, deploymentDirection, army.IsReinforcementArmy());
 
             //Write all player army units
@@ -1260,17 +1275,25 @@ namespace CrusaderWars
 
         private static void AddDeployablesDefenses(Army army)
         {
-            // CC-171 Phase 10: NEITHER side deploys defensive deployables in an ambush
-            // battle - the ambushee was caught unprepared and the ambusher strikes without
-            // field defences. ResolveAmbush forces AmbushSide=None for sieges, so siege
-            // deployables are unaffected; non-ambush battles are unchanged.
-            if (BattleState.AmbushSide != AmbushSide.None)
+            // CC-171 Phase 10e: in an ambush battle ONLY the ambusher side gets defensive
+            // deployables - the ambushee (caught unprepared) could not prepare field defences.
+            // Deployables follow the ambusher SIDE, not the combat side: an ambusher on the
+            // attacker or defender combat side is eligible either way. Sieges are unaffected
+            // (ResolveAmbush forces AmbushSide.None there); non-ambush battles keep the
+            // existing defender-combat-side-only rule unchanged.
+            bool isAmbushBattle = BattleState.AmbushSide != AmbushSide.None;
+            bool eligibleSide = isAmbushBattle
+                ? string.Equals(army.CombatSide, BattleState.AmbushAmbusherCombatSide, StringComparison.OrdinalIgnoreCase)
+                : army.CombatSide == "defender";
+
+            if (!eligibleSide)
             {
-                Program.Logger.Debug($"Ambush: skipping deployables for side '{army.CombatSide}' (army {army.ID}) - both sides restricted in ambush battles.");
+                if (isAmbushBattle)
+                    Program.Logger.Debug($"Ambush: skipping deployables for ambushee side '{army.CombatSide}' (army {army.ID}) - only the ambusher side may deploy defences.");
                 return;
             }
 
-            if (army.CombatSide == "defender" && ModOptions.DefensiveDeployables() is true && army.Commander != null)
+            if (ModOptions.DefensiveDeployables() is true && army.Commander != null)
             {
                 int deployables_boost = UnitsFile.GetCommanderTraitsObj(army.IsPlayer())?.GetDeployablesBoost() ?? 0;
                 int army_soldiers = army.Units.Sum(unit => unit.GetSoldiers());
@@ -1309,6 +1332,12 @@ namespace CrusaderWars
         static int _ambushUnitFlankIndex = 0;
         static UnitsDeploymentsPosition? _ambushLeftPosition;
         static UnitsDeploymentsPosition? _ambushRightPosition;
+        static bool _ambushAmbusheeCommanderAbilitiesActive = false;
+
+        // CC-171 Phase 10d: ambushee-side commander capabilities. While
+        // _ambushAmbusheeCommanderAbilitiesActive is set (an ambushee army is being
+        // written in an ambush battle), AddGeneralUnit merges these keys into the
+        // commander's <unit_capabilities> block after any existing accolade abilities.
 
         // CC-171 Phase 10b: ambusher special abilities emitted into <unit_capabilities>.
         // Non-commander ambusher units get AmbushUnitAbilities; ambusher commanders/
@@ -1317,6 +1346,50 @@ namespace CrusaderWars
         // any existing accolade-based abilities so that feature is not regressed.
         private static readonly string[] AmbushUnitAbilities = { "frenzy", "killing_spree" };
         private static readonly string[] AmbushCommanderAbilities = { "com_relentless", "com_shock_and_awe", "com_taunt_group", "com_war_cry_group", "frenzy", "killing_spree" };
+        private static readonly string[] AmbushAmbusheeCommanderAbilities = { "com_we_stand_and_fight" };
+
+
+        // CC-171: 50/50 night chance for ambush battles. Resolved once per battle-file
+        // generation; null key means day (either not an ambush, roll lost, or the mapper
+        // ships no Night environments).
+        static bool _ambushNightResolved = false;
+        static string? _ambushNightEnvironmentKey = null;
+        private static readonly Random _random = new Random();
+
+        /// <summary>
+        /// CC-171: resolves the night-ambush chance once per battle. Ambush battles get a
+        /// 50/50 chance to be fought at night, but ONLY when the active unit mapper's
+        /// Weather XML defines Night environments; otherwise the ambush stays a day battle.
+        /// Non-ambush battles are always day. Idempotent - the first call fixes the outcome
+        /// for the whole battle (autofix re-runs reset it via BETA_CreateBattle).
+        /// </summary>
+        internal static void ResolveAmbushNight()
+        {
+            if (_ambushNightResolved) return;
+            _ambushNightResolved = true;
+
+            if (BattleState.AmbushSide == AmbushSide.None || twbattle.BattleState.IsSiegeBattle)
+            {
+                Program.Logger.Debug("Night ambush: not an ambush battle - day.");
+                return;
+            }
+
+            if (_random.Next(2) != 0)
+            {
+                Program.Logger.Debug("Night ambush: 50/50 roll lost - day ambush.");
+                return;
+            }
+
+            var nightEnvironments = unit_mapper.WeatherData.Instance.GetAllNightEnvironments();
+            if (!nightEnvironments.Any())
+            {
+                Program.Logger.Debug("Night ambush: roll won but the mapper has no Night environments - day ambush fallback.");
+                return;
+            }
+
+            _ambushNightEnvironmentKey = nightEnvironments[_random.Next(0, nightEnvironments.Count)].Key;
+            Program.Logger.Debug($"Night ambush: 50/50 roll won, using night environment '{_ambushNightEnvironmentKey}'.");
+        }
 
         /// <summary>
         /// CC-171 Phase 10: ambush 50/50 flank split. While active (ambusher army being
@@ -1531,6 +1604,11 @@ namespace CrusaderWars
                     if (_ambushUnitSplitActive)
                     {
                         foreach (var ability in AmbushCommanderAbilities)
+                            if (!commanderAbilities.Contains(ability)) commanderAbilities.Add(ability);
+                    }
+                    if (_ambushAmbusheeCommanderAbilitiesActive)
+                    {
+                        foreach (var ability in AmbushAmbusheeCommanderAbilities)
                             if (!commanderAbilities.Contains(ability)) commanderAbilities.Add(ability);
                     }
                     if (commanderAbilities.Any())
@@ -1848,6 +1926,7 @@ namespace CrusaderWars
             // 0 = player defender
             // 1 = enemy defender
 
+
             string battleType = twbattle.BattleState.BattleType ?? "land_normal";
             string fortificationDamageTags = "";
             string subcultureTag = "";
@@ -1880,7 +1959,9 @@ namespace CrusaderWars
             var battleDescriptionBuilder = new StringBuilder();
             battleDescriptionBuilder.Append("<battle_description>\n");
             battleDescriptionBuilder.Append($"<battle_script prepare_for_fade_in=\"false\">{battleScript}</battle_script>\n");
-            battleDescriptionBuilder.Append("<time_of_day>day</time_of_day>\n");
+            // CC-171: resolve the night-ambush chance before emitting time_of_day.
+            ResolveAmbushNight();
+            battleDescriptionBuilder.Append($"<time_of_day>{(_ambushNightEnvironmentKey != null ? "night" : "day")}</time_of_day>\n");
             battleDescriptionBuilder.Append("<season>Summer</season>\n");
             battleDescriptionBuilder.Append("<precipitation_type>snow</precipitation_type>\n");
             battleDescriptionBuilder.Append($"<type>{battleType}</type>\n");
@@ -1898,6 +1979,11 @@ namespace CrusaderWars
         }
         private static void SetBattleTerrain(string X, string Y, string weather_key, string game_map)
         {
+
+            // CC-171: night ambush battles use the mapper's Night environment key.
+            if (_ambushNightEnvironmentKey != null)
+                weather_key = _ambushNightEnvironmentKey;
+
             string battleMapDefinitionContent;
 
             if (twbattle.BattleState.IsSiegeBattle)

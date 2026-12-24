@@ -26,12 +26,18 @@ namespace CrusaderWars.unit_mapper
 
         private Dictionary<string, List<WeatherDefinition>> _weatherByType = new Dictionary<string, List<WeatherDefinition>>();
 
+        // CC-171: Night environments parsed from <Land><Night> (same structure as <Day>).
+        // Empty when the mapper ships no Night definitions - the night-ambush feature
+        // falls back to a day battle in that case.
+        private Dictionary<string, List<WeatherDefinition>> _nightWeatherByType = new Dictionary<string, List<WeatherDefinition>>();
+
         private WeatherData() { }
 
         public void LoadFromMapper(string mapperPath)
         {
             // Clear previous mapper's definitions so switching playthroughs never keeps stale weather.
             _weatherByType.Clear();
+            _nightWeatherByType.Clear();
 
             var weatherPath = Path.Combine(mapperPath, "Weather");
             if (!Directory.Exists(weatherPath))
@@ -84,9 +90,36 @@ namespace CrusaderWars.unit_mapper
                         }
                     }
 
-                    // Also process Night (for future support)
+                    // CC-171: also process Night (same structure as Day per weather.xsd).
                     var nightElement = landElement?.Element("Night");
-                    // ... night processing can be added later
+                    if (nightElement != null)
+                    {
+                        foreach (var weatherTypeElement in nightElement.Elements("WeatherType"))
+                        {
+                            var ck3Type = weatherTypeElement.Attribute("ck3_type")?.Value;
+                            if (string.IsNullOrEmpty(ck3Type)) continue;
+
+                            var environments = new List<WeatherEnvironment>();
+                            foreach (var envElement in weatherTypeElement.Elements("Environment"))
+                            {
+                                var key = envElement.Attribute("key")?.Value;
+                                if (!string.IsNullOrEmpty(key))
+                                {
+                                    environments.Add(new WeatherEnvironment { Key = key, Ck3Type = ck3Type });
+                                }
+                            }
+
+                            if (environments.Any())
+                            {
+                                var def = new WeatherDefinition { Ck3Type = ck3Type, Environments = environments };
+                                if (!_nightWeatherByType.ContainsKey(ck3Type))
+                                {
+                                    _nightWeatherByType[ck3Type] = new List<WeatherDefinition>();
+                                }
+                                _nightWeatherByType[ck3Type].Add(def);
+                            }
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -104,5 +137,17 @@ namespace CrusaderWars.unit_mapper
             }
             return new List<WeatherEnvironment>();
         }
+
+        /// <summary>
+        /// CC-171: all Night environments across every ck3_type (flattened).
+        /// Empty when the active mapper ships no Night definitions.
+        /// </summary>
+        public List<WeatherEnvironment> GetAllNightEnvironments()
+        {
+            return _nightWeatherByType.Values.SelectMany(d => d.Environments).ToList();
+        }
+
+        /// <summary>True when the active mapper's Weather XML defines at least one Night environment.</summary>
+        public bool HasNightEnvironments() => GetAllNightEnvironments().Any();
     }
 }
