@@ -270,34 +270,42 @@ namespace CrusaderWars.terrain
 
             const float buffer = 100f;
             float zone_height = (playable_boundary - buffer) * 2f;
-            // Phase 10c: single full-field ambusher zone centred at (0,0) with padding
-            float field = (playable_boundary - buffer) * 2f;
+            // CC-171 Phase 10 (two-flank rework): ambusher gets TWO flank zones, one on each
+            // side of the ambushee column. Each flank is narrow (playable_boundary * 0.45 wide)
+            // and full playable height, centred at +/- playable_boundary * 0.5.
+            float flank_width = playable_boundary * 0.45f;
             // Ambushee column: 250 wide, 500 tall (2:1 ratio per req 3)
             const float defender_column_width = 250f;
 
             // CC-171 Phase 10: ambushee deploys in a central vertical column facing top/bottom
-            // (direction N/S => vertical stack in UnitsPositionament). Ambusher gets a single
-            // full-field zone centred at (0,0) with padding. The ambusher key is "W" (left/west
-            // flank key) so its units get rotation 1.57 = facing EAST towards the centre.
-            // Ambushee uses "N" so its units get rotation 3.14 = facing SOUTH (vertical stack).
-            // (Unit facing still needs in-game verification - qa_tester.)
-            string ambusher_direction = "W";  // ambusher units face east/towards centre
-            string ambushee_direction = "N";       // central column faces bottom (vertical stack)
+            // (direction N => vertical stack in UnitsPositionament). Ambusher base direction is
+            // "W" (left flank); BattleFile's ApplyAmbushFlankSplit alternates units to "E" (right
+            // flank) for the 50/50 split. Direction "W" anchors at the zone's MaxX (inner edge)
+            // with rotation 1.57 = facing EAST towards the centre; "E" anchors at MinX (inner
+            // edge) with rotation 4.71 = facing WEST towards the centre. Ambushee uses "N" so
+            // its units get rotation 3.14 = facing SOUTH (vertical stack).
+            string ambusher_direction = "W";   // base direction; split alternates units to "E"
+            string ambushee_direction = "N";   // central column faces bottom (vertical stack)
 
-            // Ambusher XML: ONE <deployment_area> block covering the whole battlefield minus padding.
-            DeploymentArea ambusher_zone = new DeploymentArea(0f, 0f, field, field);
-            string ambusher_deployment_xml = EmitDeploymentArea(ambusher_zone, ROTATION_180º);
+            // Ambusher XML: TWO <deployment_area> blocks (left flank + right flank), both
+            // oriented towards the map centre (matches BattleFile's west/east unit rotations).
+            DeploymentArea left_flank_zone = new DeploymentArea(-playable_boundary * 0.5f, 0f, flank_width, zone_height);
+            DeploymentArea right_flank_zone = new DeploymentArea(+playable_boundary * 0.5f, 0f, flank_width, zone_height);
+            string ambusher_deployment_xml =
+                EmitDeploymentArea(left_flank_zone, "1.57") +    // face east/towards centre
+                EmitDeploymentArea(right_flank_zone, "4.71");   // face west/towards centre
 
             // Ambushee XML: one narrow middle column running full map height.
             DeploymentArea column_zone = new DeploymentArea(0f, 0f, defender_column_width, defender_column_width * 2);
-            string ambushee_deployment_xml = EmitDeploymentArea(column_zone, ROTATION_0º);
+            string ambushee_deployment_xml = EmitDeploymentArea(column_zone, "3.14");
 
             // Register the zones so UnitsDeploymentsPosition clamps units to the ambush
-            // geometry (ambusher full-field / ambushee central column).
+            // geometry (ambusher left/right flanks / ambushee central column).
             ambush_active = true;
             ambush_zones.Clear();
-            ambush_zones[ambusher_direction] = ambusher_zone;
-            ambush_zones[ambushee_direction] = column_zone;
+            ambush_zones["W"] = left_flank_zone;   // left flank: anchors at MaxX (inner edge), rotation 1.57 = face EAST/towards centre
+            ambush_zones["E"] = right_flank_zone;  // right flank: anchors at MinX (inner edge), rotation 4.71 = face WEST/towards centre
+            ambush_zones["N"] = column_zone;       // ambushee: anchors at bottom centre, rotation 3.14 = face SOUTH
 
             // Map AmbushSide (Player/Ai) onto the combat sides set by SetArmiesSides.
             // AmbushAmbusherCombatSide (set by BattleProcessor.ResolveAmbush) already records
@@ -323,7 +331,8 @@ namespace CrusaderWars.terrain
 
             BattleState.AmbushDeploymentApplied = true;
             Program.Logger.Debug($"Ambush deployment applied: ambusher side '{ambusherSide}' on combat side '{ambusher_combat_side}' " +
-                                 $"(full-field zone {field:F0}x{field:F0} centred at (0,0)); " +
+                                 $"(left flank {flank_width:F0}x{zone_height:F0} centred at ({-playable_boundary * 0.5f:F0},0), " +
+                                 $"right flank {flank_width:F0}x{zone_height:F0} centred at ({playable_boundary * 0.5f:F0},0)); " +
                                  $"ambushee central column {defender_column_width:F0}x{defender_column_width * 2:F0} (direction {ambushee_direction}). " +
                                  $"Map size source '{map_size_source}', playable boundary {playable_boundary:F0}.");
         }
