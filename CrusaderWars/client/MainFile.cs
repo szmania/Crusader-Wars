@@ -269,8 +269,9 @@ namespace CrusaderWars
             // Strict matching to make sure the executable is given.
             string rome2Executable = Path.GetFileName(Properties.Settings.Default.VAR_rome2_path).ToLower();
 
+            // The Attila Enhanced Edition drop-in (ATTILA_EE.exe) is a valid target too.
             bool ck3Valid = ck3Executable == "ck3" || ck3Executable == "ck3.exe";
-            bool attilaValid = attilaExecutable == "attila" || attilaExecutable == "attila.exe";
+            bool attilaValid = attilaExecutable == "attila" || attilaExecutable == "attila.exe" || attilaExecutable == "attila_ee.exe";
             bool rome2Valid = rome2Executable == "rome2" || rome2Executable == "rome2.exe";
 
             if (ck3Valid && (attilaValid || rome2Valid))
@@ -1944,21 +1945,17 @@ namespace CrusaderWars
         /// </summary>
         private static void CreateGameShortcut(string gameType)
         {
-            string resolvedGameType = gameType;
-
-            // Determine shortcut name based on game type
-            string shortcutName = resolvedGameType switch
-            {
-                "attila" => "CC Attila.lnk",
-                "rome_2" => "CC Rome2.lnk",
-                _ => "CC.lnk"
-            };
+            // Edition-aware values come from the resolved service: the Attila service
+            // detects ATTILA_EE.exe from the shared VAR_attila_path and swaps the
+            // shortcut name, exe, arguments and display name accordingly.
+            var gameService = games.GameServiceFactory.GetGameService(gameType);
+            string shortcutName = gameService.GetShortcutName();
             string shortcutPath = @".\" + shortcutName;
 
             // Resolve the target game executable based on the active battle game type
-            string gameExe = resolvedGameType == "rome_2" ? "Rome2.exe" : "Attila.exe";
-            string gamePath = resolvedGameType == "rome_2" ? Properties.Settings.Default.VAR_rome2_path : Properties.Settings.Default.VAR_attila_path;
-            string gameDisplayName = resolvedGameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila";
+            string gameExe = gameService.GetExecutableName();
+            string gamePath = gameService.GetGamePath();
+            string gameDisplayName = gameService.GetDisplayName();
 
             // Nothing to point the shortcut at: skip creation so an empty path is never baked in.
             if (string.IsNullOrEmpty(gamePath))
@@ -1969,7 +1966,7 @@ namespace CrusaderWars
 
             string targetPath = gamePath;
             string workingDirectory = gamePath.Replace($@"\{gameExe}", "");
-            string arguments = "used_mods_cc.txt";
+            string arguments = gameService.GetShortcutArguments();
             string description = $"Shortcut with all user enabled mods and required unit mappers mods for {gameDisplayName}";
 
             bool needsUpdate = true;
@@ -3519,25 +3516,23 @@ namespace CrusaderWars
 
             public static void StartTotalWarProcess(string gameType)
             {
-                string gameDisplayName = gameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila";
+                // The resolved service owns the display name and shortcut names; for Attila
+                // these are edition-aware (ATTILA_EE.exe -> "CC Attila EE.lnk" / EE args).
+                var gameService = games.GameServiceFactory.GetGameService(gameType);
+                string gameDisplayName = gameService.GetDisplayName();
                 Program.Logger.Debug($"Starting {gameDisplayName} process...");
                 string shortcutPath;
                 bool isLinux = new client.LinuxSetup.Services.LinuxEnvironmentDetector().IsRunningOnLinux();
 
                 if (isLinux)
                 {
-                    shortcutPath = gameType == "rome_2" ? @".\data\attila\Rome2 CC.lnk" : @".\data\attila\Attila CC.lnk";
+                    shortcutPath = @".\data\attila\" + gameService.GetLinuxShortcutName();
                     Program.Logger.Debug($"Using Linux shortcut path: {shortcutPath}");
                 }
                 else
                 {
-                    // Determine shortcut name based on game type
-                    string shortcutName = gameType switch
-                    {
-                        "attila" => "CC Attila.lnk",
-                        "rome_2" => "CC Rome2.lnk",
-                        _ => "CC.lnk"
-                    };
+                    // Determine shortcut name based on game type (edition-aware for Attila)
+                    string shortcutName = gameService.GetShortcutName();
                     shortcutPath = @".\" + shortcutName;
                     Program.Logger.Debug($"Using Windows shortcut path: {shortcutPath}");
                     // Ensure the shortcut exists before we try to launch it: it may not have
@@ -3579,9 +3574,11 @@ namespace CrusaderWars
 
             public async static Task CloseTotalWarProcess()
             {
-                // Kill whichever Total War game the current battle resolved to (Attila or Rome 2).
-                string processName = unit_mapper.UnitMappers_BETA.ResolvedBattleGameType == "rome_2" ? "Rome2" : "Attila";
-                string gameDisplayName = processName == "Rome2" ? "Total War: Rome 2" : "Total War: Attila";
+                // Kill whichever Total War game the current battle resolved to (Attila,
+                // Attila Enhanced Edition or Rome 2) — the service owns the process name.
+                var gameService = games.GameServiceFactory.GetGameService(unit_mapper.UnitMappers_BETA.ResolvedBattleGameType);
+                string processName = gameService.GetProcessName();
+                string gameDisplayName = gameService.GetDisplayName();
                 Program.Logger.Debug($"Closing {gameDisplayName} process...");
                 Process[] process_attila = Process.GetProcessesByName(processName);
                 foreach (Process worker in process_attila)
@@ -3590,7 +3587,6 @@ namespace CrusaderWars
                     worker.WaitForExit();
                     worker.Dispose();
                 }
-
                 await Task.Delay(1);
                 Program.Logger.Debug($"{gameDisplayName} process closed.");
             }
