@@ -144,7 +144,7 @@ namespace CrusaderWars.unit_mapper
         /// </summary>
         public List<WeatherEnvironment> GetAllNightEnvironments()
         {
-            return _nightWeatherByType.Values.SelectMany(d => d.Environments).ToList();
+            return _nightWeatherByType.Values.SelectMany(d => d.SelectMany(wd => wd.Environments)).ToList();
         }
 
         /// <summary>True when the active mapper's Weather XML defines at least one Night environment.</summary>
