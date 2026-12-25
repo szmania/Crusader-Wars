@@ -1411,6 +1411,7 @@ window = {
 					# cc_ambush_decision reads (set iff at least one army has stance on).
 onclick = "[GetScriptedGui('cc_set_ambush_stance').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cc_ambush_army', Army).End)]"
 					tooltip = "cc_ambush_stance_tooltip"
+						enabled = yes
 
 					blockoverride "checkbox"
 					{
