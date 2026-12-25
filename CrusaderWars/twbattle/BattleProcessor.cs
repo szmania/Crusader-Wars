@@ -40,14 +40,16 @@ namespace CrusaderWars.twbattle
         private static bool _backendUnreachablePopupShown = false;
 
         /// <summary>Display name of the Total War game for the current battle
-        /// ("Total War: Rome 2" | "Total War: Attila"), used in user-facing messages.</summary>
+        /// ("Total War: Rome 2" | "Total War: Attila" | "Total War: Attila Enhanced Edition"),
+        /// used in user-facing messages. Resolved via the game service so the Attila
+        /// Enhanced Edition drop-in (ATTILA_EE.exe) is reported correctly.</summary>
         private static string CurrentGameDisplayName =>
-            UnitMappers_BETA.ResolvedBattleGameType == "rome_2" ? "Total War: Rome 2" : "Total War: Attila";
+            games.GameServiceFactory.GetGameService(UnitMappers_BETA.ResolvedBattleGameType).GetDisplayName();
 
         /// <summary>Process name of the Total War game for the current battle
-        /// ("Rome2" | "Attila"), used for process checks.</summary>
+        /// ("Rome2" | "Attila" | "ATTILA_EE"), used for process checks.</summary>
         private static string CurrentGameProcessName =>
-            UnitMappers_BETA.ResolvedBattleGameType == "rome_2" ? "Rome2" : "Attila";
+            games.GameServiceFactory.GetGameService(UnitMappers_BETA.ResolvedBattleGameType).GetProcessName();
 
         /// <summary>Battle results log path for the current battle's game.</summary>
         private static string CurrentGameLogPath =>

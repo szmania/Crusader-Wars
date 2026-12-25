@@ -22,6 +22,15 @@ namespace CrusaderWars.games
         public abstract string GetScriptPath();
         public abstract string GetBattleTemplatePath();
 
+
+        // Virtual display/launcher metadata consumed by the shortcut and launch flows.
+        // .lnk shortcut file name created in the app folder (e.g. "CC Attila.lnk").
+        public virtual string GetShortcutName() => "CC.lnk";
+        // Linux Setup wizard launcher name (e.g. "Attila CC.lnk").
+        public virtual string GetLinuxShortcutName() => "CC.lnk";
+        // Human-readable game display name for messages and titles.
+        public virtual string GetDisplayName() => GetGameType();
+
         // Virtual methods that can be overridden if needed
         public virtual void CreateShortcut(string shortcutPath)
         {

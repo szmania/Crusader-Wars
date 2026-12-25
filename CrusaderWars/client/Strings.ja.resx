@@ -112,7 +112,7 @@
     <value>インストールフォルダから'ck3.exe'を選択してください</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>インストールフォルダから'Attila.exe'を選択してください</value>
+    <value>Select 'Attila.exe' or 'ATTILA_EE.exe' (Enhanced Edition) from the installation folder</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
     <value>インストールフォルダから'Rome2.exe'を選択してください</value>
@@ -914,6 +914,9 @@ CK3のmodディレクトリに対する正しい権限があり、他のプロ�
   <data name="AttilaPath" xml:space="preserve">
     <value>Attilaのパス</value>
   </data>
+  <data name="AttilaEEPath" xml:space="preserve">
+    <value>Attila Enhanced Edition Path</value>
+  </data>
   <data name="CK3Path" xml:space="preserve">
     <value>Crusader Kings 3のパス</value>
   </data>
@@ -1672,7 +1675,7 @@ Attilaからの戦闘結果はCK3に100%スケールされます。</value>
     <value>警告！</value>
   </data>
   <data name="Options_TooltipAttilaPath" xml:space="preserve">
-    <value>Total War: Attila のインストールフォルダから Attila.exe を選択してください</value>
+    <value>Select the Attila.exe or ATTILA_EE.exe (Enhanced Edition) file from the Total War: Attila installation folder</value>
   </data>
   <data name="Options_TooltipRome2Path" xml:space="preserve">
     <value>Total War: Rome 2 のインストールフォルダから Rome2.exe を選択してください</value>

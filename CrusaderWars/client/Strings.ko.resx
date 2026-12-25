@@ -112,7 +112,7 @@
     <value>설치 폴더에서 'ck3.exe'를 선택하세요</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>설치 폴더에서 'Attila.exe'를 선택하세요</value>
+    <value>Select 'Attila.exe' or 'ATTILA_EE.exe' (Enhanced Edition) from the installation folder</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
     <value>설치 폴더에서 'Rome2.exe'를 선택하세요</value>
@@ -914,6 +914,9 @@ CK3 모드 디렉터리에 올바른 권한이 있고 다른 프로그램(백신
   <data name="AttilaPath" xml:space="preserve">
     <value>Attila 경로</value>
   </data>
+  <data name="AttilaEEPath" xml:space="preserve">
+    <value>Attila Enhanced Edition Path</value>
+  </data>
   <data name="CK3Path" xml:space="preserve">
     <value>Crusader Kings 3 경로</value>
   </data>
@@ -1672,7 +1675,7 @@ Attila의 전투 결과는 CK3에 100% 규모 조정됩니다.</value>
     <value>경고!</value>
   </data>
   <data name="Options_TooltipAttilaPath" xml:space="preserve">
-    <value>Total War: Attila 설치 폴더에서 Attila.exe 파일을 선택하세요</value>
+    <value>Select the Attila.exe or ATTILA_EE.exe (Enhanced Edition) file from the Total War: Attila installation folder</value>
   </data>
   <data name="Options_TooltipRome2Path" xml:space="preserve">
     <value>Total War: Rome 2 설치 폴더에서 Rome2.exe 파일을 선택하세요</value>

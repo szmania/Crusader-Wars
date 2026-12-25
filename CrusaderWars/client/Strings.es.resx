@@ -112,7 +112,7 @@
     <value>Seleccione 'ck3.exe' de la carpeta de instalación</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Seleccione 'Attila.exe' de la carpeta de instalación</value>
+    <value>Select 'Attila.exe' or 'ATTILA_EE.exe' (Enhanced Edition) from the installation folder</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
     <value>Seleccione 'Rome2.exe' de la carpeta de instalación</value>
@@ -914,6 +914,9 @@ Error: {0}</value>
   <data name="AttilaPath" xml:space="preserve">
     <value>Ruta de Attila</value>
   </data>
+  <data name="AttilaEEPath" xml:space="preserve">
+    <value>Attila Enhanced Edition Path</value>
+  </data>
   <data name="CK3Path" xml:space="preserve">
     <value>Ruta de Crusader Kings 3</value>
   </data>
@@ -1672,7 +1675,7 @@ Desactivado: el tamaño máximo de las unidades siempre será el de las opciones
     <value>¡Advertencia!</value>
   </data>
   <data name="Options_TooltipAttilaPath" xml:space="preserve">
-    <value>Seleccione el archivo Attila.exe de la carpeta de instalación de Total War: Attila</value>
+    <value>Select the Attila.exe or ATTILA_EE.exe (Enhanced Edition) file from the Total War: Attila installation folder</value>
   </data>
   <data name="Options_TooltipRome2Path" xml:space="preserve">
     <value>Seleccione el archivo Rome2.exe de la carpeta de instalación de Total War: Rome 2</value>

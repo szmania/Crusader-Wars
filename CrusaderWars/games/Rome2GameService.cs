@@ -69,6 +69,12 @@ namespace CrusaderWars.games
 
         public override string GetShortcutArguments() => "used_mods_cc.txt";
 
+        public override string GetShortcutName() => "CC Rome2.lnk";
+
+        public override string GetLinuxShortcutName() => "Rome2 CC.lnk";
+
+        public override string GetDisplayName() => "Total War: Rome 2";
+
         public override string GetGamePath() => client.ModOptions.GetGamePath("rome_2");
 
     }

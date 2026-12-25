@@ -112,7 +112,7 @@
     <value>请从安装文件夹中选择「ck3.exe」</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>请从安装文件夹中选择「Attila.exe」</value>
+    <value>Select 'Attila.exe' or 'ATTILA_EE.exe' (Enhanced Edition) from the installation folder</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
     <value>请从安装文件夹中选择「Rome2.exe」</value>
@@ -917,6 +917,9 @@
   <data name="AttilaPath" xml:space="preserve">
     <value>Attila 路径</value>
   </data>
+  <data name="AttilaEEPath" xml:space="preserve">
+    <value>Attila Enhanced Edition Path</value>
+  </data>
   <data name="CK3Path" xml:space="preserve">
     <value>Crusader Kings 3 路径</value>
   </data>
@@ -1672,7 +1675,7 @@ Attila 的战斗结果将 100% 缩放至 CK3。</value>
     <value>警告！</value>
   </data>
   <data name="Options_TooltipAttilaPath" xml:space="preserve">
-    <value>请从 Total War: Attila 安装文件夹中选择 Attila.exe 文件</value>
+    <value>Select the Attila.exe or ATTILA_EE.exe (Enhanced Edition) file from the Total War: Attila installation folder</value>
   </data>
   <data name="Options_TooltipRome2Path" xml:space="preserve">
     <value>请从 Total War: Rome 2 安装文件夹中选择 Rome2.exe 文件</value>

@@ -58,5 +58,6 @@
     <Compile Include="UnitMapper\UnitMappersCacheTests.cs" />
     <Compile Include="UnitMapper\PerformanceBenchmarkTests.cs" />
     <Compile Include="UnitMapper\BattleSizeRegressionTests.cs" />
+    <Compile Include="GameServiceFactoryTests.cs" />
   </ItemGroup>
 </Project>

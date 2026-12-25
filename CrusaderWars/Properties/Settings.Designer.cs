@@ -121,29 +121,6 @@ namespace CrusaderWars.Properties {
 
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string VAR_attila_ee_path {
-            get {
-                return ((string)(this["VAR_attila_ee_path"]));
-            }
-            set {
-                this["VAR_attila_ee_path"] = value;
-            }
-        }
-
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string VAR_log_attila_ee {
-            get {
-                return ((string)(this["VAR_log_attila_ee"]));
-            }
-            set {
-                this["VAR_log_attila_ee"] = value;
-            }
-        }
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.DefaultSettingValueAttribute("attila")]
         public string ActiveGameType {
             get {

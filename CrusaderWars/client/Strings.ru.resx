@@ -112,7 +112,7 @@
     <value>Выберите 'ck3.exe' в папке установки</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Выберите 'Attila.exe' в папке установки</value>
+    <value>Select 'Attila.exe' or 'ATTILA_EE.exe' (Enhanced Edition) from the installation folder</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
     <value>Выберите 'Rome2.exe' в папке установки</value>
@@ -917,6 +917,9 @@
   <data name="AttilaPath" xml:space="preserve">
     <value>Путь к Attila</value>
   </data>
+  <data name="AttilaEEPath" xml:space="preserve">
+    <value>Attila Enhanced Edition Path</value>
+  </data>
   <data name="CK3Path" xml:space="preserve">
     <value>Путь к Crusader Kings 3</value>
   </data>
@@ -1672,7 +1675,7 @@
     <value>Предупреждение!</value>
   </data>
   <data name="Options_TooltipAttilaPath" xml:space="preserve">
-    <value>Выберите файл Attila.exe из папки установки Total War: Attila</value>
+    <value>Select the Attila.exe or ATTILA_EE.exe (Enhanced Edition) file from the Total War: Attila installation folder</value>
   </data>
   <data name="Options_TooltipRome2Path" xml:space="preserve">
     <value>Выберите файл Rome2.exe из папки установки Total War: Rome 2</value>

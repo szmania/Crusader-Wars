@@ -1139,8 +1139,21 @@ namespace CrusaderWars
 
         private void AttilaBtn_MouseHover(object sender, EventArgs e)
         {
-            ToolTip_Attila.ToolTipTitle = client.LocalizationService.GetString("AttilaPath");
-            ToolTip_Attila.SetToolTip(AttilaBtn, Properties.Settings.Default.VAR_attila_path);
+            SetAttilaPathTooltip();
+        }
+
+        /// <summary>
+        /// Attila tooltip: the title reflects the detected edition (standard vs Enhanced
+        /// Edition) and the body shows the configured path plus a hint that both
+        /// executables are accepted.
+        /// </summary>
+        private void SetAttilaPathTooltip()
+        {
+            string path = Properties.Settings.Default.VAR_attila_path;
+            bool isEE = path.IndexOf("ATTILA_EE.exe", StringComparison.OrdinalIgnoreCase) >= 0;
+            ToolTip_Attila.ToolTipTitle = client.LocalizationService.GetString(isEE ? "AttilaEEPath" : "AttilaPath");
+            string hint = client.LocalizationService.GetString("Options_TooltipAttilaPath");
+            ToolTip_Attila.SetToolTip(AttilaBtn, string.IsNullOrEmpty(path) ? hint : $"{path}\n{hint}");
         }
 
         private void ck3Btn_MouseHover(object sender, EventArgs e)
@@ -1167,7 +1180,8 @@ namespace CrusaderWars
             }
 
             //Attila
-            if (Properties.Settings.Default.VAR_attila_path.Contains("Attila.exe"))
+            if (Properties.Settings.Default.VAR_attila_path.Contains("Attila.exe", StringComparison.OrdinalIgnoreCase) ||
+                Properties.Settings.Default.VAR_attila_path.Contains("ATTILA_EE.exe", StringComparison.OrdinalIgnoreCase))
             {
                 Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.correct;
             }
@@ -1175,7 +1189,6 @@ namespace CrusaderWars
             {
                 Status_Attila_Icon.BackgroundImage = CrusaderWars.Properties.Resources.warning__1_;
             }
-
             //Rome2
             if (Properties.Settings.Default.VAR_rome2_path.Contains("Rome2.exe"))
             {
@@ -1221,7 +1234,11 @@ namespace CrusaderWars
 
                 Attila_Path = openFileDialog1.FileName; // Get the selected file path
                 Properties.Settings.Default.VAR_attila_path = Attila_Path;
-                if (Attila_Path.Contains("Attila.exe"))
+                if (Attila_Path.Contains("ATTILA_EE.exe", StringComparison.OrdinalIgnoreCase))
+                {
+                    Properties.Settings.Default.VAR_log_attila = Attila_Path.Substring(0, Attila_Path.IndexOf("ATTILA_EE.exe", StringComparison.OrdinalIgnoreCase)) + "data\\BattleResults_log.txt";
+                }
+                else if (Attila_Path.Contains("Attila.exe", StringComparison.OrdinalIgnoreCase))
                 {
                     Properties.Settings.Default.VAR_log_attila = Attila_Path.Substring(0, Attila_Path.IndexOf("Attila.exe")) + "data\\BattleResults_log.txt";
                 }
@@ -2331,9 +2348,11 @@ namespace CrusaderWars
 
             // Game-path tooltips + open-file dialog titles
             ToolTip_Attila.SetToolTip(ck3Btn, Properties.Settings.Default.VAR_ck3_path);
-            ToolTip_Attila.SetToolTip(AttilaBtn, Properties.Settings.Default.VAR_attila_path);
             ToolTip_Attila.SetToolTip(Rome2Btn, Properties.Settings.Default.VAR_rome2_path);
             ToolTip_Attila.ToolTipTitle = LocalizationService.GetString("AttilaPath");
+            // Attila tooltip is edition-aware (title + both-exe hint); set it last so its
+            // ToolTipTitle choice is not overwritten by the generic default above.
+            SetAttilaPathTooltip();
 
             // Option tab button tooltips
             ToolTip_Options.SetToolTip(Btn_GeneralTab, LocalizationService.GetString("TooltipGeneralTab"));
