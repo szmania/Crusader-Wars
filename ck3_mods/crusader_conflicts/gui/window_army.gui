@@ -1422,6 +1422,18 @@ checked = "[Army.MakeScope.Var('cc_ambush_stance_enabled').IsSet]"
 					}
 				}
 
+				button_settings = {
+					name = cc_options_button
+					visible = yes
+					parentanchor = left
+					position = { 25 0 }
+					size = { 30 30 }
+					tooltip = cc_bw_options_button
+
+					onclick = "[ExecuteConsoleCommand('gui.createwidget gui/custom_gui/cc_options.gui cc_options')]"
+					onclick = "[GetVariableSystem.Set( 'cc_op_tabs', 'prefs' )]"
+				}
+
 				spacer = {
 					size = { 5 5 }
 				}
