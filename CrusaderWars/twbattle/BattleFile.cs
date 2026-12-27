@@ -1023,6 +1023,13 @@ namespace CrusaderWars
             else
                 AddArmyName("Allied Army");
 
+            // CC-171 Phase 10: the ambushee (caught unprepared) cannot choose where to
+            // deploy - Total War forces it into the scripted central column. Emitted only
+            // for the ambushee side of an ambush field battle; every other battle unchanged
+            // (IsAmbusheeSide is false for sieges and non-ambush battles).
+            if (BattleState.IsAmbusheeSide(army.CombatSide))
+                AppendBattle("<not_allowed_to_choose_deployment></not_allowed_to_choose_deployment>\n\n");
+
 
             //Write essential data
             if (x == "stark")
@@ -1088,7 +1095,6 @@ namespace CrusaderWars
                 && BattleState.AmbushSide != AmbushSide.None
                 && !twbattle.BattleState.IsSiegeBattle
                 && string.Equals(army.CombatSide, BattleState.AmbushAmbusherCombatSide, StringComparison.OrdinalIgnoreCase);
-            _ambushUnitFlankIndex = 0;
 
             // CC-171 Phase 10d: ambushee-side commanders emit com_we_stand_and_fight.
             // True only for the ambushee (victim) side of an ambush field battle - the
@@ -1329,9 +1335,6 @@ namespace CrusaderWars
         // a flank-key direction is set during an ambush battle. The same flag also gates
         // the CC-171 Phase 10b ambusher <unit_capabilities> emission in the Add* methods.
         static bool _ambushUnitSplitActive = false;
-        static int _ambushUnitFlankIndex = 0;
-        static UnitsDeploymentsPosition? _ambushLeftPosition;
-        static UnitsDeploymentsPosition? _ambushRightPosition;
         static bool _ambushAmbusheeCommanderAbilitiesActive = false;
 
         // CC-171 Phase 10d: ambushee-side commander capabilities. While
