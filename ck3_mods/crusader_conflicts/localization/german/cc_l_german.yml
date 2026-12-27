@@ -66,6 +66,9 @@
 	cc_op_control1_desc: "Die [commander|E] bestimmt, welche Schlachten in Attila direkt kontrolliert werden können.\n\nSpielercharakter Bietet nur eine balance zwischen risiko und belohnung und passt zum vanilla ck3-rollenspielerlebnis.\nSpieler & Marshal erlaubt Ihnen auch [marshal|E] direkte Kampfkontrolle zu übernehmen.\nAll Dynasty wird jedem Mitglied Ihrer [dynasty|E] direkte Kampfkontrolle zu übernehmen.\nAlle Charaktere erlauben jeden Charakter, den Sie als [commander|E] direkte Kampfkontrolle zu übernehmen.\n\n#high Standardwert ist Player Character Only #!\n\n#X Nicht standardmäßige Optionen reduzieren die Schwierigkeit Ihrer Crusader Kings 3-Kampagne erheblich"
 	cc_op_unitnames_head: "Direct Battle Unit Namen"
 	cc_op_unitnames_desc: "Wollen Sie, dass Einheitsnamen verrückt oder standardisiert sind, wie die CK3 Männer bei Waffennamen generalisieren?\n\n#high Standardwert ist Flavorful Unit Names #!\n\n#X Verwenden Sie Flavorful Unit Names, wenn Sie eine CK3-Überholung wie AGOT oder einen Mod verwenden, der die Men At Arms-Namen in Crusader Kings 3 anpasst"
+
+cc_op_ambushes_head: "Hinterhalte"
+cc_op_ambushes_desc: "Hinterhaltsmechanismen vollständig aktivieren oder deaktivieren.\n\n#high Standardwert: Aktiviert #!\n\n#X Wenn deaktiviert, wird keine Schlacht ein Hinterhalt sein, unabhängig von den Haltungseinstellungen."
 	
 	#
 	### Troops by Culture conversions for both default attila and with 1212 AD DETAILED ### 

@@ -66,6 +66,9 @@
 	cc_op_control1_desc: "这 [commander|E] 决定哪些战斗可以由阿提拉直接控制。\n\n仅玩家角色提供了风险与奖励的平衡，并且适合原版 CK3 角色扮演体验。\n球员和元帅也将允许您 [marshal|E] 承担直接战斗控制权。\n所有王朝将允许您的任何成员 [dynasty|E] 承担直接战斗控制权。\n所有角色将允许您命名的任何角色 [commander|E] 承担直接战斗控制权。\n\n#high 默认值为仅限玩家角色 #!\n\n#X 非默认选项将大大降低你的十字军之王的难度 3 活动"
 	cc_op_unitnames_head: "直接战斗单位名称"
 	cc_op_unitnames_desc: "你想要疯狂的单位名称还是像 CK 那样标准化3 概括男性武装人员的名字？\n\n#high 默认值是美味的单位名称 #!\n\n#X 如果您使用的是 CK，请使用有趣的单位名称3 大修，例如 AGOT，或调整《十字军之王》中武装人员名称的模组 3"
+
+cc_op_ambushes_head: "伏击"
+cc_op_ambushes_desc: "完全启用或禁用伏击机制。\n\n#high 默认值：启用 #!\n\n#X 禁用后，无论姿态设置如何，任何战斗都不会成为伏击。"
 	
 	#
 	### Troops by Culture conversions for both default attila and with 1212 AD DETAILED ### 

@@ -1401,8 +1401,8 @@ window = {
 					enabled = [ArmyWindow.CanSplitSelectedForSiege]
 					tooltip = [ArmyWindow.BuildSplitForSiegeTooltip]
 				}
-
 				button_checkbox_label = {
+					visible = "[Not(GetPlayer.MakeScope.Var('cc_op_ambushes_off').IsSet)]"
 					name = "toggle_ambush_stance"
 					# CC-171: per-army ambush stance. The variable cc_ambush_stance_enabled
 					# is stored ON THE ARMY SCOPE (not the player) so each army toggles

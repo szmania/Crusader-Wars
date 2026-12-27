@@ -14,8 +14,10 @@
 #    cc_ambush_player_smaller    - the player side has fewer soldiers
 #    cc_ambush_ai_smaller        - the AI side has fewer soldiers
 #
-#  Stance input (character variable on the player, toggled by the
-#  window_army.gui ambush-stance checkbox via cc_set_ambush_stance):
+#  Stance input (per-army variable on the army scope, toggled by the
+#  window_army.gui ambush-stance checkbox via cc_set_ambush_stance; the
+#  player-level aggregate cc_ambush_stance_enabled is set iff ANY army
+#  has stance on):
 #    cc_ambush_stance_enabled
 #
 #  Chance matrix (mirrors the C# AmbushResolver):
@@ -32,19 +34,35 @@
 #  unaffected - they key off cc_ambush_flag, which only the C# writes.
 ######################################################################
 
-# Toggles the cc_ambush_stance_enabled character variable on the army owner.
-# Called by the window_army.gui ambush-stance checkbox so the CK3-side
-# ambush decision (cc_ambush_decision) can read the stance without needing
-# access to GUI-only GetVariableSystem state.
+# Toggles the per-army cc_ambush_stance_enabled variable on the army scope
+# (passed from window_army.gui via AddScope('cc_ambush_army', Army.MakeScope))
+# AND syncs the player-level aggregate variable that cc_ambush_decision and
+# the window_combat.gui cc_ambush_icon read: set when any army enables stance,
+# recomputed after each toggle: set iff ANY player army has stance on.
 cc_set_ambush_stance = {
-	scope = character
+	scope = character  # root = the player character
 	effect = {
+		# Toggle the per-army variable on the army scope
+		scope:cc_ambush_army = {
+			if = {
+				limit = { has_variable = cc_ambush_stance_enabled }
+				remove_variable = cc_ambush_stance_enabled
+			}
+			else = {
+				set_variable = cc_ambush_stance_enabled
+			}
+		}
+		# Recompute the player-level aggregate (read by cc_ambush_decision and
+		# the window_combat.gui cc_ambush_icon): set iff ANY player army has
+		# stance enabled. Recomputing from all armies (any_army) after every
+		# toggle avoids the last-toggle-wins bug where disabling army A would
+		# wrongly clear the aggregate while army B still has stance on.
 		if = {
-			limit = { has_variable = cc_ambush_stance_enabled }
-			remove_variable = cc_ambush_stance_enabled
+			limit = { any_army = { has_variable = cc_ambush_stance_enabled } }
+			set_variable = cc_ambush_stance_enabled
 		}
 		else = {
-			set_variable = cc_ambush_stance_enabled
+			remove_variable = cc_ambush_stance_enabled
 		}
 	}
 }
@@ -54,6 +72,13 @@ cc_ambush_decision = {
 
 	effect = {
 		# ---- Clear previous roll results (fresh roll per Play-Battle click) ----
+
+
+		# ---- Global ambushes-enabled gate ----
+		if = {
+			limit = { has_global_variable = cc_op_ambushes_off }
+			# Ambushes are disabled globally - skip all ambush logic
+		}
 		remove_global_variable = cc_ambush_player_won
 		remove_global_variable = cc_ambush_ai_won
 
@@ -190,5 +215,22 @@ cc_ambush_decision = {
 		# ---- Clean up roll globals (they served their purpose) ----
 		remove_global_variable = cc_ambush_player_won
 		remove_global_variable = cc_ambush_ai_won
+	}
+}
+
+
+# Sets the global ambushes-enabled variable (read by cc_ambush_decision to gate all ambush logic)
+cc_set_ambushes_on = {
+	scope = character  # root = the player character
+	effect = {
+		set_global_variable = cc_op_ambushes_enabled
+	}
+}
+
+# Clears the global ambushes-enabled variable
+cc_set_ambushes_off = {
+	scope = character  # root = the player character
+	effect = {
+		remove_global_variable = cc_op_ambushes_enabled
 	}
 }

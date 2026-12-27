@@ -66,6 +66,9 @@ ccalert.1.desc: "#high El mod se actualizó a v0.9.11 "¡Calidad de vida!", actu
 	cc_op_control1_desc: "El [commander|E] determina qué batallas pueden controlarse directamente en Atila.\n\nSolo el personaje del jugador ofrece un equilibrio entre riesgo y recompensa y encaja con el CK básico.3 experiencia de juego de roles.\nPlayer & Marshal también permitirá que tu [marshal|E] asumir el control directo de la batalla.\nAll Dynasty permitirá que cualquier miembro de tu [dynasty|E] asumir el control directo de la batalla.\nTodos los personajes permitirá que cualquier personaje que nombre como [commander|E] asumir el control directo de la batalla.\n\n#high El valor predeterminado es solo personaje del jugador. #!\n\n#X Las opciones no predeterminadas reducirán en gran medida la dificultad de tus Crusader Kings. 3 campaña"
 	cc_op_unitnames_head: "Nombres de unidades de batalla directa"
 	cc_op_unitnames_desc: "¿Quieres que los nombres de las unidades sean locos o estandarizados como el CK?3 ¿Generalizar los nombres de Hombres de armas?\n\n#high El valor predeterminado es Nombres de unidades sabrosos #!\n\n#X Utilice nombres de unidades sabrosos si está utilizando un CK3 revisión como AGOT, o un mod que ajusta los nombres de Men At Arms en Crusader Kings 3"
+
+cc_op_ambushes_head: "Emboscadas"
+cc_op_ambushes_desc: "Habilitar o deshabilitar las mecánicas de emboscada por completo.\n\n#high Valor predeterminado: Habilitado #!\n\n#X Cuando está deshabilitado, ninguna batalla será una emboscada independientemente de la configuración de postura."
 	
 	#
 	### Troops by Culture conversions for both default attila and with 1212 AD DETAILED ### 

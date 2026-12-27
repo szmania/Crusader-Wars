@@ -67,6 +67,9 @@
 	cc_op_unitnames_head: "Direct Battle Unit Names"
 	cc_op_unitnames_desc: "Do you want unit names to be crazy or standardized like the CK3 generalize Men at arms names?\n\n#high Default value is Flavorful Unit Names #!\n\n#X Use Flavorful Unit Names if you are using a CK3 overhaul such as AGOT, or a mod that adjusts the Men At Arms names in Crusader Kings 3"
 	
+
+cc_op_ambushes_head: "Ambushes"
+cc_op_ambushes_desc: "Enable or disable ambush mechanics entirely.\n\n#high Default value is Enabled #!\n\n#X When disabled, no battles will be ambushes regardless of stance settings."
 	#
 	### Troops by Culture conversions for both default attila and with 1212 AD DETAILED ### 
 	cc_op_def1: "#Details here for Default Units"

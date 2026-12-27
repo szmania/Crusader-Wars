@@ -66,6 +66,9 @@
 	cc_op_control1_desc: "그만큼 [commander|E] Attila에서 직접 제어할 수 있는 전투를 결정합니다.\n\n플레이어 캐릭터 전용은 위험과 보상의 균형을 제공하며 바닐라 CK에 적합합니다.3 역할극 경험.\nPlayer & Marshal은 또한 귀하의 [marshal|E] 직접적인 전투 통제를 맡는다.\n모든 왕조는 귀하의 모든 구성원을 허용합니다 [dynasty|E] 직접적인 전투 통제를 맡는다.\n모든 캐릭터는 귀하가 이름을 지정한 모든 캐릭터를 허용합니다. [commander|E] 직접적인 전투 통제를 맡는다.\n\n#high 기본값은 플레이어 캐릭터만입니다. #!\n\n#X 기본이 아닌 옵션은 Crusader Kings의 난이도를 크게 줄여줍니다. 3 운동"
 	cc_op_unitnames_head: "직접 전투 유닛 이름"
 	cc_op_unitnames_desc: "유닛 이름을 이상하게 만들고 싶나요 아니면 CK처럼 표준화하고 싶나요?3 Men at Arms 이름을 일반화합니까?\n\n#high 기본값은 맛있는 단위 이름입니다. #!\n\n#X CK를 사용하는 경우 맛있는 단위 이름을 사용하세요.3 AGOT과 같은 정밀 검사 또는 Crusader Kings의 Men At Arms 이름을 조정하는 모드 3"
+
+cc_op_ambushes_head: "매복"
+cc_op_ambushes_desc: "매복 메커니즘을 완전히 활성화 또는 비활성화합니다.\n\n#high 기본값: 활성화 #!\n\n#X 비활성화되면 자세 설정과 관계없이 어떤 전투도 매복이 되지 않습니다."
 	
 	#
 	### Troops by Culture conversions for both default attila and with 1212 AD DETAILED ### 
