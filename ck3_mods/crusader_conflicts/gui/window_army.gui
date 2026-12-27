@@ -1419,6 +1419,7 @@ checked = "[Army.MakeScope.Var('cc_ambush_stance_enabled').IsSet]"
 					blockoverride "text"
 					{
 						text = "cc_ambush_stance_button"
+						default_format = "#high"
 					}
 				}
 
