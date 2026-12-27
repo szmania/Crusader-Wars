@@ -1873,4 +1873,23 @@ Attila 的战斗结果将 100% 缩放至 CK3。</value>
     <value>在渡河省份发生战斗时发生渡河战斗的概率百分比。
 0 表示禁用渡河战斗，100 表示始终使用渡河战斗地图。</value>
   </data>
+  <data name="MultiplayerApplyingResult" xml:space="preserve">
+    <value>战斗结束！CK3正在应用战果。请保持游戏运行。</value>
+  </data>
+  <data name="MultiplayerBattleComplete" xml:space="preserve">
+    <value>战斗结束！战果已应用到你的CK3游戏中。正在等待下一场战斗……</value>
+  </data>
+  <data name="MultiplayerBattleCancelled" xml:space="preserve">
+    <value>这场战斗已在CK3中取消，因此不会应用其战果。</value>
+  </data>
+  <data name="MultiplayerCK3Closed" xml:space="preserve">
+    <value>CK3已关闭。请用存档“cc_mp_battle”创建多人游戏，或重新加入游戏，之后战果将会应用。</value>
+  </data>
+  <data name="LabelCK3DebugMode" xml:space="preserve">
+    <value>多人游戏（以调试模式启动CK3）：</value>
+  </data>
+  <data name="TooltipCK3DebugMode" xml:space="preserve">
+    <value>与其他玩家一起玩CK3时请启用。多人战斗仅在调试模式下有效，且双方玩家都需要启用。
+单人游戏时请禁用。更改后请重启CK3。</value>
+  </data>
 </root>

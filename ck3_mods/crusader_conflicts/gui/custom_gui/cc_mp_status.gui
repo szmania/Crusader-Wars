@@ -1,0 +1,66 @@
+﻿# Shown to every player while one of them fights a battle in Total War: Attila. Created by gui/scripted_widgets/cc_mp.txt.
+# A window whose size follows its content: in a widget with a height of 0, clicks go through to the map.
+window = {
+	name = "cc_mp_status"
+	parentanchor = top|hcenter
+	position = { 0 250 }
+	layer = middle
+	visible = "[And( GameIsMultiplayer, GetGlobalVariable( 'cc_mp_fighter' ).IsSet )]"
+	alwaystransparent = no
+
+	using = Window_Background_Subwindow
+	using = Window_Decoration_Spike
+
+	vbox = {
+		set_parent_size_to_minimum = yes
+		minimumsize = { 600 -1 }
+		margin = { 30 22 }
+		spacing = 10
+
+		text_single = {
+			text = "cc_mp_status_title"
+			using = Font_Size_Medium
+			default_format = "#high"
+		}
+
+		text_multi = {
+			text = "[Localize( Select_CString( And( GetGlobalVariable( 'cc_mp_fighter' ).IsSet, GetGlobalVariable( 'cc_mp_fighter' ).Char.IsLocalPlayer ), 'cc_mp_status_me', Select_CString( GetGlobalVariable( 'cc_mp_fighter' ).Char.IsPlayer, 'cc_mp_status_other', 'cc_mp_status_left' ) ) )]"
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			max_width = 540
+			align = center|nobaseline
+		}
+
+		# Only the fighter can give up, or the others once the fighter has left the game.
+		hbox = {
+			visible = "[GetScriptedGui( 'cc_mp_cancel' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+			spacing = 10
+
+			button_standard = {
+				visible = "[Not( GetVariableSystem.Exists( 'cc_mp_confirm_cancel' ) )]"
+				size = { 220 33 }
+				text = "cc_mp_cancel"
+				tooltip = "cc_mp_cancel_tt"
+				onclick = "[GetVariableSystem.Set( 'cc_mp_confirm_cancel', 'yes' )]"
+			}
+
+			button_standard = {
+				visible = "[GetVariableSystem.Exists( 'cc_mp_confirm_cancel' )]"
+				size = { 220 33 }
+				text = "cc_mp_cancel_yes"
+				tooltip = "cc_mp_cancel_tt"
+				# Tells the app that no result is wanted any more
+				onclick = "[ExecuteConsoleCommand( Concatenate( 'cc_mp_cancelled:', Localize( 'cc_mp_battle_number' ) ) )]"
+				onclick = "[GetScriptedGui( 'cc_mp_cancel' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).End )]"
+				onclick = "[GetVariableSystem.Clear( 'cc_mp_confirm_cancel' )]"
+			}
+
+			button_standard = {
+				visible = "[GetVariableSystem.Exists( 'cc_mp_confirm_cancel' )]"
+				size = { 220 33 }
+				text = "cc_mp_cancel_no"
+				onclick = "[GetVariableSystem.Clear( 'cc_mp_confirm_cancel' )]"
+			}
+		}
+	}
+}

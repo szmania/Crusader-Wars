@@ -505,12 +505,14 @@ namespace CrusaderWars
                 var LevyMinSize_Value = GetOptionValue(xmlDoc, "LevyMinSize", "10");
                 var SendAnonymousTelemetry_Value = GetOptionValue(xmlDoc, "SendAnonymousTelemetry", "Enabled");
                 var HybridCulturePopup_Value = GetOptionValue(xmlDoc, "HybridCulturePopup", "Disabled");
+                var CK3DebugMode_Value = GetOptionValue(xmlDoc, "CK3DebugMode", "Disabled");
 
 
                 xmlDoc.Save(file);
                 Program.Logger.Debug("All options read from XML.");
 
                 ModOptions.optionsValuesCollection.Add("CloseCK3", CloseCK3_Value);
+                ModOptions.optionsValuesCollection.Add("CK3DebugMode", CK3DebugMode_Value);
                 ModOptions.optionsValuesCollection.Add("CloseAttila", CloseAttila_Value);
                 ModOptions.optionsValuesCollection.Add("CloseTotalWarGame", CloseTotalWarGame_Value);
                 ModOptions.optionsValuesCollection.Add("FullArmies", FullArmies_Value);
@@ -591,6 +593,7 @@ namespace CrusaderWars
                 xmlDoc.AppendChild(root);
 
                 AddDefaultOption(xmlDoc, root, "CloseCK3", "Enabled");
+                AddDefaultOption(xmlDoc, root, "CK3DebugMode", "Disabled");
                 AddDefaultOption(xmlDoc, root, "CloseAttila", "Enabled");
                 AddDefaultOption(xmlDoc, root, "CloseTotalWarGame", "Enabled");
                 AddDefaultOption(xmlDoc, root, "FullArmies", "Disabled");
@@ -691,6 +694,7 @@ namespace CrusaderWars
                 if (General_Tab != null)
                 {
                     General_Tab.SetCloseCK3(ModOptions.optionsValuesCollection["CloseCK3"]);
+                    General_Tab.SetCK3DebugMode(ModOptions.optionsValuesCollection["CK3DebugMode"]);
                     // Prefer the new "Close Total War game after battle" value; fall back to the
                     // legacy CloseAttila value for older configs that predate the rename.
                     General_Tab.SetCloseAttila(ModOptions.optionsValuesCollection.TryGetValue("CloseTotalWarGame", out var closeTwGame)
@@ -893,6 +897,9 @@ namespace CrusaderWars
                 {
                     var CloseCK3_Node = xmlDoc.SelectSingleNode("//Option [@name='CloseCK3']");
                     if (CloseCK3_Node != null) CloseCK3_Node.InnerText = General_Tab.GetCloseCK3();
+
+                    var CK3DebugMode_Node = xmlDoc.SelectSingleNode("//Option [@name='CK3DebugMode']");
+                    if (CK3DebugMode_Node != null) CK3DebugMode_Node.InnerText = General_Tab.GetCK3DebugMode();
 
                     var CloseAttila_Node = xmlDoc.SelectSingleNode("//Option [@name='CloseAttila']");
                     if (CloseAttila_Node != null) CloseAttila_Node.InnerText = General_Tab.GetCloseAttila();

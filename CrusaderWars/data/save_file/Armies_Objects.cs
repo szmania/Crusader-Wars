@@ -291,6 +291,10 @@ namespace CrusaderWars.data.save_file
         public string Owner { get; private set; }
         public string Max { get; private set; }
         public string CurrentNum { get; private set; }
+        // CurrentNum changes from the men in the save to the men at the start of the battle, and then to the men left.
+        // Multiplayer results need all three.
+        public int SoldiersInSave { get; private set; }
+        public int SoldiersAtStart { get; private set; }
         public Culture Culture { get; private set; }
         string county_key { get; set; }
         bool IsMercenary { get; set; }
@@ -325,6 +329,8 @@ namespace CrusaderWars.data.save_file
         public void SetOriginKey(string key) { this.OriginKey = key; }
         public void SetMax(string max) { this.Max = max; }
         public void SetSoldiers(string soldiers) { this.CurrentNum = soldiers; }
+        public void StoreSoldiersInSave() { SoldiersInSave = int.TryParse(CurrentNum, out int current) ? current : int.TryParse(Max, out int max) ? max : 0; }
+        public void StoreSoldiersAtStart() { SoldiersAtStart = int.TryParse(CurrentNum, out int current) ? current : 0; }
         public void StoreCountyKey(string key) { this.county_key = key; }
         public void ChangeIndex(string index) { this.Index = index; }
 

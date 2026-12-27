@@ -1,0 +1,165 @@
+﻿# Multiplayer battles: see common/scripted_guis/05_cc_multiplayer.txt
+
+# Root = the player who fights. scope:cc_combat = the battle.
+# The lists are saved with their IDs and in order, so the app can tell each army, regiment and character by its position.
+cc_mp_prepare_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = cc_mp_battle } }
+		set_global_variable = { name = cc_mp_battle value = 0 }
+	}
+	change_global_variable = { name = cc_mp_battle add = 1 }
+	set_global_variable = { name = cc_mp_step value = 0 }
+	clear_global_variable_list = cc_mp_armies
+	clear_global_variable_list = cc_mp_regiments
+	clear_global_variable_list = cc_mp_characters
+	scope:cc_combat = {
+		set_global_variable = { name = cc_mp_combat value = this }
+		combat_attacker = {
+			set_global_variable = { name = cc_mp_attacker value = side_primary_participant }
+			cc_mp_prepare_side_effect = yes
+		}
+		combat_defender = {
+			set_global_variable = { name = cc_mp_defender value = side_primary_participant }
+			cc_mp_prepare_side_effect = yes
+		}
+	}
+	set_global_variable = { name = cc_mp_fighter value = root }
+}
+
+cc_mp_prepare_side_effect = {
+	save_temporary_scope_as = cc_side
+	# Not every_side_participant: CK3 leaves that list empty in some battles.
+	scope:cc_combat.location = {
+		every_army_in_location = {
+			limit = {
+				is_army_in_combat = yes
+				involved_combat_side = scope:cc_side
+			}
+			add_to_global_variable_list = { name = cc_mp_armies target = this }
+			every_army_maa_regiment = {
+				add_to_global_variable_list = { name = cc_mp_regiments target = this }
+			}
+		}
+	}
+	every_side_commander = { cc_mp_add_character_effect = yes }
+	every_side_knight = { cc_mp_add_character_effect = yes }
+}
+
+cc_mp_add_character_effect = {
+	if = {
+		limit = {
+			NOT = { is_target_in_global_variable_list = { name = cc_mp_characters target = this } }
+		}
+		add_to_global_variable_list = { name = cc_mp_characters target = this }
+	}
+}
+
+# Scope = the losing combat side, after its losses were taken off.
+# scope:cc_dead = its losses in the Total War battle, scope:cc_wiped_out = 1 if no soldiers are left.
+cc_mp_lose_battle_effect = {
+	side_primary_participant = { save_scope_as = cc_loser }
+	combat = {
+		location = { save_scope_as = cc_province }
+		combat_war ?= { save_scope_as = cc_war }
+	}
+	# With this variable the base game's combat_event.1001 doesn't roll for captured and slain characters.
+	# The Total War battle has already decided that.
+	set_global_variable = { name = lesson_chain_war_tutorial_started value = yes }
+	if = {
+		limit = { scope:cc_wiped_out = 1 }
+		set_disallowed_retreat = yes
+	}
+	else = { set_allow_early_retreat = yes }
+	set_skip_pursuit = yes
+	force_win = no
+	if = {
+		limit = {
+			exists = scope:cc_war
+			scope:cc_dead >= 1
+		}
+		cc_mp_score_losses_effect = yes
+	}
+	remove_global_variable = lesson_chain_war_tutorial_started
+}
+
+# CK3 only counts the men who fall in its own battle days for the war score, not the men removed by script.
+# So an army with as many men as the loser has lost appears, meets the winner and is wiped out at once.
+# CK3 then adds the war score and the prestige for these losses itself.
+cc_mp_score_losses_effect = {
+	scope:cc_loser = {
+		spawn_army = {
+			levies = scope:cc_dead
+			location = scope:cc_province
+			war = scope:cc_war
+			inheritable = no
+			uses_supply = no
+			name = cc_mp_losses_army
+			save_scope_as = cc_losses_army
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:cc_losses_army
+			scope:cc_losses_army = { is_army_in_combat = yes }
+		}
+		scope:cc_losses_army = {
+			involved_combat_side = {
+				set_disallowed_retreat = yes
+				set_skip_pursuit = yes
+				force_win = no
+			}
+		}
+	}
+	else_if = {
+		# Not expected, because the winner is still there. There is no effect that removes a single army.
+		limit = { exists = scope:cc_losses_army }
+		scope:cc_losses_army = { deplete_army_by_percentage = 0.9999 }
+	}
+}
+
+# Scope = character. scope:cc_wound: 1 to 3 = wounded, 4 = maimed, 5 = one-legged, 6 = one-eyed, 7 = disfigured.
+# A character who was already wounded gets the worst wound instead, as in single-player.
+cc_mp_wound_effect = {
+	if = {
+		limit = { has_trait = wounded }
+		change_trait_rank = { trait = wounded rank = 2 max = 3 }
+	}
+	else_if = {
+		limit = { scope:cc_wound = 1 }
+		change_trait_rank = { trait = wounded rank = 1 max = 3 }
+	}
+	else_if = {
+		limit = { scope:cc_wound = 2 }
+		change_trait_rank = { trait = wounded rank = 2 max = 3 }
+	}
+	else_if = {
+		limit = { scope:cc_wound = 3 }
+		change_trait_rank = { trait = wounded rank = 3 max = 3 }
+	}
+	else_if = {
+		limit = { scope:cc_wound = 4 }
+		add_trait = maimed
+	}
+	else_if = {
+		limit = { scope:cc_wound = 5 }
+		add_trait = one_legged
+	}
+	else_if = {
+		limit = { scope:cc_wound = 6 }
+		add_trait = one_eyed
+	}
+	else_if = {
+		limit = { scope:cc_wound = 7 }
+		add_trait = disfigured
+	}
+}
+
+cc_mp_finish_effect = {
+	remove_global_variable = cc_mp_fighter
+	remove_global_variable = cc_mp_combat
+	remove_global_variable = cc_mp_attacker
+	remove_global_variable = cc_mp_defender
+	clear_global_variable_list = cc_mp_armies
+	clear_global_variable_list = cc_mp_regiments
+	clear_global_variable_list = cc_mp_characters
+}

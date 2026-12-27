@@ -540,7 +540,7 @@ namespace CrusaderWars.data.battle_results
                 }
 
                 // Handle combined unit first
-                var combinedUnitReport = allKnightUnitReports.FirstOrDefault(r => r.Type == "knights");
+                var combinedUnitReport = allKnightUnitReports.FirstOrDefault(r => r.Type.StartsWith("knights"));
                 if (combinedUnitReport != default)
                 {
                     int remaining = 0;
@@ -562,7 +562,7 @@ namespace CrusaderWars.data.battle_results
             Program.Logger.Debug($"Checking knight kills for army {army.ID}");
             if (army.Knights != null && army.Knights.HasKnights())
             {
-                var knightKillsReport = army.UnitsResults?.Kills_MainPhase.FirstOrDefault(x => x.Type == "knights");
+                var knightKillsReport = army.UnitsResults?.Kills_MainPhase.FirstOrDefault(x => x.Type.StartsWith("knights"));
                 int kills = 0;
                 if (knightKillsReport.HasValue && knightKillsReport.Value.Item4 != null)
                 {

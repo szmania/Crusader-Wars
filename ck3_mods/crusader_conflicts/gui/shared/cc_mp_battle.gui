@@ -1,0 +1,345 @@
+﻿# The fight button for multiplayer. The buttons in window_combat.gui are only for single-player.
+# See common/scripted_guis/05_cc_multiplayer.txt for how a multiplayer battle works.
+#
+# Differences from single-player:
+# - CK3 stays open and paused, and the result is applied in the running game.
+# - The IDs come straight from the interface. Script variables would first have to travel to the host and back.
+# - The save has a fixed name, so the app never picks an autosave of the running game.
+# - Who paused is checked by name: IsPausedByMe says "no" to the host, at least while alone (CK3 1.21.2).
+types CrusaderConflictsMultiplayer
+{
+	type cc_mp_fight_button = button {
+		name = "cc_mp_fight_button"
+		visible = "[And3( GameIsMultiplayer, Not( CombatWindow.IsCombatInPursuitPhase ), Or( CombatWindow.GetLeftSideCommander.IsLocalPlayer, And( CombatWindow.GetLeftSideMainParticipant.IsLocalPlayer, Or3( And( GetVariableSystem.HasValue( 'cc_op_control', 'control2' ), ObjectsEqual( CombatWindow.GetLeftSideCommander.GetCouncilTitle, 'Marshal' ) ), And( GetVariableSystem.HasValue( 'cc_op_control', 'control3' ), ObjectsEqual( CombatWindow.GetLeftSideCommander.GetDynasty, GetPlayer.GetDynasty ) ), GetVariableSystem.HasValue( 'cc_op_control', 'control4' ) ) ) ) )]"
+		enabled = "[And4( InDebugMode, GreaterThan_CFixedPoint( CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0' ), Or( Not( IsManuallyPaused ), And( IsManuallyPaused, Or( Not( GameHasMultiplePlayers ), EqualTo_string( GetPausedBy, GetPlayer.GetHumanName ) ) ) ), GetScriptedGui( 'cc_mp_prepare' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'cc_combat', CombatWindow.GetCombat.MakeScope ).End ) )]"
+		tooltip = "[Localize( Select_CString( Not( InDebugMode ), 'cc_mp_fight_debug_mode', Select_CString( LessThanOrEqualTo_CFixedPoint( CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0' ), 'cc_bw_wait_button', Select_CString( GetGlobalVariable( 'cc_mp_fighter' ).IsSet, 'cc_mp_fight_busy', Select_CString( Not( GetScriptedGui( 'cc_mp_prepare' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'cc_combat', CombatWindow.GetCombat.MakeScope ).End ) ), 'cc_mp_fight_other_player', Select_CString( And( IsManuallyPaused, Not( And( IsManuallyPaused, Or( Not( GameHasMultiplePlayers ), EqualTo_string( GetPausedBy, GetPlayer.GetHumanName ) ) ) ) ), 'cc_mp_fight_paused', 'cc_mp_fight_button' ) ) ) ) ) )]"
+		texture = "gfx/interface/icons/map_icons/combat_map_icon.dds"
+		size = { 50 50 }
+
+		onclick = "[PdxGuiTriggerAllAnimations( Select_CString( And( IsManuallyPaused, Or( Not( GameHasMultiplePlayers ), EqualTo_string( GetPausedBy, GetPlayer.GetHumanName ) ) ), 'cc_mp_start', 'cc_mp_pause' ) )]"
+
+		# Only the player who paused can unpause, so the fighter has to be the one who pauses.
+		state = {
+			name = cc_mp_pause
+			duration = 1.5
+			on_start = "[OnPause]"
+			on_finish = "[PdxGuiTriggerAllAnimations( Select_CString( And( IsManuallyPaused, Or( Not( GameHasMultiplePlayers ), EqualTo_string( GetPausedBy, GetPlayer.GetHumanName ) ) ), 'cc_mp_start', 'cc_mp_stop' ) )]"
+		}
+
+		# The host has to answer first. cc_mp_fighter is this player only if nobody else was faster.
+		state = {
+			name = cc_mp_start
+			duration = 1
+			on_start = "[GetScriptedGui( 'cc_mp_prepare' ).Execute( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'cc_combat', CombatWindow.GetCombat.MakeScope ).End )]"
+			on_finish = "[PdxGuiTriggerAllAnimations( Select_CString( And( GetGlobalVariable( 'cc_mp_fighter' ).IsSet, GetGlobalVariable( 'cc_mp_fighter' ).Char.IsLocalPlayer ), 'cc_mp_export_clear', 'cc_mp_start_slow' ) )]"
+		}
+
+		state = {
+			name = cc_mp_start_slow
+			duration = 4
+			on_finish = "[PdxGuiTriggerAllAnimations( Select_CString( And( GetGlobalVariable( 'cc_mp_fighter' ).IsSet, GetGlobalVariable( 'cc_mp_fighter' ).Char.IsLocalPlayer ), 'cc_mp_export_clear', 'cc_mp_stop' ) )]"
+		}
+
+		state = {
+			name = cc_mp_stop
+			duration = 0.01
+		}
+
+		# The app reads these lines from console_history.txt (DataSearch.cs). One command per state, because the console
+		# refuses a command while it still runs another one.
+		state = {
+			name = cc_mp_export_clear
+			duration = 0.02
+			next = cc_mp_export_battle_number
+			on_finish = "[ExecuteConsoleCommand( 'Log.ClearAll' )]"
+		}
+
+		state = {
+			name = cc_mp_export_battle_number
+			duration = 0.02
+			next = cc_mp_export_year
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'Multiplayer:', Localize( 'cc_mp_battle_number' ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_year
+			duration = 0.02
+			next = cc_mp_export_month
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'DateYear:', Localize( 'global_date_year' ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_month
+			duration = 0.02
+			next = cc_mp_export_battle_name
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'DateMonth:', Localize( 'global_date_month' ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_battle_name
+			duration = 0.02
+			next = cc_mp_export_left_realm
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'BattleName:', CombatWindow.GetCombat.GetName ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_realm
+			duration = 0.02
+			next = cc_mp_export_right_realm
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetLeftSideRealmFlagTooltip )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_realm
+			duration = 0.02
+			next = cc_mp_export_player_id
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetRightSideRealmFlagTooltip )]"
+		}
+
+		state = {
+			name = cc_mp_export_player_id
+			duration = 0.02
+			next = cc_mp_export_player_culture
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'PlayerCharacter_ID:', UIntToString( GetPlayer.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_player_culture
+			duration = 0.02
+			next = cc_mp_export_left_owner_id
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'PlayerCharacter_Culture:', UIntToString( GetPlayer.GetCulture.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_owner_id
+			duration = 0.02
+			next = cc_mp_export_left_owner_culture
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'LeftSide_Owner_ID:', UIntToString( CombatWindow.GetLeftSideMainParticipant.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_owner_culture
+			duration = 0.02
+			next = cc_mp_export_right_owner_id
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'LeftSide_Owner_Culture:', UIntToString( CombatWindow.GetLeftSideMainParticipant.GetCulture.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_owner_id
+			duration = 0.02
+			next = cc_mp_export_right_owner_culture
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'RightSide_Owner_ID:', UIntToString( CombatWindow.GetRightSideMainParticipant.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_owner_culture
+			duration = 0.02
+			next = cc_mp_export_left_divider
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'RightSide_Owner_Culture:', UIntToString( CombatWindow.GetRightSideMainParticipant.GetCulture.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_divider
+			duration = 0.02
+			next = cc_mp_export_left_culture
+			on_finish = "[ExecuteConsoleCommand( Concatenate( '---------', 'Left-Side-Army---------' ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_culture
+			duration = 0.02
+			next = cc_mp_export_left_martial
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'LeftSide_Commander_Culture:', UIntToString( CombatWindow.GetLeftSideCommander.GetCulture.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_martial
+			duration = 0.02
+			next = cc_mp_export_left_prowess
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetLeftSideCommander.GetCommanderAdvantageDesc )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_prowess
+			duration = 0.02
+			next = cc_mp_export_left_rank
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'LeftSide_Prowess:', IntToString( CombatWindow.GetLeftSideCommander.GetProwess ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_rank
+			duration = 0.02
+			next = cc_mp_export_left_knights
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'LeftSide_Rank:', IntToString( CombatWindow.GetLeftSideCommander.GetPrimaryTitle.GetTierFrame ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_knights
+			duration = 0.02
+			next = cc_mp_export_left_knight_effectiveness
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetLeftKnightBreakdown )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_knight_effectiveness
+			duration = 0.02
+			next = cc_mp_export_right_divider
+			on_finish = "[ExecuteConsoleCommand( Select_CString( StringIsEmpty( CombatWindow.GetLeftSideMainParticipant.GetKnightEffectivenessBreakdown ), 'x', CombatWindow.GetLeftSideMainParticipant.GetKnightEffectivenessBreakdown ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_divider
+			duration = 0.02
+			next = cc_mp_export_right_culture
+			on_finish = "[ExecuteConsoleCommand( Concatenate( '---------', 'Right-Side-Army---------' ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_culture
+			duration = 0.02
+			next = cc_mp_export_right_martial
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'RightSide_Commander_Culture:', UIntToString( CombatWindow.GetRightSideCommander.GetCulture.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_martial
+			duration = 0.02
+			next = cc_mp_export_right_prowess
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetRightSideCommander.GetCommanderAdvantageDesc )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_prowess
+			duration = 0.02
+			next = cc_mp_export_right_rank
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'RightSide_Prowess:', IntToString( CombatWindow.GetRightSideCommander.GetProwess ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_rank
+			duration = 0.02
+			next = cc_mp_export_right_knights
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'RightSide_Rank:', IntToString( CombatWindow.GetRightSideCommander.GetPrimaryTitle.GetTierFrame ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_knights
+			duration = 0.02
+			next = cc_mp_export_right_knight_effectiveness
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetRightKnightBreakdown )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_knight_effectiveness
+			duration = 0.02
+			next = cc_mp_export_completed_divider
+			on_finish = "[ExecuteConsoleCommand( Select_CString( StringIsEmpty( CombatWindow.GetRightSideMainParticipant.GetKnightEffectivenessBreakdown ), 'x', CombatWindow.GetRightSideMainParticipant.GetKnightEffectivenessBreakdown ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_completed_divider
+			duration = 0.02
+			next = cc_mp_export_terrain
+			on_finish = "[ExecuteConsoleCommand( Concatenate( '---------', 'Completed---------' ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_terrain
+			duration = 0.02
+			next = cc_mp_export_region
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetCombat.GetProvince.GetTerrain.GetName )]"
+		}
+
+		state = {
+			name = cc_mp_export_region
+			duration = 0.02
+			next = cc_mp_export_province
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'Region:', CombatWindow.GetCombat.GetProvince.Custom( 'GetProvinceRegion' ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_province
+			duration = 0.02
+			next = cc_mp_export_winter
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'ProvinceID:', UIntToString( CombatWindow.GetCombat.GetProvince.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_winter
+			duration = 0.02
+			next = cc_mp_export_left_id
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetCombat.GetProvince.GetWinterSeverityName )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_id
+			duration = 0.02
+			next = cc_mp_export_right_id
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'LeftSide_ID:', UIntToString( CombatWindow.GetLeftSideCommander.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_id
+			duration = 0.02
+			next = cc_mp_export_left_name
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'RightSide_ID:', UIntToString( CombatWindow.GetRightSideCommander.GetID ) ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_left_name
+			duration = 0.02
+			next = cc_mp_export_right_name
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'LeftSide_Name:', CombatWindow.GetLeftSideCommander.GetFullNameNoTooltip ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_right_name
+			duration = 0.02
+			next = cc_mp_export_special_building
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'RightSide_Name:', CombatWindow.GetRightSideCommander.GetFullNameNoTooltip ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_special_building
+			duration = 0.02
+			next = cc_mp_export_modifiers_divider
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'SpecialBuilding:', CombatWindow.GetCombat.GetProvince.GetHolding.GetSpecialDistrictType.GetPrimaryBuildingType.GetKey ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_modifiers_divider
+			duration = 0.02
+			next = cc_mp_export_modifiers
+			on_finish = "[ExecuteConsoleCommand( Concatenate( '---------', 'Modifiers---------' ) )]"
+		}
+
+		state = {
+			name = cc_mp_export_modifiers
+			duration = 0.02
+			next = cc_mp_export_battle_type
+			on_finish = "[ExecuteConsoleCommand( CombatWindow.GetAdvantageDescription )]"
+		}
+
+		state = {
+			name = cc_mp_export_battle_type
+			duration = 0.02
+			next = cc_mp_save
+			on_finish = "[ExecuteConsoleCommand( 'BattleType:BATTLE' )]"
+		}
+
+		state = {
+			name = cc_mp_save
+			duration = 3
+			next = cc_mp_keyword
+			on_start = "[ExecuteConsoleCommand( 'save cc_mp_battle' )]"
+		}
+
+		# With this line the app starts the Total War battle.
+		state = {
+			name = cc_mp_keyword
+			duration = 0.1
+			next = cc_mp_stop
+			on_finish = "[ExecuteConsoleCommand( Concatenate( 'Keyword:', 'CRUSADERCONFLICTS' ) )]"
+		}
+	}
+}

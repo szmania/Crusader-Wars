@@ -1,0 +1,5 @@
+﻿NJominiMultiplayer = {
+	# The file name has to come after CK3's multiplayer.txt, or its value wins.
+	# Seconds until the other players can unpause. A battle in Total War: Attila takes much longer than the default of 30.
+	OTHER_PLAYER_UNPAUSE_TIMEOUT = 10800
+}

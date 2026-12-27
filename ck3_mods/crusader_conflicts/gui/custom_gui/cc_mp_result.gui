@@ -1,0 +1,15 @@
+﻿# The app replaces this file with the result of a multiplayer battle and puts this empty version back afterwards.
+# In debug mode, CK3 loads a changed file again at once, and that applies the result. Only one copy of this widget may
+# exist (gui/scripted_widgets/cc_mp.txt), because every copy would send all the steps.
+widget = {
+	name = "cc_mp_result"
+	size = { 1 1 }
+
+	# If CK3 was closed during the battle, the app waits for this line. It means that a game is loaded again.
+	state = {
+		name = cc_mp_ready
+		trigger_on_create = yes
+		duration = 0.1
+		on_start = "[ExecuteConsoleCommand( Select_CString( InDebugMode, 'cc_mp_ready', '' ) )]"
+	}
+}

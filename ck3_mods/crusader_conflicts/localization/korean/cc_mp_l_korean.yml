@@ -1,0 +1,19 @@
+﻿l_korean:
+	### Multiplayer battles ###
+	cc_mp_fight_button: "직접 전투에 참여하세요!\n전투가 끝날 때까지 모든 플레이어의 게임이 일시 정지됩니다."
+	cc_mp_fight_debug_mode: "멀티플레이에서 Crusader Conflicts를 사용하려면 CK3의 디버그 모드가 필요합니다. Crusader Conflicts 앱으로 CK3를 실행하세요."
+	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] 님이 이미 Total War: Attila에서 전투 중입니다."
+	cc_mp_fight_other_player: "다른 플레이어의 군대가 이 전투에 참여하고 있습니다. Crusader Conflicts는 아직 두 플레이어의 전투를 지원하지 않습니다."
+	cc_mp_fight_paused: "[GetPausedBy] 님이 게임을 일시 정지했습니다. 그 플레이어만 다시 시작할 수 있습니다. 그런 다음 전투에 참여할 수 있습니다."
+	cc_mp_status_title: "Total War: Attila 전투"
+	cc_mp_status_me: "Total War: Attila에서 전투를 치르세요. 끝나면 결과가 여기에 자동으로 적용됩니다.\n그때까지 게임을 다시 시작하지 마세요."
+	cc_mp_status_other: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] 님이 Total War: Attila에서 전투 중입니다. 전투가 끝나면 게임이 계속됩니다."
+	cc_mp_status_left: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] 님이 Total War: Attila 전투 중에 게임을 떠났습니다."
+	cc_mp_cancel: "전투 취소"
+	cc_mp_cancel_yes: "예, 전투를 취소합니다"
+	cc_mp_cancel_no: "아니요, 계속 기다립니다"
+	cc_mp_cancel_tt: "CK3가 전투 결과를 직접 결정합니다. Total War: Attila의 결과는 더 이상 반영되지 않습니다."
+	cc_mp_losses_army: "Total War: Attila에서의 손실"
+
+	# Read by the app, not shown
+	cc_mp_battle_number: "[GetGlobalVariable('cc_mp_battle').GetValue|0]"

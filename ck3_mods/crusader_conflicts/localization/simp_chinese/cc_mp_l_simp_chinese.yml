@@ -1,0 +1,19 @@
+﻿l_simp_chinese:
+	### Multiplayer battles ###
+	cc_mp_fight_button: "亲自指挥这场战斗！\n战斗结束前，所有玩家的游戏都会保持暂停。"
+	cc_mp_fight_debug_mode: "在多人游戏中，Crusader Conflicts 需要 CK3 的调试模式。请通过 Crusader Conflicts 应用启动 CK3。"
+	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip]已经在 Total War: Attila 中作战。"
+	cc_mp_fight_other_player: "另一名玩家的军队也在这场战斗中。Crusader Conflicts 目前还不支持两名玩家参与的战斗。"
+	cc_mp_fight_paused: "游戏已被[GetPausedBy]暂停，只有该玩家可以取消暂停。之后你就可以指挥这场战斗。"
+	cc_mp_status_title: "Total War: Attila 中的战斗"
+	cc_mp_status_me: "请在 Total War: Attila 中完成战斗。之后结果会自动出现在这里。\n在此之前请不要取消暂停。"
+	cc_mp_status_other: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip]正在 Total War: Attila 中作战。战斗结束后游戏将继续。"
+	cc_mp_status_left: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip]在 Total War: Attila 的战斗期间离开了游戏。"
+	cc_mp_cancel: "取消战斗"
+	cc_mp_cancel_yes: "是的，取消战斗"
+	cc_mp_cancel_no: "不，继续等待"
+	cc_mp_cancel_tt: "CK3 将自行决定战斗结果。Total War: Attila 的结果将不再有效。"
+	cc_mp_losses_army: "Total War: Attila 中的损失"
+
+	# Read by the app, not shown
+	cc_mp_battle_number: "[GetGlobalVariable('cc_mp_battle').GetValue|0]"

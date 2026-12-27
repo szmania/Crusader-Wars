@@ -1873,4 +1873,23 @@ Error: {1}</value>
     <value>Percentage chance that a river crossing battle occurs when a battle takes place in a river crossing province.
 0 disables river crossing battles, 100 always uses a river crossing battle map.</value>
   </data>
+  <data name="MultiplayerApplyingResult" xml:space="preserve">
+    <value>Battle complete! CK3 is applying the result. Keep the game open.</value>
+  </data>
+  <data name="MultiplayerBattleComplete" xml:space="preserve">
+    <value>Battle complete! The result is in your CK3 game. Waiting for the next battle...</value>
+  </data>
+  <data name="MultiplayerBattleCancelled" xml:space="preserve">
+    <value>The battle was cancelled in CK3, so its result is not applied.</value>
+  </data>
+  <data name="MultiplayerCK3Closed" xml:space="preserve">
+    <value>CK3 was closed. Host the save 'cc_mp_battle' or join the game again, and the result will be applied.</value>
+  </data>
+  <data name="LabelCK3DebugMode" xml:space="preserve">
+    <value>Multiplayer (starts CK3 in debug mode):</value>
+  </data>
+  <data name="TooltipCK3DebugMode" xml:space="preserve">
+    <value>Enable this if you play CK3 with another player. Multiplayer battles only work in debug mode, and both players need it.
+Disable it for single-player. Restart CK3 after a change.</value>
+  </data>
 </root>

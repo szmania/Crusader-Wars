@@ -12,9 +12,9 @@ namespace CrusaderWars.data.save_file
     internal static class SaveFile
     {
 
-        internal static void Uncompress()
+        internal static void Uncompress(string? savePath = null)
         {
-            string lastSavePath = Properties.Settings.Default.VAR_dir_save.Replace(@"save games", "last_save.ck3");
+            string lastSavePath = savePath ?? Properties.Settings.Default.VAR_dir_save.Replace(@"save games", "last_save.ck3");
             string myLastSavePath = @".\data\save_file_data\last_save.zip";
             string gamestatePath = @".\data\save_file_data\gamestate_file\";
 
@@ -124,7 +124,7 @@ namespace CrusaderWars.data.save_file
             }
         }
 
-        static void DeleteOlderFiles()
+        internal static void DeleteOlderFiles()
         {
             string myLastSavePath = @".\data\save_file_data\last_save.zip";
             string editedGamestatePath = @".\data\save_file_data\gamestate";
@@ -157,6 +157,13 @@ namespace CrusaderWars.data.save_file
             if (File.Exists(@".\data\save_file_data\gamestate"))
                 File.Delete(@".\data\save_file_data\gamestate");
 
+
+            // In debug mode, CK3 writes saves as plain text
+            if (File.ReadLines(zipFilePath).First().StartsWith("SAV0100"))
+            {
+                File.Copy(zipFilePath, Path.Combine(extractPath, "gamestate"), true);
+                return;
+            }
 
             using (FileStream fs = new FileStream(zipFilePath, FileMode.Open, FileAccess.Read))
             {

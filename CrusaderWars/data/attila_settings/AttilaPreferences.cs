@@ -70,34 +70,25 @@ DialogResult result = MessageBox.Show(errorMessage, CrusaderWars.client.Localiza
                 }
             }
         }
+        /// <summary>
+        /// Sets Attila's unit size to Ultra. With a smaller size, Attila cuts every unit down (to 75% on Large), and the
+        /// missing men would count as dead.
+        /// </summary>
         public static void ChangeUnitSizes()
         {
-            if (!isUnitsSetToUltra())
+            if (isUnitsSetToUltra()) return;
+
+            try
             {
-
-                string new_data = "";
-                using (FileStream attila_settings_file = File.Open(preferences_file_path, FileMode.Open, FileAccess.ReadWrite, FileShare.ReadWrite))
-                using (StreamReader reader = new StreamReader(attila_settings_file))
-                {
-                    string line;
-                    while ((line = reader.ReadLine()!) != null)
-                    {
-                        if (line.Contains("gfx_unit_size"))
-                        {
-                        }
-
-                    }
-
-                    reader.Close();
-                    attila_settings_file.Close();
-                }
-
+                var encoding = System.Text.Encoding.Latin1; // Keeps every byte of the file as it is
+                string content = File.ReadAllText(preferences_file_path, encoding);
+                File.WriteAllText(preferences_file_path, Regex.Replace(content, @"gfx_unit_size \d+", "gfx_unit_size 3"), encoding);
+                Program.Logger.Debug("Attila's unit size was not on Ultra. Changed it to Ultra, so that all men take part in the battle.");
             }
-            else
+            catch (Exception ex)
             {
-                return;
+                Program.Logger.Debug($"Could not set Attila's unit size to Ultra: {ex.Message}");
             }
-
         }
 
         private static bool isUnitsSetToUltra()

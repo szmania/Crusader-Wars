@@ -1873,4 +1873,23 @@ Attila의 전투 결과는 CK3에 100% 규모 조정됩니다.</value>
     <value>강 도하 주에서 전투가 벌어질 때 강 도하 전투가 발생할 확률(%)입니다.
 0은 강 도하 전투를 비활성화하고, 100은 항상 강 도하 전투 맵을 사용합니다.</value>
   </data>
+  <data name="MultiplayerApplyingResult" xml:space="preserve">
+    <value>전투 완료! CK3가 결과를 적용하는 중입니다. 게임을 열어 두세요.</value>
+  </data>
+  <data name="MultiplayerBattleComplete" xml:space="preserve">
+    <value>전투 완료! 결과가 CK3 게임에 적용되었습니다. 다음 전투를 기다리는 중...</value>
+  </data>
+  <data name="MultiplayerBattleCancelled" xml:space="preserve">
+    <value>CK3에서 전투가 취소되어 결과가 적용되지 않습니다.</value>
+  </data>
+  <data name="MultiplayerCK3Closed" xml:space="preserve">
+    <value>CK3가 종료되었습니다. 'cc_mp_battle' 저장 게임을 호스트하거나 게임에 다시 참가하면 결과가 적용됩니다.</value>
+  </data>
+  <data name="LabelCK3DebugMode" xml:space="preserve">
+    <value>멀티플레이 (CK3를 디버그 모드로 시작):</value>
+  </data>
+  <data name="TooltipCK3DebugMode" xml:space="preserve">
+    <value>다른 플레이어와 CK3를 플레이할 때 활성화하세요. 멀티플레이 전투는 디버그 모드에서만 작동하며 두 플레이어 모두 필요합니다.
+싱글플레이에서는 비활성화하세요. 변경 후 CK3를 다시 시작하세요.</value>
+  </data>
 </root>

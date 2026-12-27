@@ -1873,4 +1873,23 @@ Fehler: {1}</value>
     <value>Prozentuale Chance, dass eine Flussüberquerungsschlacht stattfindet, wenn eine Schlacht in einer Flussüberquerungsprovinz stattfindet.
 0 deaktiviert Flussüberquerungsschlachten, 100 verwendet immer eine Flussüberquerungsschlachtkarte.</value>
   </data>
+  <data name="MultiplayerApplyingResult" xml:space="preserve">
+    <value>Schlacht beendet! CK3 übernimmt das Ergebnis. Lassen Sie das Spiel geöffnet.</value>
+  </data>
+  <data name="MultiplayerBattleComplete" xml:space="preserve">
+    <value>Schlacht beendet! Das Ergebnis ist in Ihrem CK3-Spiel. Warten auf die nächste Schlacht...</value>
+  </data>
+  <data name="MultiplayerBattleCancelled" xml:space="preserve">
+    <value>Die Schlacht wurde in CK3 abgebrochen. Ihr Ergebnis wird daher nicht übernommen.</value>
+  </data>
+  <data name="MultiplayerCK3Closed" xml:space="preserve">
+    <value>CK3 wurde geschlossen. Hosten Sie den Spielstand 'cc_mp_battle' oder treten Sie dem Spiel wieder bei, dann wird das Ergebnis übernommen.</value>
+  </data>
+  <data name="LabelCK3DebugMode" xml:space="preserve">
+    <value>Mehrspieler (startet CK3 im Debug-Modus):</value>
+  </data>
+  <data name="TooltipCK3DebugMode" xml:space="preserve">
+    <value>Aktivieren Sie dies, wenn Sie CK3 mit einem anderen Spieler spielen. Mehrspieler-Schlachten funktionieren nur im Debug-Modus, und beide Spieler brauchen ihn.
+Deaktivieren Sie es für den Einzelspieler. Starten Sie CK3 nach einer Änderung neu.</value>
+  </data>
 </root>

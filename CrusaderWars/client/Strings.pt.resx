@@ -1873,4 +1873,23 @@ Erro: {1}</value>
     <value>Porcentagem de chance de uma batalha de travessia de rio ocorrer quando uma batalha acontece em uma província de travessia de rio.
 0 desativa batalhas de travessia de rio, 100 sempre usa um mapa de batalha de travessia de rio.</value>
   </data>
+  <data name="MultiplayerApplyingResult" xml:space="preserve">
+    <value>Batalha concluída! O CK3 está aplicando o resultado. Mantenha o jogo aberto.</value>
+  </data>
+  <data name="MultiplayerBattleComplete" xml:space="preserve">
+    <value>Batalha concluída! O resultado já está no seu jogo do CK3. Aguardando a próxima batalha...</value>
+  </data>
+  <data name="MultiplayerBattleCancelled" xml:space="preserve">
+    <value>A batalha foi cancelada no CK3, por isso o resultado não será aplicado.</value>
+  </data>
+  <data name="MultiplayerCK3Closed" xml:space="preserve">
+    <value>O CK3 foi fechado. Hospede o jogo salvo 'cc_mp_battle' ou entre no jogo novamente, e o resultado será aplicado.</value>
+  </data>
+  <data name="LabelCK3DebugMode" xml:space="preserve">
+    <value>Multijogador (CK3 em modo de depuração):</value>
+  </data>
+  <data name="TooltipCK3DebugMode" xml:space="preserve">
+    <value>Ative se você joga CK3 com outro jogador. As batalhas multijogador só funcionam no modo de depuração, e os dois jogadores precisam dele.
+Desative para um jogador. Reinicie o CK3 após a alteração.</value>
+  </data>
 </root>

@@ -1,0 +1,213 @@
+﻿# Multiplayer battles. CK3 keeps running for everyone and the result is applied in the running game.
+#
+# 1. The fight button (gui/shared/cc_mp_battle.gui) calls cc_mp_prepare and then saves the game for the app.
+# 2. After the Total War battle, the app writes gui/custom_gui/cc_mp_result.gui, and a button loads it.
+# 3. That file calls the scripted GUIs below with numbers. CK3 runs each call on every player's PC.
+#
+# Root is always the player who clicked. Nothing here may be random, or the players' games would differ.
+# cc_battle and cc_step make sure that every call counts once. Armies, regiments and characters are given by their
+# position in the lists from cc_mp_prepare.
+# Order of the calls: armies, regiments, armies with a loss of 0, regiments again, end of the battle, injuries, deaths,
+# finish.
+
+cc_mp_prepare = {
+	scope = character
+	saved_scopes = { cc_combat }
+	is_valid = { cc_mp_can_fight_trigger = yes }
+	effect = {
+		if = {
+			limit = { cc_mp_can_fight_trigger = yes }
+			cc_mp_prepare_effect = yes
+		}
+	}
+}
+
+# cc_loss: the share of the levies who fell, 0 to 1. The men-at-arms lose the same share, so their numbers must be sent
+# afterwards.
+# CK3 doesn't update the size of the army when cc_mp_regiment changes a regiment, only when the army loses men. So a loss
+# of 0 takes a single man.
+cc_mp_army = {
+	scope = character
+	saved_scopes = { cc_battle cc_step cc_index cc_loss }
+	effect = {
+		if = {
+			limit = { cc_mp_is_next_step_trigger = yes }
+			change_global_variable = { name = cc_mp_step add = 1 }
+			set_local_variable = { name = cc_i value = 0 }
+			every_in_global_list = {
+				variable = cc_mp_armies
+				change_local_variable = { name = cc_i add = 1 }
+				if = {
+					limit = {
+						local_var:cc_i = scope:cc_index
+						scope:cc_loss > 0
+					}
+					deplete_army_by_percentage = {
+						value = scope:cc_loss
+						max = 0.9999 # CK3 rejects 1
+					}
+				}
+				else_if = {
+					limit = {
+						local_var:cc_i = scope:cc_index
+						army_size > 1
+					}
+					deplete_army_by_percentage = {
+						value = 1.5 # CK3 rounds down
+						divide = army_size
+						max = 0.9999
+					}
+				}
+			}
+		}
+	}
+}
+
+# cc_men: men left in the regiment (machines for siege weapons)
+cc_mp_regiment = {
+	scope = character
+	saved_scopes = { cc_battle cc_step cc_index cc_men }
+	effect = {
+		if = {
+			limit = { cc_mp_is_next_step_trigger = yes }
+			change_global_variable = { name = cc_mp_step add = 1 }
+			set_local_variable = { name = cc_i value = 0 }
+			every_in_global_list = {
+				variable = cc_mp_regiments
+				change_local_variable = { name = cc_i add = 1 }
+				if = {
+					limit = { local_var:cc_i = scope:cc_index }
+					change_maa_troops_count = {
+						value = scope:cc_men
+						subtract = maa_current_troops_count
+					}
+				}
+			}
+		}
+	}
+}
+
+# Comes after all losses, so that CK3's battle report shows them. cc_winner: 1 = attacker, 2 = defender
+# cc_dead: men the loser has lost. cc_wiped_out: 1 = the loser has no soldiers left
+cc_mp_end_battle = {
+	scope = character
+	saved_scopes = { cc_battle cc_step cc_winner cc_dead cc_wiped_out }
+	effect = {
+		if = {
+			limit = { cc_mp_is_next_step_trigger = yes }
+			change_global_variable = { name = cc_mp_step add = 1 }
+			if = {
+				limit = { scope:cc_winner = 1 }
+				global_var:cc_mp_combat ?= { combat_defender = { cc_mp_lose_battle_effect = yes } }
+			}
+			else = {
+				global_var:cc_mp_combat ?= { combat_attacker = { cc_mp_lose_battle_effect = yes } }
+			}
+		}
+	}
+}
+
+# cc_wound: see cc_mp_wound_effect, 0 = none. cc_captor: 0 = not captured, 1 = by the attacker, 2 = by the defender
+cc_mp_injury = {
+	scope = character
+	saved_scopes = { cc_battle cc_step cc_index cc_wound cc_captor }
+	effect = {
+		if = {
+			limit = { cc_mp_is_next_step_trigger = yes }
+			change_global_variable = { name = cc_mp_step add = 1 }
+			set_local_variable = { name = cc_i value = 0 }
+			every_in_global_list = {
+				variable = cc_mp_characters
+				change_local_variable = { name = cc_i add = 1 }
+				if = {
+					limit = {
+						local_var:cc_i = scope:cc_index
+						is_alive = yes
+					}
+					save_scope_as = cc_character
+					if = {
+						limit = { scope:cc_wound > 0 }
+						cc_mp_wound_effect = yes
+					}
+					if = {
+						limit = { scope:cc_captor = 1 }
+						global_var:cc_mp_attacker = { save_scope_as = cc_captor_character }
+					}
+					else_if = {
+						limit = { scope:cc_captor = 2 }
+						global_var:cc_mp_defender = { save_scope_as = cc_captor_character }
+					}
+					if = {
+						limit = {
+							exists = scope:cc_captor_character
+							scope:cc_captor_character = { is_alive = yes }
+							is_imprisoned = no
+						}
+						scope:cc_captor_character = {
+							imprison = { target = scope:cc_character type = house_arrest }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Deaths come last, because they can change who owns the armies.
+cc_mp_death = {
+	scope = character
+	saved_scopes = { cc_battle cc_step cc_index }
+	effect = {
+		if = {
+			limit = { cc_mp_is_next_step_trigger = yes }
+			change_global_variable = { name = cc_mp_step add = 1 }
+			set_local_variable = { name = cc_i value = 0 }
+			every_in_global_list = {
+				variable = cc_mp_characters
+				change_local_variable = { name = cc_i add = 1 }
+				if = {
+					limit = {
+						local_var:cc_i = scope:cc_index
+						is_alive = yes
+					}
+					death = { death_reason = death_battle }
+				}
+			}
+		}
+	}
+}
+
+cc_mp_finish = {
+	scope = character
+	saved_scopes = { cc_battle cc_step }
+	effect = {
+		if = {
+			limit = { cc_mp_is_next_step_trigger = yes }
+			cc_mp_finish_effect = yes
+		}
+	}
+}
+
+# Gives the battle back to CK3. For the fighter, or for the others if the fighter has left the game.
+cc_mp_cancel = {
+	scope = character
+	is_valid = {
+		exists = global_var:cc_mp_fighter
+		OR = {
+			global_var:cc_mp_fighter = root
+			global_var:cc_mp_fighter = { is_ai = yes }
+		}
+	}
+	effect = {
+		if = {
+			limit = {
+				exists = global_var:cc_mp_fighter
+				OR = {
+					global_var:cc_mp_fighter = root
+					global_var:cc_mp_fighter = { is_ai = yes }
+				}
+			}
+			cc_mp_finish_effect = yes
+		}
+	}
+}

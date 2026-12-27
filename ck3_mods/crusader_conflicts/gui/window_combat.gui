@@ -1038,12 +1038,18 @@ window = {
 		}
 
 		
+		# Multiplayer: gui/shared/cc_mp_battle.gui
+		cc_mp_fight_button = {
+			parentanchor = center
+			position = { -20 20 }
+		}
+
 		############################################################
 		###   ---Added Crusader Conflicts Play Battle Control1---     ###
 		###      Enabled for player character only lead army     ### 
 		############################################################
 		button = { name = Play_Battle_control1
-			visible = "[And(CombatWindow.GetLeftSideCommander.IsPlayer, Not(CombatWindow.IsCombatInPursuitPhase))]" # ONLY PLAYER character can control battles, since the player character can always control, regardless of options this doesn't need the variable check.
+			visible = "[And(Not(GameIsMultiplayer), And(CombatWindow.GetLeftSideCommander.IsPlayer, Not(CombatWindow.IsCombatInPursuitPhase)))]" # ONLY PLAYER character can control battles, since the player character can always control, regardless of options this doesn't need the variable check.
 			# 
 			#visible = "[And(CombatWindow.GetLeftSideCommander.IsPlayer, Or(Not(GetVariableSystem.Exists( 'cc_op_control')), GetVariableSystem.HasValue( 'cc_op_control', 'control1' )), Not(CombatWindow.IsCombatInPursuitPhase)]" # PLAYER + MARSHAL can direct control battles
 
@@ -1375,7 +1381,7 @@ window = {
 		###      Enabled for player + marshal lead army          ### 
 		############################################################
 		button = { name = Play_Battle_control2
-			visible = "[And(Or(CombatWindow.GetLeftSideCommander.IsPlayer, ObjectsEqual(CombatWindow.GetLeftSideCommander.GetCouncilTitle, 'Marshal')), GetVariableSystem.HasValue( 'cc_op_control', 'control2' )), Not(CombatWindow.IsCombatInPursuitPhase)]" # PLAYER + MARSHAL can direct control battles
+			visible = "[And(Not(GameIsMultiplayer), And(Or(CombatWindow.GetLeftSideCommander.IsPlayer, ObjectsEqual(CombatWindow.GetLeftSideCommander.GetCouncilTitle, 'Marshal')), GetVariableSystem.HasValue( 'cc_op_control', 'control2' ))), Not(CombatWindow.IsCombatInPursuitPhase)]" # PLAYER + MARSHAL can direct control battles
 			
 			#raw_tooltip = "Fight the battle yourself!"
 			tooltip = "[SelectLocalization(GreaterThan_CFixedPoint(CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0'), 'cc_bw_fight_button', 'cc_bw_wait_button')]"
@@ -1704,7 +1710,7 @@ window = {
 		###      Enabled for any player dynasty lead army        ### 
 		############################################################
 		button = { name = Play_Battle_control3
-			visible = "[And(ObjectsEqual(CombatWindow.GetLeftSideCommander.GetDynasty,GetPlayer.GetDynasty), GetVariableSystem.HasValue( 'cc_op_control', 'control3' )), Not(CombatWindow.IsCombatInPursuitPhase)]" # ALL DYNASTY can direct control battles
+			visible = "[And(Not(GameIsMultiplayer), And(ObjectsEqual(CombatWindow.GetLeftSideCommander.GetDynasty,GetPlayer.GetDynasty), GetVariableSystem.HasValue( 'cc_op_control', 'control3' ))), Not(CombatWindow.IsCombatInPursuitPhase)]" # ALL DYNASTY can direct control battles
 			
 			#raw_tooltip = "Fight the battle yourself!"
 			tooltip = "[SelectLocalization(GreaterThan_CFixedPoint(CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0'), 'cc_bw_fight_button', 'cc_bw_wait_button')]"
@@ -2033,7 +2039,7 @@ window = {
 		###      Enabled for ANY character lead army             ### 
 		############################################################
 		button = { name = Play_Battle_control4
-			visible = "[And(CombatWindow.GetLeftSideCommander.IsValid, GetVariableSystem.HasValue( 'cc_op_control', 'control4' )), Not(CombatWindow.IsCombatInPursuitPhase)]" # any character can direct control battles 
+			visible = "[And(Not(GameIsMultiplayer), And(CombatWindow.GetLeftSideCommander.IsValid, GetVariableSystem.HasValue( 'cc_op_control', 'control4' ))), Not(CombatWindow.IsCombatInPursuitPhase)]" # any character can direct control battles 
 			
 			#raw_tooltip = "Fight the battle yourself!"
 			tooltip = "[SelectLocalization(GreaterThan_CFixedPoint(CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0'), 'cc_bw_fight_button', 'cc_bw_wait_button')]"

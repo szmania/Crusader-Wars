@@ -1873,4 +1873,23 @@ Attilaからの戦闘結果はCK3に100%スケールされます。</value>
     <value>川渡河州で戦闘が行われる際に川渡河戦闘が発生する確率（%）。
 0で川渡河戦闘を無効化、100で常に川渡河戦闘マップを使用します。</value>
   </data>
+  <data name="MultiplayerApplyingResult" xml:space="preserve">
+    <value>戦闘終了！CK3が結果を反映しています。ゲームを開いたままにしてください。</value>
+  </data>
+  <data name="MultiplayerBattleComplete" xml:space="preserve">
+    <value>戦闘終了！結果はCK3のゲームに反映されました。次の戦闘を待っています...</value>
+  </data>
+  <data name="MultiplayerBattleCancelled" xml:space="preserve">
+    <value>戦闘はCK3で中止されたため、結果は反映されません。</value>
+  </data>
+  <data name="MultiplayerCK3Closed" xml:space="preserve">
+    <value>CK3が閉じられました。セーブ「cc_mp_battle」をホストするか、ゲームに再参加すると、結果が反映されます。</value>
+  </data>
+  <data name="LabelCK3DebugMode" xml:space="preserve">
+    <value>マルチプレイ（CK3をデバッグモードで起動）:</value>
+  </data>
+  <data name="TooltipCK3DebugMode" xml:space="preserve">
+    <value>他のプレイヤーとCK3を遊ぶ場合に有効にします。マルチプレイの戦闘はデバッグモードでのみ動作し、両方のプレイヤーに必要です。
+シングルプレイでは無効にしてください。変更後はCK3を再起動してください。</value>
+  </data>
 </root>

@@ -1,0 +1,19 @@
+﻿l_russian:
+	### Multiplayer battles ###
+	cc_mp_fight_button: "Проведите битву сами!\nИгра остаётся на паузе для всех игроков, пока битва не закончится."
+	cc_mp_fight_debug_mode: "В сетевой игре Crusader Conflicts нужен режим отладки CK3. Запустите CK3 через приложение Crusader Conflicts."
+	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] уже ведёт битву в Total War: Attila."
+	cc_mp_fight_other_player: "В этой битве участвует армия другого игрока. Crusader Conflicts пока не поддерживает битвы с двумя игроками."
+	cc_mp_fight_paused: "Паузу включает [GetPausedBy], и только этот игрок может её снять. После этого вы сможете провести битву."
+	cc_mp_status_title: "Битва в Total War: Attila"
+	cc_mp_status_me: "Проведите битву в Total War: Attila. Результат затем появится здесь сам.\nДо этого не снимайте игру с паузы."
+	cc_mp_status_other: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] ведёт битву в Total War: Attila. После неё игра продолжится."
+	cc_mp_status_left: "Во время битвы в Total War: Attila игру покидает [GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip]."
+	cc_mp_cancel: "Отменить битву"
+	cc_mp_cancel_yes: "Да, отменить битву"
+	cc_mp_cancel_no: "Нет, ждать дальше"
+	cc_mp_cancel_tt: "CK3 решит исход битвы самостоятельно. Результат из Total War: Attila больше не учитывается."
+	cc_mp_losses_army: "Потери в Total War: Attila"
+
+	# Read by the app, not shown
+	cc_mp_battle_number: "[GetGlobalVariable('cc_mp_battle').GetValue|0]"

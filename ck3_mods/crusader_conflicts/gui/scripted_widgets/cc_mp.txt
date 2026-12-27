@@ -1,0 +1,2 @@
+﻿gui/custom_gui/cc_mp_status.gui = cc_mp_status
+gui/custom_gui/cc_mp_result.gui = cc_mp_result

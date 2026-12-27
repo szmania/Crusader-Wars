@@ -272,8 +272,12 @@ namespace CrusaderWars.data.save_file
             ReadRegiments();
             ReadOriginsKeys();
 
+            var allRegiments = attacker_armies.Concat(defender_armies).SelectMany(army => army.ArmyRegiments).Where(x => x?.Regiments != null).SelectMany(x => x.Regiments).ToList();
+            allRegiments.ForEach(regiment => regiment.StoreSoldiersInSave());
+
             // Correct regiment soldiers to use starting values from combat data
             CorrectRegimentSoldiers();
+            allRegiments.ForEach(regiment => regiment.StoreSoldiersAtStart());
 
             // Log army counts before proceeding
             Program.Logger.Debug($"Armies after initialization: attacker={attacker_armies.Count}, defender={defender_armies.Count}");

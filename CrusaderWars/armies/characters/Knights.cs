@@ -40,6 +40,8 @@ namespace CrusaderWars
         bool hasFallen { get; set; }
         public bool IsSlain { get; set; } = false;
         public bool IsPrisoner { get; set; } = false;
+        /// <summary>The wound from Health(): 0 = none, 1 to 3 = wounded to brutally mauled, 4 = maimed, 5 = one-legged, 6 = one-eyed, 7 = disfigured</summary>
+        public int Wound { get; private set; }
         int Kills { get; set; }
 
         bool isAccoladeKnight { get; set; }
@@ -239,36 +241,43 @@ namespace CrusaderWars
                 {
                     Program.Logger.Debug("A Knight was Wounded");
                     newTraits = CharacterWounds.VerifyTraits(traits_line, WoundedTraits.Wounded().ToString());
+                    Wound = 1;
                 }
                 else if (RandomNumber <= severelyInjuredThreshold)
                 {
                     Program.Logger.Debug("A Knight was Severely Injured");
                     newTraits = CharacterWounds.VerifyTraits(traits_line, WoundedTraits.Severely_Injured().ToString());
+                    Wound = 2;
                 }
                 else if (RandomNumber <= brutallyMauledThreshold)
                 {
                     Program.Logger.Debug("A Knight was Brutally Mauled");
                     newTraits = CharacterWounds.VerifyTraits(traits_line, WoundedTraits.Brutally_Mauled().ToString());
+                    Wound = 3;
                 }
                 else if (RandomNumber <= maimedThreshold)
                 {
                     Program.Logger.Debug("A Knight was Maimed");
                     newTraits = CharacterWounds.VerifyTraits(traits_line, WoundedTraits.Maimed().ToString());
+                    Wound = 4;
                 }
                 else if (RandomNumber <= oneLeggedThreshold)
                 {
                     Program.Logger.Debug("A Knight got One Legged");
                     newTraits = CharacterWounds.VerifyTraits(traits_line, WoundedTraits.One_Legged().ToString());
+                    Wound = 5;
                 }
                 else if (RandomNumber <= oneEyedThreshold)
                 {
                     Program.Logger.Debug("A Knight got One Eyed");
                     newTraits = CharacterWounds.VerifyTraits(traits_line, WoundedTraits.One_Eyed().ToString());
+                    Wound = 6;
                 }
                 else if (RandomNumber <= disfiguredThreshold)
                 {
                     Program.Logger.Debug("A Knight got Disfigured");
                     newTraits = CharacterWounds.VerifyTraits(traits_line, WoundedTraits.Disfigured().ToString());
+                    Wound = 7;
                 }
 
                 // If survived, roll for capture

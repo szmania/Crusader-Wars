@@ -1873,4 +1873,23 @@ Erreur : {1}</value>
     <value>Pourcentage de chances qu'une bataille de franchissement de rivière se produise lorsqu'une bataille a lieu dans une province de franchissement de rivière.
 0 désactive les batailles de franchissement de rivière, 100 utilise toujours une carte de bataille de franchissement de rivière.</value>
   </data>
+  <data name="MultiplayerApplyingResult" xml:space="preserve">
+    <value>Bataille terminée ! CK3 applique le résultat. Gardez le jeu ouvert.</value>
+  </data>
+  <data name="MultiplayerBattleComplete" xml:space="preserve">
+    <value>Bataille terminée ! Le résultat est dans votre partie CK3. En attente de la prochaine bataille...</value>
+  </data>
+  <data name="MultiplayerBattleCancelled" xml:space="preserve">
+    <value>La bataille a été annulée dans CK3, son résultat n'est donc pas appliqué.</value>
+  </data>
+  <data name="MultiplayerCK3Closed" xml:space="preserve">
+    <value>CK3 a été fermé. Hébergez la sauvegarde 'cc_mp_battle' ou rejoignez à nouveau la partie, et le résultat sera appliqué.</value>
+  </data>
+  <data name="LabelCK3DebugMode" xml:space="preserve">
+    <value>Multijoueur (CK3 en mode débogage) :</value>
+  </data>
+  <data name="TooltipCK3DebugMode" xml:space="preserve">
+    <value>Activez cette option si vous jouez à CK3 avec un autre joueur. Les batailles multijoueurs ne fonctionnent qu'en mode débogage, et les deux joueurs en ont besoin.
+Désactivez-la pour le mode solo. Redémarrez CK3 après un changement.</value>
+  </data>
 </root>

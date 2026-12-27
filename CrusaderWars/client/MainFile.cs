@@ -33,6 +33,9 @@ namespace CrusaderWars
     [SupportedOSPlatform("windows")]
 public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
     {
+        /// <summary>Workshop copy of the mod for testing battles in multiplayer games</summary>
+        private const string MultiplayerTestMod = "ugc_3863858691.mod";
+
         private LoadingScreen? loadingScreen;
         private Thread? loadingThread;
         private string log = null!;  // For CK3 log content
@@ -2177,7 +2180,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                             }
 
                             // Check for base mod
-                            bool isBaseModEnabled = enabledMods.Contains("crusader_conflicts.mod") || enabledMods.Contains("ugc_3612451961.mod");
+                            bool isBaseModEnabled = enabledMods.Contains("crusader_conflicts.mod") || enabledMods.Contains("ugc_3612451961.mod") || enabledMods.Contains(MultiplayerTestMod);
                             if (!isBaseModEnabled)
                             {
                                 Program.Logger.Debug("Crusader Conflicts mod (local or steam) not found in enabled_mods in dlc_load.json.");
@@ -2383,7 +2386,8 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
 
                                     int mainModIndex = enabledModsList.FindLastIndex(m =>
                                         m.Equals(mainModLocal, StringComparison.OrdinalIgnoreCase) ||
-                                        m.Equals(mainModSteam, StringComparison.OrdinalIgnoreCase));
+                                        m.Equals(mainModSteam, StringComparison.OrdinalIgnoreCase) ||
+                                        m.Equals(MultiplayerTestMod, StringComparison.OrdinalIgnoreCase));
 
                                     bool loadOrderCorrect = true;
                                     string expectedOrderMessage = "";
@@ -2675,7 +2679,11 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
 
                         if (battleJustCompleted)
                         {
-                            if (ModOptions.CloseCK3DuringBattle())
+                            if (MultiplayerBattle.IsActive)
+                            {
+                                infoLabel.Text = LocalizationService.GetString(MultiplayerBattle.WasCancelled ? "WaitingForCK3Battle" : "MultiplayerBattleComplete");
+                            }
+                            else if (ModOptions.CloseCK3DuringBattle())
                             {
                                 infoLabel.Text = LocalizationService.GetString("BattleCompleteLoadResults");
                             }
@@ -2773,6 +2781,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                             reader.DiscardBufferedData();
                             log = reader.ReadToEnd();
                             log = RemoveASCII(log);
+                            log = MultiplayerBattle.ReadLog(log);
                             BattleState.SaveLogSnippet(log);
 
                             if (battleHasStarted)
@@ -2830,7 +2839,9 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
 
                     // Find the latest save file
                     var directory = new DirectoryInfo(saveGames_Path);
-                    var lastSave = directory.GetFiles("*.ck3")
+                    var lastSave = MultiplayerBattle.IsActive
+                        ? await MultiplayerBattle.WaitForSave(saveGames_Path, token)
+                        : directory.GetFiles("*.ck3")
                         .OrderByDescending(f => f.LastWriteTime)
                         .FirstOrDefault();
 
@@ -2853,7 +2864,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                     //path_editedSave = Properties.Settings.Default.VAR_dir_save + @"\CrusaderWars_Battle.ck3";
                     path_editedSave = @".\data\save_file_data\gamestate_file\gamestate";
                     Program.Logger.Debug("Uncompressing and reading CK3 save file.");
-                    SaveFile.Uncompress();
+                    SaveFile.Uncompress(MultiplayerBattle.IsActive ? lastSave.FullName : null);
                     Reader.ReadFile(path_editedSave);
                     DataSearch.FindSiegeCombatID();
                     if (!twbattle.BattleState.IsSiegeBattle)
@@ -2930,6 +2941,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                     var armies = ArmiesReader.ReadBattleArmies();
                     attacker_armies = armies.attacker;
                     defender_armies = armies.defender;
+                    MultiplayerBattle.ReadPositions(attacker_armies, defender_armies);
 
                     // The previous siege garrison generation logic has been removed as ArmiesReader now correctly identifies siege defenders.
 
@@ -3154,6 +3166,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
             try
             {
                 Program.Logger.Debug("Re-loading army data for continued battle.");
+                MultiplayerBattle.ReadLog(logSnippet);
 
                 // Re-initialize mod and unit mapper context. Order matters: SetPlaythrough
                 // resolves the battle game type (5.15.4) before either mod-manager call, so
@@ -3174,6 +3187,7 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                 var armies = ArmiesReader.ReadBattleArmies();
                 attacker_armies = armies.attacker;
                 defender_armies = armies.defender;
+                MultiplayerBattle.ReadPositions(attacker_armies, defender_armies);
                 Program.Logger.Debug($"Successfully re-loaded {attacker_armies.Count} attacker and {defender_armies.Count} defender armies.");
             }
             catch (Exception ex)
@@ -3339,6 +3353,12 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                     return;
                 }
 
+                if (MultiplayerBattle.IsActive)
+                {
+                    Program.Logger.Debug("Multiplayer battle: CK3 keeps running for the other player.");
+                    return;
+                }
+
                 _controller.SuspendProcess("ck3.exe");
             }
 
@@ -3478,7 +3498,9 @@ public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
                 if (process_ck3.Length == 0)
                 {
                     Program.Logger.Debug("CK3 process not found. Starting CK3.");
-                    Process.Start(new ProcessStartInfo(Properties.Settings.Default.VAR_ck3_path) { UseShellExecute = true });
+                    MultiplayerBattle.RemoveOldResult();
+                    string arguments = ModOptions.StartCK3InDebugMode() ? "-debug_mode -suppress_error_log" : "";
+                    Process.Start(new ProcessStartInfo(Properties.Settings.Default.VAR_ck3_path, arguments) { UseShellExecute = true });
                 }
                 else
                 {

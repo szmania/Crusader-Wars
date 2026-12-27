@@ -1,0 +1,40 @@
+﻿# Multiplayer battles: see common/scripted_guis/05_cc_multiplayer.txt
+
+# Root = the player who wants to fight. scope:cc_combat = the battle.
+cc_mp_can_fight_trigger = {
+	NOT = { has_global_variable = cc_mp_fighter } # one battle at a time
+	# Not any_side_participant: CK3 leaves that list empty in some battles.
+	scope:cc_combat.location = {
+		any_army_in_location = {
+			cc_mp_is_in_battle_trigger = yes
+			OR = {
+				army_owner = root
+				army_commander ?= root
+			}
+		}
+		# Another player's army in the battle needs co-op or PvP, which don't exist yet.
+		NOT = {
+			any_army_in_location = {
+				cc_mp_is_in_battle_trigger = yes
+				army_owner = {
+					is_ai = no
+					NOT = { this = root }
+				}
+			}
+		}
+	}
+}
+
+# Scope = army. scope:cc_combat = the battle.
+cc_mp_is_in_battle_trigger = {
+	is_army_in_combat = yes
+	involved_combat_side = { combat = scope:cc_combat }
+}
+
+# Root = the player who loaded the result file. Every step runs once and in order, however often it arrives.
+cc_mp_is_next_step_trigger = {
+	exists = global_var:cc_mp_fighter
+	global_var:cc_mp_fighter = root
+	global_var:cc_mp_battle = scope:cc_battle
+	cc_mp_next_step_value = scope:cc_step
+}

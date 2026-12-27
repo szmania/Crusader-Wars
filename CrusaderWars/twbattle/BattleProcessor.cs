@@ -706,6 +706,12 @@ namespace CrusaderWars.twbattle
             {
                 Games.CloseCrusaderKingsProcess();
             }
+            else if (MultiplayerBattle.IsActive)
+            {
+                // The loop below takes a game that is still starting for a crash. That takes longer while CK3 is running.
+                for (int i = 0; i < 60 && Process.GetProcessesByName(CurrentGameProcessName).Length == 0; i++)
+                    await Task.Delay(500);
+            }
 
             Program.Logger.Debug("TW:Attila battle created successfully");
 
@@ -1294,111 +1300,118 @@ namespace CrusaderWars.twbattle
                     // DETERMINE CHARACTER FATES BEFORE WAR SCORE CALCULATION
                     BattleResult.DetermineCharacterFates(attacker_armies.Concat(defender_armies).ToList());
 
-                    // CALCULATE WAR SCORE BEFORE GENERATING REPORT
-                    BattleResult.CalculateAndSetWarScore(attacker_armies, defender_armies);
-
-
-                    //  EDIT VASSAL CONTRACTS FILE
-                    BattleResult.EditVassalContractsFile();
-
-                    //  EDIT LIVING FILE
-                    Program.Logger.Debug("Editing Living.txt file...");
-                    BattleResult.EditLivingFile(attacker_armies, defender_armies);
-
-                    //  EDIT COURT POSITIONS FILE
-                    //  Note: This is now called internally by EditLivingFile to ensure correct sequence
-
-                    //  EDIT COURT POSITIONS FILE
-                    //  Note: This is now called internally by EditLivingFile to ensure correct sequence
-
-                    // SHOW POST-BATTLE REPORT
-                    if (client.ModOptions.optionsValuesCollection != null && client.ModOptions.optionsValuesCollection.TryGetValue("ShowPostBattleReport", out var showReport) && showReport == "Enabled")
+                    if (MultiplayerBattle.IsActive)
                     {
-                        var report = GenerateBattleReportData(attacker_armies, defender_armies, winner); // Removed deployedCounts
-                        if (form != null && !form.IsDisposed)
+                        // CK3 is still running, so the result goes into the running game. CK3 calculates the war score itself.
+                        await MultiplayerBattle.ApplyResult(form, attacker_armies, defender_armies, BattleResult.IsAttackerVictorious, token);
+                        if (token.IsCancellationRequested) return false; // The battle can be continued
+                        if (!MultiplayerBattle.WasCancelled) ShowPostBattleReport(form, attacker_armies, defender_armies, winner);
+                        Data.Reset();
+                        BattleResult.Player_Combat = "";
+                        BattleResult.ProvinceName = null;
+                        SaveFile.DeleteOlderFiles();
+                    }
+                    else
+                    {
+                        // CALCULATE WAR SCORE BEFORE GENERATING REPORT
+                        BattleResult.CalculateAndSetWarScore(attacker_armies, defender_armies);
+
+
+                        //  EDIT VASSAL CONTRACTS FILE
+                        BattleResult.EditVassalContractsFile();
+
+                        //  EDIT LIVING FILE
+                        Program.Logger.Debug("Editing Living.txt file...");
+                        BattleResult.EditLivingFile(attacker_armies, defender_armies);
+
+                        //  EDIT COURT POSITIONS FILE
+                        //  Note: This is now called internally by EditLivingFile to ensure correct sequence
+
+                        //  EDIT COURT POSITIONS FILE
+                        //  Note: This is now called internally by EditLivingFile to ensure correct sequence
+
+                        // SHOW POST-BATTLE REPORT
+                        ShowPostBattleReport(form, attacker_armies, defender_armies, winner);
+
+                        if (!twbattle.BattleState.IsSiegeBattle || (twbattle.BattleState.IsSiegeBattle && twbattle.BattleState.HasReliefArmy))
                         {
-                            form.Invoke((MethodInvoker)delegate
+                            // Field Battle OR Siege with Relief Army: Edit files as normal
+                            Program.Logger.Debug("Field battle or siege with relief army detected. Editing combat files...");
+
+                            var mobile_attacker_armies = attacker_armies.Where(a => !a.IsGarrison()).ToList();
+                            var mobile_defender_armies = defender_armies.Where(a => !a.IsGarrison()).ToList();
+
+                            //  EDIT COMBATS FILE
+                            BattleResult.EditCombatFile(mobile_attacker_armies, mobile_defender_armies);
+                            //  EDIT COMBATS RESULTS FILE
+                            BattleResult.EditCombatResultsFile(mobile_attacker_armies, mobile_defender_armies);
+                        }
+                        else
+                        {
+                            // Standard Siege Battle (no relief army): Skip editing and copy original files to temp to prevent corruption
+                            Program.Logger.Debug("Standard siege battle (no relief army) detected. Skipping modification of Combats.txt and CombatResults.txt.");
+
+                            string combatsSourcePath = CrusaderWars.data.save_file.Writter.DataFilesPaths.Combats_Path();
+                            string combatsDestPath = CrusaderWars.data.save_file.Writter.DataTEMPFilesPaths.Combats_Path();
+                            if (File.Exists(combatsSourcePath))
                             {
-                                using (var reportForm = new PostBattleReportForm(report))
-                                {
-                                    reportForm.ShowDialog(form);
-                                }
-                            });
+                                File.Copy(combatsSourcePath, combatsDestPath, true);
+                                Program.Logger.Debug("Copied original Combats.txt to temp folder.");
+                            }
+
+                            string combatResultsSourcePath = CrusaderWars.data.save_file.Writter.DataFilesPaths.CombatResults_Path();
+                            string combatResultsDestPath = CrusaderWars.data.save_file.Writter.DataTEMPFilesPaths.CombatResults_Path();
+                            if (File.Exists(combatResultsSourcePath))
+                            {
+                                File.Copy(combatResultsSourcePath, combatResultsDestPath, true);
+                                Program.Logger.Debug("Copied original CombatResults.txt to temp folder.");
+                            }
                         }
-                    }
 
-                    if (!twbattle.BattleState.IsSiegeBattle || (twbattle.BattleState.IsSiegeBattle && twbattle.BattleState.HasReliefArmy))
-                    {
-                        // Field Battle OR Siege with Relief Army: Edit files as normal
-                        Program.Logger.Debug("Field battle or siege with relief army detected. Editing combat files...");
+                        //  EDIT REGIMENTS FILE
+                        Program.Logger.Debug("Editing Regiments.txt file...");
+                        BattleResult.EditRegimentsFile(attacker_armies, defender_armies);
 
-                        var mobile_attacker_armies = attacker_armies.Where(a => !a.IsGarrison()).ToList();
-                        var mobile_defender_armies = defender_armies.Where(a => !a.IsGarrison()).ToList();
+                        //  EDIT ARMY REGIMENTS FILE
+                        Program.Logger.Debug("Editing ArmyRegiments.txt file...");
+                        ArmyRegimentsFileEditor.EditArmyRegimentsFile(attacker_armies, defender_armies);
 
-                        //  EDIT COMBATS FILE
-                        BattleResult.EditCombatFile(mobile_attacker_armies, mobile_defender_armies);
-                        //  EDIT COMBATS RESULTS FILE
-                        BattleResult.EditCombatResultsFile(mobile_attacker_armies, mobile_defender_armies);
-                    }
-                    else
-                    {
-                        // Standard Siege Battle (no relief army): Skip editing and copy original files to temp to prevent corruption
-                        Program.Logger.Debug("Standard siege battle (no relief army) detected. Skipping modification of Combats.txt and CombatResults.txt.");
-
-                        string combatsSourcePath = CrusaderWars.data.save_file.Writter.DataFilesPaths.Combats_Path();
-                        string combatsDestPath = CrusaderWars.data.save_file.Writter.DataTEMPFilesPaths.Combats_Path();
-                        if (File.Exists(combatsSourcePath))
+                        //  EDIT SIEGES FILE
+                        if (twbattle.BattleState.IsSiegeBattle)
                         {
-                            File.Copy(combatsSourcePath, combatsDestPath, true);
-                            Program.Logger.Debug("Copied original Combats.txt to temp folder.");
+                            Program.Logger.Debug("Editing Sieges.txt file...");
+                            BattleResult.EditSiegesFile(path_log_attila, left_side[0].CombatSide, right_side[0].CombatSide, attacker_armies, defender_armies);
                         }
-
-                        string combatResultsSourcePath = CrusaderWars.data.save_file.Writter.DataFilesPaths.CombatResults_Path();
-                        string combatResultsDestPath = CrusaderWars.data.save_file.Writter.DataTEMPFilesPaths.CombatResults_Path();
-                        if (File.Exists(combatResultsSourcePath))
+                        else
                         {
-                            File.Copy(combatResultsSourcePath, combatResultsDestPath, true);
-                            Program.Logger.Debug("Copied original CombatResults.txt to temp folder.");
+                            // For non-siege battles, copy the original sieges data to the temp file
+                            // to ensure it's written back to the save file unmodified.
+                            string sourcePath = CrusaderWars.data.save_file.Writter.DataFilesPaths.Sieges_Path();
+                            string destPath = CrusaderWars.data.save_file.Writter.DataTEMPFilesPaths.Sieges_Path();
+                            if (File.Exists(sourcePath))
+                            {
+                                File.Copy(sourcePath, destPath, true);
+                                Program.Logger.Debug("Copied original Sieges.txt to temp folder for non-siege battle.");
+                            }
                         }
-                    }
 
-                    //  EDIT REGIMENTS FILE
-                    Program.Logger.Debug("Editing Regiments.txt file...");
-                    BattleResult.EditRegimentsFile(attacker_armies, defender_armies);
-
-                    //  EDIT ARMY REGIMENTS FILE
-                    Program.Logger.Debug("Editing ArmyRegiments.txt file...");
-                    ArmyRegimentsFileEditor.EditArmyRegimentsFile(attacker_armies, defender_armies);
-
-                    //  EDIT SIEGES FILE
-                    if (twbattle.BattleState.IsSiegeBattle)
-                    {
-                        Program.Logger.Debug("Editing Sieges.txt file...");
-                        BattleResult.EditSiegesFile(path_log_attila, left_side[0].CombatSide, right_side[0].CombatSide, attacker_armies, defender_armies);
-                    }
-                    else
-                    {
-                        // For non-siege battles, copy the original sieges data to the temp file
-                        // to ensure it's written back to the save file unmodified.
-                        string sourcePath = CrusaderWars.data.save_file.Writter.DataFilesPaths.Sieges_Path();
-                        string destPath = CrusaderWars.data.save_file.Writter.DataTEMPFilesPaths.Sieges_Path();
-                        if (File.Exists(sourcePath))
+                        // EDIT WARS FILE
+                        if (BattleResult.WarScoreValue.HasValue)
                         {
-                            File.Copy(sourcePath, destPath, true);
-                            Program.Logger.Debug("Copied original Sieges.txt to temp folder for non-siege battle.");
+                            Program.Logger.Debug("Editing Wars.txt file...");
+                            BattleResult.EditWarsFile(attacker_armies, defender_armies, BattleResult.WarScoreValue.Value);
                         }
-                    }
 
-                    // EDIT WARS FILE
-                    if (BattleResult.WarScoreValue.HasValue)
-                    {
-                        Program.Logger.Debug("Editing Wars.txt file...");
-                        BattleResult.EditWarsFile(attacker_armies, defender_armies, BattleResult.WarScoreValue.Value);
-                    }
+                        //  WRITE TO CK3 SAVE FILE
+                        Program.Logger.Debug("Writing results to gamestate file...");
+                        BattleResult.SendToSaveFile(form.path_editedSave);
 
-                    //  WRITE TO CK3 SAVE FILE
-                    Program.Logger.Debug("Writing results to gamestate file...");
-                    BattleResult.SendToSaveFile(form.path_editedSave);
+                        //  COMPRESS CK3 SAVE FILE AND SEND TO CK3 SAVE FILE FOLDER
+                        Program.Logger.Debug("Compressing new save file...");
+                        SaveFile.Compress();
+                        Program.Logger.Debug("Finalizing save file...");
+                        SaveFile.Finish();
+                    }
 
                     // Add battle log footer
                     try
@@ -1414,12 +1427,6 @@ namespace CrusaderWars.twbattle
                     {
                         Program.Logger.Debug($"Failed to write battle log footer: {ex.Message}");
                     }
-
-                    //  COMPRESS CK3 SAVE FILE AND SEND TO CK3 SAVE FILE FOLDER
-                    Program.Logger.Debug("Compressing new save file...");
-                    SaveFile.Compress();
-                    Program.Logger.Debug("Finalizing save file...");
-                    SaveFile.Finish();
                     twbattle.BattleState.ClearBattleState();
                     Unit.ResetUniqueIDCounter();
                     Program.Logger.Debug("Battle finished. Clearing battle state.");
@@ -1568,6 +1575,24 @@ namespace CrusaderWars.twbattle
 
 
             return true; // Success
+        }
+
+        private static void ShowPostBattleReport(HomePage form, List<Army> attacker_armies, List<Army> defender_armies, string winner)
+        {
+            if (client.ModOptions.optionsValuesCollection != null && client.ModOptions.optionsValuesCollection.TryGetValue("ShowPostBattleReport", out var showReport) && showReport == "Enabled")
+            {
+                var report = GenerateBattleReportData(attacker_armies, defender_armies, winner); // Removed deployedCounts
+                if (form != null && !form.IsDisposed)
+                {
+                    form.Invoke((MethodInvoker)delegate
+                    {
+                        using (var reportForm = new PostBattleReportForm(report))
+                        {
+                            reportForm.ShowDialog(form);
+                        }
+                    });
+                }
+            }
         }
 
         private static CharacterReport GetCharacterReport(dynamic character)

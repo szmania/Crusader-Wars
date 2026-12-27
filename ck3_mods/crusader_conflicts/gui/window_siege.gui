@@ -528,6 +528,7 @@ window = {
 					############################################################
 					widget = {
 						name = siege_battle_button_stack
+						visible = "[Not( GameIsMultiplayer )]" # Multiplayer battles are field battles only so far
 						size = { 50 50 }
 						button = {
 							name = Siege_Battle_Disabled

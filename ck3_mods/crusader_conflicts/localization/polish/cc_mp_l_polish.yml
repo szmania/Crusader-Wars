@@ -1,0 +1,19 @@
+﻿l_polish:
+	### Multiplayer battles ###
+	cc_mp_fight_button: "Stocz bitwę samodzielnie!\nGra pozostaje wstrzymana dla wszystkich graczy do końca bitwy."
+	cc_mp_fight_debug_mode: "W trybie wieloosobowym Crusader Conflicts wymaga trybu debugowania CK3. Uruchom CK3 przez aplikację Crusader Conflicts."
+	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] toczy już bitwę w Total War: Attila."
+	cc_mp_fight_other_player: "W tej bitwie bierze udział armia innego gracza. Crusader Conflicts nie obsługuje jeszcze bitew dwóch graczy."
+	cc_mp_fight_paused: "Grę wstrzymuje [GetPausedBy] i tylko ten gracz może ją wznowić. Potem możesz stoczyć bitwę."
+	cc_mp_status_title: "Bitwa w Total War: Attila"
+	cc_mp_status_me: "Stocz swoją bitwę w Total War: Attila. Wynik pojawi się potem tutaj sam.\nDo tego czasu nie wznawiaj gry."
+	cc_mp_status_other: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] toczy bitwę w Total War: Attila. Potem gra będzie kontynuowana."
+	cc_mp_status_left: "Podczas bitwy w Total War: Attila grę opuszcza [GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip]."
+	cc_mp_cancel: "Anuluj bitwę"
+	cc_mp_cancel_yes: "Tak, anuluj bitwę"
+	cc_mp_cancel_no: "Nie, czekaj dalej"
+	cc_mp_cancel_tt: "CK3 samo rozstrzygnie bitwę. Wynik z Total War: Attila nie będzie się już liczyć."
+	cc_mp_losses_army: "Straty w Total War: Attila"
+
+	# Read by the app, not shown
+	cc_mp_battle_number: "[GetGlobalVariable('cc_mp_battle').GetValue|0]"

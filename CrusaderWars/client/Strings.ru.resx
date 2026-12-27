@@ -1873,4 +1873,23 @@
     <value>Процентная вероятность битвы при переправе через реку, когда битва происходит в провинции переправы.
 0 отключает битвы при переправе, 100 всегда использует карту битвы при переправе.</value>
   </data>
+  <data name="MultiplayerApplyingResult" xml:space="preserve">
+    <value>Битва завершена! CK3 применяет результат. Не закрывайте игру.</value>
+  </data>
+  <data name="MultiplayerBattleComplete" xml:space="preserve">
+    <value>Битва завершена! Результат уже в вашей игре CK3. Ожидание следующей битвы...</value>
+  </data>
+  <data name="MultiplayerBattleCancelled" xml:space="preserve">
+    <value>Битва была отменена в CK3, поэтому её результат не применяется.</value>
+  </data>
+  <data name="MultiplayerCK3Closed" xml:space="preserve">
+    <value>CK3 была закрыта. Создайте сетевую игру из сохранения 'cc_mp_battle' или снова присоединитесь к игре, и результат будет применён.</value>
+  </data>
+  <data name="LabelCK3DebugMode" xml:space="preserve">
+    <value>Сетевая игра (CK3 в режиме отладки):</value>
+  </data>
+  <data name="TooltipCK3DebugMode" xml:space="preserve">
+    <value>Включите, если играете в CK3 с другим игроком. Сетевые битвы работают только в режиме отладки, и он нужен обоим игрокам.
+Отключите для одиночной игры. После изменения перезапустите CK3.</value>
+  </data>
 </root>

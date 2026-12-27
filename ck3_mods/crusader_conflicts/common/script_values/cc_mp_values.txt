@@ -1,0 +1,6 @@
+﻿# Multiplayer battles: see common/scripted_guis/05_cc_multiplayer.txt
+
+cc_mp_next_step_value = {
+	value = global_var:cc_mp_step
+	add = 1
+}
