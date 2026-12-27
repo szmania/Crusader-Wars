@@ -50,6 +50,10 @@ cc_battle_outcome_winner = {
 		if = {
 			limit = {
 				side_commander = { has_variable = cc_ambush_flag }
+				# CC-171: Ambushes Enable/Disable option gate. When the player has
+				# disabled ambushes (cc_op_ambushes_off set), the modifier is never
+				# granted, so no future battle can be detected as an ambush.
+				NOT = { any_player = { has_variable = cc_op_ambushes_off } }
 				# CC-171 terrain restriction: ambushes only happen on forest/taiga/jungle.
 				# The C# battle processor also gates on this, but the CK3-side check is the
 				# authoritative guard so the modifier can never trigger on any other terrain.

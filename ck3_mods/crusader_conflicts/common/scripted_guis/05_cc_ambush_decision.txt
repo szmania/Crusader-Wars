@@ -74,17 +74,17 @@ cc_ambush_decision = {
 		# ---- Clear previous roll results (fresh roll per Play-Battle click) ----
 
 
-		# ---- Global ambushes-enabled gate ----
-		if = {
-			limit = { has_global_variable = cc_op_ambushes_off }
-			# Ambushes are disabled globally - skip all ambush logic
-		}
 		remove_global_variable = cc_ambush_player_won
 		remove_global_variable = cc_ambush_ai_won
 
-		# ---- Terrain gate: ambushes only on forest/taiga/jungle ----
+		# ---- Terrain + option gate: ambushes only on forest/taiga/jungle, and
+		# ---- only when the Ambushes option is enabled (cc_op_ambushes_off absent
+		# ---- = enabled, the default). When disabled, no battle is an ambush:
+		# ---- the roll and modifier grant below are skipped entirely.
 		if = {
 			limit = {
+				# CC-171: Ambushes Enable/Disable option gate.
+				NOT = { root = { has_variable = cc_op_ambushes_off } }
 				# ambush_province is passed from window_combat.gui via AddScope
 				# (CombatWindow.GetCombat.GetProvince.MakeScope) - a province scope, so
 				# the standard terrain trigger applies directly.
@@ -219,18 +219,28 @@ cc_ambush_decision = {
 }
 
 
-# Sets the global ambushes-enabled variable (read by cc_ambush_decision to gate all ambush logic)
+# CC-171: Ambushes Enable/Disable persistence. Uses a CHARACTER variable
+# cc_op_ambushes_off on the player scope: SET = ambushes disabled,
+# ABSENT = ambushes enabled (the default). This matches what the GUI reads:
+# cc_options.gui down-states and the window_army.gui stance-checkbox gate.
 cc_set_ambushes_on = {
 	scope = character  # root = the player character
 	effect = {
-		set_global_variable = cc_op_ambushes_enabled
+		remove_variable = cc_op_ambushes_off
 	}
 }
 
-# Clears the global ambushes-enabled variable
 cc_set_ambushes_off = {
 	scope = character  # root = the player character
 	effect = {
-		remove_global_variable = cc_op_ambushes_enabled
+		set_variable = cc_op_ambushes_off
+		# CC-171: purge lingering ambush modifiers so a previously-granted
+		# cc_ambush_advantage (2-year duration) can never appear in a future
+		# battle's advantage log while ambushes are disabled. Both effects are
+		# safe no-ops when the character has neither the modifier nor the flag.
+		every_living_character = {
+			remove_character_modifier = cc_ambush_advantage
+			remove_variable = cc_ambush_flag
+		}
 	}
 }
