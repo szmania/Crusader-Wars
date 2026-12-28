@@ -33,9 +33,6 @@ namespace CrusaderWars
     [SupportedOSPlatform("windows")]
     public partial class HomePage : Form, CrusaderWars.client.ILocalizableForm
     {
-        /// <summary>Workshop copy of the mod for testing battles in multiplayer games</summary>
-        private const string MultiplayerTestMod = "ugc_3863858691.mod";
-
         private LoadingScreen? loadingScreen;
         private Thread? loadingThread;
         private string log = null!;  // For CK3 log content
@@ -2177,7 +2174,7 @@ namespace CrusaderWars
                             }
 
                             // Check for base mod
-                            bool isBaseModEnabled = enabledMods.Contains("crusader_conflicts.mod") || enabledMods.Contains("ugc_3612451961.mod") || enabledMods.Contains(MultiplayerTestMod);
+                            bool isBaseModEnabled = enabledMods.Contains("crusader_conflicts.mod") || enabledMods.Contains("ugc_3612451961.mod");
                             if (!isBaseModEnabled)
                             {
                                 Program.Logger.Debug("Crusader Conflicts mod (local or steam) not found in enabled_mods in dlc_load.json.");
@@ -2383,8 +2380,7 @@ namespace CrusaderWars
 
                                     int mainModIndex = enabledModsList.FindLastIndex(m =>
                                         m.Equals(mainModLocal, StringComparison.OrdinalIgnoreCase) ||
-                                        m.Equals(mainModSteam, StringComparison.OrdinalIgnoreCase) ||
-                                        m.Equals(MultiplayerTestMod, StringComparison.OrdinalIgnoreCase));
+                                        m.Equals(mainModSteam, StringComparison.OrdinalIgnoreCase));
 
                                     bool loadOrderCorrect = true;
                                     string expectedOrderMessage = "";
