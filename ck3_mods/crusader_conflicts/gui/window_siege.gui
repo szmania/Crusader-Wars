@@ -1866,7 +1866,7 @@ window = {
 						size = { 30 30 }
 						# raw_tooltip = "Crusader Conflicts Mod Options"
 						tooltip = cc_siege_options_button
-						onclick = "[ExecuteConsoleCommand('gui.createwidget gui/custom_gui/cc_options.gui cc_options')]"
+						onclick = "[GetVariableSystem.Set( 'cc_options_open', 'yes' )]"
 						### SET DEFAULT CC OPTIONS ###
 						# When opening CC options menu, set a number of default visual indicators for options
 						onclick = "[GetVariableSystem.Set( 'cc_op_tabs', 'prefs' )]"

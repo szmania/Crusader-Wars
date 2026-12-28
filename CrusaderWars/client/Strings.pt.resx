@@ -1885,11 +1885,14 @@ Erro: {1}</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>O CK3 foi fechado. Hospede o jogo salvo 'cc_mp_battle' ou entre no jogo novamente, e o resultado será aplicado.</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>Multijogador (CK3 em modo de depuração):</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>O CK3 não carrega arquivos alterados e, por isso, não poderia receber o resultado da batalha. Ative o "Modo multijogador" nas opções e inicie o CK3 com este aplicativo. Você pode cancelar a batalha no CK3.</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>Ative se você joga CK3 com outro jogador. As batalhas multijogador só funcionam no modo de depuração, e os dois jogadores precisam dele.
-Desative para um jogador. Reinicie o CK3 após a alteração.</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>Modo multijogador:</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>Ative se você joga CK3 com outro jogador. O CK3 então carrega o resultado de uma batalha com o jogo em andamento (opção de inicialização -filewatcher).
+O outro jogador também precisa de -filewatcher ou do modo de depuração do CK3. Desative para um jogador. Reinicie o CK3 após a alteração.</value>
   </data>
 </root>

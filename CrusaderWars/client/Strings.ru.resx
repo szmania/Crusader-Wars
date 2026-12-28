@@ -1885,11 +1885,14 @@
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3 была закрыта. Создайте сетевую игру из сохранения 'cc_mp_battle' или снова присоединитесь к игре, и результат будет применён.</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>Сетевая игра (CK3 в режиме отладки):</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3 не загружает изменённые файлы и поэтому не смогла бы получить результат битвы. Включите «Сетевая игра» в настройках и запустите CK3 через это приложение. Битву можно отменить в CK3.</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>Включите, если играете в CK3 с другим игроком. Сетевые битвы работают только в режиме отладки, и он нужен обоим игрокам.
-Отключите для одиночной игры. После изменения перезапустите CK3.</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>Сетевая игра:</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>Включите, если играете в CK3 с другим игроком. Тогда CK3 загружает результат битвы прямо во время игры (параметр запуска -filewatcher).
+Другому игроку тоже нужен -filewatcher или режим отладки CK3. Отключите для одиночной игры. После изменения перезапустите CK3.</value>
   </data>
 </root>

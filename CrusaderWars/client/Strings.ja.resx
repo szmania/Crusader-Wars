@@ -1885,11 +1885,14 @@ Attilaからの戦闘結果はCK3に100%スケールされます。</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3が閉じられました。セーブ「cc_mp_battle」をホストするか、ゲームに再参加すると、結果が反映されます。</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>マルチプレイ（CK3をデバッグモードで起動）:</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3が変更されたファイルを読み込まないため、戦闘の結果を受け取れません。オプションで「マルチプレイモード」を有効にし、このアプリからCK3を起動してください。戦闘はCK3でキャンセルできます。</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>他のプレイヤーとCK3を遊ぶ場合に有効にします。マルチプレイの戦闘はデバッグモードでのみ動作し、両方のプレイヤーに必要です。
-シングルプレイでは無効にしてください。変更後はCK3を再起動してください。</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>マルチプレイモード:</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>他のプレイヤーとCK3を遊ぶ場合に有効にします。CK3はゲームの実行中に戦闘の結果を読み込みます（起動オプション -filewatcher）。
+相手のプレイヤーにも -filewatcher またはCK3のデバッグモードが必要です。シングルプレイでは無効にしてください。変更後はCK3を再起動してください。</value>
   </data>
 </root>

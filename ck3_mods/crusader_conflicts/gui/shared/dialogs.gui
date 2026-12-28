@@ -29,6 +29,12 @@
             on_finish = "[GameDialog.Decline]"
             on_finish = "[PdxGuiTriggerAllAnimations('resume_game')]"
         }
+        # Multiplayer (gui/shared/cc_mp_battle.gui): only says yes, the game stays open
+        state = {
+            name = cc_mp_save_overwrite
+            duration = 0.1
+            on_finish = "[GameDialog.Accept]"
+        }
         ############################################################
         ############################################################
         ###   END ALL CRUSADER CONFLICTS EDITS TO dialogs.gui   ###

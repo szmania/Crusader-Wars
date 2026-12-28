@@ -2383,7 +2383,7 @@ window = {
 			texture = "gfx/interface/buttons/button_lifestyles_base.dds"
 			size = { 42 42 }
 
-			onclick = "[ExecuteConsoleCommand('gui.createwidget gui/custom_gui/cc_options.gui cc_options')]"
+			onclick = "[GetVariableSystem.Set( 'cc_options_open', 'yes' )]"
 			### SET DEFAULTS CW OPTIONS ### 
 			# When opening CW options menu, set a number of defaults visual indicators for options
 			onclick = "[GetVariableSystem.Set( 'cc_op_tabs', 'prefs' )]"
@@ -2408,7 +2408,7 @@ window = {
 			#raw_tooltip = "Crusader Conflicts Mod Options"
 			tooltip = cc_bw_options_button
 
-			onclick = "[ExecuteConsoleCommand('gui.createwidget gui/custom_gui/cc_options.gui cc_options')]"
+			onclick = "[GetVariableSystem.Set( 'cc_options_open', 'yes' )]"
 			### SET DEFAULT CW OPTIONS ### 
 			# When opening CW options menu, set a number of default visual indicators for options
 			onclick = "[GetVariableSystem.Set( 'cc_op_tabs', 'prefs' )]"

@@ -1885,11 +1885,14 @@ Erreur : {1}</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3 a été fermé. Hébergez la sauvegarde 'cc_mp_battle' ou rejoignez à nouveau la partie, et le résultat sera appliqué.</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>Multijoueur (CK3 en mode débogage) :</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3 ne charge pas les fichiers modifiés et ne pourrait donc pas recevoir le résultat de la bataille. Activez le « Mode multijoueur » dans les options et lancez CK3 avec cette application. Vous pouvez annuler la bataille dans CK3.</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>Activez cette option si vous jouez à CK3 avec un autre joueur. Les batailles multijoueurs ne fonctionnent qu'en mode débogage, et les deux joueurs en ont besoin.
-Désactivez-la pour le mode solo. Redémarrez CK3 après un changement.</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>Mode multijoueur :</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>Activez cette option si vous jouez à CK3 avec un autre joueur. CK3 charge alors le résultat d'une bataille pendant la partie (option de lancement -filewatcher).
+L'autre joueur a aussi besoin de -filewatcher ou du mode débogage de CK3. Désactivez-la pour le mode solo. Redémarrez CK3 après un changement.</value>
   </data>
 </root>

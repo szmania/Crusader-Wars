@@ -1,7 +1,6 @@
 ﻿l_korean:
 	### Multiplayer battles ###
 	cc_mp_fight_button: "직접 전투에 참여하세요!\n전투가 끝날 때까지 모든 플레이어의 게임이 일시 정지됩니다."
-	cc_mp_fight_debug_mode: "멀티플레이에서 Crusader Conflicts를 사용하려면 CK3의 디버그 모드가 필요합니다. Crusader Conflicts 앱으로 CK3를 실행하세요."
 	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] 님이 이미 Total War: Attila에서 전투 중입니다."
 	cc_mp_fight_other_player: "다른 플레이어의 군대가 이 전투에 참여하고 있습니다. Crusader Conflicts는 아직 두 플레이어의 전투를 지원하지 않습니다."
 	cc_mp_fight_paused: "[GetPausedBy] 님이 게임을 일시 정지했습니다. 그 플레이어만 다시 시작할 수 있습니다. 그런 다음 전투에 참여할 수 있습니다."

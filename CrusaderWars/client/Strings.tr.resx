@@ -1885,11 +1885,14 @@ Hata: {1}</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3 kapandı. 'cc_mp_battle' kaydıyla oyun kurun veya oyuna yeniden katılın, sonuç uygulanacaktır.</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>Çok oyunculu (CK3 hata ayıklama modunda):</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3 değiştirilen dosyaları yüklemiyor, bu yüzden savaşın sonucunu alamaz. Seçeneklerde "Çok oyunculu mod"u etkinleştirin ve CK3'ü bu uygulamayla başlatın. Savaşı CK3'te iptal edebilirsiniz.</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>CK3'ü başka bir oyuncuyla oynuyorsanız etkinleştirin. Çok oyunculu savaşlar yalnızca hata ayıklama modunda çalışır ve iki oyuncunun da buna ihtiyacı vardır.
-Tek oyunculu için devre dışı bırakın. Değişiklikten sonra CK3'ü yeniden başlatın.</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>Çok oyunculu mod:</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>CK3'ü başka bir oyuncuyla oynuyorsanız etkinleştirin. CK3 o zaman savaşın sonucunu oyun çalışırken yükler (başlatma seçeneği -filewatcher).
+Diğer oyuncunun da -filewatcher seçeneğine veya CK3'ün hata ayıklama moduna ihtiyacı vardır. Tek oyunculu için devre dışı bırakın. Değişiklikten sonra CK3'ü yeniden başlatın.</value>
   </data>
 </root>

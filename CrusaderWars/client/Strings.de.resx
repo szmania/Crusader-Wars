@@ -1885,11 +1885,14 @@ Fehler: {1}</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3 wurde geschlossen. Hosten Sie den Spielstand 'cc_mp_battle' oder treten Sie dem Spiel wieder bei, dann wird das Ergebnis übernommen.</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>Mehrspieler (startet CK3 im Debug-Modus):</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3 lädt geänderte Dateien nicht und könnte das Ergebnis der Schlacht daher nicht erhalten. Aktivieren Sie in den Optionen den „Mehrspielermodus“ und starten Sie CK3 mit dieser App. Sie können die Schlacht in CK3 abbrechen.</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>Aktivieren Sie dies, wenn Sie CK3 mit einem anderen Spieler spielen. Mehrspieler-Schlachten funktionieren nur im Debug-Modus, und beide Spieler brauchen ihn.
-Deaktivieren Sie es für den Einzelspieler. Starten Sie CK3 nach einer Änderung neu.</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>Mehrspielermodus:</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>Aktivieren Sie dies, wenn Sie CK3 mit einem anderen Spieler spielen. CK3 lädt das Ergebnis einer Schlacht dann im laufenden Spiel (Startoption -filewatcher).
+Der andere Spieler braucht ebenfalls -filewatcher oder den Debug-Modus von CK3. Deaktivieren Sie es für den Einzelspieler. Starten Sie CK3 nach einer Änderung neu.</value>
   </data>
 </root>

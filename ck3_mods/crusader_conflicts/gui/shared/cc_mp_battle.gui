@@ -5,14 +5,16 @@
 # - CK3 stays open and paused, and the result is applied in the running game.
 # - The IDs come straight from the interface. Script variables would first have to travel to the host and back.
 # - The save has a fixed name, so the app never picks an autosave of the running game.
+# - The option for other commanders also counts if it was set in an earlier session (cc_op_control_2 to 4, see
+#   common/scripted_guis/02_cc_options.txt). cc_op_control is lost when CK3 closes.
 # - Who paused is checked by name: IsPausedByMe says "no" to the host, at least while alone (CK3 1.21.2).
 types CrusaderConflictsMultiplayer
 {
 	type cc_mp_fight_button = button {
 		name = "cc_mp_fight_button"
-		visible = "[And3( GameIsMultiplayer, Not( CombatWindow.IsCombatInPursuitPhase ), Or( CombatWindow.GetLeftSideCommander.IsLocalPlayer, And( CombatWindow.GetLeftSideMainParticipant.IsLocalPlayer, Or3( And( GetVariableSystem.HasValue( 'cc_op_control', 'control2' ), ObjectsEqual( CombatWindow.GetLeftSideCommander.GetCouncilTitle, 'Marshal' ) ), And( GetVariableSystem.HasValue( 'cc_op_control', 'control3' ), ObjectsEqual( CombatWindow.GetLeftSideCommander.GetDynasty, GetPlayer.GetDynasty ) ), GetVariableSystem.HasValue( 'cc_op_control', 'control4' ) ) ) ) )]"
-		enabled = "[And4( InDebugMode, GreaterThan_CFixedPoint( CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0' ), Or( Not( IsManuallyPaused ), And( IsManuallyPaused, Or( Not( GameHasMultiplePlayers ), EqualTo_string( GetPausedBy, GetPlayer.GetHumanName ) ) ) ), GetScriptedGui( 'cc_mp_prepare' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'cc_combat', CombatWindow.GetCombat.MakeScope ).End ) )]"
-		tooltip = "[Localize( Select_CString( Not( InDebugMode ), 'cc_mp_fight_debug_mode', Select_CString( LessThanOrEqualTo_CFixedPoint( CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0' ), 'cc_bw_wait_button', Select_CString( GetGlobalVariable( 'cc_mp_fighter' ).IsSet, 'cc_mp_fight_busy', Select_CString( Not( GetScriptedGui( 'cc_mp_prepare' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'cc_combat', CombatWindow.GetCombat.MakeScope ).End ) ), 'cc_mp_fight_other_player', Select_CString( And( IsManuallyPaused, Not( And( IsManuallyPaused, Or( Not( GameHasMultiplePlayers ), EqualTo_string( GetPausedBy, GetPlayer.GetHumanName ) ) ) ) ), 'cc_mp_fight_paused', 'cc_mp_fight_button' ) ) ) ) ) )]"
+		visible = "[And3( GameIsMultiplayer, Not( CombatWindow.IsCombatInPursuitPhase ), Or( CombatWindow.GetLeftSideCommander.IsLocalPlayer, And( CombatWindow.GetLeftSideMainParticipant.IsLocalPlayer, Or3( And( Or( GetVariableSystem.HasValue( 'cc_op_control', 'control2' ), GetPlayer.MakeScope.Var( 'cc_op_control_2' ).IsSet ), ObjectsEqual( CombatWindow.GetLeftSideCommander.GetCouncilTitle, 'Marshal' ) ), And( Or( GetVariableSystem.HasValue( 'cc_op_control', 'control3' ), GetPlayer.MakeScope.Var( 'cc_op_control_3' ).IsSet ), ObjectsEqual( CombatWindow.GetLeftSideCommander.GetDynasty, GetPlayer.GetDynasty ) ), And( Or( GetVariableSystem.HasValue( 'cc_op_control', 'control4' ), GetPlayer.MakeScope.Var( 'cc_op_control_4' ).IsSet ), CombatWindow.GetLeftSideCommander.IsValid ) ) ) ) )]"
+		enabled = "[And3( GreaterThan_CFixedPoint( CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0' ), Or( Not( IsManuallyPaused ), And( IsManuallyPaused, Or( Not( GameHasMultiplePlayers ), EqualTo_string( GetPausedBy, GetPlayer.GetHumanName ) ) ) ), GetScriptedGui( 'cc_mp_prepare' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'cc_combat', CombatWindow.GetCombat.MakeScope ).End ) )]"
+		tooltip = "[Localize( Select_CString( LessThanOrEqualTo_CFixedPoint( CombatWindow.GetLeftCombatSide.GetSoftCasualties, '(CFixedPoint)0' ), 'cc_bw_wait_button', Select_CString( GetGlobalVariable( 'cc_mp_fighter' ).IsSet, 'cc_mp_fight_busy', Select_CString( Not( GetScriptedGui( 'cc_mp_prepare' ).IsValid( GuiScope.SetRoot( GetPlayer.MakeScope ).AddScope( 'cc_combat', CombatWindow.GetCombat.MakeScope ).End ) ), 'cc_mp_fight_other_player', Select_CString( And( IsManuallyPaused, Not( And( IsManuallyPaused, Or( Not( GameHasMultiplePlayers ), EqualTo_string( GetPausedBy, GetPlayer.GetHumanName ) ) ) ) ), 'cc_mp_fight_paused', 'cc_mp_fight_button' ) ) ) ) )]"
 		texture = "gfx/interface/icons/map_icons/combat_map_icon.dds"
 		size = { 50 50 }
 
@@ -50,15 +52,8 @@ types CrusaderConflictsMultiplayer
 		state = {
 			name = cc_mp_export_clear
 			duration = 0.02
-			next = cc_mp_export_battle_number
-			on_finish = "[ExecuteConsoleCommand( 'Log.ClearAll' )]"
-		}
-
-		state = {
-			name = cc_mp_export_battle_number
-			duration = 0.02
 			next = cc_mp_export_year
-			on_finish = "[ExecuteConsoleCommand( Concatenate( 'Multiplayer:', Localize( 'cc_mp_battle_number' ) ) )]"
+			on_finish = "[ExecuteConsoleCommand( 'Log.ClearAll' )]"
 		}
 
 		state = {
@@ -327,19 +322,15 @@ types CrusaderConflictsMultiplayer
 			on_finish = "[ExecuteConsoleCommand( 'BattleType:BATTLE' )]"
 		}
 
+		# In multiplayer, CK3 only accepts "save" and other commands in debug mode. The lines above reach the app anyway, but
+		# the game has to be saved through the pause menu. The next steps are in frontend_ingame_menu.gui,
+		# window_save_game.gui and shared/dialogs.gui.
 		state = {
 			name = cc_mp_save
-			duration = 3
-			next = cc_mp_keyword
-			on_start = "[ExecuteConsoleCommand( 'save cc_mp_battle' )]"
-		}
-
-		# With this line the app starts the Total War battle.
-		state = {
-			name = cc_mp_keyword
-			duration = 0.1
+			duration = 0.02
 			next = cc_mp_stop
-			on_finish = "[ExecuteConsoleCommand( Concatenate( 'Keyword:', 'CRUSADERCONFLICTS' ) )]"
+			on_finish = "[OnPauseMenu]"
+			on_finish = "[PdxGuiTriggerAllAnimations( 'cc_mp_save_menu' )]"
 		}
 	}
 }

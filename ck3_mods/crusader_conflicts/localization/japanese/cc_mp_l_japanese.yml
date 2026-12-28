@@ -1,7 +1,6 @@
 ﻿l_japanese:
 	### Multiplayer battles ###
 	cc_mp_fight_button: "自分自身で戦いに挑みましょう！\n戦いが終わるまで、全プレイヤーのゲームは一時停止したままです。"
-	cc_mp_fight_debug_mode: "マルチプレイでは、Crusader ConflictsにCK3のデバッグモードが必要です。Crusader ConflictsアプリからCK3を起動してください。"
 	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip]はすでにTotal War: Attilaで戦っています。"
 	cc_mp_fight_other_player: "この戦いには別のプレイヤーの軍隊が参加しています。Crusader Conflictsはまだ2人のプレイヤーによる戦いに対応していません。"
 	cc_mp_fight_paused: "ゲームは[GetPausedBy]によって一時停止されています。再開できるのはそのプレイヤーだけです。再開後に戦いに挑めます。"

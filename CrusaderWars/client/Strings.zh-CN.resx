@@ -1885,11 +1885,14 @@ Attila 的战斗结果将 100% 缩放至 CK3。</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3已关闭。请用存档“cc_mp_battle”创建多人游戏，或重新加入游戏，之后战果将会应用。</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>多人游戏（以调试模式启动CK3）：</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3没有加载已更改的文件，因此无法接收战斗结果。请在选项中启用“多人游戏模式”，并通过本应用启动CK3。您可以在CK3中取消战斗。</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>与其他玩家一起玩CK3时请启用。多人战斗仅在调试模式下有效，且双方玩家都需要启用。
-单人游戏时请禁用。更改后请重启CK3。</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>多人游戏模式：</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>与其他玩家一起玩CK3时请启用。CK3会在游戏运行时加载战斗结果（启动选项 -filewatcher）。
+另一位玩家也需要 -filewatcher 或CK3的调试模式。单人游戏时请禁用。更改后请重启CK3。</value>
   </data>
 </root>

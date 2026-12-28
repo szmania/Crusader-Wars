@@ -1,7 +1,6 @@
 ﻿l_simp_chinese:
 	### Multiplayer battles ###
 	cc_mp_fight_button: "亲自指挥这场战斗！\n战斗结束前，所有玩家的游戏都会保持暂停。"
-	cc_mp_fight_debug_mode: "在多人游戏中，Crusader Conflicts 需要 CK3 的调试模式。请通过 Crusader Conflicts 应用启动 CK3。"
 	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip]已经在 Total War: Attila 中作战。"
 	cc_mp_fight_other_player: "另一名玩家的军队也在这场战斗中。Crusader Conflicts 目前还不支持两名玩家参与的战斗。"
 	cc_mp_fight_paused: "游戏已被[GetPausedBy]暂停，只有该玩家可以取消暂停。之后你就可以指挥这场战斗。"

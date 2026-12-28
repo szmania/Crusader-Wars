@@ -1,7 +1,6 @@
 ﻿l_french:
 	### Multiplayer battles ###
 	cc_mp_fight_button: "Combattez la bataille vous-même !\nLa partie reste en pause pour tous les joueurs jusqu'à la fin de la bataille."
-	cc_mp_fight_debug_mode: "En multijoueur, Crusader Conflicts a besoin du mode débogage de CK3. Lancez CK3 avec l'application Crusader Conflicts."
 	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] livre déjà une bataille dans Total War: Attila."
 	cc_mp_fight_other_player: "Un autre joueur a une armée dans cette bataille. Crusader Conflicts ne gère pas encore les batailles à deux joueurs."
 	cc_mp_fight_paused: "La partie a été mise en pause par [GetPausedBy], et seul ce joueur peut la reprendre. Ensuite, vous pourrez livrer la bataille."

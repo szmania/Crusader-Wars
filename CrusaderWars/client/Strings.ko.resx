@@ -1885,11 +1885,14 @@ Attila의 전투 결과는 CK3에 100% 규모 조정됩니다.</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3가 종료되었습니다. 'cc_mp_battle' 저장 게임을 호스트하거나 게임에 다시 참가하면 결과가 적용됩니다.</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>멀티플레이 (CK3를 디버그 모드로 시작):</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3가 변경된 파일을 불러오지 않아 전투 결과를 받을 수 없습니다. 옵션에서 "멀티플레이 모드"를 활성화하고 이 앱으로 CK3를 시작하세요. 전투는 CK3에서 취소할 수 있습니다.</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>다른 플레이어와 CK3를 플레이할 때 활성화하세요. 멀티플레이 전투는 디버그 모드에서만 작동하며 두 플레이어 모두 필요합니다.
-싱글플레이에서는 비활성화하세요. 변경 후 CK3를 다시 시작하세요.</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>멀티플레이 모드:</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>다른 플레이어와 CK3를 플레이할 때 활성화하세요. CK3가 게임 실행 중에 전투 결과를 불러옵니다 (시작 옵션 -filewatcher).
+다른 플레이어도 -filewatcher 또는 CK3의 디버그 모드가 필요합니다. 싱글플레이에서는 비활성화하세요. 변경 후 CK3를 다시 시작하세요.</value>
   </data>
 </root>

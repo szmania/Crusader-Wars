@@ -66,6 +66,23 @@ window = {
 		on_finish = "[PdxGuiTriggerAllAnimations('cc_exit_to_menu')]"	#exit to menu
     }
 
+	# Multiplayer (gui/shared/cc_mp_battle.gui): saves without leaving the game
+	state = {
+		name = cc_mp_save_menu
+		on_finish = "[PauseMenu.Save]"
+		on_finish = "[PdxGuiTriggerAllAnimations( 'cc_mp_save_window' )]"
+	}
+
+	# With the last line, the app starts the Total War battle. The number tells it that this is a multiplayer game, where it
+	# must never close CK3.
+	state = {
+		name = cc_mp_save_done
+		duration = 2
+		on_finish = "[GetVariableSystem.Clear( 'cc_mp_saving' )]"
+		on_finish = "[PauseMenu.Resume]"
+		on_finish = "[ExecuteConsoleCommand( Concatenate( 'Keyword:', Concatenate( 'CRUSADERCONFLICTS Multiplayer:', Localize( 'cc_mp_battle_number' ) ) ) )]"
+	}
+
 		############################################################
 		###   END ALL CRUSADER CONFLICTS EDITS TO frontend_ingame.gui ###
 		############################################################

@@ -1885,11 +1885,14 @@ Błąd: {1}</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3 zostało zamknięte. Załóż grę z zapisu 'cc_mp_battle' lub dołącz do gry ponownie, a wynik zostanie wprowadzony.</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>Tryb wieloosobowy (CK3 w trybie debugowania):</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3 nie wczytuje zmienionych plików, więc nie mogłoby otrzymać wyniku bitwy. Włącz „Tryb wieloosobowy” w opcjach i uruchom CK3 za pomocą tej aplikacji. Bitwę możesz anulować w CK3.</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>Włącz, jeśli grasz w CK3 z innym graczem. Bitwy wieloosobowe działają tylko w trybie debugowania i potrzebują go obaj gracze.
-Wyłącz w grze jednoosobowej. Po zmianie uruchom CK3 ponownie.</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>Tryb wieloosobowy:</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>Włącz, jeśli grasz w CK3 z innym graczem. CK3 wczytuje wtedy wynik bitwy w trakcie gry (opcja uruchamiania -filewatcher).
+Drugi gracz też potrzebuje -filewatcher albo trybu debugowania CK3. Wyłącz w grze jednoosobowej. Po zmianie uruchom CK3 ponownie.</value>
   </data>
 </root>

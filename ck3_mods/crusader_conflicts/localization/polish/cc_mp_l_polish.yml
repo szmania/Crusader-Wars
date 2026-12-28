@@ -1,7 +1,6 @@
 ﻿l_polish:
 	### Multiplayer battles ###
 	cc_mp_fight_button: "Stocz bitwę samodzielnie!\nGra pozostaje wstrzymana dla wszystkich graczy do końca bitwy."
-	cc_mp_fight_debug_mode: "W trybie wieloosobowym Crusader Conflicts wymaga trybu debugowania CK3. Uruchom CK3 przez aplikację Crusader Conflicts."
 	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] toczy już bitwę w Total War: Attila."
 	cc_mp_fight_other_player: "W tej bitwie bierze udział armia innego gracza. Crusader Conflicts nie obsługuje jeszcze bitew dwóch graczy."
 	cc_mp_fight_paused: "Grę wstrzymuje [GetPausedBy] i tylko ten gracz może ją wznowić. Potem możesz stoczyć bitwę."

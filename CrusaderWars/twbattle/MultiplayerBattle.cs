@@ -16,8 +16,8 @@ namespace CrusaderWars.twbattle
 {
     /// <summary>
     /// Battles from a CK3 multiplayer game. CK3 stays open and paused for everyone, so the result can't go into a save.
-    /// The app writes it into cc_mp_result.gui of the CK3 mod instead, as calls to the mod's script buttons. CK3 runs in
-    /// debug mode, so it loads the changed file at once and applies the result.
+    /// The app writes it into cc_mp_result.gui of the CK3 mod instead, as calls to the mod's script buttons. CK3 runs with
+    /// -filewatcher, so it loads the changed file at once and applies the result.
     /// The CK3 side is described in common/scripted_guis/05_cc_multiplayer.txt of the mod.
     /// </summary>
     internal static class MultiplayerBattle
@@ -95,7 +95,27 @@ namespace CrusaderWars.twbattle
                 if (save.Exists && save.LastWriteTime > _exportTime.AddMinutes(-1)) return save;
                 await Task.Delay(1000, token);
             }
-            throw new FileNotFoundException($"CK3 did not write the save '{SaveName}'.");
+            throw new FileNotFoundException($"CK3 did not write the save '{SaveName}'. If 'Save to Cloud' is ticked in CK3's save menu, untick it.");
+        }
+
+        /// <summary>
+        /// Makes sure before the battle that CK3 will notice the result: CK3 reports cc_mp_ready when it loads the empty file.
+        /// Without -filewatcher or debug mode, it never loads it again.
+        /// </summary>
+        public static async Task CheckFileLoading(CancellationToken token)
+        {
+            for (int i = 0; i < 40; i++)
+            {
+                if (i % 10 == 0) RemoveResult();
+                await Task.Delay(500, token);
+                string log = ReadConsoleLog();
+                if (log.LastIndexOf("cc_mp_ready", StringComparison.Ordinal) > log.LastIndexOf("Keyword:", StringComparison.Ordinal))
+                {
+                    Program.Logger.Debug("CK3 loads changed files.");
+                    return;
+                }
+            }
+            throw new InvalidOperationException(LocalizationService.GetString("MultiplayerNoFileLoading"));
         }
 
         /// <summary>Reads the positions of the armies, regiments and characters from the save, and checks that it is the right one.</summary>

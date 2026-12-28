@@ -1,7 +1,6 @@
 ﻿l_russian:
 	### Multiplayer battles ###
 	cc_mp_fight_button: "Проведите битву сами!\nИгра остаётся на паузе для всех игроков, пока битва не закончится."
-	cc_mp_fight_debug_mode: "В сетевой игре Crusader Conflicts нужен режим отладки CK3. Запустите CK3 через приложение Crusader Conflicts."
 	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] уже ведёт битву в Total War: Attila."
 	cc_mp_fight_other_player: "В этой битве участвует армия другого игрока. Crusader Conflicts пока не поддерживает битвы с двумя игроками."
 	cc_mp_fight_paused: "Паузу включает [GetPausedBy], и только этот игрок может её снять. После этого вы сможете провести битву."

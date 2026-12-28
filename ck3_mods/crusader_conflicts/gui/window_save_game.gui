@@ -35,6 +35,24 @@ window = {
         on_finish = "[PdxGuiTriggerAllAnimations('resume_game')]"
     }
 
+	# Multiplayer (gui/shared/cc_mp_battle.gui): saves as cc_mp_battle. CK3 writes its own name into the text field when the
+	# window opens. The field only takes over our name if cc_mp_saving is set after that.
+	state = {
+		name = cc_mp_save_window
+		duration = 0.5
+		next = cc_mp_save_now
+		on_finish = "[GetVariableSystem.Set( 'cc_mp_saving', 'yes' )]"
+	}
+
+	# CK3 closes this window after saving, so the last step is in frontend_ingame_menu.gui.
+	state = {
+		name = cc_mp_save_now
+		duration = 0.5
+		on_finish = "[SaveGameWindow.Save]"
+		on_finish = "[PdxGuiTriggerAllAnimations( 'cc_mp_save_overwrite' )]"
+		on_finish = "[PdxGuiTriggerAllAnimations( 'cc_mp_save_done' )]"
+	}
+
 		############################################################
 		### END ALL CRUSADER CONFLICTS EDITS TO window_save_game.gui ###
 		############################################################
@@ -79,9 +97,10 @@ window = {
 					}
 					blockoverride "editbox_properties" {
 		                name = "save_name"
-		                text = "[SaveGameWindow.GetDefaultSaveName]"
+		                text = "[Select_CString( GetVariableSystem.Exists( 'cc_mp_saving' ), 'cc_mp_battle', SaveGameWindow.GetDefaultSaveName )]"
 		                focus_on_visible = yes
 		            	ontextedited = "[SaveGameWindow.UpdateSaveName]"
+		            	ontextchanged = "[SaveGameWindow.UpdateSaveName]" # Crusader Conflicts: also for cc_mp_battle, which nobody types
 						onreturnpressed = "[SaveGameWindow.Save]"
 		            }
 				}

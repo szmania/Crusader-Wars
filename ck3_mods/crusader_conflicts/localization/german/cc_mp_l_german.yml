@@ -1,7 +1,6 @@
 ﻿l_german:
 	### Multiplayer battles ###
 	cc_mp_fight_button: "Kämpfe die Schlacht selbst!\nDas Spiel bleibt für alle pausiert, bis die Schlacht vorbei ist."
-	cc_mp_fight_debug_mode: "Im Mehrspielermodus braucht Crusader Conflicts den Debug-Modus von CK3. Starte CK3 über die Crusader-Conflicts-App."
 	cc_mp_fight_busy: "[GetGlobalVariable('cc_mp_fighter').Char.GetTitledFirstNameNoTooltip] kämpft bereits eine Schlacht in Total War: Attila."
 	cc_mp_fight_other_player: "In dieser Schlacht steht auch eine Armee eines anderen Spielers. Schlachten mit zwei Spielern kann Crusader Conflicts noch nicht spielen."
 	cc_mp_fight_paused: "Das Spiel wurde von [GetPausedBy] pausiert und kann nur dort fortgesetzt werden. Danach kannst du die Schlacht kämpfen."

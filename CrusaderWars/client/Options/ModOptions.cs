@@ -87,9 +87,9 @@ namespace CrusaderWars.client
         }
 
 
-        public static bool StartCK3InDebugMode()
+        public static bool IsMultiplayerModeEnabled()
         {
-            return optionsValuesCollection.TryGetValue("CK3DebugMode", out var value) && value == "Enabled";
+            return optionsValuesCollection.TryGetValue("MultiplayerMode", out var value) && value == "Enabled";
         }
 
         public static bool CloseCK3DuringBattle()

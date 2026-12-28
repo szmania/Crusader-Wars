@@ -1885,11 +1885,14 @@ Error: {1}</value>
   <data name="MultiplayerCK3Closed" xml:space="preserve">
     <value>CK3 was closed. Host the save 'cc_mp_battle' or join the game again, and the result will be applied.</value>
   </data>
-  <data name="LabelCK3DebugMode" xml:space="preserve">
-    <value>Multiplayer (starts CK3 in debug mode):</value>
+  <data name="MultiplayerNoFileLoading" xml:space="preserve">
+    <value>CK3 doesn't load changed files, so it could not receive the result of the battle. Enable "Multiplayer mode" in the options and start CK3 with this app. You can cancel the battle in CK3.</value>
   </data>
-  <data name="TooltipCK3DebugMode" xml:space="preserve">
-    <value>Enable this if you play CK3 with another player. Multiplayer battles only work in debug mode, and both players need it.
-Disable it for single-player. Restart CK3 after a change.</value>
+  <data name="LabelMultiplayerMode" xml:space="preserve">
+    <value>Multiplayer mode:</value>
+  </data>
+  <data name="TooltipMultiplayerMode" xml:space="preserve">
+    <value>Enable this if you play CK3 with another player. CK3 then loads the result of a battle while the game is running (start option -filewatcher).
+The other player needs -filewatcher or CK3's debug mode as well. Disable it for single-player. Restart CK3 after a change.</value>
   </data>
 </root>

@@ -1,0 +1,23 @@
+﻿# Multiplayer battles only need CK3 to load changed files (start option -filewatcher). Debug mode does that too, and it's
+# the only choice in CK3's launcher, but it also turns on cheats. This switches the cheats off and nothing else: CK3 still
+# loads changed files, and the checksum stays the same. In multiplayer they can't be switched on again.
+widget = {
+	name = "cc_mp_debug_mode"
+	size = { 1 1 }
+
+	# Checks again and again: right after loading it can be too early, and the console refuses a command while it still runs
+	# another one.
+	state = {
+		name = cc_mp_debug_check
+		trigger_on_create = yes
+		duration = 5
+		next = cc_mp_debug_check
+		on_finish = "[PdxGuiTriggerAllAnimations( Select_CString( And( GameIsMultiplayer, InDebugMode ), 'cc_mp_debug_off', 'cc_mp_debug_keep' ) )]"
+	}
+
+	state = {
+		name = cc_mp_debug_off
+		duration = 0.1
+		on_start = "[ExecuteConsoleCommand( 'debug_mode' )]"
+	}
+}

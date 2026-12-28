@@ -1,8 +1,11 @@
+# Created by gui/scripted_widgets/cc_mp.txt and shown while cc_options_open is set. The console command gui.createwidget
+# would need debug mode in multiplayer.
 window = {
     name = "cc_options"
+    visible = "[GetVariableSystem.Exists( 'cc_options_open' )]"
     parentanchor = center
     size = { 70% 75% }
-    layer = top
+    layer = confirmation # "top" would put it behind the battle window, which opens later
 
     using = Window_Background
     using = Window_Decoration_Frontend_Spike
@@ -10,7 +13,6 @@ window = {
     state = {
         name = _show
         using = Animation_FadeIn_Quick
-        trigger_on_create = yes
     }
 
     vbox = {
@@ -28,7 +30,7 @@ window = {
             blockoverride "button_close"
             {
                 
-                onclick = "[ExecuteConsoleCommand('gui.clearwidgets')]"
+                onclick = "[GetVariableSystem.Clear( 'cc_options_open' )]"
             }
         }
 
@@ -1203,27 +1205,4 @@ window = {
             }
         }
     }
-}
-
-
-
-
-
-
-
-
-
-		
-
-
-		
-
-		
-		
-
-
-
-button = {
-	onclick = "[ExecuteConsoleCommand( Select_CString( GetVariableSystem.Exists('cc_options_open'), 'gui.createwidget gui/custom_gui/cc_options.gui cc_options' ) )]"
-	onclick = "[GetVariableSystem.Toggle('cc_options_open')]"
 }

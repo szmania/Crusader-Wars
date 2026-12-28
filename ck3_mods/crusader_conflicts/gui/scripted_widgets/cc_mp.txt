@@ -1,2 +1,4 @@
 ﻿gui/custom_gui/cc_mp_status.gui = cc_mp_status
 gui/custom_gui/cc_mp_result.gui = cc_mp_result
+gui/custom_gui/cc_mp_debug_mode.gui = cc_mp_debug_mode
+gui/custom_gui/cc_options.gui = cc_options
