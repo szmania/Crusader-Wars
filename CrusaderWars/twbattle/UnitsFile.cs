@@ -30,12 +30,119 @@ namespace CrusaderWars
 
         private static HashSet<string> processedArmyIDs = new HashSet<string>();
 
+        // Phase 2 (task 2.4): pre-resolved commander/knight unit keys, keyed by army ID.
+        // Populated by PreResolveArmyUnitKeys() in one batch pass before the file-writing
+        // loop so BETA_AddArmyUnits reuses the resolved keys instead of re-calling
+        // UnitMappers_BETA.GetUnitKey per army. Single-threaded on purpose: the mapper
+        // caches are plain Dictionaries, so parallel GetUnitKey would race their writes.
+        private static readonly Dictionary<string, (Unit unit, string key, bool isSiege)> _preResolvedCommanderUnits = new Dictionary<string, (Unit, string, bool)>();
+        private static readonly Dictionary<string, (Unit unit, string key, bool isSiege)> _preResolvedKnightUnits = new Dictionary<string, (Unit, string, bool)>();
+
+        /// <summary>
+        /// Phase 2 (task 2.4): resolves the commander and combined-knight unit keys for every
+        /// supplied army in ONE pre-pass, before any battle-file writing. After Phase 1's
+        /// memoized mapper caches this is cheap (cache hits), and it removes the mapping cost
+        /// from the per-army I/O loop in BETA_AddArmyUnits. MAA/levy/garrison keys are already
+        /// resolved during Armies_Functions.CreateUnits, so only the commander/knight units
+        /// (which are constructed at write time) need this pre-pass.
+        /// </summary>
+        public static void PreResolveArmyUnitKeys(IEnumerable<Army> armies)
+        {
+            _preResolvedCommanderUnits.Clear();
+            _preResolvedKnightUnits.Clear();
+
+            // Flatten top-level armies and their merged sub-armies: BETA_ConvertandAddArmyUnits
+            // also writes merged armies, so the pre-pass must cover them too.
+            var flattenedArmies = new List<Army>();
+            foreach (var army in armies)
+            {
+                if (army == null) continue;
+                flattenedArmies.Add(army);
+                if (army.MergedArmies != null)
+                    flattenedArmies.AddRange(army.MergedArmies.Where(m => m != null));
+            }
+
+            foreach (var army in flattenedArmies)
+            {
+                if (army.Owner == null) continue;
+
+                // COMMANDER: mirror the unit construction in BETA_AddArmyUnits so the
+                // pre-resolved key matches what the write loop would have produced.
+                if (army.Commander != null)
+                {
+                    var commander = army.Commander;
+                    var commander_unit = new Unit("General", commander.GetUnitSoldiers(), commander.GetCultureObj(), RegimentType.Commander, false, army.Owner, 0);
+                    commander_unit.SetCharacterID(commander.ID);
+                    commander_unit.SetCharacterRank(commander.Rank);
+                    commander_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(commander.GetCultureName(), commander.GetHeritageName()));
+                    var (commanderKey, isSiege) = UnitMappers_BETA.GetUnitKey(commander_unit);
+                    if (twbattle.BattleProcessor.AutofixReplacements.TryGetValue(commanderKey, out var cmdReplacement))
+                    {
+                        commanderKey = cmdReplacement.replacementKey;
+                        isSiege = cmdReplacement.isSiege;
+                    }
+                    // Apply the final (post-autofix) key to the unit object itself so the
+                    // write loop's GetAttilaUnitKey() reads the resolved key.
+                    commander_unit.SetUnitKey(commanderKey);
+                    commander_unit.SetIsSiege(isSiege);
+                    _preResolvedCommanderUnits[army.ID] = (commander_unit, commanderKey, isSiege);
+                }
+
+                // KNIGHTS: mirror the combined-knight unit construction in BETA_AddArmyUnits.
+                if (army.Knights != null && army.Knights.GetKnightsList()?.Count > 0)
+                {
+                    var knightSystem = army.Knights;
+                    knightSystem.SetMajorCulture();
+
+                    Unit knights_unit;
+                    if (knightSystem.GetMajorCulture() != null)
+                        knights_unit = new Unit("Knight", knightSystem.GetKnightsSoldiers(), knightSystem.GetMajorCulture(), RegimentType.Knight, false, army.Owner, 0);
+                    else
+                        knights_unit = new Unit("Knight", knightSystem.GetKnightsSoldiers(), army.Owner.GetCulture(), RegimentType.Knight, false, army.Owner, 0);
+
+                    knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.GetCulture(), knights_unit.GetHeritage()));
+                    var bestRankKnight = knightSystem.GetKnightsList()?.OrderByDescending(k => k.GetProwess()).FirstOrDefault();
+                    knights_unit.SetCharacterRank(bestRankKnight?.Rank ?? 0);
+                    var (knightKey, isSiegeKnight) = UnitMappers_BETA.GetUnitKey(knights_unit);
+
+                    // CW-331 (AGOT Kingsguard): prefer the mapper's dedicated kingsguard key.
+                    int kingsguardCount = knightSystem.GetKnightsList().Count(k => k.IsKingsguard);
+                    if (kingsguardCount > 0)
+                    {
+                        string? kingsguardKey = UnitMappers_BETA.GetKingsguardUnitKey(knights_unit.GetAttilaFaction());
+                        if (!string.IsNullOrEmpty(kingsguardKey))
+                        {
+                            knightKey = kingsguardKey!;
+                            isSiegeKnight = false;
+                        }
+                    }
+
+                    if (twbattle.BattleProcessor.AutofixReplacements.TryGetValue(knightKey, out var knightReplacement))
+                    {
+                        knightKey = knightReplacement.replacementKey;
+                        isSiegeKnight = knightReplacement.isSiege;
+                    }
+
+                    // Apply the final (post-autofix) key to the unit object itself so the
+                    // write loop's GetAttilaUnitKey() reads the resolved key.
+                    knights_unit.SetUnitKey(knightKey);
+                    knights_unit.SetIsSiege(isSiegeKnight);
+                    _preResolvedKnightUnits[army.ID] = (knights_unit, knightKey, isSiegeKnight);
+                }
+            }
+
+            Program.Logger.Debug($"[PERF] Pre-resolved unit keys for {_preResolvedCommanderUnits.Count} commander unit(s) and {_preResolvedKnightUnits.Count} knight unit(s) across the battle.");
+        }
+
         public static void ResetProcessedArmies()
         {
             processedArmyIDs.Clear();
             attackerSiegeUnitsCount = 0;
             defenderSiegeUnitsCount = 0;
-            Program.Logger.Debug($"Cleared processed armies list and siege unit counters.");
+            // Phase 2 (task 2.4): drop pre-resolved keys from any previous battle attempt.
+            _preResolvedCommanderUnits.Clear();
+            _preResolvedKnightUnits.Clear();
+            Program.Logger.Debug($"Cleared processed armies list, siege unit counters and pre-resolved unit keys.");
         }
 
         public static (int UnitSoldiers, int UnitNum, int SoldiersRest) RetriveCalculatedUnits(int soldiers, int unit_limit)
@@ -153,19 +260,30 @@ namespace CrusaderWars
                 commander_unit.SetCharacterID(commander.ID);
                 commander_unit.SetCharacterRank(commander.Rank);
                 Program.Logger.Debug($"  - Commander unit '{commander.Name}' (ID: {commander.ID}) assigned CharacterRank: {commander_unit.CharacterRank}");
-                commander_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(commander.GetCultureName(), commander.GetHeritageName()));
-                var (commanderKey, isSiege) = UnitMappers_BETA.GetUnitKey(commander_unit);
-
-                // Check for autofix replacement
-                if (twbattle.BattleProcessor.AutofixReplacements.TryGetValue(commanderKey, out var replacement))
+                // Phase 2 (task 2.4): reuse the unit key resolved in the batch pre-pass when
+                // available — the pre-resolved unit already carries faction, key, isSiege and
+                // OriginalAttilaKey. Fall back to inline resolution for armies the pre-pass
+                // did not cover (defensive; the pre-pass flattens merged armies too).
+                if (_preResolvedCommanderUnits.TryGetValue(army.ID, out var preCommander))
                 {
-                    Program.Logger.Debug($"Autofix: Applying commander unit replacement for '{commanderKey}' with '{replacement.replacementKey}'.");
-                    commanderKey = replacement.replacementKey;
-                    isSiege = replacement.isSiege;
+                    commander_unit = preCommander.unit;
                 }
+                else
+                {
+                    commander_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(commander.GetCultureName(), commander.GetHeritageName()));
+                    var (commanderKey, isSiege) = UnitMappers_BETA.GetUnitKey(commander_unit);
 
-                commander_unit.SetUnitKey(commanderKey);
-                commander_unit.SetIsSiege(isSiege);
+                    // Check for autofix replacement
+                    if (twbattle.BattleProcessor.AutofixReplacements.TryGetValue(commanderKey, out var replacement))
+                    {
+                        Program.Logger.Debug($"Autofix: Applying commander unit replacement for '{commanderKey}' with '{replacement.replacementKey}'.");
+                        commanderKey = replacement.replacementKey;
+                        isSiege = replacement.isSiege;
+                    }
+
+                    commander_unit.SetUnitKey(commanderKey);
+                    commander_unit.SetIsSiege(isSiege);
+                }
 
                 string commanderAttilaKey = commander_unit.GetAttilaUnitKey();
                 if (string.IsNullOrEmpty(commanderAttilaKey) || commanderAttilaKey == UnitMappers_BETA.NOT_FOUND_KEY)
@@ -201,35 +319,46 @@ namespace CrusaderWars
                 else
                     knights_unit = new Unit("Knight", knightSystem.GetKnightsSoldiers(), army.Owner.GetCulture(), RegimentType.Knight, false, army.Owner, 0);
 
-                knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.GetCulture(), knights_unit.GetHeritage()));
-                // Rank of the highest-Prowess knight, consistent with the bestKnight display logic below
-                var bestRankKnight = knightSystem.GetKnightsList()?.OrderByDescending(k => k.GetProwess()).FirstOrDefault();
-                knights_unit.SetCharacterRank(bestRankKnight?.Rank ?? 0);
-                Program.Logger.Debug($"  - Knight unit assigned CharacterRank: {knights_unit.CharacterRank}");
-                var (knightKey, isSiegeKnight) = UnitMappers_BETA.GetUnitKey(knights_unit);
-
-                // CW-331 (AGOT Kingsguard): when the combined knights unit contains kingsguard
-                // members, prefer the mapper's dedicated kingsguard unit key for the faction.
-                int kingsguardCount = knightSystem.GetKnightsList().Count(k => k.IsKingsguard);
-                if (kingsguardCount > 0)
+                // Phase 2 (task 2.4): reuse the unit key resolved in the batch pre-pass when
+                // available — the pre-resolved unit already carries faction, key, isSiege and
+                // OriginalAttilaKey, including the CW-331 kingsguard preference. Fall back to
+                // inline resolution for armies the pre-pass did not cover.
+                if (_preResolvedKnightUnits.TryGetValue(army.ID, out var preKnight))
                 {
-                    string? kingsguardKey = UnitMappers_BETA.GetKingsguardUnitKey(knights_unit.GetAttilaFaction());
-                    if (!string.IsNullOrEmpty(kingsguardKey))
+                    knights_unit = preKnight.unit;
+                }
+                else
+                {
+                    knights_unit.SetAttilaFaction(UnitMappers_BETA.GetAttilaFaction(knights_unit.GetCulture(), knights_unit.GetHeritage()));
+                    // Rank of the highest-Prowess knight, consistent with the bestKnight display logic below
+                    var bestRankKnight = knightSystem.GetKnightsList()?.OrderByDescending(k => k.GetProwess()).FirstOrDefault();
+                    knights_unit.SetCharacterRank(bestRankKnight?.Rank ?? 0);
+                    Program.Logger.Debug($"  - Knight unit assigned CharacterRank: {knights_unit.CharacterRank}");
+                    var (knightKey, isSiegeKnight) = UnitMappers_BETA.GetUnitKey(knights_unit);
+
+                    // CW-331 (AGOT Kingsguard): when the combined knights unit contains kingsguard
+                    // members, prefer the mapper's dedicated kingsguard unit key for the faction.
+                    int kingsguardCount = knightSystem.GetKnightsList().Count(k => k.IsKingsguard);
+                    if (kingsguardCount > 0)
                     {
-                        Program.Logger.Debug($"  - {kingsguardCount} kingsguard member(s) in army {army.ID}; using kingsguard unit key '{kingsguardKey}' instead of '{knightKey}'.");
-                        knightKey = kingsguardKey!;
-                        isSiegeKnight = false;
+                        string? kingsguardKey = UnitMappers_BETA.GetKingsguardUnitKey(knights_unit.GetAttilaFaction());
+                        if (!string.IsNullOrEmpty(kingsguardKey))
+                        {
+                            Program.Logger.Debug($"  - {kingsguardCount} kingsguard member(s) in army {army.ID}; using kingsguard unit key '{kingsguardKey}' instead of '{knightKey}'.");
+                            knightKey = kingsguardKey!;
+                            isSiegeKnight = false;
+                        }
                     }
-                }
 
-                if (twbattle.BattleProcessor.AutofixReplacements.TryGetValue(knightKey, out var replacement))
-                {
-                    knightKey = replacement.replacementKey;
-                    isSiegeKnight = replacement.isSiege;
-                }
+                    if (twbattle.BattleProcessor.AutofixReplacements.TryGetValue(knightKey, out var replacement))
+                    {
+                        knightKey = replacement.replacementKey;
+                        isSiegeKnight = replacement.isSiege;
+                    }
 
-                knights_unit.SetUnitKey(knightKey);
-                knights_unit.SetIsSiege(isSiegeKnight);
+                    knights_unit.SetUnitKey(knightKey);
+                    knights_unit.SetIsSiege(isSiegeKnight);
+                }
 
                 string knightAttilaKey = knights_unit.GetAttilaUnitKey();
                 if (string.IsNullOrEmpty(knightAttilaKey) || knightAttilaKey == UnitMappers_BETA.NOT_FOUND_KEY)
@@ -402,9 +531,9 @@ namespace CrusaderWars
             var newMAAUnits = new List<Unit>();
             foreach (var unit in maa_units)
             {
-                if (!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles && unit.IsSiege())
+                if (unit.IsSiege() && ((!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles) || BattleState.IsAmbusheeSide(army.CombatSide)))
                 {
-                    Program.Logger.Debug($"  - Skipping siege unit '{unit.GetName()}' in field battle as per 'Siege Engines in Field Battles' option.");
+                    Program.Logger.Debug($"  - Skipping siege unit '{unit.GetName()}' in field battle as per 'Siege Engines in Field Battles' option or the ambush ambushee restriction.");
                     continue;
                 }
                 string unitName = unit.GetName();
@@ -583,9 +712,9 @@ namespace CrusaderWars
                     isSiege = autofixReplacement.isSiege;
                 }
 
-                if (!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles && isSiege)
+                if (isSiege && ((!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles) || BattleState.IsAmbusheeSide(army.CombatSide)))
                 {
-                    Program.Logger.Debug($"  - Skipping siege unit '{currentKey}' in levy pool for field battle.");
+                    Program.Logger.Debug($"  - Skipping siege unit '{currentKey}' in levy pool for field battle (option or ambush ambushee restriction).");
                     continue;
                 }
 
@@ -734,9 +863,12 @@ namespace CrusaderWars
                     currentKey = autofixReplacement.replacementKey;
                     isSiege = autofixReplacement.isSiege;
                 }
-                if (!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles && isSiege)
+                // CC-171: mirrors the levy path - in ambush battles the ambushee (victim)
+                // side fields no siege units. Garrisons are siege-only today (ambush is
+                // field-only), so this is defensive-in-depth guard parity.
+                if (isSiege && ((!BattleState.IsSiegeBattle && !siegeEnginesInFieldBattles) || BattleState.IsAmbusheeSide(army.CombatSide)))
                 {
-                    Program.Logger.Debug($"  - Skipping siege unit '{currentKey}' in garrison pool for field battle.");
+                    Program.Logger.Debug($"  - Skipping siege unit '{currentKey}' in garrison pool for field battle or ambushee side (army {army.ID}).");
                     continue;
                 }
 

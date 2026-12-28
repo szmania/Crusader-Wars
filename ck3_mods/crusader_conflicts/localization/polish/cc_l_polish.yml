@@ -53,6 +53,9 @@
 cc_op_control1_desc: "[commander|E] określa, które bitwy mogą być bezpośrednio kontrolowane w Attyli.\n\nTylko postać gracza oferuje równowagę ryzyka i nagrody i pasuje do podstawowego doświadczenia w odgrywaniu ról CK3.\nGracz i Marszałek pozwolą również Twojemu [marshal|E] przejąć bezpośrednią kontrolę nad bitwą.\nCała dynastia pozwoli każdemu członkowi twojej [dynasty|E] przejąć bezpośrednią kontrolę nad bitwą.\nWszystkie postacie pozwolą na dowolną postać, którą nazwiesz [commander|E], przejąć bezpośrednią kontrolę nad bitwą.\n\n#high Wartość domyślna to Tylko postać gracza #!\n\n#X Opcje inne niż domyślne znacznie zmniejszą trudność kampanii Crusader Kings 3"
 	cc_op_unitnames_head: "Nazwy jednostek bezpośrednich"
 	cc_op_unitnames_desc: "Czy chcesz, aby nazwy jednostek były szalone czy ustandaryzowane jak CK3 uogólnić nazwiska Men at Arms?\n\n#high Wartość domyślna to Aromatyczne nazwy jednostek #!\n\n#X Użyj Aromatycznych Nazw Jednostek, jeśli używasz CK3 zmiany takie jak AGOT lub mod dostosowujący nazwy Men At Arms w Crusader Kings 3"
+
+cc_op_ambushes_head: "Zasadzki"
+cc_op_ambushes_desc: "Włącz lub wyłącz mechanikę zasadzek całkowicie.\n\n#high Wartość domyślna: Włączone #!\n\n#X Gdy wyłączone, żadna bitwa nie będzie zasadzką niezależnie od ustawień postawy."
 	cc_op_def1: "#Details tutaj dla jednostek domyślnych"
 	cc_op_def2: "Szczegóły tutaj dla 1212 Jednostki AD"
 	player_id: "[GetPlayer.MakeScope.Var('left_side_commander').Char.GetID]"

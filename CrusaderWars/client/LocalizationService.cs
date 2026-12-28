@@ -47,10 +47,10 @@ namespace CrusaderWars.client
         {
             // Load the resource manager for the main UI strings
             _resourceManager = new ResourceManager("CrusaderWars.client.Strings", Assembly.GetExecutingAssembly());
-            
+
             // Load saved language preference
             LoadLanguagePreference();
-            
+
             // Apply the culture
             ApplyCulture(_currentCulture);
         }

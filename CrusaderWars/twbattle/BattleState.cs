@@ -13,6 +13,46 @@ namespace CrusaderWars.twbattle
         public static bool IsSiegeBattle { get; set; }
         public static string? BattleType { get; set; }
         public static bool HasReliefArmy { get; set; }
+
+        /// <summary>Resolved ambush outcome for this battle (None | Player | Ai).</summary>
+        public static AmbushSide AmbushSide { get; set; } = AmbushSide.None;
+        /// <summary>True once the ambush outcome has been resolved for this battle, so autofix
+        /// re-runs of ProcessBattle do not re-roll the result.</summary>
+        public static bool AmbushResolved { get; set; }
+        /// <summary>Combat side ("attacker" | "defender") of the ambusher, used by the
+        /// ambush deployment zone logic. Null when no ambush occurred.</summary>
+        public static string? AmbushAmbusherCombatSide { get; set; } = null;
+        /// <summary>True once the ambush deployment zones have been applied to battle-file
+        /// generation (logging parity with AmbushResolved).</summary>
+        public static bool AmbushDeploymentApplied { get; set; }
+
+        // CC-171: terrain types where an ambush is possible (stakeholder rule: forest,
+        // taiga, jungle). Values are the LOCALIZED terrain names the CK3 log emits
+        // (TOOLTIP:TERRAIN,<name>), matching the case lists in
+        // terrain/battle_maps/Rivers&Straits.cs. Non-ASCII names use \u escapes so the
+        // file stays encoding-safe.
+        public static readonly HashSet<string> AmbushTerrains = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+        {
+            // forest
+            "Forest", "Bosque", "For\u00eat", "Wald", "\u041B\u0435\u0441", "\uC0BC\uB9BC", "\u68EE\u6797",
+            // taiga
+            "Taiga", "Ta\u00efga", "\u0422\u0430\u0439\u0433\u0430", "\uCE68\uC5FD\uC218\uB9BC", "\u9488\u53F6\u6797",
+            // jungle
+            "Jungle", "Selva", "Dschungel", "\u0414\u0436\u0443\u043D\u0433\u043B\u0438", "\uBC00\uB9BC", "\u4E1B\u6797",
+        };
+
+        /// <summary>CC-171: true when the battle terrain allows an ambush (forest/taiga/jungle).
+        /// Unknown or empty terrain never allows one (fails safe: no ambush).</summary>
+        public static bool IsAmbushTerrain(string? terrainType) =>
+            !string.IsNullOrEmpty(terrainType) && AmbushTerrains.Contains(terrainType);
+
+        /// <summary>CC-171: true when the given combat side is the ambushee (victim) of the
+        /// current ambush battle - the side that may bring no siege engines and no
+        /// deployables. Always false outside an ambush field battle.</summary>
+        public static bool IsAmbusheeSide(string? combatSide) =>
+            !IsSiegeBattle && AmbushSide != AmbushSide.None &&
+            !string.IsNullOrEmpty(combatSide) &&
+            !string.Equals(combatSide, AmbushAmbusherCombatSide, StringComparison.OrdinalIgnoreCase);
         public static string? AutofixDeploymentSizeOverride { get; set; } = null;
         public static bool? AutofixDeploymentRotationOverride { get; set; } = null;
         public static string? AutofixAttackerDirectionOverride { get; set; } = null;
@@ -145,6 +185,11 @@ namespace CrusaderWars.twbattle
             IsSiegeBattle = false;
             BattleType = null;
             HasReliefArmy = false;
+
+            AmbushSide = AmbushSide.None;
+            AmbushResolved = false;
+            AmbushAmbusherCombatSide = null;
+            AmbushDeploymentApplied = false;
             BattleCrashedAtLeastOnce = false; // Reset crash flag for the next battle
             ClearAutofixOverrides(); // Reset autofix overrides
             if (System.IO.File.Exists(StateFile))

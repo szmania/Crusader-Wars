@@ -2,6 +2,7 @@
  game_concept_crusader_conflicts:0 "Conflictos cruzados"
  game_concept_crusader_conflicts_desc:0 "$game_concept_crusader_conflicts$ es un mod que te permite jugar tus batallas de Cursader Kings III en Attila:Total War. Haz clic en el botón Espadas en la interfaz de batalla para comenzar la batalla en Attila: Total War." 
  game_concept_crusader_conflicts_2:0 "CC"
+ game_concept_crusader_conflicts_2_desc:0 "$game_concept_crusader_conflicts_2$ es la abreviatura de $game_concept_crusader_conflicts$."
  game_concept_cc_soldiers:0 "[crusader_conflicts_2|E] soldados"
  game_concept_cc_soldiers_desc:0 "Los soldados de Crusader Conflicts son la cantidad de soldados que se agregan a una unidad en Attila: Total War."
  game_concept_cc_experience:0 "[crusader_conflicts_2|E] Experiencia plana"
@@ -402,6 +403,9 @@
  game_concept_cc_decisive_victory_desc:0 "Una victoria decisiva en la que el bando enemigo fue aniquilado. ¡Este comandante es imparable!"
  game_concept_cc_mourning_battle:0 "De luto por un pariente caído"
  game_concept_cc_mourning_battle_desc:0 "Un pariente cercano murió en batalla. Este personaje lamenta su pérdida."
+
+ game_concept_cc_ambush_advantage:0 "Emboscada"
+ game_concept_cc_ambush_advantage_desc:0 "El comandante emboscado tendió una trampa y atacó desde una posición inesperada. ¡Este comandante tiene la ventaja!"
 
 # ===========================================================================
 # Crusader Conflicts sync: missing keys copied verbatim from localization\english

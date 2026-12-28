@@ -66,7 +66,7 @@ namespace CrusaderWars.Tests.TestHelpers
         /// </summary>
         public void CreateDlcLoadJson(string[] enabledMods)
         {
-            var modEntries = string.Join(",\n", 
+            var modEntries = string.Join(",\n",
                 enabledMods.Select(m => $"    \"mod/{m}\""));
             var json = "{\n  \"enabled_mods\": [\n" + modEntries + "\n  ]\n}";
             File.WriteAllText(Path.Combine(RootPath, "dlc_load.json"), json);

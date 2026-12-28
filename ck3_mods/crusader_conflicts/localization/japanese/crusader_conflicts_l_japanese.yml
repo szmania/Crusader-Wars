@@ -2,6 +2,7 @@
  game_concept_crusader_conflicts:0 "十字軍の紛争"
  game_concept_crusader_conflicts_desc:0 "$game_concept_crusader_conflicts$ は、Attila:Total War で Cursader Kings III の戦いをプレイできるようにする MOD です。戦闘インターフェイスの剣ボタンをクリックして、Attila: Total War での戦いを開始します。" 
  game_concept_crusader_conflicts_2:0 "CC"
+ game_concept_crusader_conflicts_2_desc:0 "$game_concept_crusader_conflicts_2$は$game_concept_crusader_conflicts$の略称です。"
  game_concept_cc_soldiers:0 "[crusader_conflicts_2|E] 兵士"
  game_concept_cc_soldiers_desc:0 "Crusader Conflicts の兵士は、Attila: Total War のユニットに追加される兵士の数です。"
  game_concept_cc_experience:0 "[crusader_conflicts_2|E] フラットエクスペリエンス"
@@ -421,6 +422,9 @@
  game_concept_cc_decisive_victory_desc:0 "敵側を全滅させる決定的な勝利。この指揮官は止められない！"
  game_concept_cc_mourning_battle:0 "亡くなった親族を悼む"
  game_concept_cc_mourning_battle_desc:0 "近親者が戦いで殺されました。この登場人物は彼らの喪失を悲しんでいます。"
+
+ game_concept_cc_ambush_advantage:0 "待ち伏せ"
+ game_concept_cc_ambush_advantage_desc:0 "待ち伏せした指揮官が罠を仕掛け、予想外の位置から攻撃しました。この指揮官が有利です！"
 
  cc_traits_conditions: "#S 条件：#!\n"
  cc_traits_affects: "#S 軍隊を強化します:#!\n"

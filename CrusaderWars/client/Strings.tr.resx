@@ -112,7 +112,7 @@
     <value>Kurulum klasöründen 'ck3.exe' dosyasını seçin</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Kurulum klasöründen 'Attila.exe' dosyasını seçin</value>
+    <value>Select 'Attila.exe' or 'ATTILA_EE.exe' (Enhanced Edition) from the installation folder</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
     <value>Kurulum klasöründen 'Rome2.exe' dosyasını seçin</value>
@@ -147,11 +147,11 @@ Mevcut yükleme sıranız sorunlara yol açabilir.
 Yine de devam etmek istiyor musunuz?</value>
   </data>
   <data name="CK3ModsNotEnabled" xml:space="preserve">
-    <value>Etkin oyun turu için gereken şu CK3 modları Paradox Launcher oyun setinizde etkin değil:
+    <value>Etkin oyun turu için gereken sonraki CK3 modları Paradox Launcher oyun setinizde etkin değildir:
 
 {0}
 
-Yine de devam etmek istiyor musunuz?</value>
+Bu modların farklı dosya adlarıyla yerel (Steam olmayan) sürümlerini kullanıyorsanız bu uyarıyı göz ardı edebilirsiniz. Yine de devam etmek istiyor musunuz？</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>Yeni bir savaş başlatmak, TW:Attila'daki mevcut savaştaki ilerlemenizi siler. Devam etmek istediğinizden emin misiniz?</value>
@@ -917,6 +917,9 @@ Hata: {0}</value>
   <data name="AttilaPath" xml:space="preserve">
     <value>Attila Yolu</value>
   </data>
+  <data name="AttilaEEPath" xml:space="preserve">
+    <value>Attila Enhanced Edition Path</value>
+  </data>
   <data name="CK3Path" xml:space="preserve">
     <value>Crusader Kings 3 Yolu</value>
   </data>
@@ -1672,7 +1675,7 @@ Devre dışı: Birimlerin maksimum boyutu her zaman kullanıcı ayarlarından al
     <value>Uyarı!</value>
   </data>
   <data name="Options_TooltipAttilaPath" xml:space="preserve">
-    <value>Total War: Attila kurulum klasöründen Attila.exe dosyasını seçin</value>
+    <value>Select the Attila.exe or ATTILA_EE.exe (Enhanced Edition) file from the Total War: Attila installation folder</value>
   </data>
   <data name="Options_TooltipRome2Path" xml:space="preserve">
     <value>Total War: Rome 2 kurulum klasöründen Rome2.exe dosyasını seçin</value>

@@ -33,7 +33,7 @@ namespace CrusaderWars.mod_manager
                 {
                     if (_isRetryingSubmodsLoad)
                     {
-MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_DefaultActiveSubmodsInvalid"), CrusaderWars.client.LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        MessageBox.Show(CrusaderWars.client.LocalizationService.GetString("UM_DefaultActiveSubmodsInvalid"), CrusaderWars.client.LocalizationService.GetString("FatalErrorTitle"), MessageBoxButtons.OK, MessageBoxIcon.Error);
                         Application.Exit();
                         return;
                     }

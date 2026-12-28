@@ -135,7 +135,11 @@ namespace CrusaderWars
             this.CloseBtn.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
             this.CloseBtn.FlatAppearance.BorderSize = 0;
             this.CloseBtn.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CloseBtn.Location = new System.Drawing.Point(1467, 35);
+            // X = ClientSize.Width (1800) - button width (53) - 10px margin, matching the
+            // original 1530px design (1467 + 53 = 10px from the right edge). Anchor Top|Right
+            // keeps that margin pinned on resize; the stale 1467 left a 280px gap on the
+            // 1800px form.
+            this.CloseBtn.Location = new System.Drawing.Point(1737, 35);
             this.CloseBtn.Name = "CloseBtn";
             this.CloseBtn.Size = new System.Drawing.Size(53, 54);
             this.CloseBtn.TabIndex = 9;
@@ -607,7 +611,7 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.UMpanel.Dock = System.Windows.Forms.DockStyle.Fill;
             this.UMpanel.Location = new System.Drawing.Point(3, 64);
             this.UMpanel.Name = "UMpanel";
-            this.UMpanel.Size = new System.Drawing.Size(890, 225);
+            this.UMpanel.Size = new System.Drawing.Size(1144, 225);
             this.UMpanel.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
 // 4px padding gives the UC_UnitMapper yellow pulse border breathing room so its
             // 3px stroke is not flush against (and clipped by) the panel edge.
@@ -616,7 +620,7 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             //
             // flowLayoutPanel2
             //
-            this.flowLayoutPanel2.BackColor = System.Drawing.Color.Transparent;
+this.flowLayoutPanel2.BackColor = System.Drawing.Color.Transparent;
             this.flowLayoutPanel2.Controls.Add(this.Btn_CK3Tab);
             this.flowLayoutPanel2.Controls.Add(this.Btn_TFETab);
             this.flowLayoutPanel2.Controls.Add(this.Btn_LOTRTab);
@@ -627,9 +631,21 @@ this.panel1.BackColor = System.Drawing.Color.FromArgb(37, 37, 37);
             this.flowLayoutPanel2.Name = "flowLayoutPanel2";
             this.flowLayoutPanel2.Margin = new System.Windows.Forms.Padding(3, 0, 3, 0);
             this.flowLayoutPanel2.Padding = new System.Windows.Forms.Padding(0, 0, 0, 0);
-            this.flowLayoutPanel2.Size = new System.Drawing.Size(890, 34);
+            this.flowLayoutPanel2.Size = new System.Drawing.Size(1144, 34);
             this.flowLayoutPanel2.TabIndex = 33;
-            this.flowLayoutPanel2.WrapContents = false;
+            // WrapContents=true lets the playthrough tab strip flow onto multiple rows when
+            // there are more tabs than fit on one line (dynamic playthroughs can exceed the
+            // six designer tabs). AutoSize + GrowAndShrink + MinimumSize keeps the full
+            // 1144px width (GrowAndShrink alone would shrink to the content's preferred
+            // width, misaligning the strip from UMpanel below) while growing downward when
+            // tabs wrap onto a second row, so the TableLayoutPanel row below (UMpanel)
+            // shifts down instead of the wrapped rows being clipped.
+            this.flowLayoutPanel2.WrapContents = true;
+            this.flowLayoutPanel2.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowLayoutPanel2.MinimumSize = new System.Drawing.Size(1144, 34);
+            this.flowLayoutPanel2.AutoSize = true;
+            // Allow vertical growth so wrapped rows expand and don't clip
+            this.flowLayoutPanel2.MaximumSize = new System.Drawing.Size(1144, 0);
             //
             // Btn_CK3Tab
             //
@@ -791,7 +807,7 @@ this.TableLayoutGamePaths.ColumnCount = 3;
             this.TableLayoutSettings.Controls.Add(this.label3, 0, 0);
             this.TableLayoutSettings.Controls.Add(this.flowLayoutPanel1, 0, 1);
             this.TableLayoutSettings.Controls.Add(this.OptionsPanel, 0, 2);
-            this.TableLayoutSettings.Location = new System.Drawing.Point(950, 145);
+            this.TableLayoutSettings.Location = new System.Drawing.Point(1200, 145);
             this.TableLayoutSettings.Name = "TableLayoutSettings";
             this.TableLayoutSettings.RowCount = 3;
             this.TableLayoutSettings.RowStyles.Add(new System.Windows.Forms.RowStyle());
@@ -816,7 +832,7 @@ this.TableLayoutGamePaths.ColumnCount = 3;
             this.TableLayoutPlaythroughs.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.TableLayoutPlaythroughs.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.TableLayoutPlaythroughs.RowStyles.Add(new System.Windows.Forms.RowStyle());
-this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(896, 330);
+this.TableLayoutPlaythroughs.Size = new System.Drawing.Size(1150, 330);
             this.TableLayoutPlaythroughs.TabIndex = 38;
             this.TableLayoutPlaythroughs.Paint += new System.Windows.Forms.PaintEventHandler(this.TableLayoutPlaythroughs_Paint);
             //
@@ -986,7 +1002,7 @@ this.TableLayoutModManager.TabIndex = 0;
             // section and the bottom-anchored Mod Manager. Dynamic playthrough tabs added to
             // flowLayoutPanel2 grow the Playthroughs section downward; without headroom its
             // higher z-order panel paints over the "Mod Manager" toggle button.
-            this.ClientSize = new System.Drawing.Size(1530, 1080);
+            this.ClientSize = new System.Drawing.Size(1800, 1080);
             // CloseBtn is added BEFORE ScrollHost so it sits above it in the z-order
             // (index 0 = topmost) — ScrollHost is Dock=Fill and would otherwise cover it.
             this.Controls.Add(this.CloseBtn);

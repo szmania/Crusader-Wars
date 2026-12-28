@@ -2,6 +2,7 @@
  game_concept_crusader_conflicts:0 "十字军冲突"
  game_concept_crusader_conflicts_desc:0 "$game_concept_crusader_conflicts$ 是一个模组，可让您在《阿提拉：全面战争》中体验《Cursader Kings III》的战斗。在《阿提拉：全面战争》中，点击战斗界面中的剑按钮即可开始战斗。" 
  game_concept_crusader_conflicts_2:0 "抄送"
+ game_concept_crusader_conflicts_2_desc:0 "$game_concept_crusader_conflicts_2$是$game_concept_crusader_conflicts$的缩写。"
  game_concept_cc_soldiers:0 "[crusader_conflicts_2|E] 士兵"
  game_concept_cc_soldiers_desc:0 "十字军冲突士兵是阿提拉：全面战争中添加到一个单位的士兵数量。"
  game_concept_cc_experience:0 "[crusader_conflicts_2|E] 扁平化体验"
@@ -402,6 +403,9 @@
  game_concept_cc_decisive_victory_desc:0 "取得了决定性的胜利，全歼敌军。这指挥官真是无敌了！"
  game_concept_cc_mourning_battle:0 "哀悼逝去的亲人"
  game_concept_cc_mourning_battle_desc:0 "一位近亲在战斗中被杀。这个角色哀悼他们的损失。"
+
+ game_concept_cc_ambush_advantage:0 "伏击"
+ game_concept_cc_ambush_advantage_desc:0 "设伏的指挥官布置了陷阱，从意想不到的位置发起攻击。这位指挥官占据优势！"
 
 # ===========================================================================
 # Crusader Conflicts sync: missing keys copied verbatim from localization\english

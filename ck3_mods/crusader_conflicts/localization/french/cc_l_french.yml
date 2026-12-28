@@ -66,6 +66,9 @@
 	cc_op_control1_desc: "Les [commander|E] détermine quelles batailles peuvent être directement contrôlées à Attila.\n\nCaractère du joueur Seulement offre un équilibre de risque vs récompense et s'adapte à l'expérience de jeu de rôle CK3 vanille.\nLe joueur & Marshal permettra également votre [marshal|E] d'assumer le contrôle direct de la bataille.\nToute Dynastie permettra à tout membre de votre [dynasty|E] d'assumer le contrôle direct de la bataille.\nTous les caractères permettront tout caractère que vous appelez comme [commander|E] d'assumer le contrôle direct de la bataille.\n\n#high La valeur par défaut est le caractère du joueur seulement #!\n\n#X Les options non par défaut réduiront considérablement la difficulté de votre campagne Crusader Kings 3"
 	cc_op_unitnames_head: "Noms des unités de combat directe"
 	cc_op_unitnames_desc: "Voulez-vous que les noms d'unités soient fous ou normalisés comme les CK3 généraliser les hommes aux noms d'armes?\n\n#high La valeur par défaut est le nom de l'unité parfumée #!\n\n#X Utilisez des noms d'unités parfumés si vous utilisez une révision CK3 comme AGOT, ou un mod qui ajuste les noms d'hommes aux armoiries dans Crusader Kings 3"
+
+cc_op_ambushes_head: "Embuscades"
+cc_op_ambushes_desc: "Activer ou désactiver les mécanismes d'embuscade entièrement.\n\n#high Valeur par défaut : Activé #!\n\n#X Lorsque désactivé, aucune bataille ne sera une embuscade, quels que soient les paramètres de posture."
 	
 	#
 	### Troops by Culture conversions for both default attila and with 1212 AD DETAILED ### 

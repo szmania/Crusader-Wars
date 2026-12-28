@@ -91,8 +91,14 @@ namespace CrusaderWars.data.save_file
                         Program.Logger.Debug($"Player is on RightSide, adding Player ID {DataSearch.Player_Character.GetID()} to defender character set.");
                     }
 
-                    // Pre-parse Armies.txt to find all merged sub-armies
+                    // Phase 2 (task 2.3): single read + single pass over Armies.txt.
+                    // Previously this file was read and regex-split twice (once for
+                    // merged_armies, once for the army->commander map); one pass now
+                    // fills both lookups. Error semantics preserved: a read failure is
+                    // fatal (the commander map is required to identify siege
+                    // participants), matching the old second block's behaviour.
                     var mergedSubArmyIDs = new HashSet<string>();
+                    var armyToCommanderMap = new Dictionary<string, string>();
                     try
                     {
                         string armiesContent = File.ReadAllText(Writter.DataFilesPaths.Armies_Path());
@@ -109,38 +115,21 @@ namespace CrusaderWars.data.save_file
                                     mergedSubArmyIDs.Add(id);
                                 }
                             }
-                        }
-                        Program.Logger.Debug($"Identified {mergedSubArmyIDs.Count} merged sub-armies.");
-                    }
-                    catch (Exception ex)
-                    {
-                        Program.Logger.Debug($"Error pre-parsing Armies.txt for merged armies: {ex.Message}");
-                    }
-
-
-                    DataSearchSides besiegerSide = DataSearchSides.LeftSide; // Besiegers are always LeftSide in the log
-                    var potentialBesiegerArmyIDs = new List<string>();
-                    var potentialReliefArmyIDs = new List<string>();
-
-                    // Pre-parse Armies.txt to map army IDs to commander IDs
-                    var armyToCommanderMap = new Dictionary<string, string>();
-                    try
-                    {
-                        string armiesContent = File.ReadAllText(Writter.DataFilesPaths.Armies_Path());
-                        string[] armyBlocks = Regex.Split(armiesContent, @"(?=\s*\t\t\d+={)");
-                        foreach (var block in armyBlocks)
-                        {
-                            if (string.IsNullOrWhiteSpace(block)) continue;
                             var armyIdMatch = Regex.Match(block, @"\t\t(\d+)={");
                             var commanderIdMatch = Regex.Match(block, @"commander=(\d+)");
                             if (armyIdMatch.Success && commanderIdMatch.Success) armyToCommanderMap[armyIdMatch.Groups[1].Value] = commanderIdMatch.Groups[1].Value;
                         }
+                        Program.Logger.Debug($"Identified {mergedSubArmyIDs.Count} merged sub-armies and {armyToCommanderMap.Count} army->commander mappings.");
                     }
                     catch (Exception ex)
                     {
-                        Program.Logger.Debug($"Error pre-parsing Armies.txt to map commanders: {ex.Message}");
+                        Program.Logger.Debug($"Error pre-parsing Armies.txt: {ex.Message}");
                         throw new Exception("Could not map armies to commanders, cannot identify siege participants.", ex);
                     }
+
+                    DataSearchSides besiegerSide = DataSearchSides.LeftSide; // Besiegers are always LeftSide in the log
+                    var potentialBesiegerArmyIDs = new List<string>();
+                    var potentialReliefArmyIDs = new List<string>();
 
                     // 1. Find all mobile forces at the location and categorize their IDs
                     try

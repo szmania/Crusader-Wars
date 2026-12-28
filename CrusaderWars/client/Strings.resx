@@ -112,7 +112,7 @@
     <value>Select 'ck3.exe' from the installation folder</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Select 'Attila.exe' from the installation folder</value>
+    <value>Select 'Attila.exe' or 'ATTILA_EE.exe' (Enhanced Edition) from the installation folder</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
     <value>Select 'Rome2.exe' from the installation folder</value>
@@ -151,7 +151,7 @@ Do you still want to continue?</value>
 
 {0}
 
-Do you still want to continue?</value>
+You can safely ignore this warning if you are using locally installed (non-Steam) versions of these mods with different filenames. Do you still want to continue?</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>Starting a new battle will discard your progress from the current one in TW:Attila. Are you sure you want to continue?</value>
@@ -916,6 +916,9 @@ Error: {0}</value>
   </data>
   <data name="AttilaPath" xml:space="preserve">
     <value>Attila Path</value>
+  </data>
+  <data name="AttilaEEPath" xml:space="preserve">
+    <value>Attila Enhanced Edition Path</value>
   </data>
   <data name="CK3Path" xml:space="preserve">
     <value>Crusader Kings 3 Path</value>
@@ -1738,7 +1741,7 @@ Disabled: Units maximum size will always be from user set options.</value>
     <value>Sub-mods</value>
   </data>
   <data name="Options_TooltipAttilaPath" xml:space="preserve">
-    <value>Select the Attila.exe file from the Total War: Attila installation folder</value>
+    <value>Select the Attila.exe or ATTILA_EE.exe (Enhanced Edition) file from the Total War: Attila installation folder</value>
   </data>
   <data name="Options_TooltipRome2Path" xml:space="preserve">
     <value>Select the Rome2.exe file from the Total War: Rome 2 installation folder</value>

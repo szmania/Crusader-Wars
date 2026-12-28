@@ -767,7 +767,7 @@ namespace CrusaderWars.client
                 string message = ModOptions.GetSendAnonymousTelemetry()
                     ? "The backend returned no known-buggy unit keys for your playthrough / year range, so there is nothing to replace."
                     : "No buggy-unit data is available (anonymous telemetry is disabled). Enable telemetry in Options to download known-buggy unit data from the backend.";
-MessageBox.Show(message, LocalizationService.GetString("UR_NoBuggyUnitsTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(message, LocalizationService.GetString("UR_NoBuggyUnitsTitle"), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 

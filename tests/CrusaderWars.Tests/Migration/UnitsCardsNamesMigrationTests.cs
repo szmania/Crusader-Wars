@@ -123,7 +123,7 @@ namespace CrusaderWars.Tests.Migration
                 .Select(Path.GetFileName)
                 .ToList();
 
-            Assert.Single(attilaSubdirs.Where(n => n == "mk1212"));
+            Assert.Single(attilaSubdirs, n => n == "mk1212");
             Assert.Equal("mk1212 content", File.ReadAllText(Path.Combine(AttilaDir, "mk1212", "unit_cards.loc")));
             Assert.False(Directory.Exists(Path.Combine(UnitsCardsNamesRoot, "mk1212")));
         }

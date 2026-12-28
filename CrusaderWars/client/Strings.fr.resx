@@ -112,7 +112,7 @@
     <value>Sélectionnez 'ck3.exe' dans le dossier d'installation</value>
   </data>
   <data name="SelectAttilaExe" xml:space="preserve">
-    <value>Sélectionnez 'Attila.exe' dans le dossier d'installation</value>
+    <value>Select 'Attila.exe' or 'ATTILA_EE.exe' (Enhanced Edition) from the installation folder</value>
   </data>
   <data name="SelectRome2Exe" xml:space="preserve">
     <value>Sélectionnez 'Rome2.exe' dans le dossier d'installation</value>
@@ -151,7 +151,7 @@ Voulez-vous quand même continuer ?</value>
 
 {0}
 
-Voulez-vous quand même continuer ?</value>
+Vous pouvez ignorer cet avertissement si vous utilisez des versions locales (non Steam) de ces mods avec des noms de fichiers différents. Voulez-vous continuer de toute façon ?</value>
   </data>
   <data name="ConfirmStartCK3" xml:space="preserve">
     <value>Démarrer une nouvelle bataille annulera votre progression dans celle en cours dans TW:Attila. Êtes-vous sûr de vouloir continuer ?</value>
@@ -907,6 +907,9 @@ Erreur : {0}</value>
   </data>
   <data name="AttilaPath" xml:space="preserve">
     <value>Chemin d'Attila</value>
+  </data>
+  <data name="AttilaEEPath" xml:space="preserve">
+    <value>Attila Enhanced Edition Path</value>
   </data>
   <data name="CK3Path" xml:space="preserve">
     <value>Chemin de Crusader Kings 3</value>
@@ -1672,7 +1675,7 @@ Désactivé : la taille maximale des unités provient toujours des options de l�
     <value>Avertissement !</value>
   </data>
   <data name="Options_TooltipAttilaPath" xml:space="preserve">
-    <value>Sélectionnez le fichier Attila.exe dans le dossier d'installation de Total War: Attila</value>
+    <value>Select the Attila.exe or ATTILA_EE.exe (Enhanced Edition) file from the Total War: Attila installation folder</value>
   </data>
   <data name="Options_TooltipRome2Path" xml:space="preserve">
     <value>Sélectionnez le fichier Rome2.exe dans le dossier d'installation de Total War: Rome 2</value>
