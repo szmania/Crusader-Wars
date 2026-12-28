@@ -1408,12 +1408,12 @@ window = {
 					# is stored ON THE ARMY SCOPE (not the player) so each army toggles
 					# independently. cc_set_ambush_stance receives the army via AddScope
 					# and also syncs the player-level aggregate variable that the CK3-side
-onclick = "[GetScriptedGui('cc_set_ambush_stance').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cc_ambush_army', Army.MakeScope).End)]"
+                    onclick = "[GetScriptedGui('cc_set_ambush_stance').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).AddScope('cc_ambush_army', Army.MakeScope).End)]"
 					tooltip = "cc_ambush_stance_tooltip"
 
 					blockoverride "checkbox"
 					{
-checked = "[Army.MakeScope.Var('cc_ambush_stance_enabled').IsSet]"
+                        checked = "[Army.MakeScope.Var('cc_ambush_stance_enabled').IsSet]"
 					}
 
 					blockoverride "text"
