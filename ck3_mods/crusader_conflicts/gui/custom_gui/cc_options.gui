@@ -765,7 +765,6 @@ window = {
                             text = cc_op_control1_desc
                             #raw_text = "Description about control options may make the game much eaiser"
                         }
-
                     }
 
                     vbox_component_entry = {
@@ -830,6 +829,56 @@ window = {
                         }
 
                     }
+
+
+                vbox_component_entry = { #raw_text = "Ambushes"
+                    visible = "[IsInGame]"
+                    blockoverride "vce_name" {
+                        text = cc_op_ambushes_head
+                        #raw_text = "Ambushes"
+                    }
+                    blockoverride "vce_area" {
+                        hbox = {
+                            spacing = 20
+                            hbox = {
+                                icon = {
+                                    size = { 150 150 }
+                                    texture = "gfx/interface/illustrations/council/bg_council_chancellor.dds"
+                                }
+                            }
+                            vbox = {
+                                button_standard_big = {
+                                    text = "Enable Ambushes"
+                                    onclick = "[PdxGuiTriggerAllAnimations('print_ambushes_enable')]"
+                                    state = {
+                                        name = "print_ambushes_enable"
+                                        duration = 0.01
+                                        on_start = "[ExecuteConsoleCommand(Concatenate('cc_op_ambushes:', '1'))]"
+                                    }
+                                    onclick = "[GetVariableSystem.Set( 'cc_op_ambushes', '1' )]"
+                                    onclick = "[GetScriptedGui('cc_set_ambushes_on').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    down = "[Or(GetVariableSystem.HasValue( 'cc_op_ambushes', '1' ), Not(GetPlayer.MakeScope.Var('cc_op_ambushes_off').IsSet))]"
+                                }
+                                button_standard_big = {
+                                    text = "Disable Ambushes"
+                                    onclick = "[PdxGuiTriggerAllAnimations('print_ambushes_disable')]"
+                                    state = {
+                                        name = "print_ambushes_disable"
+                                        duration = 0.01
+                                        on_start = "[ExecuteConsoleCommand(Concatenate('cc_op_ambushes:', '0'))]"
+                                    }
+                                    onclick = "[GetVariableSystem.Set( 'cc_op_ambushes', '0' )]"
+                                    onclick = "[GetScriptedGui('cc_set_ambushes_off').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+                                    down = "[Or(GetVariableSystem.HasValue( 'cc_op_ambushes', '0' ), GetPlayer.MakeScope.Var('cc_op_ambushes_off').IsSet)]"
+                                }
+                            }
+                        }
+                    }
+                    blockoverride "vce_desc" {
+                        text = cc_op_ambushes_desc
+                        #raw_text = "Enable or disable ambush mechanics entirely."
+                    }
+                }
                 }                
 
 

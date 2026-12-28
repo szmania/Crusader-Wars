@@ -66,6 +66,9 @@
 	cc_op_control1_desc: "の [commander|E] アッティラでどの戦闘を直接制御できるかを決定します。\n\nプレイヤー キャラクターのみがリスクと報酬のバランスを提供し、バニラ CK に適合します3 ロールプレイ体験。\nプレイヤーとマーシャルも許可します [marshal|E] 直接の戦闘制御を引き継ぎます。\nすべての王朝では、あなたのメンバーであれば誰でも許可されます [dynasty|E] 直接の戦闘制御を引き継ぎます。\nすべてのキャラクター では、任意の名前を付けたキャラクターを許可します [commander|E] 直接の戦闘制御を引き継ぎます。\n\n#high デフォルト値はプレイヤーキャラクターのみです #!\n\n#X デフォルト以外のオプションを使用すると、Crusader Kings の難易度が大幅に低下します。 3 キャンペーン"
 	cc_op_unitnames_head: "直接戦闘ユニット名"
 	cc_op_unitnames_desc: "ユニット名をクレイジーにするか、CKのように統一しますか?3 男性の武器名を一般化しますか？\n\n#high デフォルト値は「Flavorful Unit Names」です #!\n\n#X CK を使用している場合は、風味豊かなユニット名を使用してください3 AGOT などのオーバーホール、または Crusader Kings の Men At Arms の名前を調整する MOD 3"
+
+cc_op_ambushes_head: "待ち伏せ"
+cc_op_ambushes_desc: "待ち伏せメカニズムを完全に有効または無効にします。\n\n#high デフォルト値：有効 #!\n\n#X 無効にすると、姿勢設定に関係なく、どの戦闘も待ち伏せになりません。"
 	
 	#
 	### Troops by Culture conversions for both default attila and with 1212 AD DETAILED ### 

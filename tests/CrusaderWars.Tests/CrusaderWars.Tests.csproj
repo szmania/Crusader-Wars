@@ -1,10 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
+
   <PropertyGroup>
     <TargetFramework>net9.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
+    <UseWindowsForms>true</UseWindowsForms>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
   </PropertyGroup>
 
@@ -42,15 +44,20 @@
   <!-- Section 18 Phase D tests live as SIBLING folders of this csproj (TestHelpers/, Localization/,
        Migration/, Options/). They have no project of their own, so they are compiled in explicitly. -->
   <ItemGroup>
+    <Using Include="Xunit" />
     <Compile Include="TestHelpers\TestFileSystem.cs" />
     <Compile Include="Localization\UnitsCardsNamesTests.cs" />
     <Compile Include="Migration\UnitsCardsNamesMigrationTests.cs" />
     <Compile Include="Options\RefreshPlaythroughTabsTests.cs" />
   </ItemGroup>
 
+  <!-- CC-171 ambush tests. The default **/*.cs glob is removed first so the explicit
+       Include below cannot produce duplicate Compile items (NETSDK1022). -->
   <!-- Optimization-plan test suites (Sections 10/11 of .cecli.plans.md). EnableDefaultCompileItems is
        false to keep the known-broken legacy files excluded, so these are compiled in explicitly too. -->
   <ItemGroup>
+    <Compile Remove="Ambush\**" />
+    <Compile Include="Ambush\**\*.cs" />
     <Compile Include="UnitMapper\MapperCacheCollection.cs" />
     <Compile Include="UnitMapper\TestHelpers\SyntheticMapperBuilder.cs" />
     <Compile Include="UnitMapper\TestHelpers\MapperTestContext.cs" />
@@ -60,4 +67,5 @@
     <Compile Include="UnitMapper\BattleSizeRegressionTests.cs" />
     <Compile Include="GameServiceFactoryTests.cs" />
   </ItemGroup>
+
 </Project>

@@ -95,7 +95,7 @@ namespace CrusaderWars.Tests.UnitMapper
 
         [Theory]
         [MemberData(nameof(BattleSizes))]
-        public void FieldBattle_MappingResults_MatchAcrossSizes(string sizeLabel, int armyCount, int unitsPerArmy)
+        public void FieldBattle_MappingResults_MatchAcrossSizes(int armyCount, int unitsPerArmy)
         {
             using var ctx = new MapperTestContext().LoadMapper();
             var units = BuildRoster(armyCount, unitsPerArmy, garrisonHeavy: false);
@@ -111,7 +111,7 @@ namespace CrusaderWars.Tests.UnitMapper
 
         [Theory]
         [MemberData(nameof(BattleSizes))]
-        public void SiegeBattle_MappingResults_MatchAcrossSizes(string sizeLabel, int armyCount, int unitsPerArmy)
+        public void SiegeBattle_MappingResults_MatchAcrossSizes(int armyCount, int unitsPerArmy)
         {
             using var ctx = new MapperTestContext().LoadMapper().WithSiege(true);
             var units = BuildRoster(armyCount, unitsPerArmy, garrisonHeavy: true);

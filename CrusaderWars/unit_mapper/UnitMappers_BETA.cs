@@ -322,58 +322,58 @@ namespace CrusaderWars.unit_mapper
 
             lock (_cacheLock)
             {
-            if (_factionFileCache != null) return; // Re-check under lock
+                if (_factionFileCache != null) return; // Re-check under lock
 
-            _factionFileCache = new Dictionary<string, XmlDocument>();
-            _levyCache = new Dictionary<string, (List<(int porcentage, string unit_key, string name, string max)>, string)>();
-            _garrisonCache = new Dictionary<string, List<(int percentage, string unit_key, string name, string max, int level)>>();
-            _cultureFactionCache = new Dictionary<(string culture, string heritage), (string faction, FactionResolution resolution)>();
-            _factionSubcultureCache = new Dictionary<string, string>();
-            _factionMaxCache = new Dictionary<(string faction, string unitName, RegimentType regimentType), int>();
-            _allAvailableUnitsCache = null;
-            _optionalFolderFileCache = new Dictionary<string, XmlDocument>();
+                _factionFileCache = new Dictionary<string, XmlDocument>();
+                _levyCache = new Dictionary<string, (List<(int porcentage, string unit_key, string name, string max)>, string)>();
+                _garrisonCache = new Dictionary<string, List<(int percentage, string unit_key, string name, string max, int level)>>();
+                _cultureFactionCache = new Dictionary<(string culture, string heritage), (string faction, FactionResolution resolution)>();
+                _factionSubcultureCache = new Dictionary<string, string>();
+                _factionMaxCache = new Dictionary<(string faction, string unitName, RegimentType regimentType), int>();
+                _allAvailableUnitsCache = null;
+                _optionalFolderFileCache = new Dictionary<string, XmlDocument>();
 
-            if (LoadedUnitMapper_FolderPath == null) return;
+                if (LoadedUnitMapper_FolderPath == null) return;
 
-            string factions_folder_path = LoadedUnitMapper_FolderPath + @"\Factions";
-            string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
-            var files_paths = GetSortedFilePaths(factions_folder_path, priorityFilePattern);
+                string factions_folder_path = LoadedUnitMapper_FolderPath + @"\Factions";
+                string priorityFilePattern = !string.IsNullOrEmpty(ActivePlaythroughTag) ? $"OfficialCC_{ActivePlaythroughTag}_*" : string.Empty;
+                var files_paths = GetSortedFilePaths(factions_folder_path, priorityFilePattern);
 
-            foreach (var file in files_paths)
-            {
-                XmlDocument doc = new XmlDocument();
-                try
+                foreach (var file in files_paths)
                 {
-                    doc.Load(file);
-                }
-                catch (Exception ex)
-                {
-                    // Skip unreadable files instead of aborting the whole cache load; the
-                    // per-key accessors (IsUnitKeySiege, GetMenAtArmMaxCategory) historically
-                    // tolerated bad files, so the cache must too.
-                    Program.Logger.Debug($"Error loading faction file '{Path.GetFileName(file)}' into cache: {ex.Message}");
-                    continue;
-                }
-                if (doc.DocumentElement == null) continue;
-                _factionFileCache[file] = doc;
-
-                foreach (XmlNode factionNode in doc.SelectNodes("/Factions/Faction"))
-                {
-                    string factionName = factionNode.Attributes?["name"]?.Value ?? string.Empty;
-                    if (string.IsNullOrEmpty(factionName)) continue;
-
-                    var levies = Levies(doc, factionName);
-                    if (levies.Any())
+                    XmlDocument doc = new XmlDocument();
+                    try
                     {
-                        _levyCache[factionName] = (levies, factionName);
+                        doc.Load(file);
                     }
-                    var garrisons = Garrison(doc, factionName);
-                    if (garrisons.Any())
+                    catch (Exception ex)
                     {
-                        _garrisonCache[factionName] = garrisons;
+                        // Skip unreadable files instead of aborting the whole cache load; the
+                        // per-key accessors (IsUnitKeySiege, GetMenAtArmMaxCategory) historically
+                        // tolerated bad files, so the cache must too.
+                        Program.Logger.Debug($"Error loading faction file '{Path.GetFileName(file)}' into cache: {ex.Message}");
+                        continue;
+                    }
+                    if (doc.DocumentElement == null) continue;
+                    _factionFileCache[file] = doc;
+
+                    foreach (XmlNode factionNode in doc.SelectNodes("/Factions/Faction"))
+                    {
+                        string factionName = factionNode.Attributes?["name"]?.Value ?? string.Empty;
+                        if (string.IsNullOrEmpty(factionName)) continue;
+
+                        var levies = Levies(doc, factionName);
+                        if (levies.Any())
+                        {
+                            _levyCache[factionName] = (levies, factionName);
+                        }
+                        var garrisons = Garrison(doc, factionName);
+                        if (garrisons.Any())
+                        {
+                            _garrisonCache[factionName] = garrisons;
+                        }
                     }
                 }
-            }
             } // end lock (task 2.4 thread-safety)
         }
 

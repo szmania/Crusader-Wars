@@ -67,6 +67,9 @@
 	cc_op_unitnames_head: "Direct Battle Unit Names"
 	cc_op_unitnames_desc: "Do you want unit names to be crazy or standardized like the CK3 generalize Men at arms names?\n\n#high Default value is Flavorful Unit Names #!\n\n#X Use Flavorful Unit Names if you are using a CK3 overhaul such as AGOT, or a mod that adjusts the Men At Arms names in Crusader Kings 3"
 	
+
+cc_op_ambushes_head: "Ambushes"
+cc_op_ambushes_desc: "Enable or disable ambush mechanics entirely.\n\n#high Default value is Enabled #!\n\n#X When disabled, no battles will be ambushes regardless of stance settings."
 	#
 	### Troops by Culture conversions for both default attila and with 1212 AD DETAILED ### 
 	cc_op_def1: "#Details here for Default Units"
@@ -105,3 +108,11 @@
 	cc_op_help_desc_um: "#high Attila battles run poorly/lags!#! - Lower your graphics options in Attila, lower the #clickable Battle Scale#! options. Also make sure that Crusader Kings 3 is being completely suspended in the background.\n#high Attila battles unit numbers don't match #clickable Unit Size #!options!#! - Review Attila graphics option for UNIT SIZE is set to ULTRA. Lower than ULTRA will result in smaller units.\n#high Attila crashes when trying to load!#! - Review that you are NOT using the 1212 AD Scripts mod.\n#high Clicking the Play Battle Button does nothing!#! - Review that you are launching CK3 via the CrusaderConflicts.exe clicking the center flag icon, do not manually launch CK3 from Steam.\n#high Why can't I control some battles!#! - Manual battles are only available when the player character is personally commanding the army.\n\n#high Discord - #! https://discord.gg/eFZTprHh3j"
 	cc_op_thank_hsub_um: "1212 AD Mod Team"
 	cc_op_thank_desc_um: "For making an insanely expansive medieval mod for Attila so we can use more relevant units!"
+
+	#
+	#
+	### Ambush Stance (CC-171) ###
+	cc_ambush_stance_button: "Ambush Stance"
+	cc_ambush_stance_tooltip: "Increases ambush likelihood when enabled"
+
+    cc_ambush_stance_active_tooltip: "Ambush Stance is active. Your army has an increased chance to ambush the enemy."

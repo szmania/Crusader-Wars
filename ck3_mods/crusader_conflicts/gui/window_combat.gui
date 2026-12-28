@@ -1354,7 +1354,7 @@ window = {
 				next = "log_keyword"
 				on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
 			}
-
+            
 			state = {
 				name = "log_keyword"
 				duration = 0.01
@@ -1684,7 +1684,7 @@ window = {
 				next = "log_keyword"
 				on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
 			}
-
+            
 			state = {
 				name = "log_keyword"
 				duration = 0.01
@@ -2014,7 +2014,7 @@ window = {
 				on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
 			}
 
-			state = {
+            state = {
 				name = "log_keyword"
 				duration = 0.01
 				next = "save_game"
@@ -2348,7 +2348,7 @@ window = {
 				next = "log_keyword"
 				on_finish = "[ExecuteConsoleCommand(CombatWindow.GetAdvantageDescription)]"				
 			}
-
+            
 			state = {
 				name = "log_keyword"
 				duration = 0.01
@@ -2421,6 +2421,14 @@ window = {
 
 		############################################################
 		############################################################
+        button = { name = cc_ambush_icon
+          visible = "[GetPlayer.MakeScope.Var('cc_ambush_stance_enabled').IsSet]"
+          tooltip = "cc_ambush_stance_active_tooltip"
+          parentanchor = center
+          position = { 10 20 }
+          texture = "gfx/interface/icons/icon_commander_advantage.dds"
+          size = { 32 32 }
+        }
 		###   END ALL CRUSADER CONFLICTS EDITS TO window_combat.gui   ###
 		############################################################
 		############################################################		

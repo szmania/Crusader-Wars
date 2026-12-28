@@ -141,6 +141,9 @@ namespace CrusaderWars.twbattle
 
             BattleFile.SetArmiesSides(attacker_armies, defender_armies);
 
+            // CC-171: resolve the ambush outcome once per battle (autofix re-runs must not re-roll).
+            ResolveAmbush(attacker_armies, defender_armies);
+
             // Culture mapping: if any CK3 culture/heritage failed to resolve to a Total War
             // faction, prompt the user to pick a mapper culture before battle files are written.
             // The popup writes its choices into CultureMappingOverrideStore, which
@@ -327,6 +330,10 @@ namespace CrusaderWars.twbattle
                         header.AppendLine($"Location: {province} ({terrain})");
                         header.AppendLine($"Belligerents: {leftRealm} (Attackers in log) vs. {rightRealm} (Defenders in log)");
                         header.AppendLine($"Initial Strength: {left_side_total} vs. {right_side_total}");
+                        if (BattleState.AmbushSide != AmbushSide.None)
+                        {
+                            header.AppendLine($"{AmbushResolver.DescribeSide(BattleState.AmbushSide)}");
+                        }
                         header.AppendLine("-------------------------------------------------------------------------");
                         header.AppendLine($"--- PRE-BATTLE ARMY COMPOSITION (Scaled for {CurrentGameDisplayName}) ---");
                         header.AppendLine("-------------------------------------------------------------------------");
@@ -1357,6 +1364,14 @@ namespace CrusaderWars.twbattle
                     Program.Logger.Debug("Editing Living.txt file...");
                     BattleResult.EditLivingFile(attacker_armies, defender_armies);
 
+                    //  EDIT AMBUSH FLAGS (CC-171 Phase 5)
+                    //  Writes cc_ambush_flag into the ambusher side's commander/knight
+                    //  character blocks so the CK3 on_action can apply the ambush modifier.
+                    //  Must run AFTER EditLivingFile: it reads the edited temp living file
+                    //  and layers the flag on top of the already-applied changes.
+                    BattleResult.EditAmbushFlags(attacker_armies, defender_armies);
+
+
                     //  EDIT COURT POSITIONS FILE
                     //  Note: This is now called internally by EditLivingFile to ensure correct sequence
 
@@ -1620,6 +1635,76 @@ namespace CrusaderWars.twbattle
 
 
             return true; // Success
+        }
+
+        /// <summary>
+        /// CC-171 Phase 7: finalizes the modifier-based ambush detection for this battle.
+        /// DataSearch.IdentifyAmbushSide (run during log parsing) already set AmbushSide for
+        /// the simple cases (no modifier / exactly one side carrying cc_ambush_advantage).
+        /// This pass breaks the both-sides tie where army sizes are known, maps the ambusher
+        /// side onto the combat sides used by the deployment-zone logic, and writes the
+        /// side-identification line to the debug log (the battle.log header is emitted
+        /// separately during file generation).
+        /// </summary>
+        private static void ResolveAmbush(List<Army> attacker_armies, List<Army> defender_armies)
+        {
+            if (BattleState.AmbushResolved) return;
+            BattleState.AmbushResolved = true;
+            // Ambush is a field-battle mechanic only (sieges have their own battle type).
+            if (BattleState.IsSiegeBattle)
+            {
+                BattleState.AmbushSide = AmbushSide.None;
+                BattleState.AmbushAmbusherCombatSide = null;
+                return;
+            }
+
+            // CC-171: ambushes only happen on forest/taiga/jungle terrain (stakeholder rule).
+            // Gating here cascades everywhere: BattleFile never builds ambush deployment zones
+            // and BattleResult.EditAmbushFlags never writes cc_ambush_flag, so the CK3
+            // cc_ambush_advantage modifier cannot trigger on any other terrain.
+            if (!BattleState.IsAmbushTerrain(TerrainGenerator.TerrainType))
+            {
+                BattleState.AmbushSide = AmbushSide.None;
+                BattleState.AmbushAmbusherCombatSide = null;
+                Program.Logger.Debug($"No ambush this battle (terrain '{TerrainGenerator.TerrainType}' is not forest/taiga/jungle).");
+                return;
+            }
+
+            var playerArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsPlayer()).ToList();
+            var enemyArmies = attacker_armies.Concat(defender_armies).Where(a => a.IsEnemy()).ToList();
+
+            // CC-171 Phase 7/9: DataSearch.IdentifyAmbushSide already resolved the simple cases
+            // (no modifier / exactly one side carrying cc_ambush_advantage). When BOTH sides
+            // carry it, break the tie with a 50/50 coin flip - the stakeholder's 50% absolute
+            // maximum means both sides' effective chances are equal at the cap, so neither
+            // side can be favoured by a percentage comparison anymore.
+            bool leftHasAmbush = CK3LogData.LeftSide.GetModifiers()?.IsAmbushAdvantage() ?? false;
+            bool rightHasAmbush = CK3LogData.RightSide.GetModifiers()?.IsAmbushAdvantage() ?? false;
+            if (leftHasAmbush && rightHasAmbush)
+            {
+                BattleState.AmbushSide = _random.Next(2) == 0 ? AmbushSide.Player : AmbushSide.Ai;
+                Program.Logger.Debug($"Both sides have cc_ambush_advantage; 50/50 tie-break selected: {BattleState.AmbushSide}.");
+            }
+            else if (!leftHasAmbush && !rightHasAmbush)
+            {
+                // CC-171 Phase 7: no ambush modifier on either side - no ambush this battle.
+                BattleState.AmbushSide = AmbushSide.None;
+                Program.Logger.Debug("No ambush this battle (no cc_ambush_advantage on either side).");
+            }
+
+            // CC-171 Phase 4: record which combat side is the ambusher so the deployment
+            // zone logic can give it the two flank zones and the ambushee the middle column.
+            if (BattleState.AmbushSide == AmbushSide.None)
+            {
+                BattleState.AmbushAmbusherCombatSide = null;
+                Program.Logger.Debug("No ambush this battle (no cc_ambush_advantage on either side).");
+            }
+            else
+            {
+                var ambusherArmies = BattleState.AmbushSide == AmbushSide.Player ? playerArmies : enemyArmies;
+                BattleState.AmbushAmbusherCombatSide = ambusherArmies.FirstOrDefault()?.CombatSide;
+                Program.Logger.Debug(AmbushResolver.DescribeSide(BattleState.AmbushSide));
+            }
         }
 
         private static CharacterReport GetCharacterReport(dynamic character)

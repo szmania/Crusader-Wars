@@ -181,6 +181,51 @@ namespace CrusaderWars
             }
         }
 
+        /// <summary>
+        /// CC-171 Phase 7: detects the ambusher from the parsed advantage modifiers.
+        /// The cc_ambush_advantage entry (advantage = 5) appears in the CK3 log's Modifiers
+        /// section of the side that performed the ambush: the left block is the player's
+        /// side ("Our Advantage") and the right block the enemy's ("Their Advantage") - the
+        /// same convention the window_combat.gui console chain and BattleFile.SetArmiesSides
+        /// use for field battles. When BOTH sides carry the modifier the percentage tie-break
+        /// is finished by BattleProcessor.ResolveAmbush, because the AI chance rises when the
+        /// AI army is smaller and army sizes are only known after the save file is read.
+        /// Siege battles never have an ambusher.
+        /// The terrain restriction (ambushes only on forest/taiga/jungle) is enforced by
+        /// BattleProcessor.ResolveAmbush, the final authority over BattleState.AmbushSide.
+        /// </summary>
+        private static void IdentifyAmbushSide()
+        {
+            // Ambush is a field-battle mechanic only (sieges have their own battle type).
+            if (twbattle.BattleState.IsSiegeBattle)
+            {
+                twbattle.BattleState.AmbushSide = twbattle.AmbushSide.None;
+                return;
+            }
+
+            bool leftHasAmbush = CK3LogData.LeftSide.GetModifiers()?.IsAmbushAdvantage() ?? false;
+            bool rightHasAmbush = CK3LogData.RightSide.GetModifiers()?.IsAmbushAdvantage() ?? false;
+
+            if (!leftHasAmbush && !rightHasAmbush)
+            {
+                twbattle.BattleState.AmbushSide = twbattle.AmbushSide.None;
+                Program.Logger.Debug("No ambush this battle (no cc_ambush_advantage on either side).");
+                return;
+            }
+
+            if (leftHasAmbush && rightHasAmbush)
+            {
+                // Both sides carry the modifier: BattleProcessor.ResolveAmbush breaks the
+                // tie once army sizes are available (percentage comparison, 50% cap).
+                Program.Logger.Debug("Both sides carry cc_ambush_advantage; BattleProcessor will break the tie from the configured ambush chances.");
+                return;
+            }
+
+            // Exactly one side has the modifier.
+            twbattle.BattleState.AmbushSide = leftHasAmbush ? twbattle.AmbushSide.Player : twbattle.AmbushSide.Ai;
+            Program.Logger.Debug($"Ambush detected: {twbattle.AmbushResolver.DescribeSide(twbattle.BattleState.AmbushSide)}");
+        }
+
         private static void SearchSiegeData(string log)
         {
             Program.Logger.Debug("Searching for siege-specific data in log...");
@@ -256,6 +301,7 @@ namespace CrusaderWars
              ---------------------------------------------*/
 
             IdentifyBattleType(log);
+
             DateSearch(log);
             BattleNameSearch(log);
 
@@ -271,6 +317,7 @@ namespace CrusaderWars
             CK3LogData.LeftSide.SetModifiers(new Modifiers(modifiers_texts.left));
             CK3LogData.RightSide.SetModifiers(new Modifiers(modifiers_texts.right));
             Program.Logger.Debug("Modifiers searched and set for both sides.");
+
 
             /*---------------------------------------------
              * ::::::::::::::Player Character::::::::::::::
@@ -401,9 +448,8 @@ namespace CrusaderWars
 
             KnightsSearch(EnemyArmy, DataSearchSides.RightSide);
 
-            /*---------------------------------------------
-             * ::::::::::::::::Army Names::::::::::::::::::
-             ---------------------------------------------*/
+            // CC-171 Phase 7: detect the ambusher from the parsed advantage modifiers.
+            IdentifyAmbushSide();
 
             RealmsNamesSearch(log);
             Program.Logger.Debug("Finished CK3 log search.");
