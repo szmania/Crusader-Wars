@@ -21,15 +21,15 @@
 #    cc_ambush_stance_enabled
 #
 #  Chance matrix (mirrors the C# AmbushResolver):
-#    stationary AND smaller -> 45%   (15% x 3)
-#    stationary only        -> 15%   (5%  x 3)
-#    smaller only           -> 15%
+#    stationary AND smaller -> 30%   
+#    stationary only        -> 20%   
+#    smaller only           -> 20%
 #    neither                -> 5%
 #
 #  Mutual exclusion: the player roll runs first; the AI only rolls when the
 #  player's roll failed (player wins ties, matching AmbushResolver.Resolve).
 #
-#  Grant: cc_ambush_advantage (advantage = 5, 2 years) to the ambusher
+#  Grant: cc_ambush_advantage (advantage = 5, 17 days) to the ambusher
 #  side's commander. The existing on_combat_end_winner / loser chains are
 #  unaffected - they key off cc_ambush_flag, which only the C# writes.
 ######################################################################
@@ -105,25 +105,25 @@ cc_ambush_decision = {
 						has_global_variable = cc_ambush_player_stationary
 						has_global_variable = cc_ambush_player_smaller
 					}
-					# Player stationary AND smaller: 45% (15% x 3)
+					# Player stationary AND smaller: 30%
 					random = {
-						chance = 45
+						chance = 30
 						set_global_variable = cc_ambush_player_won
 					}
 				}
 				else_if = {
 					limit = { has_global_variable = cc_ambush_player_stationary }
-					# Player stationary only: 15% (5% x 3)
+					# Player stationary only: 20% 
 					random = {
-						chance = 15
+						chance = 20
 						set_global_variable = cc_ambush_player_won
 					}
 				}
 				else_if = {
 					limit = { has_global_variable = cc_ambush_player_smaller }
-					# Player smaller only: 15%
+					# Player smaller only: 20%
 					random = {
-						chance = 15
+						chance = 20
 						set_global_variable = cc_ambush_player_won
 					}
 				}
@@ -146,25 +146,25 @@ cc_ambush_decision = {
 						has_global_variable = cc_ambush_ai_stationary
 						has_global_variable = cc_ambush_ai_smaller
 					}
-					# AI stationary AND smaller: 45% (15% x 3)
+					# AI stationary AND smaller: 30%
 					random = {
-						chance = 45
+						chance = 30
 						set_global_variable = cc_ambush_ai_won
 					}
 				}
 				else_if = {
 					limit = { has_global_variable = cc_ambush_ai_stationary }
-					# AI stationary only: 15% (5% x 3)
+					# AI stationary only:20%
 					random = {
-						chance = 15
+						chance = 20
 						set_global_variable = cc_ambush_ai_won
 					}
 				}
 				else_if = {
 					limit = { has_global_variable = cc_ambush_ai_smaller }
-					# AI smaller only: 15%
+					# AI smaller only: 20%
 					random = {
-						chance = 15
+						chance = 20
 						set_global_variable = cc_ambush_ai_won
 					}
 				}
