@@ -357,7 +357,7 @@ namespace CrusaderWars.Tests.Ambush
             string ambusheeXml = GetStatic<string>("defender_deployment")!;
 
             Assert.Equal(2, Regex.Matches(ambusherXml, "<deployment_area>").Count);
-            Assert.Equal(1, Regex.Matches(ambusheeXml, "<deployment_area>").Count);
+            Assert.Single(Regex.Matches(ambusheeXml, "<deployment_area>"));
         }
         [Fact]
         public void AmbusherFlankXml_AreaOrientations()
