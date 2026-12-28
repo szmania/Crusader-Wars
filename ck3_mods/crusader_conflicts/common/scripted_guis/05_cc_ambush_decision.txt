@@ -107,7 +107,7 @@ cc_ambush_decision = {
 					}
 					# Player stationary AND smaller: 30%
 					random = {
-						chance = 30
+chance = 40
 						set_global_variable = cc_ambush_player_won
 					}
 				}
@@ -148,7 +148,7 @@ cc_ambush_decision = {
 					}
 					# AI stationary AND smaller: 30%
 					random = {
-						chance = 30
+chance = 40
 						set_global_variable = cc_ambush_ai_won
 					}
 				}
@@ -184,7 +184,7 @@ cc_ambush_decision = {
 				root = {
 					add_character_modifier = {
 						modifier = cc_ambush_advantage
-						years = 2
+days = 17
 					}
 				}
 			}
@@ -197,7 +197,7 @@ cc_ambush_decision = {
 					scope:right_commander = {
 						add_character_modifier = {
 							modifier = cc_ambush_advantage
-							years = 2
+days = 17
 						}
 					}
 				}
@@ -205,7 +205,7 @@ cc_ambush_decision = {
 					scope:left_commander = {
 						add_character_modifier = {
 							modifier = cc_ambush_advantage
-							years = 2
+days = 17
 						}
 					}
 				}
