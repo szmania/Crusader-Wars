@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.Eventing.Reader;
 using System.Drawing;
@@ -278,102 +278,11 @@ namespace CrusaderWars.terrain
             // placement key); the ambushee uses "N" so its units stack in a central
             // vertical column facing top/bottom. Unit facing comes from the placement
             // keys via BattleFile's rotation table, not from the area orientation.
-
-            // Ambusher XML: ONE <deployment_area> block covering the full field minus
-            // the buffer, centred at (0,0). The area orientation is not a facing
-            // encoding (Directions.SetNorth and SetWest both emit 3.14).
-            DeploymentArea ambusher_zone = new DeploymentArea(0f, 0f, zone_size, zone_size);
-            string ambusher_deployment_xml = EmitDeploymentArea(ambusher_zone, "3.14");
-
-            // Ambushee XML: one narrow middle column running full map height.
-            DeploymentArea column_zone = new DeploymentArea(0f, 0f, defender_column_width, defender_column_width * 2);
-            string ambushee_deployment_xml = EmitDeploymentArea(column_zone, "3.14");
-
-            // Register the zones so UnitsDeploymentsPosition clamps units to the ambush
-            // geometry (ambusher full-field zone / ambushee central column).
-            ambush_active = true;
-            ambush_zones.Clear();
-            ambush_zones["W"] = ambusher_zone;   // ambusher: full-field zone
-            ambush_zones["N"] = column_zone;     // ambushee: anchors at bottom centre, rotation 3.14 = face SOUTH
-
-            // Map AmbushSide (Player/Ai) onto the combat sides set by SetArmiesSides.
-            // AmbushAmbusherCombatSide (set by BattleProcessor.ResolveAmbush) already records
-            // the ambusher's combat side; fall back to the Player==attacker convention.
-            string ambusher_combat_side = BattleState.AmbushAmbusherCombatSide
-                ?? (ambusherSide == AmbushSide.Player ? "attacker" : "defender");
-            string ambushee_combat_side = ambusher_combat_side == "attacker" ? "defender" : "attacker";
-
-            if (ambusher_combat_side == "attacker")
-            {
-                attacker_direction = ambusher_direction;
-                defender_direction = ambushee_direction;
-                attacker_deployment = ambusher_deployment_xml;
-                defender_deployment = ambushee_deployment_xml;
-            }
-            else
-            {
-                defender_direction = ambusher_direction;
-                attacker_direction = ambushee_direction;
-                defender_deployment = ambusher_deployment_xml;
-                attacker_deployment = ambushee_deployment_xml;
-            }
-
-            BattleState.AmbushDeploymentApplied = true;
-            Program.Logger.Debug($"Ambush deployment applied: ambusher side '{ambusherSide}' on combat side '{ambusher_combat_side}' " +
-                $"(full-field zone {zone_size:F0}x{zone_size:F0} centred at (0,0), " +
-                                $"ambushee central column {defender_column_width:F0}x{defender_column_width * 2:F0} (direction {ambushee_direction}). " +
-                                $"Map size source '{map_size_source}', playable boundary {playable_boundary:F0}.");
-
-            // Ambusher XML: ONE <deployment_area> block covering the full field minus
-            // the buffer, centred at (0,0). The area orientation is not a facing
-            // encoding (Directions.SetNorth and SetWest both emit 3.14).
-            DeploymentArea ambusher_zone = new DeploymentArea(0f, 0f, zone_size, zone_size);
-            string ambusher_deployment_xml = EmitDeploymentArea(ambusher_zone, "3.14");
-
-            // Ambushee XML: one narrow middle column running full map height.
-            DeploymentArea column_zone = new DeploymentArea(0f, 0f, defender_column_width, defender_column_width * 2);
-            string ambushee_deployment_xml = EmitDeploymentArea(column_zone, "3.14");
-
-            // Register the zones so UnitsDeploymentsPosition clamps units to the ambush
-            // geometry (ambusher full-field zone / ambushee central column).
-            ambush_active = true;
-            ambush_zones.Clear();
-            ambush_zones["W"] = ambusher_zone;   // ambusher: full-field zone
-            ambush_zones["N"] = column_zone;     // ambushee: anchors at bottom centre, rotation 3.14 = face SOUTH
-
-            // Map AmbushSide (Player/Ai) onto the combat sides set by SetArmiesSides.
-            // AmbushAmbusherCombatSide (set by BattleProcessor.ResolveAmbush) already records
-            // the ambusher's combat side; fall back to the Player==attacker convention.
-            string ambusher_combat_side = BattleState.AmbushAmbusherCombatSide
-                ?? (ambusherSide == AmbushSide.Player ? "attacker" : "defender");
-            string ambushee_combat_side = ambusher_combat_side == "attacker" ? "defender" : "attacker";
-
-            if (ambusher_combat_side == "attacker")
-            {
-                attacker_direction = ambusher_direction;
-                defender_direction = ambushee_direction;
-                attacker_deployment = ambusher_deployment_xml;
-                defender_deployment = ambushee_deployment_xml;
-            }
-            else
-            {
-                defender_direction = ambusher_direction;
-                attacker_direction = ambushee_direction;
-                defender_deployment = ambusher_deployment_xml;
-                attacker_deployment = ambushee_deployment_xml;
-            }
-
-            BattleState.AmbushDeploymentApplied = true;
-            Program.Logger.Debug($"Ambush deployment applied: ambusher side '{ambusherSide}' on combat side '{ambusher_combat_side}' " +
-                $"(full-field zone {zone_size:F0}x{zone_size:F0} centred at (0,0), " +
-                                $"ambushee central column {defender_column_width:F0}x{defender_column_width * 2:F0} (direction {ambushee_direction}). " +
-                                $"Map size source '{map_size_source}', playable boundary {playable_boundary:F0}.");
             string ambusher_direction = "W";
             string ambushee_direction = "N";
             // Ambushee column: 250 wide, 500 tall (2:1 ratio per req 3)
             const float defender_column_width = 250f;
 
-
             // Ambusher XML: ONE <deployment_area> block covering the full field minus
             // the buffer, centred at (0,0). The area orientation is not a facing
             // encoding (Directions.SetNorth and SetWest both emit 3.14).
@@ -385,11 +294,11 @@ namespace CrusaderWars.terrain
             string ambushee_deployment_xml = EmitDeploymentArea(column_zone, "3.14");
 
             // Register the zones so UnitsDeploymentsPosition clamps units to the ambush
-            // geometry (ambusher left/right flanks / ambushee central column).
+            // geometry (ambusher full-field zone / ambushee central column).
             ambush_active = true;
             ambush_zones.Clear();
             ambush_zones["W"] = ambusher_zone;   // ambusher: full-field zone
-            ambush_zones["N"] = column_zone;       // ambushee: anchors at bottom centre, rotation 3.14 = face SOUTH
+            ambush_zones["N"] = column_zone;     // ambushee: anchors at bottom centre, rotation 3.14 = face SOUTH
 
             // Map AmbushSide (Player/Ai) onto the combat sides set by SetArmiesSides.
             // AmbushAmbusherCombatSide (set by BattleProcessor.ResolveAmbush) already records
@@ -415,10 +324,9 @@ namespace CrusaderWars.terrain
 
             BattleState.AmbushDeploymentApplied = true;
             Program.Logger.Debug($"Ambush deployment applied: ambusher side '{ambusherSide}' on combat side '{ambusher_combat_side}' " +
-                                 $"(full-field zone {zone_size:F0}x{zone_size:F0} centred at (0,0), " +
-                                 $"right flank {flank_width:F0}x{zone_height:F0} centred at ({playable_boundary * 0.5f:F0},0)); " +
-                                 $"ambushee central column {defender_column_width:F0}x{defender_column_width * 2:F0} (direction {ambushee_direction}). " +
-                                 $"Map size source '{map_size_source}', playable boundary {playable_boundary:F0}.");
+                $"(full-field zone {zone_size:F0}x{zone_size:F0} centred at (0,0), " +
+                                $"ambushee central column {defender_column_width:F0}x{defender_column_width * 2:F0} (direction {ambushee_direction}). " +
+                                $"Map size source '{map_size_source}', playable boundary {playable_boundary:F0}.");
         }
         private static string EmitDeploymentArea(DeploymentArea area, string orientation)
         {

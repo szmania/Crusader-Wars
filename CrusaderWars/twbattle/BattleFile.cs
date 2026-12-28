@@ -1087,15 +1087,6 @@ namespace CrusaderWars
                 }
             }
 
-            // CC-171 Phase 10: ambusher armies split their units 50/50 across the two flank
-            // zones (unit 0 -> left flank, unit 1 -> right flank, ...). The flag is consumed
-            // by ApplyAmbushFlankSplit and reset for every army so ambushee and non-ambush
-            // armies are unaffected.
-            _ambushUnitSplitActive = !isReinforcement
-                && BattleState.AmbushSide != AmbushSide.None
-                && !twbattle.BattleState.IsSiegeBattle
-                && string.Equals(army.CombatSide, BattleState.AmbushAmbusherCombatSide, StringComparison.OrdinalIgnoreCase);
-
             // CC-171 Phase 10d: ambushee-side commanders emit com_we_stand_and_fight.
             // True only for the ambushee (victim) side of an ambush field battle - the
             // complement of _ambushUnitSplitActive, so an army is never both. Consumed
@@ -1325,15 +1316,10 @@ namespace CrusaderWars
 
         // CC-171 Phase 10: ambush flank-split state. When SetPositions receives one of the
         // flank keys during an ambush battle, it pre-builds the opposite flank's position too
-        // so ApplyAmbushFlankSplit can alternate units between the two flanks; each flank
-        // accumulates its own stacking.
-        // CC-171 Phase 10: ambush 50/50 flank-split state. While _ambushUnitSplitActive is
-        // set (an ambusher army is being written in an ambush battle), AddUnit/AddGeneralUnit/
-        // AddKnightUnit alternate units between the two cached flank positions instead of
-        // stacking everything into the army's primary flank. The flag and counter are reset
-        // per army in WriteArmy; the flank positions are (re)built in SetPositions whenever
-        // a flank-key direction is set during an ambush battle. The same flag also gates
-        // the CC-171 Phase 10b ambusher <unit_capabilities> emission in the Add* methods.
+        // CC-171 Phase 10b: gates ambusher <unit_capabilities> emission in the Add* methods.
+        // While _ambushUnitSplitActive is set (an ambusher army being written in an ambush
+        // battle), ambusher-specific abilities are merged into each unit's capabilities.
+        // Reset per army in WriteArmy.
         static bool _ambushUnitSplitActive = false;
         static bool _ambushAmbusheeCommanderAbilitiesActive = false;
 
@@ -1395,24 +1381,7 @@ namespace CrusaderWars
         }
 
         /// <summary>
-        /// CC-171 Phase 10: ambush 50/50 flank split. While active (ambusher army being
-        /// written in an ambush battle), alternates units between the two flank zones:
-        /// unit 0 -> left flank (direction W, rotation 1.57 = facing east/towards centre),
-        /// unit 1 -> right flank (direction E, rotation 4.71 = facing west/towards centre),
-        /// unit 2 -> left, ... Re-points the static Position/Rotation and returns the flank
-        /// direction so the caller's spacing calls advance the correct flank's stacking.
-        /// Call once per unit, after the caller's early-return guards.
-        /// </summary>
-        private static string ApplyAmbushFlankSplit(string direction)
-        {
-            if (!_ambushUnitSplitActive || _ambushLeftPosition == null || _ambushRightPosition == null)
-                return direction;
-
-            bool leftFlank = (_ambushUnitFlankIndex++ % 2) == 0;
-            Position = leftFlank ? _ambushLeftPosition : _ambushRightPosition;
-            Rotation = leftFlank ? west_rotation : east_rotation;
-            return leftFlank ? "W" : "E";
-        }
+        /// CC-171 Phase 10: flank split removed - single full-field ambusher zone replaces two flank zones.
 
         public static void SetPositions(int total_soldiers, string direction, bool isReinforcement)
         {
@@ -1443,17 +1412,7 @@ namespace CrusaderWars
 
             // CC-171 Phase 10: in an ambush battle the ambusher's units split 50/50 across
             // the two flank zones. When the direction just set is one of the flank keys,
-            // pre-build the opposite flank's position too so ApplyAmbushFlankSplit can
-            // alternate units between them; each flank accumulates its own stacking.
-            if (Deployments.IsAmbushDeploymentActive && (direction == "W" || direction == "E"))
-            {
-                _ambushLeftPosition = direction == "W"
-                    ? UnitsPosition
-                    : new UnitsDeploymentsPosition("W", ModOptions.DeploymentsZones(), total_soldiers, isReinforcement);
-                _ambushRightPosition = direction == "E"
-                    ? UnitsPosition
-                    : new UnitsDeploymentsPosition("E", ModOptions.DeploymentsZones(), total_soldiers, isReinforcement);
-            }
+            // CC-171 Phase 10: flank split removed - single full-field ambusher zone replaces two flank zones.
         }
 
 
@@ -1467,8 +1426,7 @@ namespace CrusaderWars
 
             if (numSoldiers <= 1 || numUnits == 0) return;
 
-            // CC-171 Phase 10: ambush battles split ambusher units 50/50 across the flanks.
-            direction = ApplyAmbushFlankSplit(direction);
+            // CC-171 Phase 10: ambush flank split removed - units deploy in single full-field zone.
 
 
             int experience = 0;
@@ -1574,8 +1532,6 @@ namespace CrusaderWars
 
                 if (numberOfSoldiers < 1) return;
 
-                // CC-171 Phase 10: ambush battles split ambusher units 50/50 across the flanks.
-                direction = ApplyAmbushFlankSplit(direction);
 
                 if (experience < 0) experience = 0;
                 if (experience > 9) experience = 9;
@@ -1669,8 +1625,7 @@ namespace CrusaderWars
 
             if (numberOfSoldiers == 0) return;
 
-            // CC-171 Phase 10: ambush battles split ambusher units 50/50 across the flanks.
-            direction = ApplyAmbushFlankSplit(direction);
+            // CC-171 Phase 10: ambush flank split removed - units deploy in single full-field zone.
 
 
             if (experience < 0) experience = 0;
