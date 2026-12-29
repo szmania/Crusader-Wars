@@ -29,18 +29,24 @@ namespace CrusaderWars.games
             if (string.IsNullOrEmpty(attilaPath))
                 return string.Empty;
 
-            // The Enhanced Edition drop-in (ATTILA_EE.exe) lives in the same folder and
-            // writes to the same BattleResults_log.txt — branch on both exe names.
-            if (attilaPath.IndexOf("ATTILA_EE.exe", StringComparison.OrdinalIgnoreCase) >= 0)
+            // Get the base directory (where the executable is located)
+            string exeDirectory = Path.GetDirectoryName(attilaPath);
+            if (string.IsNullOrEmpty(exeDirectory))
+                return string.Empty;
+
+            // Check if data folder exists at the executable directory level
+            string dataPath = Path.Combine(exeDirectory, "data");
+            if (!Directory.Exists(dataPath))
             {
-                return attilaPath.Substring(0, attilaPath.IndexOf("ATTILA_EE.exe", StringComparison.OrdinalIgnoreCase)) + "data\\BattleResults_log.txt";
-            }
-            if (attilaPath.IndexOf("Attila.exe", StringComparison.OrdinalIgnoreCase) >= 0)
-            {
-                return attilaPath.Substring(0, attilaPath.IndexOf("Attila.exe", StringComparison.OrdinalIgnoreCase)) + "data\\BattleResults_log.txt";
+                // For Attila EE, data folder is one level up from executable
+                string parentDirectory = Path.GetDirectoryName(exeDirectory);
+                if (!string.IsNullOrEmpty(parentDirectory))
+                {
+                    dataPath = Path.Combine(parentDirectory, "data");
+                }
             }
 
-            return string.Empty;
+            return Path.Combine(dataPath, "BattleResults_log.txt");
         }
 
         public override string GetModDataPath()
@@ -49,9 +55,25 @@ namespace CrusaderWars.games
             if (string.IsNullOrEmpty(attilaPath))
                 return string.Empty;
 
-            return attilaPath.Replace(@"\ATTILA_EE.exe", @"\data").Replace(@"\Attila.exe", @"\data");
-        }
+            // Get the base directory (where the executable is located)
+            string exeDirectory = Path.GetDirectoryName(attilaPath);
+            if (string.IsNullOrEmpty(exeDirectory))
+                return string.Empty;
 
+            // Check if data folder exists at the executable directory level
+            string dataPath = Path.Combine(exeDirectory, "data");
+            if (!Directory.Exists(dataPath))
+            {
+                // For Attila EE, data folder is one level up from executable
+                string parentDirectory = Path.GetDirectoryName(exeDirectory);
+                if (!string.IsNullOrEmpty(parentDirectory))
+                {
+                    dataPath = Path.Combine(parentDirectory, "data");
+                }
+            }
+
+            return dataPath;
+        }
         public override string GetWorkshopPath()
         {
             // Steam App ID for Attila is 325610
