@@ -101,10 +101,10 @@ namespace CWUpdater
             if (args.Length == 5)
             {
                 DownloadUrl = args[1];
-                UpdateVersion = args[2];
-                CurrentVersion = args[3];
+                CurrentVersion = args[2];
+                UpdateVersion = args[3];
                 IsUnitMappers = bool.TryParse(args[4], out bool parsedIsUnitMappers) && parsedIsUnitMappers;
-                Logger.Log($"Update detected. URL: {DownloadUrl}, New Version: {UpdateVersion}, Current Version: {CurrentVersion}, Is Unit Mappers: {IsUnitMappers}");
+                Logger.Log($"Update detected. URL: {DownloadUrl}, Current Version: {CurrentVersion}, New Version: {UpdateVersion},  Is Unit Mappers: {IsUnitMappers}");
                 return true;
             }
 

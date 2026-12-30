@@ -671,7 +671,7 @@ namespace CrusaderWars
                     Process.Start(new ProcessStartInfo
                     {
                         FileName = updaterPath,
-                        Arguments = $"\"{latestRelease.downloadUrl}\" \"{latestRelease.version}\" \"{currentVersion}\" true",
+                        Arguments = $"\"{latestRelease.downloadUrl}\" \"{currentVersion}\" \"{latestRelease.version}\" true",
                         UseShellExecute = true
                     });
                     Environment.Exit(0);
